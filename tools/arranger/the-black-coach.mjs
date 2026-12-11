@@ -571,7 +571,11 @@ const HEADER_NOTE = `# The Black Coach, an original orchestral scherzo in G mino
 # Human feel: the first note of a horn or flute bar always leans in +10 to +16 ticks (never early,
 # so it can never sound under the bar before it) and the inner notes sway -11 to +16; the pizzicato
 # stays on the grid but its six eighths never land at the same velocity twice; the timpani rolls
-# into every section change; nothing swings.`;
+# into every section change; nothing swings.
+#
+# balance-ok @17-24 horns: scherzo A1, the horns state theme A; the violins only answer in its gaps
+# balance-ok @73-104 flute: the trio is the flute's solo over a sustained pad; the violins hold long notes
+# balance-ok @73-80 cellos: the trio's slow cello sits under the flute while the violins are silent or on long notes`;
 
 const HEADER_TEXT = [
   'title: The Black Coach',

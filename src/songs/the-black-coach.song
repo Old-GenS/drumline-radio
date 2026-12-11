@@ -23,6 +23,10 @@
 # stays on the grid but its six eighths never land at the same velocity twice; the timpani rolls
 # into every section change; nothing swings.
 #
+# balance-ok @17-24 horns: scherzo A1, the horns state theme A; the violins only answer in its gaps
+# balance-ok @73-104 flute: the trio is the flute's solo over a sustained pad; the violins hold long notes
+# balance-ok @73-80 cellos: the trio's slow cello sits under the flute while the violins are silent or on long notes
+#
 # chords: Gm Gm Eb Eb Cm Cm D7 D7
 # chords @9: Gm Gm Eb Eb Cm Cmadd9 D7 D7 Gm Gm Cm Cm Ab Eb D7 Gm
 # chords @25: Gm Gm Eb Eb Cm Cmadd9 D7 D7 Gm Gm Cm Cm Ab Eb D7 Gm
