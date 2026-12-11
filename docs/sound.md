@@ -138,8 +138,8 @@ the softer `fm-pluck`. The synth bass layers a clean sine an octave down and a l
 | arp | Glockenspiel |
 | drums | Timpani & cymbals |
 
-Songs can also reach `inst=tubular-bells` (FM bells that ring long), `inst=pizzicato` (short
-plucked strings), and `inst=oboe` (a formant oboe, more cutting than the flute). The counter-line
+Songs can also reach `inst=tubular-bells` (tubular bells measured from recordings, which ring long),
+`inst=pizzicato` (short plucked cello and violin strings, measured from recordings), and `inst=oboe` (a formant oboe, more cutting than the flute). The counter-line
 is the concert flute (`concert-flute`): Lo-fi's breathy flute (`woodwind`) with more triangle body
 and only a touch of breath, so it doesn't sound lo-fi in a hall. The strings lead has a quiet
 bow-noise `breath` band at 5 kHz, so the section has some rosin under the bowed tone.
@@ -165,13 +165,13 @@ place of the smooth sub. Hot Wire uses both.
 ### Lo-fi
 
 The Lo-fi style is a muted trumpet lead (a saw and square through nasal formant bands), a breathy
-flute counter-line (the `woodwind` bank patch), mellow keys (an FM electric piano whose soft notes
-are mellower), a round bass, and a dusty swung kit. Its tape wobble comes from the
+flute counter-line (the `woodwind` bank patch), mellow keys (an electric piano measured from Rhodes
+recordings), a round bass, and a dusty swung kit. Its tape wobble comes from the
 slow vibrato on its patches, and its vinyl bed is a looping crackle buffer whose level is the style's
 `fx.crackle`. Songs can reach the extra `Dusty sample` patch with `inst=dusty-sample`: a detuned saw
 and triangle through drive and a short low-passed envelope, with no vibrato, for a chopped-record
-lead. Last Stop uses one more extra, `inst=upright-bass`: a plucked string bass (a Karplus-Strong string
-with a sine under it, a quick filter thump) that sounds an octave below the written note, so
+lead. Last Stop uses one more extra, `inst=upright-bass`: a plucked double bass, measured from recordings,
+that sounds an octave below the written note, so
 a lead track can play the melody on it. Shortwave's melody uses `inst=radio-lead`: a saw and a narrow
 pulse, plucked so it decays instead of holding, driven hard, and band-passed wide around 1.8 kHz,
 like a lead through a small radio speaker. It has no vibrato on purpose: in a lead's register, a
@@ -180,7 +180,7 @@ master filter already takes off the top. No role maps to these three.
 
 ### Cinematic
 
-The Cinematic style is a grand piano, an overdriven lead guitar, a solo cello, a warm bass, a string
+The Cinematic style is a grand piano, an overdriven lead guitar (a measured electric guitar through drive), a solo cello, a warm bass, a string
 section, an analog synth, and an organic studio kit. The guitar's `drive` gives it the distortion,
 and its long delay send and the style's 3.2 s reverb give it a big hall. Songs can reach the extra
 `Glass pad` patch with `inst=synth-pad` (FM sines that swell into a soft, bell-like shimmer); no
@@ -203,19 +203,19 @@ in the bank.
 | drums | Rock kit |
 
 The fuzz lead and both rhythm guitars use heavy `drive`; Power chords is short and palm-muted for
-chugging, and Guitar wall holds for a chorus. Clean guitar is a jangly plucked string for arpeggios
-and counter-lines, an octave below the written note. Pick bass has a little drive for driving eighth notes. The style has a small
+chugging, and Guitar wall holds for a chorus. Clean guitar is a measured electric guitar, picked bright, for arpeggios
+and counter-lines, an octave below the written note. Pick bass is a measured electric bass, picked bright, with a little drive for driving eighth notes. The fuzz lead, Guitar wall and the crunch guitar are the measured electric guitar through their drive and filters. The style has a small
 room (1.4 s reverb), little delay, and no crush.
 
 Alt rock has six extras that no role maps to. `inst=indie-lead` is an old name that now plays the
-shimmer guitar (a warm, darkly filtered plucked string with a slow chorus). `inst=acoustic-guitar`
-is a plucked acoustic, open, with a soft pick attack and a moderate ring, `inst=plugged-acoustic` is the same kind of string
+shimmer guitar. `inst=acoustic-guitar` is a steel-string acoustic measured from recordings, an
+octave below the written note, and `inst=plugged-acoustic` is a plucked string
 heard through a pickup and an amp: a wide band-pass for the direct, mid-forward piezo tone, light
 drive for compression, a soft fingerpicked attack that fades in over 50 ms, and an open ring into
-some reverb and echo, and `inst=crunch-guitar` is a driven
-plucked electric for crunchy parts. `inst=shimmer-guitar` is a shimmering clean guitar for
-indie arpeggios: a warm, darkly filtered plucked string at the written pitch, with a deep, slow
-chorus wobble and a moderate reverb and delay send that makes its notes echo on the style's
+some reverb and echo, and `inst=crunch-guitar` is the measured electric
+guitar, driven, for crunchy parts. `inst=shimmer-guitar` is a shimmering clean guitar for
+indie arpeggios: the measured electric guitar, picked bright, at the written pitch, with a slow
+wobble and a moderate reverb and delay send that makes its notes echo on the style's
 dotted-eighth delay. `inst=clean-electric` is the Cinematic lead guitar made
 clean: no drive, a triangle in place of its buzzy square, less saw, a softer and lower filter, a
 milder vibrato, less sustain, and small reverb and delay sends, an octave
@@ -238,7 +238,7 @@ reverb (5 s) with a slow dotted-half delay, over a bed of air.
 | drums | Dusty kit |
 
 The washed pad (`ambient-pad`) swells in over 2.5 s and releases over 4 s, so held chords drift into
-each other; write it whole bars at a time. The music box (`music-box`) rings out and fades with no
+each other; write it whole bars at a time. The music box (`music-box`, derived from the measured glockenspiel) rings out and fades with no
 sustain, so sparse notes with space between them suit it. The soft sub (`ambient-sub`) swells in
 under the pad. The style's `air` effect is a soft pink-noise bed that slowly swells and settles,
 like wind or distant rain, playing under the whole song (`fx.air`, 0 in every other style). Songs
@@ -285,13 +285,21 @@ For a measured audit of the bank's timbres and the proposed changes, see
 | Sound | Technique | Start from |
 | --- | --- | --- |
 | Leads, pads, synth basses | oscillators + filter | `saw-lead`, `warm-pad`, `synth-bass` |
-| Electric piano, bells, glockenspiel | FM | `fm-rhodes`, `fm-bells`, `glockenspiel` |
 | Brass | FM with an index swell | `fm-brass` |
 | Slap and DX bass | FM | `dx-bass` |
-| Guitars, harp, pizzicato, upright bass | plucked string | `clean-guitar`, `nylon-guitar`, `concert-harp`, `pizzicato`, `string-bass` |
+| Piano, guitars, electric bass, harp, pizzicato, double bass, mallets, bells, electric piano, music box, celesta | measured from recordings, played live by oscillators | `grand-piano`, `nylon-guitar`, `clean-guitar`, `pick-bass`, `marimba`, `fm-rhodes` |
+| A plucked acoustic through a pickup | plucked string | `plugged-acoustic` |
 | Choir, wordless vocals, reeds | formants | `choir-aah`, `choir-ooh`, `vox-lead`, `garage-vox`, `vox-chop`, `oboe` |
 | Flute, breathy parts | oscillators + breath | `woodwind`, `concert-flute` |
 | Stereo width | chorus | `warm-pad`, `choir-aah`, `choir-ooh` |
+
+### Measured instruments
+
+Most acoustic and electric instruments in the bank are measured: Toneweft measures free recordings
+into tables of numbers (each partial's pitch, level and two-stage decay) and plays every note live
+from them with one oscillator per partial. No samples ship. A patch uses one with
+`measured: { level, model, octave }`. How they are measured, the sources and their licences are in
+`node_modules/toneweft/docs/measured-instruments.md`.
 
 ### FM
 
@@ -317,7 +325,7 @@ decays like a string. `decay` sets how long it rings, `brightness` how mellow or
 `pick` how thin or round the strike sounds; `octave` and `level` work as for an oscillator, and guitar
 patches use `octave: -1` because guitar music is written an octave above where it sounds. Each pitch
 is rendered once by `node_modules/toneweft/src/audio/strings.ts` and cached. The string goes through the patch's drive,
-filter, and envelope, and it can sit under oscillators, as `string-bass` does with a sine. A patch
+filter, and envelope, and it can sit under oscillators. A patch
 with an empty `oscs` list is a pure plucked string.
 
 ### Formants
