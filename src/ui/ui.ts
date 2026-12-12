@@ -764,6 +764,23 @@ export function startUi(): void {
   totalEl.textContent = formatTime(0);
   updatePlayButton();
   window.addEventListener('hashchange', consumeHash);
+  // Pause while the page is hidden (screen off, another app, another tab) and carry on from the
+  // same spot when it comes back. Phones throttle or freeze hidden pages, and playing on through
+  // that dropped notes and left the player out of step when the page woke.
+  let pausedWhenHidden = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (engine?.playing) {
+        engine.pause();
+        pausedWhenHidden = true;
+        updatePlayButton();
+      }
+    } else if (pausedWhenHidden) {
+      pausedWhenHidden = false;
+      engine?.play();
+      updatePlayButton();
+    }
+  });
   consumeHash();
   requestAnimationFrame(frame);
 }
