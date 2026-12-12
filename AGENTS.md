@@ -75,6 +75,11 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
   songs' counts are a record, not a to-do list. Songs with `# chords:` lines also get an off-chord
   count, which is a report too. A deliberate clash or off-chord note can be explained in the song
   with an `# ok @<bar> <track> <note>: <reason>` line, which makes the checker count it as explained.
+- Background playback (screen off, app in the background) is not a feature. The radio pauses when
+  the page is hidden and carries on from the same spot when it returns (`visibilitychange` in
+  `src/ui/ui.ts`). Keeping it playing was tried and reverted (see `plans/prerender.md`: choppy and
+  stopping at random on a Pixel 9a), and a later attempt in Toneweft was removed too. Don't add
+  background playback, or engine work for it, unless the owner asks.
 - `npm run balance` flags any supporting part buried under or louder than the lead by playing
   loudness; a deliberate one is explained with a `# balance-ok @<from>-<to> <track>: <reason>` line.
 - Don't put `share` (or other social-button words) in element ids or classes: content blockers such
