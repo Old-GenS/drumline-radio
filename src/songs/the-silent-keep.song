@@ -3,6 +3,7 @@
 # twin guitars trade thirds and sixths, a 48-bar solo climbs through sixteenth and sextuplet
 # runs to a held, bent high E, and the fire dies back to a lone cello. Built by
 # tools/arranger/the-silent-keep.mjs from hand-written melodies, riffs, and one harmonic map.
+# balance-ok @177-184 cello: the cello re-enters as the last chorus ends, under the full band; it is texture there, at vol 1, and leads the outro after it
 # Chords intro: Em | C | G | D | Em | C | D | B | Em | C | D | B
 # Chords ballad: Em | C | G | D | Em | C | D | B | Em | C | G | D | Am | B | Em | Em
 # Chords riff: Em | F | Em | F | Em | F | B | B
@@ -107,7 +108,7 @@ track clean role=arp inst=bank:clean-electric vol=0.8 pan=0.2
 # Outro: the last E minor chord (bars 193-194)
 | R | R |
 
-track lead role=lead inst=guitar vol=1 pan=-0.15
+track lead role=lead inst=guitar vol=0.5 pan=-0.15
 # Clean intro: the arpeggio and the cello (bars 1-12)
 | R | R | R | R |
 | R | R | R | R |
@@ -235,7 +236,7 @@ track harmony role=lead2 inst=guitar vol=0.88 pan=0.2
 # Outro: the last E minor chord (bars 193-194)
 | R | R |
 
-track cello role=counter inst=cello vol=0.75 pan=-0.25
+track cello role=counter inst=cello vol=1 pan=-0.25
 # Clean intro: the arpeggio and the cello (bars 1-12)
 | B2/2+10:71 E3/4+10:66 D3/4+10:69 | C3/2.+10:71 B2/4+10:66 | G2/2+10:71 B2/4+10:66 D3/4+10:69 | D3/1+10:71 |
 | E3/2+10:71 G3/4+10:66 F#3/4+10:69 | E3/2.+10:71 D3/4+10:66 | C3/2+10:71 B2/4+10:66 D3/4+10:69 | B2/1+10:71 |
@@ -555,7 +556,7 @@ track wall role=pad inst=bank:guitar-wall vol=0.62 pan=0.4
 # Outro: the last E minor chord (bars 193-194)
 | R | R |
 
-track bass role=bass inst=bank:pick-bass vol=0.27 pan=0
+track bass role=bass inst=bank:pick-bass vol=0.23 pan=0
 # Clean intro: the arpeggio and the cello (bars 1-12)
 | R | R | R | R |
 | R | R | R | R |

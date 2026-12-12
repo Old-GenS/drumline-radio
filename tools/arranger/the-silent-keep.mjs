@@ -612,14 +612,14 @@ if (total !== 194) throw new Error(`expected 194 bars, got ${total}`);
 
 const HEADERS = {
   clean: 'track clean role=arp inst=bank:clean-electric vol=0.8 pan=0.2',
-  lead: 'track lead role=lead inst=guitar vol=1 pan=-0.15',
+  lead: 'track lead role=lead inst=guitar vol=0.5 pan=-0.15',
   harmony: 'track harmony role=lead2 inst=guitar vol=0.88 pan=0.2',
-  cello: 'track cello role=counter inst=cello vol=0.75 pan=-0.25',
+  cello: 'track cello role=counter inst=cello vol=1 pan=-0.25',
   piano: 'track piano role=chords inst=grand-piano vol=0.78 pan=-0.3',
   strings: 'track strings role=pad inst=strings vol=1 pan=0.35',
   chugs: 'track chugs role=chords inst=bank:power-chords vol=0.72 pan=-0.35',
   wall: 'track wall role=pad inst=bank:guitar-wall vol=0.62 pan=0.4',
-  bass: 'track bass role=bass inst=bank:pick-bass vol=0.27 pan=0',
+  bass: 'track bass role=bass inst=bank:pick-bass vol=0.23 pan=0',
   drums: 'track drums role=drums inst=bank:rock-kit vol=0.55 pan=0',
   cymbals: 'track cymbals role=drums inst=bank:rock-kit vol=0.45 pan=-0.1',
 };
@@ -645,6 +645,7 @@ const text = [
   '# twin guitars trade thirds and sixths, a 48-bar solo climbs through sixteenth and sextuplet',
   '# runs to a held, bent high E, and the fire dies back to a lone cello. Built by',
   '# tools/arranger/the-silent-keep.mjs from hand-written melodies, riffs, and one harmonic map.',
+  '# balance-ok @177-184 cello: the cello re-enters as the last chorus ends, under the full band; it is texture there, at vol 1, and leads the outro after it',
   ...chordsComments,
   ...formComments,
   'title: The Silent Keep',

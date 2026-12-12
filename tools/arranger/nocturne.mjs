@@ -174,6 +174,7 @@ const block = (pickup, bars) => writeBlock(bars, barMarks(SECTIONS), { first: pi
 
 const text = `# Nocturne in E-flat, Op. 9 No. 2 by Frédéric Chopin (1832), arranged by Claude and SZ for the
 # Orchestral style. Chopin's notes bar for bar: violins on the right hand, cellos and piano on the left.
+# balance-ok @24-37 cellos: the cellos are the left hand's bass line; the drums are a few soft orchestral hits at the climax, not a beat to sit under
 title: Nocturne in E-flat
 composer: Frédéric Chopin
 arranger: Claude & SZ

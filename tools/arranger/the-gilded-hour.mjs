@@ -423,12 +423,12 @@ const TEXT = [
 ].join('\n');
 
 const TRACKS = [
-  ['piano', 'track piano role=lead inst=bank:grand-piano vol=1 pan=-0.18 vol@121-136=1..0.82'],
+  ['piano', 'track piano role=lead inst=bank:grand-piano vol=0.7 pan=-0.18 vol@121-136=0.7..0.57'],
   ['waltz', 'track waltz role=chords inst=bank:grand-piano vol=0.9 pan=0.14 vol@121-136=1..0.7'],
   ['cello', 'track cello role=lead2 inst=bank:cello vol=1 pan=-0.06'],
   ['strings', 'track strings role=pad inst=bank:string-section vol=0.85 pan=0.06 vol@117-136=1..0.42'],
   ['choir', 'track choir role=pad inst=bank:choir-ooh vol=1 pan=-0.04 vol@117-124=1..0.56'],
-  ['musicbox', 'track musicbox role=counter inst=bank:music-box vol=0.9 pan=0.42'],
+  ['musicbox', 'track musicbox role=counter inst=bank:music-box vol=0.55 pan=0.42'],
   ['bass', 'track bass role=bass inst=bank:string-bass vol=0.55 pan=0'],
 ];
 

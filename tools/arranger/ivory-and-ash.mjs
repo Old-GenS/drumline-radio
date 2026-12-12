@@ -207,14 +207,14 @@ section('One last note', 2, {
 
 const total = tracks.guitar.length;
 const HEADER = [
-  ['guitar', 'track guitar role=lead vol=0.7 pan=0.15'],
+  ['guitar', 'track guitar role=lead vol=0.35 pan=0.15'],
   ['piano', 'track piano role=lead2 vol=0.75 pan=-0.15'],
   ['keys', 'track keys role=chords vol=0.55 pan=-0.2'],
-  ['cello', 'track cello role=counter vol=0.5 pan=0.3'],
-  ['strings', 'track strings role=pad vol=0.5'],
-  ['synth', 'track synth role=pad inst=synth-pad vol=0.35 pan=-0.3'],
+  ['cello', 'track cello role=counter vol=1 pan=0.3'],
+  ['strings', 'track strings role=pad vol=1'],
+  ['synth', 'track synth role=pad inst=synth-pad vol=0.7 pan=-0.3'],
   ['arp', 'track arp role=arp vol=0.3 pan=0.35'],
-  ['bass', 'track bass role=bass vol=0.7'],
+  ['bass', 'track bass role=bass vol=0.2'],
   ['drums', 'track drums role=drums vol=0.75'],
   ['cym', 'track cymbals role=drums vol=0.45'],
 ];

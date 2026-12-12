@@ -425,7 +425,8 @@ track clean role=lead2 inst=shimmer-guitar vol=1 pan=0.4
 | v=68 r/2 D5/8 F4/8 A4/8 D4/8 |
 | v=64 E5/8 C#5/8 E4/8 C#5/8 r/2 |
 
-track bass role=bass inst=pick-bass vol=0.26 pan=0
+# balance-ok @81-84 bass: the final A1 is held for the whole last bar over a single kick, so its ring outweighs the kick by design.
+track bass role=bass inst=pick-bass vol=0.2 pan=0
 # Bass: only the root of each chord, low and quiet; whole notes in the verses, half notes
 # from the pre-chorus on, so it sits under the piano and the lowered melody.
 # intro (from bar 1)

@@ -52,7 +52,7 @@ about: A slow, bittersweet salon waltz in A-flat major: a piano sings the theme 
 @bar 61 tempo=88
 @bars 129-136 tempo=88..64
 
-track piano role=lead inst=bank:grand-piano vol=1 pan=-0.18 vol@121-136=1..0.82
+track piano role=lead inst=bank:grand-piano vol=0.7 pan=-0.18 vol@121-136=0.7..0.57
 # 1-8: Intro: the pulse, the music box, the piano first call
 | R | R | R | R |
 | Db5/8+12:89 Eb5/8+11:81 F5/2+15:93 | F5/8+15:91 Eb5/8+4:83 Db5/4+11:90 C5/4+15:94 | Db5/8+9:87 C5/8-10:85 Bb4/4+4:92 G4/4+11:90 | G4/2+12:97 Bb4/4-5:90 |
@@ -272,7 +272,7 @@ track choir role=pad inst=bank:choir-ooh vol=1 pan=-0.04 vol@117-124=1..0.56
 | R | R | R | R |
 | R | R | R | R |
 
-track musicbox role=counter inst=bank:music-box vol=0.9 pan=0.42
+track musicbox role=counter inst=bank:music-box vol=0.55 pan=0.42
 # 1-8: Intro: the pulse, the music box, the piano first call
 | R | R | R | r/2 Eb6/8+4:104 Bb5/8+10:100 |
 | R | R | r/2 G6/8:106 Eb6/8+8:100 | R |

@@ -278,7 +278,7 @@ const HEADERS = {
   rhythm: 'track rhythm role=chords vol=0.72 pan=-0.45',
   wall: 'track wall role=pad vol=0.72 pan=0.4',
   clean: 'track clean role=lead2 vol=1 pan=0.25',
-  bass: 'track bass role=bass vol=0.34 pan=0',
+  bass: 'track bass role=bass vol=0.21 pan=0',
   drums: 'track drums role=drums vol=0.38 pan=0',
   cymbals: 'track cymbals role=drums vol=0.95 pan=-0.12',
 };

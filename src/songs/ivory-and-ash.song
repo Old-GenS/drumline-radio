@@ -12,7 +12,7 @@ time: 4/4
 
 @bars 53-58 tempo=66..52
 
-track guitar role=lead vol=0.7 pan=0.15
+track guitar role=lead vol=0.35 pan=0.15
 # Intro: piano alone, strings join
 | R | R | R | R |
 | R | R | R | R |
@@ -90,7 +90,7 @@ track keys role=chords vol=0.55 pan=-0.2
 # One last note
 | v=40 [C3 G3 C4 Eb4 G4]/1 | R |
 
-track cello role=counter vol=0.5 pan=0.3
+track cello role=counter vol=1 pan=0.3
 # Intro: piano alone, strings join
 | R | R | R | R |
 | R | R | R | R |
@@ -116,7 +116,7 @@ track cello role=counter vol=0.5 pan=0.3
 # One last note
 | R | R |
 
-track strings role=pad vol=0.5
+track strings role=pad vol=1
 # Intro: piano alone, strings join
 | R | R | R | R |
 | v=44 [F3 Ab3 C4]/1 | [C3 Eb3 G3]/1 | [D3 F3 Ab3]/2 [G3 B3 D4 F4]/2 | [C3 Eb3 G3]/1 |
@@ -142,7 +142,7 @@ track strings role=pad vol=0.5
 # One last note
 | v=34 [C4 Eb4 G4]/1 | [C4 Eb4 G4]/1 |
 
-track synth role=pad inst=synth-pad vol=0.35 pan=-0.3
+track synth role=pad inst=synth-pad vol=0.7 pan=-0.3
 # Intro: piano alone, strings join
 | R | R | R | R |
 | R | R | R | R |
@@ -194,7 +194,7 @@ track arp role=arp vol=0.3 pan=0.35
 # One last note
 | R | R |
 
-track bass role=bass vol=0.7
+track bass role=bass vol=0.2
 # Intro: piano alone, strings join
 | R | R | R | R |
 | R | R | R | R |

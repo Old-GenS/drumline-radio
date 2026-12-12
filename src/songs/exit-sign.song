@@ -196,7 +196,7 @@ track clean role=lead2 vol=1 pan=0.25
 # Outro: the opening syllables return, then one last band chord (bars 109-112)
 | R | R | v=78 r/2 F#4/8 A4/8 D5/8 A4/8 | R |
 
-track bass role=bass vol=0.34 pan=0
+track bass role=bass vol=0.21 pan=0
 # Intro: clean strings, then the band counts itself in (bars 1-4)
 | R | R | D2/2:78 A2/2:74 | G2/8:93 G2/8:81 G2/8:86 G2/8:81 G2/8:86 G2/8:93 D3/8:86 D3/8:81 |
 # Verse 1: palm-muted, with room between vocal phrases (bars 5-20)
