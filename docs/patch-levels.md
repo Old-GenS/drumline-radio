@@ -32,34 +32,38 @@ louder here than a plucked or struck patch at the same peak, as they do in a mix
 | acid | leads | -31 | techno, studio |
 | vox-chop | leads | -32 | studio |
 | pulse-lead | leads | -34 | chiptune, studio |
-| crunch-guitar | keys | -25 | altrock, studio |
+| crunch-guitar | keys | -26 | altrock, studio |
+| grand-piano | keys | -27 | cinematic, ambient, studio |
 | clean-electric | keys | -27 | altrock, studio |
-| fm-bells | keys | -27 | orchestral, ambient, studio |
-| fm-rhodes | keys | -28 | lofi, ambient, studio |
-| grand-piano | keys | -30 | cinematic, ambient, studio |
+| xylophone | keys | -27 | studio |
+| fm-bells | keys | -28 | orchestral, ambient, studio |
+| fm-rhodes | keys | -29 | lofi, ambient, studio |
 | acoustic-guitar | keys | -30 | altrock, studio |
-| glockenspiel | keys | -30 | orchestral, studio |
+| marimba | keys | -30 | studio |
 | plugged-acoustic | keys | -31 | altrock, studio |
-| music-box | keys | -31 | ambient, studio |
+| vibraphone | keys | -31 | studio |
+| nylon-guitar | keys | -31 | studio |
+| celesta | keys | -32 | studio |
 | shimmer-guitar | keys | -33 | altrock, studio |
+| music-box | keys | -33 | ambient, studio |
+| glockenspiel | keys | -33 | orchestral, studio |
 | fm-pluck | keys | -34 | techno, studio |
 | fm-pluck-bright | keys | -34 | studio |
 | power-chords | keys | -34 | altrock, studio |
-| nylon-guitar | keys | -34 | studio |
 | clean-guitar | keys | -35 | altrock, studio |
 | concert-harp | keys | -35 | orchestral, studio |
 | poly-stab | keys | -38 | synthwave, studio |
 | square-stab | keys | -38 | techno, studio |
 | muted-pluck | keys | -39 | lofi, studio |
+| pizzicato | keys | -40 | orchestral, studio |
 | pluck | keys | -41 | synthwave, studio |
-| pizzicato | keys | -41 | orchestral, studio |
 | stab | keys | -42 | techno, studio |
 | acid-arp | keys | -42 | techno, studio |
 | analog-synth | keys | -43 | cinematic, studio |
 | pulse-chords | keys | -45 | chiptune, studio |
 | pulse-arp | keys | -50 | chiptune, studio |
-| guitar-wall | pads | -30 | altrock, studio |
 | choir-ooh | pads | -30 | ambient, studio |
+| guitar-wall | pads | -31 | altrock, studio |
 | choir-aah | pads | -32 | studio |
 | warm-pad | pads | -33 | synthwave, studio |
 | cello | pads | -33 | cinematic, studio |
@@ -71,15 +75,15 @@ louder here than a plucked or struck patch at the same peak, as they do in a mix
 | synth-pad | pads | -38 | cinematic, ambient, studio |
 | string-section | pads | -39 | cinematic, studio |
 | square-pad | pads | -44 | chiptune, studio |
+| pick-bass | basses | -17 | altrock, studio |
 | triangle-bass | basses | -19 | chiptune, studio |
 | ambient-sub | basses | -20 | ambient, studio |
 | techno-sub | basses | -20 | techno, studio |
 | round-bass | basses | -20 | lofi, studio |
-| pick-bass | basses | -20 | altrock, studio |
 | sub-bass | basses | -21 | synthwave, studio |
 | warm-bass | basses | -22 | cinematic, studio |
-| string-bass | basses | -24 | lofi, studio |
 | dx-bass | basses | -25 | studio |
+| string-bass | basses | -25 | lofi, studio |
 | synth-bass | basses | -28 | synthwave, studio |
 | low-strings | basses | -28 | orchestral, studio |
 | orchestra-kit | kits | -24 | orchestral, studio |
@@ -88,5 +92,5 @@ louder here than a plucked or struck patch at the same peak, as they do in a mix
 | studio-kit | kits | -25 | cinematic, studio |
 | 909-kit | kits | -26 | techno, studio |
 | dusty-kit | kits | -27 | lofi, ambient, studio |
+| chip-kit | kits | -28 | chiptune, studio |
 | electro-kit | kits | -28 | studio |
-| chip-kit | kits | -29 | chiptune, studio |

@@ -203,8 +203,8 @@ in the bank.
 | drums | Rock kit |
 
 The fuzz lead and both rhythm guitars use heavy `drive`; Power chords is short and palm-muted for
-chugging, and Guitar wall holds for a chorus. Clean guitar is a measured electric guitar, picked bright, for arpeggios
-and counter-lines, an octave below the written note. Pick bass is a measured electric bass, picked bright, with a little drive for driving eighth notes. The fuzz lead, Guitar wall and the crunch guitar are the measured electric guitar through their drive and filters. The style has a small
+chugging, and Guitar wall holds for a chorus. Clean guitar is a measured electric guitar, with a filter that opens on each pick, for arpeggios
+and counter-lines, an octave below the written note. Pick bass is a measured electric bass, picked bright, over a sine an octave below and a darkening filter, with a little drive for driving eighth notes. The fuzz lead, Guitar wall and the crunch guitar are the measured electric guitar through their drive and filters. The style has a small
 room (1.4 s reverb), little delay, and no crush.
 
 Alt rock has six extras that no role maps to. `inst=indie-lead` is an old name that now plays the
@@ -214,7 +214,7 @@ heard through a pickup and an amp: a wide band-pass for the direct, mid-forward 
 drive for compression, a soft fingerpicked attack that fades in over 50 ms, and an open ring into
 some reverb and echo, and `inst=crunch-guitar` is the measured electric
 guitar, driven, for crunchy parts. `inst=shimmer-guitar` is a shimmering clean guitar for
-indie arpeggios: the measured electric guitar, picked bright, at the written pitch, with a slow
+indie arpeggios: the measured electric guitar at the written pitch, with a slow
 wobble and a moderate reverb and delay send that makes its notes echo on the style's
 dotted-eighth delay. `inst=clean-electric` is the Cinematic lead guitar made
 clean: no drive, a triangle in place of its buzzy square, less saw, a softer and lower filter, a
@@ -287,7 +287,7 @@ For a measured audit of the bank's timbres and the proposed changes, see
 | Leads, pads, synth basses | oscillators + filter | `saw-lead`, `warm-pad`, `synth-bass` |
 | Brass | FM with an index swell | `fm-brass` |
 | Slap and DX bass | FM | `dx-bass` |
-| Piano, guitars, electric bass, harp, pizzicato, double bass, mallets, bells, electric piano, music box, celesta | measured from recordings, played live by oscillators | `grand-piano`, `nylon-guitar`, `clean-guitar`, `pick-bass`, `marimba`, `fm-rhodes` |
+| Piano, guitars, electric bass, harp, pizzicato, double bass, mallets, bells, electric piano, music box, celesta | measured from recordings, played live through an AudioWorklet | `grand-piano`, `nylon-guitar`, `clean-guitar`, `pick-bass`, `marimba`, `fm-rhodes` |
 | A plucked acoustic through a pickup | plucked string | `plugged-acoustic` |
 | Choir, wordless vocals, reeds | formants | `choir-aah`, `choir-ooh`, `vox-lead`, `garage-vox`, `vox-chop`, `oboe` |
 | Flute, breathy parts | oscillators + breath | `woodwind`, `concert-flute` |
@@ -297,9 +297,14 @@ For a measured audit of the bank's timbres and the proposed changes, see
 
 Most acoustic and electric instruments in the bank are measured: Toneweft measures free recordings
 into tables of numbers (each partial's pitch, level and two-stage decay) and plays every note live
-from them with one oscillator per partial. No samples ship. A patch uses one with
-`measured: { level, model, octave }`. How they are measured, the sources and their licences are in
-`node_modules/toneweft/docs/measured-instruments.md`.
+from them through one AudioWorklet node per note (the audio thread sums the partials). No samples
+ship. A patch uses one with `measured: { level, model, octave }`. The worklet needs a secure page
+(HTTPS or localhost); on plain `http://` (a dev server opened over the LAN) notes fall back to an
+oscillator per partial, which sounds the same but costs far more CPU. Toneweft also caps how many
+synth sources sound at once (200): past it the quietest older notes fade out, so a pedalled piece
+like Clair de Lune stays within what a phone renders. How the instruments are measured, the sources
+and their licences are in Toneweft's
+[docs/measured-instruments.md](https://github.com/Old-GenS/toneweft/blob/main/docs/measured-instruments.md).
 
 ### FM
 

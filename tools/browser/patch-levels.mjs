@@ -43,7 +43,9 @@ try {
 }
 
 const SLOT = 6; // four bars of phrase, two for the release to die away
-const CHUNK = 20; // patches per render, so one render stays well inside the balance deadline
+// Patches per render: inside the balance deadline, and at most 14 + 2 + 14 low-band channels (bass
+// and drum tracks also get a low-band channel), under the browser's 32-channel limit.
+const CHUNK = 14;
 const dir = mkdtempSync(join(tmpdir(), 'patch-levels-'));
 const levels = new Map(); // id -> LU
 try {
