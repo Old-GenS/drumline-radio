@@ -250,7 +250,7 @@ The Studio style is the open one: it lists every bank instrument under its bank 
 home style is Studio can pick any instrument with plain `inst=` (`inst=radio-lead`, `inst=909-kit`).
 A new instrument in the bank appears in Studio by itself. Its effects are clean and neutral: a 2 s
 reverb, a light delay, no crush, no crackle, and no high cut. Tracks without `inst=` use neutral
-defaults: Saw lead (lead), Grand piano (lead2 and chords), Woodwind (counter), Warm pad (pad), Warm
+defaults: Saw lead (lead), Grand piano (lead2 and chords), Concert flute (counter), Warm pad (pad), Warm
 bass (bass), Pluck (arp), and Studio kit (drums). A Studio song remixed into another style falls back
 to that style's patch for each role, so give every track a fitting role.
 
