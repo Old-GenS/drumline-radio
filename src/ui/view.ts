@@ -311,3 +311,20 @@ export function nearestStation(centers: number[], x: number): number {
   }
   return best;
 }
+
+/** What isMobileDevice reads from `navigator`. */
+export interface DeviceInfo {
+  userAgent: string;
+  maxTouchPoints?: number;
+  userAgentData?: { mobile?: boolean };
+}
+
+/**
+ * True on a phone or tablet. iPadOS reports a Mac desktop user agent, so a "Mac" with a touch
+ * screen counts as a tablet too.
+ */
+export function isMobileDevice(nav: DeviceInfo): boolean {
+  if (nav.userAgentData?.mobile) return true;
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent)) return true;
+  return /Macintosh/.test(nav.userAgent) && (nav.maxTouchPoints ?? 0) > 1;
+}

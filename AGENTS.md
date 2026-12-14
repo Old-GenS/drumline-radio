@@ -75,9 +75,10 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
   songs' counts are a record, not a to-do list. Songs with `# chords:` lines also get an off-chord
   count, which is a report too. A deliberate clash or off-chord note can be explained in the song
   with an `# ok @<bar> <track> <note>: <reason>` line, which makes the checker count it as explained.
-- Background playback (screen off, app in the background) is not a feature. The radio pauses when
-  the page is hidden and carries on from the same spot when it returns (`visibilitychange` in
-  `src/ui/ui.ts`). Keeping it playing was tried and reverted (see `plans/prerender.md`: choppy and
+- Background playback on phones and tablets (screen off, app in the background) is not a feature.
+  There the radio pauses when the page is hidden and carries on from the same spot when it returns
+  (`visibilitychange` in `src/ui/ui.ts`, `isMobileDevice` in `src/ui/view.ts`). A desktop browser
+  plays on when the window is minimized or the tab is in the background. Keeping it playing was tried and reverted (see `plans/prerender.md`: choppy and
   stopping at random on a Pixel 9a), and a later attempt in Toneweft was removed too. Don't add
   background playback, or engine work for it, unless the owner asks.
 - Songs play at the same loudness through a per-song, per-style trim (`src/song-levels.ts`, applied

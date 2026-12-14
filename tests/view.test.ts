@@ -3,6 +3,7 @@ import fixture from './fixtures/features.song?raw';
 import { parseSong } from 'toneweft';
 import type { Category, Song, StyleId } from 'toneweft';
 import {
+  isMobileDevice,
   flashStep,
   FLASH_FADE,
   FLASH_MIN_GAP,
@@ -302,5 +303,26 @@ describe('shownComposer', () => {
     expect(original('Mistral 3 Large & SZ')).toBe('Mistral & SZ');
     expect(original('Inkling 1.2 & SZ')).toBe('Inkling & SZ');
     expect(original('Someone New 2 & SZ')).toBe('Someone New & SZ');
+  });
+});
+
+describe('isMobileDevice', () => {
+  const PIXEL = 'Mozilla/5.0 (Linux; Android 15; Pixel 9a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+  const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
+  const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15';
+  const WINDOWS_EDGE = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0';
+  const WINDOWS_FIREFOX = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0';
+
+  it('pauses-when-hidden devices: phones and tablets, including an iPad that reports a Mac', () => {
+    expect(isMobileDevice({ userAgent: PIXEL })).toBe(true);
+    expect(isMobileDevice({ userAgent: IPHONE })).toBe(true);
+    expect(isMobileDevice({ userAgent: MAC, maxTouchPoints: 5 })).toBe(true);
+    expect(isMobileDevice({ userAgent: WINDOWS_EDGE, userAgentData: { mobile: true } })).toBe(true);
+  });
+
+  it('plays on in a desktop browser: Mac, Windows Edge and Firefox', () => {
+    expect(isMobileDevice({ userAgent: MAC, maxTouchPoints: 0 })).toBe(false);
+    expect(isMobileDevice({ userAgent: WINDOWS_EDGE, maxTouchPoints: 0, userAgentData: { mobile: false } })).toBe(false);
+    expect(isMobileDevice({ userAgent: WINDOWS_FIREFOX })).toBe(false);
   });
 });

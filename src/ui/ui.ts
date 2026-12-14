@@ -22,6 +22,7 @@ import {
   stationsIn,
   stepStation,
   stylesIn,
+  isMobileDevice,
 } from './view';
 import type { CategoryFilter, StyleFilter } from './view';
 import { createMarquee } from './marquee';
@@ -778,11 +779,14 @@ export function startUi(): void {
   totalEl.textContent = formatTime(0);
   updatePlayButton();
   window.addEventListener('hashchange', consumeHash);
-  // Pause while the page is hidden (screen off, another app, another tab) and carry on from the
-  // same spot when it comes back. Phones throttle or freeze hidden pages, and playing on through
-  // that dropped notes and left the player out of step when the page woke.
+  // On a phone or tablet, pause while the page is hidden (screen off, another app) and carry on
+  // from the same spot when it comes back: phones throttle or freeze hidden pages, and playing on
+  // through that dropped notes and left the player out of step when the page woke. A desktop
+  // browser keeps playing a minimized window or background tab well, so it plays on there.
+  const pauseWhenHidden = isMobileDevice(navigator);
   let pausedWhenHidden = false;
   document.addEventListener('visibilitychange', () => {
+    if (!pauseWhenHidden) return;
     if (document.hidden) {
       if (engine?.playing) {
         engine.pause();
