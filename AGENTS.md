@@ -75,6 +75,9 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
   songs' counts are a record, not a to-do list. Songs with `# chords:` lines also get an off-chord
   count, which is a report too. A deliberate clash or off-chord note can be explained in the song
   with an `# ok @<bar> <track> <note>: <reason>` line, which makes the checker count it as explained.
+- The player's `AudioContext` uses the browser's default latency. `latencyHint: 'playback'` was tried
+  (2026-12-14) to ride out throttled pages on Windows; it did not help there and made every song
+  stutter on Android, so it was reverted. Don't set it again.
 - Background playback on phones and tablets (screen off, app in the background) is not a feature.
   There the radio pauses when the page is hidden and carries on from the same spot when it returns
   (`visibilitychange` in `src/ui/ui.ts`, `isMobileDevice` in `src/ui/view.ts`). A desktop browser
