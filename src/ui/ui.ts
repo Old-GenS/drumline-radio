@@ -285,10 +285,7 @@ export function startUi(): void {
     if (!entry) return null;
     if (engine) return engine;
 
-    // A music player, not an instrument: ask for playback-sized buffers. They ride out a busy or
-    // throttled page (Edge's efficiency mode, Firefox on Windows, phones) without crackling, at the
-    // cost of controls reacting about 0.1 s later.
-    const ctx = new AudioContext({ latencyHint: 'playback' });
+    const ctx = new AudioContext();
     const created = new Engine(ctx);
     created.onEnded = handleEnded;
     created.setVolume(settings.outputGain());
