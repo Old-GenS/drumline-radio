@@ -35,6 +35,7 @@ import { createSongCard } from './song-card';
 import { takeHash } from './links';
 import { attachFilterMenu } from './filter-menu';
 import { load, required, save } from './dom';
+import { trimFor } from '../song-levels';
 
 const CATEGORY_KEY = 'drumline-radio-category';
 const STYLE_FILTER_KEY = 'drumline-radio-style-filter';
@@ -272,6 +273,12 @@ export function startUi(): void {
     bannerTimer = window.setTimeout(() => banner.classList.remove('show'), 2500);
   }
 
+  /** Sets the engine's level trim for the current song in its current style (src/song-levels.ts). */
+  function applyTrim(): void {
+    const entry = LIBRARY[current];
+    if (engine && entry) engine.setTrim(trimFor(entry.id, engine.style));
+  }
+
   function ensureEngine(): Engine | null {
     const entry = LIBRARY[current];
     if (!entry) return null;
@@ -287,6 +294,7 @@ export function startUi(): void {
     pendingStyle = null;
     pendingSeek = null;
     engine = created;
+    applyTrim();
 
     root.dataset.style = created.style;
     updateReadout(created.style);
@@ -316,6 +324,7 @@ export function startUi(): void {
 
     const wasPlaying = engine.playing;
     engine.load(entry.song);
+    applyTrim();
     root.dataset.style = engine.style;
     if (lastStyle !== null && lastStyle !== engine.style) showBanner(engine.style);
     lastStyle = engine.style;
@@ -404,6 +413,7 @@ export function startUi(): void {
     const active = ensureEngine();
     if (!active) return;
     active.setStyle(id);
+    applyTrim();
     root.dataset.style = id;
     lastStyle = id;
     updateReadout(id);
@@ -513,6 +523,7 @@ export function startUi(): void {
     const changed = lastStyle !== null && lastStyle !== style;
     if (at !== null) playlistView.at = at;
     active.setStyle(style);
+    applyTrim();
     root.dataset.style = style;
     if (changed && !fresh) showBanner(style);
     lastStyle = style;

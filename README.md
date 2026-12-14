@@ -220,6 +220,7 @@ npm run build
 npm run check:songs
 npm run check:generators
 npm run balance -- <song>
+npm run song-levels -- --write   # measure every song in every style; write each one's loudness trim
 npm run compose:check -- <song> [--quick] [--watch]
 npm run patch-levels -- [--write] [style]
 ```

@@ -80,6 +80,15 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
   `src/ui/ui.ts`). Keeping it playing was tried and reverted (see `plans/prerender.md`: choppy and
   stopping at random on a Pixel 9a), and a later attempt in Toneweft was removed too. Don't add
   background playback, or engine work for it, unless the owner asks.
+- Songs play at the same loudness through a per-song, per-style trim (`src/song-levels.ts`, applied
+  with `engine.setTrim()` in `src/ui/ui.ts`), not a heavy master compressor. After adding or
+  rearranging a song, or moving to a Toneweft version that changes the sound, run
+  `npm run song-levels -- --write` (for one song: `-- --songs <id> --write`) and commit the table.
+- Any tool or job that runs longer than a few minutes (renders over many songs or notes, scans,
+  measuring runs) saves and prints its result after every item, can restart where it stopped, and
+  is first run on two items, including the step from one item to the next, before the full run.
+  Start a new long tool from one that already does this (`tools/browser/song-levels.mjs`), not from scratch: a job that
+  keeps its results until the end loses them all when it is stopped.
 - `npm run balance` flags any supporting part buried under or louder than the lead by playing
   loudness; a deliberate one is explained with a `# balance-ok @<from>-<to> <track>: <reason>` line.
 - Don't put `share` (or other social-button words) in element ids or classes: content blockers such

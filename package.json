@@ -19,6 +19,7 @@
     "compose:check": "node tools/check/compose.mjs",
     "report:song": "vitest run --config tools/analysis/vitest.config.mjs",
     "balance": "node tools/browser/balance.mjs",
+    "song-levels": "node tools/browser/song-levels.mjs",
     "patch-levels": "node tools/browser/patch-levels.mjs",
     "analyze:midi": "node tools/analysis/reference.mjs"
   },
@@ -29,6 +30,6 @@
     "vitest": "5.0.5"
   },
   "dependencies": {
-    "toneweft": "0.6.8"
+    "toneweft": "0.6.9"
   }
 }

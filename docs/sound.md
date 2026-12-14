@@ -258,13 +258,18 @@ to that style's patch for each role, so give every track a fitting role.
 
 All tracks meet at the mix bus and pass through:
 
-mix -> crush crossfade -> lowpass -> compressor -> makeup gain -> limiter -> soft clip -> volume -> speakers
+mix -> crush crossfade -> lowpass -> song trim -> compressor -> limiter -> soft clip -> volume -> speakers
 
 - **Crush** is a dry/wet crossfade with a bit-crush wave shaper. The wet level is applied after the
   shaper, so quiet music still uses enough of its steps not to buzz. Only Chiptune uses it.
 - **Lowpass** is the style's ceiling for the whole mix.
-- **Compressor** (threshold -20 dB, ratio 3) evens out loudness between songs, the **makeup gain**
-  (×1.4) brings them up to normal music loudness, and the **limiter** (threshold -3 dB) catches peaks.
+- **Song trim** sets each song's level, per style, so every song plays at about -14 LUFS (the
+  streaming norm) without being squashed: `engine.setTrim()` with the dB from `src/song-levels.ts`,
+  applied whenever a song loads or the style changes. `npm run song-levels -- --write` measures every
+  song in every style through the real engine and writes the table; run it after adding or
+  rearranging a song, or after a Toneweft sound change. A song missing from the table plays at 0 dB.
+- **Compressor** is gentle glue (2:1 above -14 dBFS, 20 ms attack): it only catches peaks, so songs
+  keep their dynamics. The **limiter** (-1 dBFS) is the safety ceiling.
 - **Soft clip** is a final safety net: it leaves the signal untouched below 0.85 and never lets the
   output exceed 0.95.
 - **Volume** follows the volume slider: the slider's 0–100 is squared into a gain of 0 to 1, so

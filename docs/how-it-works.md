@@ -39,7 +39,7 @@ Everything is imported from `'toneweft'`; its source ships in `node_modules/tone
   roles, styles, and drum names.
 - The sound side (`src/audio/` in Toneweft): `engine.ts` is the player. It looks 0.5 s ahead on the
   audio clock and books the notes due in that window, so timing is exact, and runs the mixer
-  (per-track volume and pan, reverb, delay, then a compressor, a limiter, and volume). `voices.ts`
+  (per-track volume and pan, reverb, delay, then the song's loudness trim, a gentle compressor, a limiter, and volume). `voices.ts`
   builds each note from scratch; `instruments.ts` is the instrument bank; `styles.ts` holds the nine
   styles as recipes that map each **role** to an instrument.
 
