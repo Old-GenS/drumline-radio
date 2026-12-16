@@ -1,4 +1,4 @@
-# Angels We Have Heard on High, arranged by DeepSeek Flash and SZ. The Gloria refrain on the arp first, then three verses of pulse-wave carol; last verse up a step.
+# Angels We Have Heard on High, arranged by DeepSeek Flash and SZ. The Gloria refrain on piano first, then strings and a choir; last verse up a step.
 title: Angels We Have Heard on High
 composer: Traditional (French)
 arranger: DeepSeek Flash & SZ
@@ -7,12 +7,12 @@ year: traditional
 source: public-domain
 category: carols
 key: F major
-style: chiptune
+style: cinematic
 tempo: 126
 time: 4/4
-# balance-ok @1-66 bass: the triangle bass is the chip mix's low end and holds the final cadence; the chip kick is a short noise click with almost no sub
+# balance-ok @65-66 harmony: the choir holds the last Gloria note over the final cadence and swells there on purpose
 
-track melody role=lead vol=0.95
+track melody role=lead inst=strings vol=1
 # Intro
 | R | R |
 # The tune
@@ -39,7 +39,7 @@ track melody role=lead vol=0.95
 # Ending
 | R |
 
-track harmony role=lead2 vol=0.6
+track harmony role=lead2 inst=bank:choir-aah vol=0.25 pan=0.2
 # Intro
 | R | R |
 # The tune
@@ -66,7 +66,7 @@ track harmony role=lead2 vol=0.6
 # Ending
 | R |
 
-track arp role=arp vol=0.4
+track arp role=arp inst=grand-piano vol=0.2 pan=-0.3
 # Intro
 | C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 |
 # The tune
@@ -93,7 +93,7 @@ track arp role=arp vol=0.4
 # Ending
 | R |
 
-track pad role=pad vol=0.45
+track pad role=pad inst=synth-pad vol=0.45
 # Intro
 | [F3 A3 C4]/1 | [C3 E3 G3]/1 |
 # The tune
@@ -120,7 +120,7 @@ track pad role=pad vol=0.45
 # Ending
 | [G3 B3 D4]/1 |
 
-track bass role=bass vol=0.18
+track bass role=bass vol=0.2
 # Intro
 | R | R |
 # The tune
@@ -147,30 +147,30 @@ track bass role=bass vol=0.18
 # Ending
 | G2/1 |
 
-track drums role=drums vol=0.8
+track drums role=drums vol=0.55
 # Intro
 | R | R |
 # The tune
-| k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 |
-| k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 |
-| k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 |
-| k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 |
-| k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 | k/4 k/4 k/4 k/4 |
-| k/4 k/4 k/4 k/4 |
+| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
+| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
+| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
+| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
+| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
+| k/2 r/2 |
 # Pass 2, fuller
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 |
 # Up a key (pass 3)
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 | k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
-| k/8 oh/8 [k cl]/8 oh/8 k/8 oh/8 [k cl]/8 oh/8 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
+| k/4 r/4 k/4 k/4 |
 # Ending
 | k/1 |
 

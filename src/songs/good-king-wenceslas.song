@@ -1,4 +1,4 @@
-# Good King Wenceslas, arranged by Claude and SZ. A syncopated triangle bass sets off, the drums fall in; last verse up a step.
+# Good King Wenceslas, arranged by Claude and SZ. A plucked bass sets off and a march falls in; oboe and flute, last verse up a step.
 title: Good King Wenceslas
 composer: Traditional (Piae Cantiones)
 arranger: Claude & SZ
@@ -7,11 +7,11 @@ year: 1582
 source: public-domain
 category: carols
 key: G major
-style: chiptune
+style: studio
 tempo: 116
 time: 4/4
 
-track melody role=lead vol=0.8
+track melody role=lead inst=oboe vol=0.8
 # Intro
 | R | R |
 # The tune
@@ -35,7 +35,7 @@ track melody role=lead vol=0.8
 # Ending
 | R |
 
-track harmony role=lead2 vol=0.45
+track harmony role=lead2 inst=concert-flute vol=0.45 pan=0.25
 # Intro
 | R | R |
 # The tune
@@ -59,7 +59,7 @@ track harmony role=lead2 vol=0.45
 # Ending
 | R |
 
-track arp role=arp vol=0.35
+track arp role=arp inst=concert-harp vol=0.35 pan=-0.3
 # Intro
 | R | R |
 # The tune
@@ -69,21 +69,21 @@ track arp role=arp vol=0.35
 | R | R | R | R |
 | R |
 # Pass 2, fuller
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 |
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 |
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 |
-| D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 |
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 |
+| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | C4/8 E4/8 G4/8 C5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
+| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | C4/8 E4/8 G4/8 C5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
+| G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | C4/8 E4/8 G4/8 C5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
+| D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 C4/8 E4/8 G4/8 C5/8 |
+| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
 # Up a key (pass 3)
-| A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 | A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 | A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 |
-| A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 | A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 | A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 |
-| A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 | A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 | A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 |
-| E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 B4/16 E5/16 | A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 | A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E4/16 G#4/16 B4/16 E5/16 B4/16 G#4/16 E4/16 G#4/16 | A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 |
-| A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 E5/16 C#5/16 A4/16 C#5/16 E5/16 A5/16 |
+| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | D4/8 F#4/8 A4/8 D5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 |
+| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | D4/8 F#4/8 A4/8 D5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 |
+| A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 |
+| E4/8 G#4/8 B4/8 E5/8 B4/8 G#4/8 E4/8 G#4/8 | A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 D4/8 F#4/8 A4/8 D5/8 |
+| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 |
 # Ending
 | R |
 
-track pad role=pad vol=0.45
+track pad role=pad inst=string-pad vol=0.45
 # Intro
 | R | R |
 # The tune
@@ -107,7 +107,7 @@ track pad role=pad vol=0.45
 # Ending
 | [A3 C#4 E4]/1 |
 
-track bass role=bass vol=0.75
+track bass role=bass inst=string-bass vol=0.45
 # Intro
 | G2/4. D3/8 C2/4. G2/8 | G2/4. G2/8 r/4 D3/4 |
 # The tune
@@ -133,29 +133,29 @@ track bass role=bass vol=0.75
 
 track drums role=drums vol=0.8
 # Intro
-| R | k/4 h/4 k/4 h/4 |
+| R | k/4 s/8 s/8 k/4 s/4 |
 # The tune
-| k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 |
-| k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 |
-| k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 |
-| k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 |
-| k/4 h/4 k/4 h/4 |
+| k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
+| k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
+| k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
+| k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
+| k/4 s/8 s/8 k/4 s/4 |
 # Pass 2, fuller
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
 # Up a key (pass 3)
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 | k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
-| k/8 h/8 s/8 h/8 k/8 k/8 s/8 h/8 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
+| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
 # Ending
 | k/1 |
 
-track cymbals role=drums vol=0.5
+track cymbals role=drums vol=0.5 pan=0.2
 # Intro
 | R | R |
 # The tune

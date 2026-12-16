@@ -67,3 +67,21 @@ The arranger gained opt-in `insts` and `pans` recipe options; songs without them
 O Come's melody moved from role `lead2` to role `lead` with `inst=grand-piano`, and its harmony from
 `lead` to `counter`, so the balance check treats the piano as the lead and remixes play the tune on
 each style's lead.
+
+## Second round: new home styles for the five genre carols
+
+The five carols still on Synthwave, Chiptune and Techno move to a style that fits a classic carol.
+Their genre takes still play from the style buttons. Notes and chords are unchanged. The drum
+grooves and arp speeds changed to fit the new styles.
+
+| Song | Home style | melody | harmony | arp | pad | bass | drums | Volumes changed | Pans |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Deck the Halls | Synthwave → Orchestral | brass | strings | glockenspiel (role) | string pad (role) | low strings (role) | timpani, `orch` groove | drums .55, cym .4 | harm -0.25, arp 0.3 |
+| God Rest Ye | Techno → Orchestral | strings (role) | woodwind (concert flute) | pizzicato | string pad (role) | low strings, off-beat (role) | timpani, `orch` groove | melody 1, harm .3, bass .45, drums .6 | harm 0.25, arp -0.3 |
+| Good King Wenceslas | Chiptune → Studio | oboe | concert-flute | concert-harp (8ths) | string-pad | string-bass | studio kit, `march` groove | bass .45 | harm 0.25, arp -0.3, cym 0.2 |
+| We Wish You | Synthwave → Studio | vibraphone | music-box | concert-harp (8ths) | warm pad (role) | string-bass, waltz | studio kit, waltz | bass .5 | harm 0.25, arp -0.3 |
+| Angels We Have Heard | Chiptune → Cinematic | strings | `bank:choir-aah` | grand-piano | synth-pad (glass pad) | warm bass, walking (role) | studio kit, `orch` groove | melody 1, harm .25, arp .2, bass .2, drums .55 | harm 0.2, arp -0.3 |
+
+Angels' old `# balance-ok` on the chip bass is gone, and a new one explains the choir swelling over
+the final cadence (bars 65-66). Home styles across the 14 carols are now: Orchestral 6 (with
+Greensleeves), Studio 4, Cinematic 2, Ambient 1, Lo-fi 1.

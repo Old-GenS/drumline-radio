@@ -71,14 +71,14 @@ each flagged song before changing it: a flag is either a real mix problem (fix t
 `vol=`, in its generator too if the song is generated) or a deliberate choice (explain it with a
 `# balance-ok` line), and a few may be a track named for the wrong role.
 
-- **The bass rules (29 songs):** bass louder than the lead, or its low end over the kick. The
+- **The bass rules (25 songs):** bass louder than the lead, or its low end over the kick. The
   check flagged these before the playing-loudness rules too. Some suggestions look wrong (Can-Can:
   turn the bass down 27 dB), so check the bass rule itself before changing songs for it. Flagged:
-  Can-Can, Canon in D, Cartographer, Eine Kleine Nachtmusik, Exit Sign, God Rest Ye, Good King
-  Wenceslas, Hark the Herald, Ivory and Ash (both), Jingle Bells, Joy to the World, Korobeiniki,
-  Lantern Ward, Midnight Underpass, Mountain King, Night Shift, Nocturne, O Christmas Tree, Ode
-  to Joy, Porch Light, Save Point, Shortwave, Silent Night, Swan Lake, Third Rail, Underpass,
-  Valkyries, When the Saints.
+  Can-Can, Canon in D, Cartographer, Eine Kleine Nachtmusik, Exit Sign, Hark the Herald, Ivory and
+  Ash (both), Joy to the World, Korobeiniki, Lantern Ward, Midnight Underpass, Mountain King, Night
+  Shift, Nocturne, O Christmas Tree, Ode to Joy, Porch Light, Save Point, Shortwave, Swan Lake,
+  Third Rail, Underpass, Valkyries, When the Saints. (God Rest Ye, Good King Wenceslas, Jingle
+  Bells and Silent Night were cleared by the carol re-voicing, `plans/carol-revoicing.md`.)
 - **The playing-loudness rules (16 songs), parts buried under the lead:**
   - Ivory and Ash: strings, synth, cello, arp and piano under the guitar. The guitar is probably
     too loud.

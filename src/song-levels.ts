@@ -26,15 +26,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 1.5
   },
   "angels-we-have-heard-on-high": {
-    "altrock": -1.5,
-    "ambient": 1,
-    "chiptune": 5,
-    "cinematic": -1.5,
-    "lofi": 2,
-    "orchestral": -2,
-    "studio": 1,
-    "synthwave": 1,
-    "techno": 2
+    "altrock": -0.5,
+    "ambient": 3,
+    "chiptune": 6.5,
+    "cinematic": 4.5,
+    "lofi": 3.5,
+    "orchestral": 2,
+    "studio": 4.5,
+    "synthwave": 3.5,
+    "techno": 3.5
   },
   "can-can": {
     "altrock": -4.5,
@@ -92,14 +92,14 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 4
   },
   "deck-the-halls": {
-    "altrock": -2,
-    "ambient": -2.5,
+    "altrock": -2.5,
+    "ambient": -2,
     "chiptune": -1,
     "cinematic": -2,
     "lofi": -1,
     "orchestral": 1.5,
-    "studio": -0.5,
-    "synthwave": 2.5,
+    "studio": 0,
+    "synthwave": 3,
     "techno": -0.5
   },
   "dusk-over-dunmere": {
@@ -169,26 +169,26 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 2
   },
   "god-rest-ye": {
-    "altrock": -3,
-    "ambient": -2.5,
-    "chiptune": 0.5,
-    "cinematic": -1.5,
-    "lofi": -0.5,
-    "orchestral": -1.5,
-    "studio": -0.5,
-    "synthwave": 1.5,
-    "techno": 0
+    "altrock": -1.5,
+    "ambient": 0.5,
+    "chiptune": 4,
+    "cinematic": -0.5,
+    "lofi": 2,
+    "orchestral": 1.5,
+    "studio": 2,
+    "synthwave": 3,
+    "techno": 2.5
   },
   "good-king-wenceslas": {
-    "altrock": -2.5,
-    "ambient": -2,
-    "chiptune": -1.5,
-    "cinematic": -2,
-    "lofi": -1.5,
-    "orchestral": -1,
-    "studio": -1,
-    "synthwave": 1.5,
-    "techno": -1.5
+    "altrock": -1.5,
+    "ambient": 0.5,
+    "chiptune": 2,
+    "cinematic": 0,
+    "lofi": 1.5,
+    "orchestral": -0.5,
+    "studio": 1,
+    "synthwave": 2,
+    "techno": 1
   },
   "greensleeves": {
     "altrock": 5.5,
@@ -686,15 +686,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 9.5
   },
   "we-wish-you": {
-    "altrock": -2,
-    "ambient": -2,
-    "chiptune": -0.5,
-    "cinematic": -1.5,
-    "lofi": -0.5,
-    "orchestral": 0.5,
-    "studio": 0,
-    "synthwave": 2,
-    "techno": -0.5
+    "altrock": -1,
+    "ambient": 0.5,
+    "chiptune": 2,
+    "cinematic": -0.5,
+    "lofi": 1.5,
+    "orchestral": 1.5,
+    "studio": 2,
+    "synthwave": 2.5,
+    "techno": 1
   },
   "when-the-saints": {
     "altrock": -3,

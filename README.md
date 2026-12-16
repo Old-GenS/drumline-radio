@@ -42,10 +42,10 @@ song, fill in the prompt template in [docs/song-prompt.md](docs/song-prompt.md).
 
 Christmas carols, arranged by Claude and SZ, and four more by DeepSeek Flash:
 
-- **Angels We Have Heard on High** (traditional French). Chiptune.
-- **Deck the Halls** (traditional Welsh). Synthwave.
-- **God Rest Ye Merry Gentlemen** (traditional English). Techno.
-- **Good King Wenceslas** (melody from *Piae Cantiones*, 1582). Chiptune.
+- **Angels We Have Heard on High** (traditional French). Cinematic.
+- **Deck the Halls** (traditional Welsh). Orchestral.
+- **God Rest Ye Merry Gentlemen** (traditional English). Orchestral.
+- **Good King Wenceslas** (melody from *Piae Cantiones*, 1582). Studio.
 - **Hark! The Herald Angels Sing** (Felix Mendelssohn, 1840). Orchestral.
 - **In the Bleak Midwinter** (Gustav Holst, 1906). Ambient.
 - **Jingle Bells** (James Lord Pierpont, 1857). Studio.
@@ -54,7 +54,7 @@ Christmas carols, arranged by Claude and SZ, and four more by DeepSeek Flash:
 - **O Come, All Ye Faithful** (John Francis Wade, around 1743). Cinematic.
 - **Silent Night** (Franz Xaver Gruber, 1818). Studio.
 - **The Holly and the Ivy** (traditional English). Lo-fi.
-- **We Wish You a Merry Christmas** (traditional English). Synthwave.
+- **We Wish You a Merry Christmas** (traditional English). Studio.
 
 Other public-domain melodies, arranged by Claude and SZ:
 

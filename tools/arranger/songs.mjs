@@ -115,9 +115,9 @@ A({
 });
 
 A({
-  file: 'deck-the-halls.song', style: 'synthwave', time: [4, 4], tempo: 120, passes: 3, keyUp: 2,
-  intro: { type: 'tease', tease: [2, 3] }, bass: 'syncop', drums: 'halftime',
-  head: head('Deck the Halls', 'Traditional (Welsh)', 'traditional', 'C major', 'A fa-la-la on the pluck, then a half-time beat; last verse up a step.', 'carols'),
+  file: 'deck-the-halls.song', style: 'orchestral', time: [4, 4], tempo: 120, passes: 3, keyUp: 2,
+  intro: { type: 'tease', tease: [2, 3] }, bass: 'syncop', drums: 'orch',
+  head: head('Deck the Halls', 'Traditional (Welsh)', 'traditional', 'C major', 'A fa-la-la on the glockenspiel, then brass and strings; last verse up a step.', 'carols'),
   melody: [
     'G5/4. F5/8 E5/4 D5/4', 'C5/4 D5/4 E5/4 C5/4', 'D5/8 E5/8 F5/8 D5/8 E5/4. D5/8', 'C5/4 B4/4 C5/2',
     'G5/4. F5/8 E5/4 D5/4', 'C5/4 D5/4 E5/4 C5/4', 'D5/8 E5/8 F5/8 D5/8 E5/4. D5/8', 'C5/4 B4/4 C5/2',
@@ -125,6 +125,10 @@ A({
     'G5/4. F5/8 E5/4 D5/4', 'C5/4 D5/4 E5/4 C5/4', 'A5/8 A5/8 A5/8 A5/8 G5/4. F5/8', 'E5/4 D5/4 C5/2',
   ],
   chords: ['C', 'C', 'G7', 'C', 'C', 'C', 'G7', 'C', 'G7', 'C', 'G', 'G', 'C', 'C', 'F', 'C'],
+  // Brass tune, strings an octave up, glockenspiel fa-la-las (the arp's role).
+  insts: { lead: 'brass', harm: 'strings' },
+  vols: { drums: 0.55, cym: 0.4 },
+  pans: { harm: -0.25, arp: 0.3 },
 });
 
 A({
@@ -141,9 +145,9 @@ A({
 });
 
 A({
-  file: 'god-rest-ye.song', style: 'techno', time: [4, 4], tempo: 126, passes: 3, keyUp: 0,
-  intro: { type: 'bassriff', bars: 4 }, bass: 'offbeat8', drums: 'break',
-  head: head('God Rest Ye Merry Gentlemen', 'Traditional (English)', 'traditional', 'E minor', 'An off-beat bass alone, then a broken beat under the minor-key carol.', 'carols'),
+  file: 'god-rest-ye.song', style: 'orchestral', time: [4, 4], tempo: 126, passes: 3, keyUp: 0,
+  intro: { type: 'bassriff', bars: 4 }, bass: 'offbeat8', drums: 'orch',
+  head: head('God Rest Ye Merry Gentlemen', 'Traditional (English)', 'traditional', 'E minor', 'Off-beat low strings alone, then timpani under the minor-key carol.', 'carols'),
   melody: [
     'E4/4 B4/4 B4/4 A4/4', 'G4/4 F#4/4 E4/4 D4/4', 'E4/4 F#4/4 G4/4 A4/4', 'B4/2. E4/4',
     'E4/4 B4/4 B4/4 A4/4', 'G4/4 F#4/4 E4/4 D4/4', 'E4/4 F#4/4 G4/4 A4/4', 'B4/2. B4/4',
@@ -152,6 +156,10 @@ A({
     'B4/4 C5/4 D5/4 E5/4', 'B4/4 A4/4 G4/4 F#4/4', 'E4/1',
   ],
   chords: ['Em', 'Em D', 'Em', 'B', 'Em', 'Em D', 'Em', 'B', 'Am', 'G', 'Em', 'D', 'G', 'Em', 'Em', 'D', 'G', 'B7', 'Em'],
+  // Strings tune, a flute an octave up, pizzicato for the arp.
+  insts: { harm: 'woodwind', arp: 'pizzicato' },
+  vols: { lead: 1, harm: 0.3, bass: 0.45, drums: 0.6 },
+  pans: { harm: 0.25, arp: -0.3 },
 });
 
 A({
@@ -169,9 +177,9 @@ A({
 });
 
 A({
-  file: 'good-king-wenceslas.song', style: 'chiptune', time: [4, 4], tempo: 116, passes: 3, keyUp: 2,
-  intro: { type: 'bassriff', bars: 2 }, bass: 'syncop', drums: 'chip',
-  head: head('Good King Wenceslas', 'Traditional (Piae Cantiones)', '1582', 'G major', 'A syncopated triangle bass sets off, the drums fall in; last verse up a step.', 'carols'),
+  file: 'good-king-wenceslas.song', style: 'studio', time: [4, 4], tempo: 116, passes: 3, keyUp: 2, arpUnit: 480,
+  intro: { type: 'bassriff', bars: 2 }, bass: 'syncop', drums: 'march',
+  head: head('Good King Wenceslas', 'Traditional (Piae Cantiones)', '1582', 'G major', 'A plucked bass sets off and a march falls in; oboe and flute, last verse up a step.', 'carols'),
   melody: [
     'G4/4 G4/4 G4/4 A4/4', 'G4/4 G4/4 D4/2', 'E4/4 D4/4 E4/4 F#4/4', 'G4/2 G4/2',
     'G4/4 G4/4 G4/4 A4/4', 'G4/4 G4/4 D4/2', 'E4/4 D4/4 E4/4 F#4/4', 'G4/2 G4/2',
@@ -179,10 +187,14 @@ A({
     'D4/4 D4/4 E4/4 F#4/4', 'G4/4 G4/4 A4/2', 'D5/4 C5/4 B4/4 A4/4', 'G4/2 C5/2', 'G4/1',
   ],
   chords: ['G', 'G D', 'C D', 'G', 'G', 'G D', 'C D', 'G', 'G D', 'G', 'C D', 'G', 'D', 'G D', 'G D', 'G C', 'G'],
+  // A small consort: oboe tune, flute an octave up, harp, string pad, plucked double bass.
+  insts: { lead: 'oboe', harm: 'concert-flute', arp: 'concert-harp', pad: 'string-pad', bass: 'string-bass' },
+  vols: { bass: 0.45 },
+  pans: { harm: 0.25, arp: -0.3, cym: 0.2 },
 });
 
 A({
-  file: 'we-wish-you.song', style: 'synthwave', time: [3, 4], tempo: 150, passes: 3, keyUp: 2,
+  file: 'we-wish-you.song', style: 'studio', time: [3, 4], tempo: 150, passes: 3, keyUp: 2, arpUnit: 480,
   intro: { type: 'drums', bars: 2 }, bass: 'waltz', drums: 'waltz',
   head: head('We Wish You a Merry Christmas', 'Traditional (English)', 'traditional', 'G major', 'A waltz beat counts in, verse and chorus three times.', 'carols'),
   pickup: 'r/2 D4/4',
@@ -194,6 +206,10 @@ A({
   ],
   chords: ['G', 'C', 'A7', 'D', 'B7', 'Em', 'C D', 'G', 'G', 'D', 'Em', 'D', 'G', 'D', 'C D', 'G'],
   link: 'G4/2 D4/4', final: 'G4/2.',
+  // A waltz: vibraphone tune, music box an octave up, harp, plucked double bass.
+  insts: { lead: 'vibraphone', harm: 'music-box', arp: 'concert-harp', bass: 'string-bass' },
+  vols: { bass: 0.5 },
+  pans: { harm: 0.25, arp: -0.3 },
 });
 
 A({
@@ -252,9 +268,9 @@ A({
 });
 
 A({
-  file: 'angels-we-have-heard-on-high.song', style: 'chiptune', time: [4, 4], tempo: 126, passes: 3, keyUp: 2,
-  intro: { type: 'tease', tease: [8, 9] }, bass: 'walk', drums: 'four',
-  head: head('Angels We Have Heard on High', 'Traditional (French)', 'traditional', 'F major', 'The Gloria refrain on the arp first, then three verses of pulse-wave carol; last verse up a step.', 'carols', 'DeepSeek Flash & SZ'),
+  file: 'angels-we-have-heard-on-high.song', style: 'cinematic', time: [4, 4], tempo: 126, passes: 3, keyUp: 2,
+  intro: { type: 'tease', tease: [8, 9] }, bass: 'walk', drums: 'orch',
+  head: head('Angels We Have Heard on High', 'Traditional (French)', 'traditional', 'F major', 'The Gloria refrain on piano first, then strings and a choir; last verse up a step.', 'carols', 'DeepSeek Flash & SZ'),
   melody: [
     'A4/4 A4/4 A4/4 C5/4', 'C5/4. Bb4/8 A4/2', 'A4/4 G4/4 A4/4 C5/4', 'A4/4. G4/8 F4/2',
     'A4/4 A4/4 A4/4 C5/4', 'C5/4. Bb4/8 A4/2', 'A4/4 G4/4 A4/4 C5/4', 'A4/4. G4/8 F4/2',
@@ -266,8 +282,11 @@ A({
   chords: ['F', 'C', 'F', 'F', 'F', 'C', 'F', 'F', 'F', 'C', 'F', 'C', 'Bb', 'C',
     'F', 'C', 'F', 'C', 'Bb', 'C', 'F'],
   finalChord: 'F',
-  vols: { lead: 0.95, harm: 0.6, bass: 0.18 },
-  balanceOk: ['@1-66 bass: the triangle bass is the chip mix\'s low end and holds the final cadence; the chip kick is a short noise click with almost no sub'],
+  // Strings tune, a choir an octave up (bank: keeps it in every style), piano arp, glass pad.
+  insts: { lead: 'strings', harm: 'bank:choir-aah', arp: 'grand-piano', pad: 'synth-pad' },
+  vols: { lead: 1, harm: 0.25, arp: 0.2, bass: 0.2, drums: 0.55 },
+  pans: { harm: 0.2, arp: -0.3 },
+  balanceOk: ['@65-66 harmony: the choir holds the last Gloria note over the final cadence and swells there on purpose'],
 });
 
 A({
