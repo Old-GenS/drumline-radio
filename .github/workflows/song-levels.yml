@@ -1,4 +1,4 @@
-# Re-measures the per-song loudness trims (src/song-levels.ts) on GitHub's runners, so a full run
+# Re-measures the per-song loudness trims (src/song-levels.ts) with `toneweft song-levels` on GitHub's runners, so a full run
 # doesn't tie up a laptop for an hour. Started by hand only (Actions > Song levels > Run workflow):
 # it never runs on a push, never touches main, and has its own concurrency group, so it can't hold
 # up or cancel the Pages deploy. One job per style runs in parallel; the last job merges their
@@ -79,7 +79,7 @@ jobs:
         run: |
           args=(--styles "${{ matrix.style }}" --write)
           if [ -n "$SONGS" ]; then args+=(--songs "$SONGS"); fi
-          node tools/browser/song-levels.mjs "${args[@]}"
+          npm run song-levels -- "${args[@]}"
       # Uploaded even after a failure: the tool saves after every song, so a partial table still counts.
       - if: always()
         uses: actions/upload-artifact@v4
@@ -114,9 +114,9 @@ jobs:
         env:
           SONGS: ${{ inputs.songs }}
         run: |
-          args=(--merge measured)
+          args=(--merge measured --table src/song-levels.ts)
           if [ -n "$SONGS" ]; then args+=(--songs "$SONGS"); fi
-          node tools/browser/song-levels.mjs "${args[@]}"
+          npx toneweft song-levels "${args[@]}"
       - name: Push to the song-levels branch
         run: |
           if git diff --quiet src/song-levels.ts; then

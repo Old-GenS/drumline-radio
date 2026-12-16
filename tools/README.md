@@ -504,17 +504,19 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   a patch can match by RMS and still be masked if more of its energy sits under 300 Hz than the one
   it replaces, so compare that too. Like timbre, it needs `npm run dev`:
   `node tools/browser/levels.mjs woodwind:67,oboe:67` (bank ids, each with a MIDI note).
-- **song-levels:** renders every song in every style through the real engine and master, measures
-  its integrated loudness (BS.1770, K-weighted and gated) with the song's current trim applied, and
-  moves the trim toward -14 LUFS: `npm run song-levels -- --write` (all 64 songs × 9 styles, a few
-  hours; run groups of songs in parallel with `--songs`), `-- --songs <id> --write` for one song
-  (about 5 minutes). It saves after every song, gives a hung render a fresh browser, and merges
-  parallel runs. The app applies the table with `engine.setTrim()`; `tests/song-levels.test.ts` fails
-  when a song is missing. For a full run, use the **Song levels** GitHub Actions workflow
-  (`.github/workflows/song-levels.yml`, Actions > Song levels > Run workflow, optional `styles` and
-  `songs` inputs) instead of a laptop: it measures one style per job in parallel, merges the tables
-  with `--merge <dir>`, and pushes the result to the `song-levels` branch with a link to open a PR.
-  It runs only when started by hand and never touches `main` or the deploy.
+- **song-levels:** Toneweft's `toneweft song-levels` command (`npm run song-levels` runs it on
+  `src/songs` with `--table src/song-levels.ts`; see `node_modules/toneweft/docs/song-levels.md`).
+  It renders every song in every style through the real engine and master, measures its integrated
+  loudness (BS.1770, K-weighted and gated) with the song's current trim applied, and moves the trim
+  toward -14 LUFS: `npm run song-levels -- --write` (all 64 songs × 9 styles, about an hour),
+  `-- --songs <id> --write` for one song, `-- --write --resume` to finish a stopped run. It saves
+  after every song and gives a hung render a fresh browser. The app applies the table with
+  `engine.setTrim()`; `tests/song-levels.test.ts` fails when a song is missing. For a full run, use
+  the **Song levels** GitHub Actions workflow (`.github/workflows/song-levels.yml`, Actions > Song
+  levels > Run workflow, optional `styles` and `songs` inputs) instead of a laptop: it measures one
+  style per job in parallel, merges the tables with `--merge <dir>`, and pushes the result to the
+  `song-levels` branch with a link to open a PR. It runs only when started by hand and never touches
+  `main` or the deploy.
 - **patch-levels:** renders every bank patch through the balance check and prints a table of each
   one's playing loudness at `vol=1`, playing its family's audition phrase from the instrument page.
   The balance check measures a track before the style's effects, so one measurement (in Studio, or
