@@ -69,7 +69,8 @@ jobs:
       - run: npm ci
       # Ubuntu 24.04 blocks the unprivileged user namespaces Chromium's sandbox needs.
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      # Prints the browser's own error in the log if it can't start (the tool hides its output).
+      # Starts Edge once: its first start on a fresh runner takes ~30 s, longer than the tool waits, and
+      # this also prints the browser's own error in the log if it can't start (the tool hides its output).
       - name: Browser check
         run: timeout 30 microsoft-edge --headless=new --no-first-run --dump-dom about:blank 2>&1 | tail -20
       - name: Measure ${{ matrix.style }}

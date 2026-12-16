@@ -143,9 +143,9 @@ try {
         for (let i = 0; i < l.length; i += 1) both[i] = Math.sqrt(l[i] * l[i] + r[i] * r[i]);
         return { lufs: gatedLoudness(both, 0, both.length, rate) };
       } catch (error) { return { error: String(error) }; } })()`);
-      // Each render has a deadline; a hung or vanished page (the dev server reloads it while it
+      // Each render has a deadline (unref'd, so a finished run exits instead of waiting it out); a hung or vanished page (the dev server reloads it while it
       // optimises dependencies on a first start) gets a fresh browser and one more try.
-      const timed = () => Promise.race([measure(), new Promise((done) => setTimeout(() => done(null), RENDER_TIMEOUT * 1000))]);
+      const timed = () => Promise.race([measure(), new Promise((done) => setTimeout(() => done(null), RENDER_TIMEOUT * 1000).unref())]);
       let result = await timed();
       if (!result) {
         console.log(`${id} in ${style}: no result in ${RENDER_TIMEOUT} s; retrying in a fresh browser`);
