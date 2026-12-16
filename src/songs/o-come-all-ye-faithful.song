@@ -1,4 +1,4 @@
-# O Come, All Ye Faithful, arranged by DeepSeek Flash and SZ. A piano and guitar statement over strings, then the whole hall joins; up a key at the end.
+# O Come, All Ye Faithful, arranged by DeepSeek Flash and SZ. A piano statement over strings, then harp and bells join the hall; up a key at the end.
 title: O Come, All Ye Faithful
 composer: John Francis Wade
 arranger: DeepSeek Flash & SZ
@@ -13,7 +13,7 @@ time: 4/4
 
 @bars 60-63 tempo=92..72
 
-track melody role=lead2 vol=0.8
+track melody role=lead inst=grand-piano vol=0.8
 # Intro
 | R | r/2. G4/4 |
 # The tune
@@ -37,7 +37,7 @@ track melody role=lead2 vol=0.8
 # Ending
 | R |
 
-track harmony role=lead vol=0.5
+track harmony role=counter inst=bank:fm-bells vol=0.42 pan=0.2
 # Intro
 | R | R |
 # The tune
@@ -61,7 +61,7 @@ track harmony role=lead vol=0.5
 # Ending
 | R |
 
-track arp role=arp vol=0.35
+track arp role=arp inst=bank:concert-harp vol=0.45 pan=-0.3
 # Intro
 | R | R |
 # The tune

@@ -34,7 +34,7 @@ track melody role=lead vol=0.8
 # Ending
 | R |
 
-track harmony role=lead2 vol=0.45
+track harmony role=lead2 inst=fm-bells vol=0.25 pan=0.25
 # Intro
 | R | R |
 # The tune
@@ -55,7 +55,7 @@ track harmony role=lead2 vol=0.45
 # Ending
 | R |
 
-track arp role=arp vol=0.35
+track arp role=arp inst=grand-piano vol=0.28 pan=-0.25
 # Intro
 | R | R |
 # The tune

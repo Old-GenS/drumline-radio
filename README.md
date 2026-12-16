@@ -48,11 +48,11 @@ Christmas carols, arranged by Claude and SZ, and four more by DeepSeek Flash:
 - **Good King Wenceslas** (melody from *Piae Cantiones*, 1582). Chiptune.
 - **Hark! The Herald Angels Sing** (Felix Mendelssohn, 1840). Orchestral.
 - **In the Bleak Midwinter** (Gustav Holst, 1906). Ambient.
-- **Jingle Bells** (James Lord Pierpont, 1857). Chiptune.
+- **Jingle Bells** (James Lord Pierpont, 1857). Studio.
 - **Joy to the World** (arranged by Lowell Mason, 1839). Orchestral.
 - **O Christmas Tree** (traditional German). Orchestral.
 - **O Come, All Ye Faithful** (John Francis Wade, around 1743). Cinematic.
-- **Silent Night** (Franz Xaver Gruber, 1818). Synthwave.
+- **Silent Night** (Franz Xaver Gruber, 1818). Studio.
 - **The Holly and the Ivy** (traditional English). Lo-fi.
 - **We Wish You a Merry Christmas** (traditional English). Synthwave.
 

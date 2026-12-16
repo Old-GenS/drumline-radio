@@ -7,11 +7,11 @@ year: 1857
 source: public-domain
 category: carols
 key: C major
-style: chiptune
+style: studio
 tempo: 132
 time: 4/4
 
-track melody role=lead vol=0.8
+track melody role=lead inst=celesta vol=1
 # Intro
 | R | R |
 # The tune
@@ -44,7 +44,7 @@ track melody role=lead vol=0.8
 # Ending
 | R |
 
-track harmony role=lead2 vol=0.45
+track harmony role=lead2 inst=marimba vol=0.4 pan=-0.3
 # Intro
 | R | R |
 # The tune
@@ -77,7 +77,7 @@ track harmony role=lead2 vol=0.45
 # Ending
 | R |
 
-track arp role=arp vol=0.4
+track arp role=arp inst=pizzicato vol=0.7 pan=0.3
 # Intro
 | E5/4 E5/4 E5/2 | E5/4 E5/4 E5/2 |
 # The tune
@@ -110,7 +110,7 @@ track arp role=arp vol=0.4
 # Ending
 | R |
 
-track pad role=pad vol=0.45
+track pad role=pad vol=0.3
 # Intro
 | [C3 E3 G3]/1 | [C3 E3 G3]/1 |
 # The tune
@@ -143,7 +143,7 @@ track pad role=pad vol=0.45
 # Ending
 | [D3 F#3 A3]/1 |
 
-track bass role=bass vol=0.75
+track bass role=bass inst=string-bass vol=0.36
 # Intro
 | R | R |
 # The tune
@@ -176,7 +176,7 @@ track bass role=bass vol=0.75
 # Ending
 | D2/1 |
 
-track drums role=drums vol=0.8
+track drums role=drums vol=0.6
 # Intro
 | R | R |
 # The tune
@@ -209,7 +209,7 @@ track drums role=drums vol=0.8
 # Ending
 | k/1 |
 
-track cymbals role=drums vol=0.5
+track cymbals role=drums vol=0.35 pan=0.2
 # Intro
 | R | R |
 # The tune

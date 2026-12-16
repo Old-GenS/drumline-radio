@@ -46,6 +46,8 @@ Recipe options beyond the melody, chords, style, tempo, time signature, passes, 
 bass line, and drum groove:
 
 - `vols`: per-track volume overrides, keyed `lead`, `harm`, `arp`, `pad`, `bass`, `drums`, `cym`;
+- `insts` and `pans`: per-track `inst=` and `pan=`, keyed the same way; a track without one is
+  written with no `inst=` or `pan=`, as before;
 - `padOpen`: voices the pad on the root, fifth and octave instead of a third, so a held colour tone
   in the melody has room;
 - `balanceOk`: lines written into the song as `# balance-ok` comments, in the same form as the

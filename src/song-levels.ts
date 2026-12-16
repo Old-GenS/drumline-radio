@@ -224,14 +224,14 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 4.5
   },
   "in-the-bleak-midwinter": {
-    "altrock": 2.5,
-    "ambient": 8,
-    "chiptune": 8.5,
+    "altrock": 3,
+    "ambient": 9,
+    "chiptune": 9.5,
     "cinematic": 3,
-    "lofi": 7,
-    "orchestral": 7,
-    "studio": 6.5,
-    "synthwave": 6.5,
+    "lofi": 7.5,
+    "orchestral": 8,
+    "studio": 7,
+    "synthwave": 7,
     "techno": 6
   },
   "ivory-and-ash": {
@@ -257,15 +257,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 0
   },
   "jingle-bells": {
-    "altrock": -3,
-    "ambient": -3.5,
-    "chiptune": -1.5,
-    "cinematic": -2,
-    "lofi": -1.5,
-    "orchestral": -0.5,
-    "studio": -1,
-    "synthwave": 1.5,
-    "techno": -1.5
+    "altrock": -1.5,
+    "ambient": -0.5,
+    "chiptune": 3,
+    "cinematic": -1,
+    "lofi": 1.5,
+    "orchestral": 1,
+    "studio": 3,
+    "synthwave": 2.5,
+    "techno": 2.5
   },
   "joy-to-the-world": {
     "altrock": -2.5,
@@ -433,15 +433,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 0
   },
   "o-come-all-ye-faithful": {
-    "altrock": 3.5,
-    "ambient": 2.5,
-    "chiptune": 4.5,
-    "cinematic": 3,
-    "lofi": 3,
-    "orchestral": 1,
+    "altrock": 1.5,
+    "ambient": 3,
+    "chiptune": 5.5,
+    "cinematic": 3.5,
+    "lofi": 3.5,
+    "orchestral": 1.5,
     "studio": 4,
-    "synthwave": 3.5,
-    "techno": 5.5
+    "synthwave": 4,
+    "techno": 4
   },
   "ode-to-joy": {
     "altrock": -4,
@@ -532,15 +532,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 4
   },
   "silent-night": {
-    "altrock": -1.5,
-    "ambient": -1.5,
-    "chiptune": -2,
-    "cinematic": -1.5,
-    "lofi": -1,
-    "orchestral": 2.5,
-    "studio": 0,
-    "synthwave": 3.5,
-    "techno": -1
+    "altrock": -0.5,
+    "ambient": -0.5,
+    "chiptune": 0,
+    "cinematic": 1.5,
+    "lofi": 0.5,
+    "orchestral": 5.5,
+    "studio": 5.5,
+    "synthwave": 5,
+    "techno": 0.5
   },
   "starlight-drive": {
     "altrock": 1,

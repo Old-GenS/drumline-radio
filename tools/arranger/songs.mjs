@@ -97,7 +97,7 @@ A({
 
 // ---------------- Carols ----------------
 A({
-  file: 'jingle-bells.song', style: 'chiptune', time: [4, 4], tempo: 132, passes: 3, keyUp: 2,
+  file: 'jingle-bells.song', style: 'studio', time: [4, 4], tempo: 132, passes: 3, keyUp: 2,
   intro: { type: 'tease', tease: [16, 17] }, bass: 'root5', drums: 'shuffle',
   head: head('Jingle Bells', 'James Lord Pierpont', '1857', 'C major', 'The chorus hook first, then a swung sleigh-ride beat.', 'carols'),
   melody: [
@@ -108,6 +108,10 @@ A({
   ],
   chords: ['C', 'C', 'C', 'F', 'Dm', 'G', 'G7', 'C', 'C', 'C', 'C', 'F', 'Dm', 'G', 'G7', 'C',
     'C', 'C', 'C', 'C', 'F', 'C', 'D7', 'G7', 'C', 'C', 'C', 'C', 'F', 'C', 'G7', 'C'],
+  // A celesta tune doubled by marimba, pizzicato strings for the arp, and a plucked double bass.
+  insts: { lead: 'celesta', harm: 'marimba', arp: 'pizzicato', bass: 'string-bass' },
+  vols: { lead: 1, harm: 0.4, arp: 0.7, pad: 0.3, bass: 0.36, drums: 0.6, cym: 0.35 },
+  pans: { harm: -0.3, arp: 0.3, cym: 0.2 },
 });
 
 A({
@@ -210,7 +214,7 @@ A({
 });
 
 A({
-  file: 'silent-night.song', style: 'synthwave', time: [6, 8], tempo: 78, passes: 2, keyUp: 0,
+  file: 'silent-night.song', style: 'studio', time: [6, 8], tempo: 78, passes: 2, keyUp: 0,
   intro: { type: 'pad', bars: 2 }, bass: 'held', drums: 'ballad',
   head: head('Silent Night', 'Franz Xaver Gruber', '1818', 'C major', 'Two gentle verses over a warm pad and a soft rim.', 'carols'),
   melody: [
@@ -220,13 +224,17 @@ A({
   ],
   chords: ['C', 'C', 'C', 'C', 'G', 'G', 'C', 'C', 'F', 'F', 'C', 'C', 'F', 'F', 'C', 'C',
     'G', 'G7', 'C', 'C', 'C', 'G7', 'C', 'C'],
+  // Piano tune, a music box an octave up in verse 2, harp arpeggios, a plucked double bass.
+  insts: { lead: 'grand-piano', harm: 'music-box', arp: 'concert-harp', bass: 'string-bass' },
+  vols: { lead: 0.8, harm: 0.35, arp: 0.45, pad: 0.35, bass: 0.6, drums: 0.5, cym: 0.3 },
+  pans: { harm: 0.25, arp: -0.25 },
   ramp: [78, 60],
 });
 
 A({
   file: 'o-come-all-ye-faithful.song', style: 'cinematic', time: [4, 4], tempo: 92, passes: 3, keyUp: 1,
   intro: { type: 'pad', bars: 2 }, bass: 'held', drums: 'orch', padOpen: true,
-  head: head('O Come, All Ye Faithful', 'John Francis Wade', 'around 1743', 'G major', 'A piano and guitar statement over strings, then the whole hall joins; up a key at the end.', 'carols', 'DeepSeek Flash & SZ'),
+  head: head('O Come, All Ye Faithful', 'John Francis Wade', 'around 1743', 'G major', 'A piano statement over strings, then harp and bells join the hall; up a key at the end.', 'carols', 'DeepSeek Flash & SZ'),
   pickup: 'r/2. G4/4',
   melody: [
     'G4/2 D4/4 G4/4', 'A4/2 D4/2', 'B4/4 A4/4 B4/4 C5/4', 'B4/2 A4/4 G4/4',
@@ -236,7 +244,11 @@ A({
     'C5/4 B4/4 A4/4 G4/4', 'F4/2 G4/4 C5/4', 'B4/2 A4/4. G4/8', 'G4/2. r/4',
   ],
   chords: ['G', 'D', 'G', 'G', 'C', 'G', 'G', 'D', 'G', 'G', 'G', 'G', 'G', 'D', 'G', 'G', 'C', 'F', 'G', 'G'],
-  final: 'G4/1', finalChord: 'G', parts: { lead: 'lead2', harm: 'lead' }, vols: { harm: 0.5, bass: 0.25 }, ramp: [92, 72],
+  final: 'G4/1', finalChord: 'G', parts: { harm: 'counter' }, ramp: [92, 72],
+  // Piano tune; tubular bells ring it an octave up and a harp takes the arp, in every style (bank:).
+  insts: { lead: 'grand-piano', harm: 'bank:fm-bells', arp: 'bank:concert-harp' },
+  vols: { harm: 0.42, arp: 0.45, bass: 0.25 },
+  pans: { harm: 0.2, arp: -0.3 },
 });
 
 A({
@@ -284,7 +296,11 @@ A({
     'A4/4. Bb4/8 C5/4 A4/4', 'G4/2 F4/2', 'G4/4 A4/4 G4/4. F4/8', 'F4/2. r/4',
   ],
   chords: ['F', 'C', 'Dm', 'Dm', 'F', 'F', 'F', 'F', 'Bb', 'Dm', 'F', 'C', 'F', 'F', 'F', 'F'],
-  final: 'F4/1', finalChord: 'F', vols: { bass: 0.11 }, ramp: [72, 56],
+  final: 'F4/1', finalChord: 'F', ramp: [72, 56],
+  // The music box keeps the tune; piano takes the slow arp, tubular bells double the tune.
+  insts: { harm: 'fm-bells', arp: 'grand-piano' },
+  vols: { harm: 0.25, arp: 0.28, bass: 0.11 },
+  pans: { harm: 0.25, arp: -0.25 },
 });
 
 console.log(`${written} songs written to ${out}`);

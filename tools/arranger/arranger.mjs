@@ -117,7 +117,8 @@ function writeSong(out, spec, { T, comment, tracks, style, ts }) {
 /**
  * spec: { file, head, style, time, tempo, melody: [bars], chords: [bar chord strings], passes, keyUp,
  *   bass, drums (names above), intro: { type, bars, tease: [melody bar indices] },
- *   pickup, link, final, finalChord, ramp, parts, vols (per-track volume overrides), voices (pad
+ *   pickup, link, final, finalChord, ramp, parts, vols (per-track volume overrides), insts and pans
+ *   (per-track `inst=` and `pan=`, keyed like vols: lead, harm, arp, pad, bass, drums, cym), voices (pad
  *   voices), padOpen (root, fifth and octave instead of a third), arpUnit, balanceOk (lines to add
  *   as `# balance-ok` comments) }
  * Intro types: 'tease' (arp previews the tune over the pad), 'pad' (pad alone), 'drums' (drums
@@ -201,14 +202,17 @@ export function arrange(out, spec) {
 
   const P = spec.parts;
   const V = { lead: 0.8, harm: 0.45, arp: intro.type === 'tease' ? 0.4 : 0.35, pad: 0.45, bass: 0.75, drums: 0.8, cym: 0.5, ...spec.vols };
+  // Optional per-track `inst=` and `pan=`, written only when a recipe sets them.
+  const I = (k) => (spec.insts?.[k] ? ` inst=${spec.insts[k]}` : '');
+  const N = (k) => (spec.pans?.[k] !== undefined ? ` pan=${spec.pans[k]}` : '');
   const tracks = [
-    [`track melody role=${P?.lead ?? 'lead'} vol=${V.lead}`, 'lead'],
-    [`track harmony role=${P?.harm ?? 'lead2'} vol=${V.harm}`, 'harm'],
-    [`track arp role=arp vol=${V.arp}`, 'arp'],
-    [`track pad role=${P?.pad ?? 'pad'} vol=${V.pad}`, 'pad'],
-    [`track bass role=bass vol=${V.bass}`, 'bass'],
-    [`track drums role=drums vol=${V.drums}`, 'drums'],
-    [`track cymbals role=drums vol=${V.cym}`, 'cym'],
+    [`track melody role=${P?.lead ?? 'lead'}${I('lead')} vol=${V.lead}${N('lead')}`, 'lead'],
+    [`track harmony role=${P?.harm ?? 'lead2'}${I('harm')} vol=${V.harm}${N('harm')}`, 'harm'],
+    [`track arp role=arp${I('arp')} vol=${V.arp}${N('arp')}`, 'arp'],
+    [`track pad role=${P?.pad ?? 'pad'}${I('pad')} vol=${V.pad}${N('pad')}`, 'pad'],
+    [`track bass role=bass${I('bass')} vol=${V.bass}${N('bass')}`, 'bass'],
+    [`track drums role=drums${I('drums')} vol=${V.drums}${N('drums')}`, 'drums'],
+    [`track cymbals role=drums${I('cym')} vol=${V.cym}${N('cym')}`, 'cym'],
   ];
   writeSong(out, spec, { T, comment, tracks, style, ts });
 }
