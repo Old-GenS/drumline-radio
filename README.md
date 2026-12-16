@@ -221,6 +221,7 @@ npm run check:songs
 npm run check:generators
 npm run balance -- <song>
 npm run song-levels -- --write   # measure every song in every style; write each one's loudness trim
+                                 # (full runs: Actions > Song levels > Run workflow, opens a branch to PR)
 npm run compose:check -- <song> [--quick] [--watch]
 npm run patch-levels -- [--write] [style]
 ```

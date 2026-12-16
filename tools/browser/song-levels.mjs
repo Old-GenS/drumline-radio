@@ -10,6 +10,9 @@
 //   npm run song-levels                        print the table for every song and style
 //   npm run song-levels -- --write             also write src/song-levels.ts
 //   npm run song-levels -- --songs a,b --styles lofi,studio [--write]   only those (merged on write)
+//   node tools/browser/song-levels.mjs --merge <dir>   merge per-style tables from <dir>/<style>/song-levels.ts
+//     into src/song-levels.ts, taking only that style's column from each (the GitHub Actions run measures
+//     one style per job, .github/workflows/song-levels.yml); renders nothing.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createServer } from 'vite';
@@ -25,10 +28,10 @@ const write = args.includes('--write');
 const onlySongs = option('--songs')?.split(',');
 const onlyStyles = option('--styles')?.split(',');
 
-/** Reads the current table: { songId: { style: trimDb } }. */
-function readTable() {
-  if (!existsSync(TABLE)) return {};
-  const match = /SONG_TRIMS[^=]*=\s*(\{[\s\S]*\});/.exec(readFileSync(TABLE, 'utf8'));
+/** Reads a table (the current one by default): { songId: { style: trimDb } }. */
+function readTable(path = TABLE) {
+  if (!existsSync(path)) return {};
+  const match = /SONG_TRIMS[^=]*=\s*(\{[\s\S]*\});/.exec(readFileSync(path, 'utf8'));
   return match ? JSON.parse(match[1]) : {};
 }
 
@@ -60,6 +63,28 @@ function writeTableLocked(table) {
     '}',
     '',
   ].join('\n'));
+}
+
+// --merge: each subfolder of <dir> is named for one style and holds a song-levels.ts measured for that
+// style; only that style's trims are taken from it (filtered by --songs when given).
+const mergeDir = option('--merge');
+if (mergeDir) {
+  const merged = {};
+  for (const style of readdirSync(mergeDir).sort()) {
+    const file = resolve(mergeDir, style, 'song-levels.ts');
+    if (!existsSync(file)) continue;
+    let count = 0;
+    for (const [id, trims] of Object.entries(readTable(file))) {
+      if (onlySongs && !onlySongs.includes(id)) continue;
+      if (trims[style] === undefined) continue;
+      (merged[id] ??= {})[style] = trims[style];
+      count += 1;
+    }
+    console.log(`${style}: ${count} trims`);
+  }
+  writeTable(merged);
+  console.log(`wrote ${TABLE}`);
+  process.exit(0);
 }
 
 const songIds = readdirSync(resolve(ROOT, 'src/songs')).filter((f) => f.endsWith('.song')).map((f) => f.slice(0, -5)).sort()

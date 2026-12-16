@@ -88,6 +88,8 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
   with `engine.setTrim()` in `src/ui/ui.ts`), not a heavy master compressor. After adding or
   rearranging a song, or moving to a Toneweft version that changes the sound, run
   `npm run song-levels -- --write` (for one song: `-- --songs <id> --write`) and commit the table.
+  For a full run, start the **Song levels** workflow on GitHub (manual only) and merge the
+  `song-levels` branch it pushes, instead of rendering for an hour on a laptop.
 - Any tool or job that runs longer than a few minutes (renders over many songs or notes, scans,
   measuring runs) saves and prints its result after every item, can restart where it stopped, and
   is first run on two items, including the step from one item to the next, before the full run.

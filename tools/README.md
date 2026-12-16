@@ -510,7 +510,11 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   hours; run groups of songs in parallel with `--songs`), `-- --songs <id> --write` for one song
   (about 5 minutes). It saves after every song, gives a hung render a fresh browser, and merges
   parallel runs. The app applies the table with `engine.setTrim()`; `tests/song-levels.test.ts` fails
-  when a song is missing.
+  when a song is missing. For a full run, use the **Song levels** GitHub Actions workflow
+  (`.github/workflows/song-levels.yml`, Actions > Song levels > Run workflow, optional `styles` and
+  `songs` inputs) instead of a laptop: it measures one style per job in parallel, merges the tables
+  with `--merge <dir>`, and pushes the result to the `song-levels` branch with a link to open a PR.
+  It runs only when started by hand and never touches `main` or the deploy.
 - **patch-levels:** renders every bank patch through the balance check and prints a table of each
   one's playing loudness at `vol=1`, playing its family's audition phrase from the instrument page.
   The balance check measures a track before the style's effects, so one measurement (in Studio, or
