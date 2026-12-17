@@ -112,7 +112,10 @@ export async function openEdge({ port = 9400 + Math.floor(Math.random() * 400) }
     '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
     '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--no-first-run',
     // Keep Chromium away from the desktop keyring: a locked KDE Wallet would prompt and hang it.
-    '--password-store=basic', 'about:blank',
+    '--password-store=basic',
+    // EDGE_FLAGS adds flags, such as --no-sandbox on a CI runner that can't start Chrome's sandbox.
+    ...(process.env.EDGE_FLAGS ?? '').split(' ').filter(Boolean),
+    'about:blank',
   ], {
     stdio: 'ignore',
     detached: !WINDOWS,

@@ -1,0 +1,47 @@
+# Checks the live site the way a phone uses it: installs the app from https://radio.ogsapps.cc/
+# (Cloudflare Pages), then plays the radio and the holiday page with the network off
+# (tools/browser/offline.mjs). Unit tests never install the service worker, so this is what catches
+# an update that would leave installed apps broken. A failure shows as a red run and GitHub emails it.
+# Runs after every push to main (once Cloudflare has published it), every day, and by hand.
+name: Live install check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Cloudflare builds the push on its own; wait until the live service worker changes (a push
+      # that changes no shipped file never changes it, so give up waiting after 6 minutes).
+      - name: Wait for Cloudflare to publish
+        if: github.event_name == 'push'
+        run: |
+          before=$(curl -fsS "https://radio.ogsapps.cc/sw.js?t=$(date +%s)" | sha256sum)
+          for i in $(seq 1 36); do
+            sleep 10
+            now=$(curl -fsS "https://radio.ogsapps.cc/sw.js?t=$(date +%s)" | sha256sum)
+            if [ "$now" != "$before" ]; then echo "published after $((i * 10)) s"; exit 0; fi
+          done
+          echo "service worker unchanged after 6 minutes; checking the live site as it is"
+      - name: Install and play offline
+        env:
+          EDGE_PATH: /usr/bin/google-chrome
+          EDGE_FLAGS: --no-sandbox
+        run: node tools/browser/offline.mjs https://radio.ogsapps.cc/

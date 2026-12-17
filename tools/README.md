@@ -452,6 +452,11 @@ node tools/browser/layout.mjs
 node tools/browser/offline.mjs
 ```
 
+The **Live install check** workflow (`.github/workflows/live-check.yml`) runs `offline.mjs` against
+https://radio.ogsapps.cc/ after every push (once Cloudflare has published it), every day, and by
+hand, with Chrome on GitHub's runner (`EDGE_PATH`, and `EDGE_FLAGS=--no-sandbox`). `EDGE_FLAGS` adds
+browser flags for any check.
+
 ```bash
 node tools/browser/loudness.mjs http://localhost:4173/drumline-radio/ 3 lofi
 ```
