@@ -1,174 +1,289 @@
-// Carol of the Bells (Mykola Leontovych, 1916), arranged by DeepSeek Flash, Claude Opus 5.5 and SZ
-// for the Alt rock style: an original rock arrangement on Leontovych's four-note figure, which never
-// stops under the guitars. A clean guitar repeats the figure alone, bass and a light kit come in, the
-// shimmer guitar adds its own line, power chords and the fuzz lead enter, a break leaves bells, bass
-// and shimmer, everyone returns for a full run, the chorus comes back with a snare roll, and the
-// figure alone fades before a held G power chord. Uses no later lyrics or arrangement.
-// Built as its own script so the two guitar lines and the section build are written out.
+// Carol of the Bells (Mykola Leontovych, 1916), arranged for the Alt rock style: one clean guitar
+// carries Leontovych's whole soprano line (the four-note ostinato, its statement in thirds, the
+// high tune, the rising scale and back), over a wordless choir's oohs and aahs, a bass and a
+// rock kit. The voices enter as the choir does in the original: the figure alone, then the choir
+// and the slow bass, then the kit, then the aahs in the fuller passes, and the figure fades on a
+// held G minor chord. Nothing but Leontovych's melody and harmony is used.
 //   node tools/arranger/carol-of-the-bells.mjs [outDir]
-import {
-  cycle, entryVelocity, FLATS, heldBar, noteName, outDir, rampHits, saveSong, sectionBuilder,
-  transposeBars, voiceLeader,
-} from './lib.mjs';
+import { entryVelocity, outDir, R, rampHits, saveSong, sectionBuilder } from './lib.mjs';
 import { ABOUT } from './about.mjs';
 
 const out = outDir();
 const BAR = 2880; // 3/4
 
-// Leontovych's four-note figure, one bar, in every bar except the last.
-const OSTINATO = 'Bb4/4 A4/8 Bb4/8 G4/4';
+// The soprano line of Leontovych's score, one bar each (see the SATB edition in G minor).
+const OST = 'Bb4/4 A4/8 Bb4/8 G4/4'; // the four-note ostinato: Bb A Bb G
+const THIRD = 'D5/4 C5/8 D5/8 Bb4/4'; // the figure a third higher (the second phrase)
+const TUNE_A = 'G5/4 G5/8 G5/8 F5/8 Eb5/8'; // the high tune: "G G G F Eb"
+const TUNE_B = 'D5/4 D5/8 D5/8 C5/8 Bb4/8';
+const TUNE_C = 'C5/4 C5/8 C5/8 D5/8 C5/8';
+const TUNE_D = 'G4/4 G4/8 G4/8 G4/4';
+const SCALE_A = 'D4/8 E4/8 F#4/8 G4/8 A4/8 Bb4/8'; // the rising scale over the D pedal
+const SCALE_B = 'C5/8 D5/8 C5/4 Bb4/4';
 
-// The bass cycle and the power chords that follow it.
-const BASS_CYCLE = ['G2/2.', 'F2/2.', 'Eb2/2.', 'D2/2.'];
-const POWER_CYCLE = ['[G3 D4]/2.', '[F3 C4]/2.', '[Eb3 Bb3]/2.', '[D3 A3]/2.'];
-
-// LINE_A: the figure's shape a third higher over each bass note, kept clear of the bass.
-const LINE_A = [
-  'D5/4 C5/8 D5/8 Bb4/4',
-  'A4/4 G4/8 A4/8 F4/4',
-  'G4/4 F4/8 G4/8 Eb4/4',
-  'F#4/4 F4/8 F#4/8 D4/4',
-];
-// LINE_B: falling eighth-note runs, each ending on a chord tone of its bar's bass.
-const LINE_B = [
-  'G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8',
-  'C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8',
-  'Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8',
-  'A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8',
+// One 33-bar pass of the tune.
+const MELODY = [
+  ...Array(16).fill(OST),
+  ...Array(4).fill(THIRD),
+  TUNE_A, TUNE_B, TUNE_C, TUNE_D,
+  SCALE_A, SCALE_B, SCALE_A, SCALE_B,
+  ...Array(5).fill(OST),
 ];
 
-// ---------------------------------------------------------------- this song's parts
+// The choir's held harmony: the inner voices' slow notes in the score, a bar at a time.
+const C = {
+  Gm: '[G3 Bb3 D4]/2.',
+  BbF: '[F3 Bb3 D4]/2.', // Bb over an F bass
+  Eb: '[Eb3 G3 Bb3]/2.',
+  GmD: '[D3 G3 Bb3]/2.', // G minor over a D bass
+  Bb: '[Bb3 D4 F4]/2.',
+  Cm: '[C3 Eb3 G3]/2.',
+  CG: '[E3 G3 C4]/2.', // C major over the G pedal (the score's E natural in the tenor)
+  GmBb: '[Bb3 D4 G4]/2.', // G minor over a Bb bass
+  D: '[D3 F#3 C4]/2.', // D7: the scale's Bb passes against no A
+  DEb: '[D3 F#3 C4]/2 [Eb3 G3 Bb3]/4', // the bass steps to Eb on the last beat of the scale
+};
+const CHORDS = [
+  R, R, R, R,
+  C.Gm, C.BbF, C.Eb, C.GmD,
+  C.Eb, C.Bb, C.Cm, C.Gm,
+  C.Cm, C.Gm, C.Cm, C.Gm,
+  C.Gm, C.CG, C.Gm, C.Gm,
+  C.GmBb, C.GmBb, C.Cm, C.GmBb,
+  C.D, C.D, C.D, C.DEb,
+  C.BbF, C.Eb, C.GmD, C.Cm, C.Gm,
+];
 
-const flat = (m) => noteName(m, FLATS);
-const LINE_A_UP = transposeBars(LINE_A, 12, flat);
-const LINE_B_UP = transposeBars(LINE_B, 12, flat);
+// The bass roots: the alto's slow G F Eb D line first, the falling F Eb D C line later.
+const BASS = [
+  R, R, R, R,
+  'G2/2.', 'F2/2.', 'Eb2/2.', 'D2/2.',
+  'Eb2/2.', 'Bb2/2.', 'C2/2.', 'G2/2.',
+  'C2/2.', 'G2/2.', 'C2/2.', 'G2/2.',
+  'G2/2.', 'G2/2.', 'G2/2.', 'G2/2.',
+  'Bb2/2.', 'Bb2/2.', 'Bb2/2.', 'Bb2/2.',
+  'D2/2.', 'D2/2.', 'D2/2.', 'D2/2 Eb2/4',
+  'F2/2.', 'Eb2/2.', 'D2/2.', 'C2/2.', 'G2/2.',
+];
 
-// The pad holds G minor in two voices, root and third, leaving the fifth to the power chords.
-const wallVoicing = voiceLeader([55, 58], 50, 67, flat);
-const WALL_BAR = heldBar('Gm', wallVoicing, BAR);
-
+const HATS = 'h/4 h/4 h/4';
 const LIGHT = 'k/4 h/4 h/4';
 const FULL = '[k h]/8 h/8 h/8 h/8 [s h]/8 h/8';
 const FULL_CR = '[k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8';
-const CRASH_FOUR = Array.from({ length: 16 }, (_, i) => (i % 4 === 0 ? FULL_CR : FULL));
 const ROLL = rampHits('s', 12, 16, 64, 4);
-const FOUR = (line) => Array.from({ length: 4 }, () => line).flat();
-const TWO = (line) => Array.from({ length: 2 }, () => line).flat();
+const CRASH_FOUR = [FULL_CR, FULL, FULL, FULL];
 
 // ---------------------------------------------------------------- the arrangement
 
-const KEYS = ['bells', 'shimmer', 'fuzz', 'power', 'wall', 'bass', 'drums'];
-const { tracks, section, block, sections, startOf } = sectionBuilder(KEYS, {
+const KEYS = ['lead', 'choir', 'aah', 'bass', 'drums'];
+const { tracks, section, block, sections } = sectionBuilder(KEYS, {
   barTicks: BAR,
   label: (name, start, end) => `${name} (bars ${start}-${end})`,
 });
 
-section('Intro: the figure alone', 8, {
-  bells: entryVelocity(78, Array(8).fill(OSTINATO)),
+const part = (from, to) => MELODY.slice(from, to);
+const chords = (from, to) => CHORDS.slice(from, to);
+const bass = (from, to) => BASS.slice(from, to);
+
+// ---- Pass 1: the figure alone, then choir, bass and a light kit.
+section('Intro: the figure alone', 4, {
+  lead: entryVelocity(76, part(0, 4)),
 });
 
-section('A: bass cycle and light drums', 16, {
-  bells: entryVelocity(80, Array(16).fill(OSTINATO)),
-  bass: entryVelocity(64, cycle(BASS_CYCLE, 16)),
-  drums: entryVelocity(64, Array(16).fill(LIGHT)),
+section('Verse 1: the oohs and the slow bass', 8, {
+  lead: entryVelocity(78, part(4, 12)),
+  choir: entryVelocity(50, chords(4, 12)),
+  bass: entryVelocity(62, bass(4, 12)),
+  drums: [R, R, R, R, ...entryVelocity(54, Array(4).fill(HATS))],
 });
 
-section('B: shimmer guitar line and wall', 16, {
-  bells: entryVelocity(80, Array(16).fill(OSTINATO)),
-  shimmer: entryVelocity(104, FOUR(LINE_A)),
-  wall: entryVelocity(54, Array(16).fill(WALL_BAR)),
-  bass: entryVelocity(78, cycle(BASS_CYCLE, 16)),
-  drums: entryVelocity(66, Array(16).fill(LIGHT)),
+section('Verse 1: the chord moves, light kit', 4, {
+  lead: entryVelocity(80, part(12, 16)),
+  choir: entryVelocity(52, chords(12, 16)),
+  bass: entryVelocity(68, bass(12, 16)),
+  drums: entryVelocity(60, Array(4).fill(LIGHT)),
 });
 
-section('C: power chords, fuzz lead, full drums', 16, {
-  bells: entryVelocity(82, Array(16).fill(OSTINATO)),
-  shimmer: entryVelocity(104, FOUR(LINE_A)),
-  fuzz: entryVelocity(92, FOUR(LINE_B)),
-  power: entryVelocity(84, cycle(POWER_CYCLE, 16)),
-  wall: entryVelocity(56, Array(16).fill(WALL_BAR)),
-  bass: entryVelocity(82, cycle(BASS_CYCLE, 16)),
-  drums: entryVelocity(78, CRASH_FOUR),
+section('Pass 1: the figure in thirds', 4, {
+  lead: entryVelocity(82, part(16, 20)),
+  choir: entryVelocity(54, chords(16, 20)),
+  bass: entryVelocity(72, bass(16, 20)),
+  drums: entryVelocity(64, Array(4).fill(LIGHT)),
 });
 
-section('Break: bells, bass and shimmer only', 8, {
-  bells: entryVelocity(78, Array(8).fill(OSTINATO)),
-  shimmer: entryVelocity(98, TWO(LINE_A)),
-  bass: entryVelocity(80, cycle(BASS_CYCLE, 8)),
+section('Pass 1: the high tune', 4, {
+  lead: entryVelocity(86, part(20, 24)),
+  choir: entryVelocity(56, chords(20, 24)),
+  bass: entryVelocity(78, bass(20, 24)),
+  drums: entryVelocity(70, [FULL_CR, FULL, FULL, FULL]),
 });
 
-section('D: everything, fuzz on LINE_A an octave up, shimmer on LINE_B', 16, {
-  bells: entryVelocity(84, Array(16).fill(OSTINATO)),
-  shimmer: entryVelocity(106, FOUR(LINE_B)),
-  fuzz: entryVelocity(98, FOUR(LINE_A_UP)),
-  power: entryVelocity(88, cycle(POWER_CYCLE, 16)),
-  wall: entryVelocity(58, Array(16).fill(WALL_BAR)),
-  bass: entryVelocity(86, cycle(BASS_CYCLE, 16)),
+section('Pass 1: the rising scale', 4, {
+  lead: entryVelocity(88, part(24, 28)),
+  choir: entryVelocity(56, chords(24, 28)),
+  bass: entryVelocity(80, bass(24, 28)),
+  drums: entryVelocity(74, [FULL_CR, FULL, FULL, FULL]),
+});
+
+section('Pass 1: the falling bass and the roll', 5, {
+  lead: entryVelocity(86, part(28, 33)),
+  choir: entryVelocity(56, chords(28, 33)),
+  bass: entryVelocity(80, bass(28, 33)),
+  drums: entryVelocity(76, [FULL_CR, FULL, FULL, FULL, ROLL]),
+});
+
+// ---- Pass 2: choir from the top, the aahs join at the figure in thirds.
+section('Pass 2 intro: oohs from the top', 4, {
+  lead: entryVelocity(82, part(0, 4)),
+  choir: entryVelocity(52, chords(0, 4)),
+  bass: entryVelocity(70, bass(0, 4)),
+  drums: entryVelocity(60, Array(4).fill(HATS)),
+});
+
+section('Pass 2: the oohs and the slow bass', 8, {
+  lead: entryVelocity(84, part(4, 12)),
+  choir: entryVelocity(54, chords(4, 12)),
+  bass: entryVelocity(72, bass(4, 12)),
+  drums: entryVelocity(66, Array(8).fill(LIGHT)),
+});
+
+section('Pass 2: the chord moves', 4, {
+  lead: entryVelocity(86, part(12, 16)),
+  choir: entryVelocity(56, chords(12, 16)),
+  bass: entryVelocity(78, bass(12, 16)),
+  drums: entryVelocity(72, [FULL_CR, FULL, FULL, FULL]),
+});
+
+section('Pass 2: the figure in thirds, the aahs enter', 4, {
+  lead: entryVelocity(88, part(16, 20)),
+  choir: entryVelocity(56, chords(16, 20)),
+  aah: entryVelocity(48, chords(16, 20)),
+  bass: entryVelocity(80, bass(16, 20)),
+  drums: entryVelocity(76, [FULL_CR, FULL, FULL, FULL]),
+});
+
+section('Pass 2: the high tune', 4, {
+  lead: entryVelocity(90, part(20, 24)),
+  choir: entryVelocity(58, chords(20, 24)),
+  aah: entryVelocity(50, chords(20, 24)),
+  bass: entryVelocity(82, bass(20, 24)),
+  drums: entryVelocity(80, [FULL_CR, FULL, FULL, FULL]),
+});
+
+section('Pass 2: the rising scale', 4, {
+  lead: entryVelocity(92, part(24, 28)),
+  choir: entryVelocity(58, chords(24, 28)),
+  aah: entryVelocity(50, chords(24, 28)),
+  bass: entryVelocity(84, bass(24, 28)),
+  drums: entryVelocity(82, [FULL_CR, FULL, FULL, FULL]),
+});
+
+section('Pass 2: the falling bass and the roll', 5, {
+  lead: entryVelocity(90, part(28, 33)),
+  choir: entryVelocity(58, chords(28, 33)),
+  aah: entryVelocity(50, chords(28, 33)),
+  bass: entryVelocity(84, bass(28, 33)),
+  drums: entryVelocity(84, [FULL_CR, FULL, FULL, FULL, ROLL]),
+});
+
+// ---- Pass 3: everyone, oohs and aahs throughout.
+section('Pass 3 intro: everyone', 4, {
+  lead: entryVelocity(88, part(0, 4)),
+  choir: entryVelocity(56, chords(0, 4)),
+  aah: entryVelocity(50, chords(0, 4)),
+  bass: entryVelocity(78, bass(0, 4)),
+  drums: entryVelocity(76, CRASH_FOUR),
+});
+
+section('Pass 3: the oohs and the slow bass', 8, {
+  lead: entryVelocity(90, part(4, 12)),
+  choir: entryVelocity(58, chords(4, 12)),
+  aah: entryVelocity(52, chords(4, 12)),
+  bass: entryVelocity(80, bass(4, 12)),
+  drums: entryVelocity(80, [...CRASH_FOUR, ...CRASH_FOUR]),
+});
+
+section('Pass 3: the chord moves', 4, {
+  lead: entryVelocity(92, part(12, 16)),
+  choir: entryVelocity(60, chords(12, 16)),
+  aah: entryVelocity(54, chords(12, 16)),
+  bass: entryVelocity(84, bass(12, 16)),
   drums: entryVelocity(84, CRASH_FOUR),
 });
 
-section('E: as C, with a snare roll in the last bar', 16, {
-  bells: entryVelocity(84, Array(16).fill(OSTINATO)),
-  shimmer: entryVelocity(106, FOUR(LINE_A)),
-  fuzz: entryVelocity(96, FOUR(LINE_B)),
-  power: entryVelocity(88, cycle(POWER_CYCLE, 16)),
-  wall: entryVelocity(58, Array(16).fill(WALL_BAR)),
-  bass: entryVelocity(86, cycle(BASS_CYCLE, 16)),
-  drums: entryVelocity(86, [...Array.from({ length: 15 }, (_, i) => (i % 4 === 0 ? FULL_CR : FULL)), ROLL]),
+section('Pass 3: the figure in thirds', 4, {
+  lead: entryVelocity(94, part(16, 20)),
+  choir: entryVelocity(60, chords(16, 20)),
+  aah: entryVelocity(56, chords(16, 20)),
+  bass: entryVelocity(86, bass(16, 20)),
+  drums: entryVelocity(86, CRASH_FOUR),
 });
 
-section('Outro: the figure alone, fading', 8, {
-  bells: entryVelocity(80, Array(8).fill(OSTINATO)),
+section('Pass 3: the high tune', 4, {
+  lead: entryVelocity(96, part(20, 24)),
+  choir: entryVelocity(62, chords(20, 24)),
+  aah: entryVelocity(58, chords(20, 24)),
+  bass: entryVelocity(88, bass(20, 24)),
+  drums: entryVelocity(88, CRASH_FOUR),
 });
 
-section('Final G power chord', 1, {
-  power: ['v=92 [G3 D4]/2.'],
-  bass: ['v=60 G2/2.'],
-  drums: ['v=94 [k cr]/2.'],
+section('Pass 3: the rising scale', 4, {
+  lead: entryVelocity(98, part(24, 28)),
+  choir: entryVelocity(62, chords(24, 28)),
+  aah: entryVelocity(58, chords(24, 28)),
+  bass: entryVelocity(88, bass(24, 28)),
+  drums: entryVelocity(88, CRASH_FOUR),
 });
 
-const total = tracks.bells.length;
-const outroStart = startOf('Outro');
-const outroEnd = total - 1;
-const text = `# Carol of the Bells, arranged by DeepSeek Flash, Claude Opus 5.5 and SZ for the Alt rock style.
-# Built by tools/arranger/carol-of-the-bells.mjs: an original rock arrangement on Leontovych's
-# four-note figure, with clean and shimmer guitars, fuzz lead, power chords, a guitar wall, pick bass
-# and rock drums, building through eight sections and fading to a held G power chord.
+section('Pass 3: the falling bass and the roll', 5, {
+  lead: entryVelocity(96, part(28, 33)),
+  choir: entryVelocity(62, chords(28, 33)),
+  aah: entryVelocity(58, chords(28, 33)),
+  bass: entryVelocity(88, bass(28, 33)),
+  drums: entryVelocity(88, [FULL_CR, FULL, FULL, FULL, ROLL]),
+});
+
+// ---- Coda: the figure fades over a held G minor, and the last chord.
+section('Coda: the figure fades on G minor', 4, {
+  lead: entryVelocity(78, [OST, OST, OST, 'G4/2.']),
+  choir: entryVelocity(50, [C.Gm, C.Gm, C.Gm, C.Gm]),
+  aah: entryVelocity(46, [C.Gm, C.Gm, C.Gm, C.Gm]),
+  bass: entryVelocity(62, ['G2/2.', 'G2/2.', 'G2/2.', 'G2/2.']),
+  drums: [LIGHT, LIGHT, LIGHT, '[k cr]/4 r/2'],
+});
+
+const total = tracks.lead.length;
+const text = `# Carol of the Bells, arranged for the Alt rock style. Built by
+# tools/arranger/carol-of-the-bells.mjs: Leontovych's soprano line on one clean guitar—the four-note
+# ostinato, its statement in thirds, the high tune, the rising scale—over a wordless choir's oohs
+# and aahs, a bass and a rock kit, three passes growing louder and ending on a held G minor chord.
 title: Carol of the Bells
 composer: Mykola Leontovych
-arranger: DeepSeek Flash, Claude Opus 5.5 & SZ
+arranger: SZ
 about: ${ABOUT['carol-of-the-bells']}
 year: 1916
 source: public-domain
 category: carols
 key: G minor
 style: altrock
-tempo: 132
+tempo: 120
 time: 3/4
 
-@bars ${total - 3}-${total} tempo=132..92
-# balance-ok @57-64 bass: the break drops the lead; the bass carries the cycle under the figure
-# balance-ok @57-64 shimmer: the break drops the lead; the shimmer guitar sings the line
+@bars ${total - 3}-${total} tempo=120..92
 
-track bells role=arp inst=clean-guitar vol=0.7 pan=-0.2 vol@${outroStart}-${outroEnd}=1..0
-${block('bells')}
+track lead role=lead inst=clean-guitar vol=0.8 pan=-0.15
+${block('lead')}
 
-track shimmer role=counter inst=shimmer-guitar vol=1 pan=0.25
-${block('shimmer')}
+track choir role=pad inst=bank:choir-ooh vol=0.62
+${block('choir')}
 
-track fuzz role=lead inst=fuzz-lead vol=0.75
-${block('fuzz')}
+track aah role=pad inst=bank:choir-aah vol=0.6
+${block('aah')}
 
-track power role=chords inst=power-chords vol=0.7 pan=0.15
-${block('power')}
-
-track wall role=pad inst=bank:string-pad vol=0.6
-${block('wall')}
-
-track bass role=bass inst=bank:synth-bass vol=0.25
+track bass role=bass inst=bank:synth-bass vol=0.4
 ${block('bass')}
 
-track drums role=drums inst=rock-kit vol=0.65
+track drums role=drums inst=rock-kit vol=0.55
 ${block('drums')}
 `;
 saveSong(out, 'carol-of-the-bells.song', text);
