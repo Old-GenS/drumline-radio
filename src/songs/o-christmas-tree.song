@@ -224,7 +224,7 @@ track high role=counter inst=strings vol=1 pan=0.25
 # Coda: the held chord (bars 77-78)
 | R | R |
 
-track harp role=arp inst=harp vol=0.6 pan=-0.3
+track harp role=arp inst=bank:pluck vol=0.6 pan=-0.3
 # Intro: the last line on celesta, like a music box (bars 1-4)
 | v=54 G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 | G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 | G2/4 [C4 D4 F#4]/4 [C4 D4 F#4]/4 | D3/4 [B3 D4 G4]/4 [B3 D4 G4]/4 |
 # Verse 1: flute over a harp waltz (bars 5-20)

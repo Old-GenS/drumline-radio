@@ -100,7 +100,7 @@ track cello role=counter inst=cello vol=0.75 pan=-0.2
 # Coda: bars 13-16 in A, slowing to a held A (bars 73-76)
 | R | R | R | R |
 
-track guitar role=arp inst=nylon-guitar vol=0.6 pan=-0.25
+track guitar role=arp inst=plugged-acoustic vol=0.6 pan=-0.25
 # Intro: guitar arpeggios and the celesta pickup (bars 1-4)
 | v=60 D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 G3/8 E4/8 C4/8 G3/8 | D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 |
 # Verse 1: celesta melody over guitar and bass (bars 5-20)

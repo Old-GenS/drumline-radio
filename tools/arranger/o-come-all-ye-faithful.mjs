@@ -202,7 +202,7 @@ ${block('cello')}
 track bells role=lead2 inst=bank:fm-bells vol=0.4 pan=0.3
 ${block('bells')}
 
-track harp role=arp inst=bank:concert-harp vol=0.45 pan=-0.35
+track harp role=arp inst=bank:pluck vol=0.45 pan=-0.35
 ${block('harp')}
 
 track pad role=pad vol=0.85

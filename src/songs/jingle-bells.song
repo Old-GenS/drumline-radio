@@ -170,7 +170,7 @@ track brass role=lead inst=fm-brass vol=0.8
 | v=94 F#5/4 A5/4 D5/4. E5/8 | F#5/1 | F#5/4 A5/4 D5/4. E5/8 | F#5/2 r/2 |
 | A5/4 A5/4 G5/4 E5/4 | D5/1 |
 
-track glock role=lead2 inst=glockenspiel vol=0.6 pan=0.3
+track glock role=lead2 inst=bank:fm-pluck-bright vol=0.6 pan=0.3
 # Intro: sleigh bells, bass, the hook on glockenspiel (bars 1-8)
 | R | R | R | R |
 | v=78 E5/4 E5/4 E5/2 | E5/4 E5/4 E5/2 | E5/4 G5/4 C5/4. D5/8 | E5/1 |
@@ -201,7 +201,7 @@ track glock role=lead2 inst=glockenspiel vol=0.6 pan=0.3
 | R | R | v=72 F#5/4 A5/4 D5/4. E5/8 | F#5/2 r/2 |
 | R | R |
 
-track piano role=chords inst=grand-piano vol=0.5 pan=-0.2
+track piano role=chords inst=bank:poly-stab vol=0.5 pan=-0.2
 # Intro: sleigh bells, bass, the hook on glockenspiel (bars 1-8)
 | R | R | R | R |
 | v=56 r/4 [C4 E4 G4]/4 r/4 [C4 E4 G4]/4 | r/4 [C4 E4 G4]/4 r/4 [C4 E4 G4]/4 | r/4 [C4 E4 G4]/4 r/4 [C4 E4 G4]/4 | r/4 [C4 E4 G4]/4 r/4 [C4 E4 G4]/4 |
@@ -263,7 +263,7 @@ track guitar role=chords inst=clean-electric vol=0.4 pan=0.25
 | R | R | R | R |
 | R | R |
 
-track bass role=bass inst=string-bass vol=0.35
+track bass role=bass inst=round-bass vol=0.35
 # Intro: sleigh bells, bass, the hook on glockenspiel (bars 1-8)
 | v=56 C3/4 E3/4 G3/4 E3/4 | F3/4 F2/4 A2/4 F2/4 | G2/4 B2/4 D3/4 B2/4 | C3/4 E3/4 G3/4 E2/4 |
 | C3/4 E3/4 G3/4 E2/4 | C3/4 E3/4 G3/4 E2/4 | C3/4 E3/4 G3/4 E2/4 | C3/4 E3/4 G3/4 E2/4 |

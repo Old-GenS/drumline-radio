@@ -147,7 +147,7 @@ ${block('choir')}
 track bells role=lead2 inst=fm-bells vol=0.5 pan=0.25
 ${block('bells')}
 
-track piano role=chords inst=grand-piano vol=0.5 pan=-0.2
+track piano role=chords vol=0.5 pan=-0.2
 ${block('piano')}
 
 track pad role=pad inst=ambient-pad vol=0.75 vol@${total - 1}-${total}=1..0

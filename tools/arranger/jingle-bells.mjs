@@ -202,16 +202,16 @@ ${block('solo')}
 track brass role=lead inst=fm-brass vol=0.8
 ${block('brass')}
 
-track glock role=lead2 inst=glockenspiel vol=0.6 pan=0.3
+track glock role=lead2 inst=bank:fm-pluck-bright vol=0.6 pan=0.3
 ${block('glock')}
 
-track piano role=chords inst=grand-piano vol=0.5 pan=-0.2
+track piano role=chords inst=bank:poly-stab vol=0.5 pan=-0.2
 ${block('piano')}
 
 track guitar role=chords inst=clean-electric vol=0.4 pan=0.25
 ${block('guitar')}
 
-track bass role=bass inst=string-bass vol=0.35
+track bass role=bass inst=round-bass vol=0.35
 ${block('bass')}
 
 track drums role=drums vol=0.6

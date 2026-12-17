@@ -172,7 +172,7 @@ ${block('bells')}
 track high role=counter inst=strings vol=1 pan=0.25
 ${block('high')}
 
-track harp role=arp inst=harp vol=0.6 pan=-0.3
+track harp role=arp inst=bank:pluck vol=0.6 pan=-0.3
 ${block('harp')}
 
 track pad role=pad inst=string-pad vol=0.6

@@ -132,19 +132,19 @@ ${block('choir')}
 track musicbox role=lead inst=music-box vol=0.8 pan=0.2
 ${block('musicbox')}
 
-track celesta role=lead inst=celesta vol=0.8 pan=0.15
+track celesta role=lead inst=bank:fm-pluck-bright vol=0.8 pan=0.15
 ${block('celesta')}
 
 track cello role=counter inst=cello vol=0.8 pan=-0.2
 ${block('cello')}
 
-track guitar role=arp inst=nylon-guitar vol=0.6 pan=-0.15
+track guitar role=arp inst=plugged-acoustic vol=0.6 pan=-0.15
 ${block('guitar')}
 
 track pad role=pad inst=string-pad vol=0.6
 ${block('pad')}
 
-track bass role=bass inst=string-bass vol=0.3
+track bass role=bass inst=round-bass vol=0.3
 ${block('bass')}
 `;
 saveSong(out, 'silent-night.song', text);

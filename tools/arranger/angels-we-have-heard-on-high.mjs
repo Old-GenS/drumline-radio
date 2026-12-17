@@ -161,10 +161,10 @@ ${block('bells')}
 track cello role=counter inst=cello vol=0.7 pan=-0.2
 ${block('cello')}
 
-track harp role=arp inst=bank:concert-harp vol=0.6 pan=-0.3
+track harp role=arp inst=bank:pluck vol=0.6 pan=-0.3
 ${block('harp')}
 
-track arp role=arp inst=grand-piano vol=0.4 pan=0.25
+track arp role=arp vol=0.4 pan=0.25
 ${block('arp')}
 
 track pad role=pad vol=1

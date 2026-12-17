@@ -87,6 +87,11 @@ export function backdropPath(base: string, id: string): string {
   return `${base}xmas/${id}.jpg`;
 }
 
+/** The small thumbnail of a carol's backdrop for the carol list, so the list doesn't load the full art. */
+export function thumbPath(base: string, id: string): string {
+  return `${base}xmas/thumbs/${id}.jpg`;
+}
+
 export interface LayerRange {
   low: number;
   high: number;

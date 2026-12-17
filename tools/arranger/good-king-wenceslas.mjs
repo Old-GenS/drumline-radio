@@ -161,7 +161,7 @@ ${block('harp')}
 track pad role=pad inst=string-pad vol=0.6
 ${block('pad')}
 
-track bass role=bass inst=string-bass vol=0.35
+track bass role=bass inst=round-bass vol=0.35
 ${block('bass')}
 
 track drums role=drums vol=0.55

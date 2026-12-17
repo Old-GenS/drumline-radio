@@ -89,7 +89,7 @@ track oboe role=lead inst=oboe vol=0.6 pan=-0.1
 | R | R | R | R |
 | R |
 
-track marimba role=lead inst=marimba vol=0.8
+track marimba role=lead inst=bank:fm-pluck vol=0.8
 # Intro: pizzicato and glockenspiel (bars 1-8)
 | R | R | R | R |
 | R | R | R | R |
@@ -200,7 +200,7 @@ track musicbox role=lead inst=music-box vol=0.8 pan=0.25
 | F#5/4 B5/4 G#5/4 | A5/2. | R | R |
 | R |
 
-track celesta role=lead2 inst=celesta vol=0.8 pan=-0.25
+track celesta role=lead2 inst=bank:fm-pluck-bright vol=0.8 pan=-0.25
 # Intro: pizzicato and glockenspiel (bars 1-8)
 | R | R | R | R |
 | R | R | R | R |
@@ -237,7 +237,7 @@ track celesta role=lead2 inst=celesta vol=0.8 pan=-0.25
 | R | R | R | R |
 | R |
 
-track glock role=lead2 inst=glockenspiel vol=0.6 pan=0.3
+track glock role=lead2 inst=bank:fm-pluck-bright vol=0.6 pan=0.3
 # Intro: pizzicato and glockenspiel (bars 1-8)
 | R | R | R | R |
 | v=70 B4/4 B4/8 C5/8 B4/8 A4/8 | G4/4 E4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2 r/4 |
@@ -311,7 +311,7 @@ track cello role=counter inst=cello vol=0.8 pan=-0.2
 | R | R | R | R |
 | R |
 
-track harp role=arp inst=concert-harp vol=0.6 pan=-0.3
+track harp role=arp inst=bank:pluck vol=0.6 pan=-0.3
 # Intro: pizzicato and glockenspiel (bars 1-8)
 | R | R | R | R |
 | R | R | R | R |
@@ -348,7 +348,7 @@ track harp role=arp inst=concert-harp vol=0.6 pan=-0.3
 | R | R | R | v=66 A3/8 C#4/8 E4/8 A4/8 C#5/8 E5/8 |
 | v=60 A5/2. |
 
-track pizz role=chords inst=pizzicato vol=0.9 pan=0.2
+track pizz role=chords inst=bank:poly-stab vol=0.9 pan=0.2
 # Intro: pizzicato and glockenspiel (bars 1-8)
 | v=70 G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 | C3/4 [C4 E4 G4]/4 [C4 E4 G4]/4 | D3/4 [C4 D4 F#4]/4 [C4 D4 F#4]/4 | G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 |
 | B2/4 [A3 D#4 F#4]/4 [A3 D#4 F#4]/4 | E3/4 [B3 E4 G4]/4 [B3 E4 G4]/4 | C3/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 |
@@ -422,7 +422,7 @@ track pad role=pad inst=string-pad vol=0.7
 | [F#3 A3 D4]/4 [E3 G#3 B3]/2 | [E3 A3 C#4]/2. | [F#3 A3 D4]/4 [E3 G#3 B3]/2 | [E3 A3 C#4]/2. |
 | [E3 A3 C#4]/2. |
 
-track bass role=bass inst=string-bass vol=0.3
+track bass role=bass inst=round-bass vol=0.3
 # Intro: pizzicato and glockenspiel (bars 1-8)
 | R | R | R | R |
 | R | R | R | R |

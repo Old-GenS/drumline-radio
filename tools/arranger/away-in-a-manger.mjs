@@ -174,7 +174,7 @@ ${block('flute')}
 track cello role=counter inst=cello vol=0.75 pan=-0.2
 ${block('cello')}
 
-track guitar role=arp inst=nylon-guitar vol=0.6 pan=-0.25
+track guitar role=arp inst=plugged-acoustic vol=0.6 pan=-0.25
 ${block('guitar')}
 
 track pad role=pad inst=warm-pad vol=0.55

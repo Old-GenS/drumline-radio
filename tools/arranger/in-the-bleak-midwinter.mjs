@@ -135,16 +135,16 @@ ${block('musicbox')}
 track flute role=lead inst=concert-flute vol=0.6
 ${block('flute')}
 
-track bells role=lead2 inst=fm-bells vol=0.55 pan=0.3
+track bells role=lead2 inst=bank:fm-pluck-bright vol=0.55 pan=0.3
 ${block('bells')}
 
-track lefthand role=chords inst=grand-piano vol=0.6 pan=-0.1 ${fade}
+track lefthand role=chords vol=0.6 pan=-0.1 ${fade}
 ${block('lefthand')}
 
-track rhodes role=chords inst=fm-rhodes vol=0.5 pan=-0.2
+track rhodes role=chords inst=bank:warm-pad vol=0.5 pan=-0.2
 ${block('rhodes')}
 
-track arp role=arp inst=grand-piano vol=0.5 pan=-0.25
+track arp role=arp inst=bank:fm-pluck vol=0.5 pan=-0.25
 ${block('arp')}
 
 track choir role=pad inst=choir-ooh vol=0.5

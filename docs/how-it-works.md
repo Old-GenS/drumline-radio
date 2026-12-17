@@ -72,8 +72,10 @@ Songs are sorted by category, then home style (in the order of `STYLES`), then t
   the lead is a string of lights, `lead2` stars, `counter` gold tinsel, the pad an aurora, chords
   baubles hanging from the top, the arp snowflakes, the bass a row of cottages whose windows light up,
   and the drums jingle bells in the snow. Each carol also has a painted backdrop behind the music,
-  `public/xmas/<song id>.jpg` (made with Krea, about 150 KB each and cached for offline use), which
-  fades over from the last one when the song changes; over a backdrop the cottages and bells stand
+  `public/xmas/<song id>.jpg` (made with Krea, about 150 KB each, cached by the service worker the
+  first time it is shown rather than precached; the carol list uses 192 px thumbnails from
+  `public/xmas/thumbs/`), which fades over from the last one when the song changes; over a backdrop
+  the cottages and bells stand
   on a snow bank along the bottom edge. The bulbs, baubles, jingle bells, stars and snowflakes are
   sprites (Krea paintings cut out by `tools/xmas-sprites.mjs` into `public/xmas/sprites/`), loaded,
   coloured and given their glows once by `xmas-sprites.ts`. The scene is drawn to stay smooth in

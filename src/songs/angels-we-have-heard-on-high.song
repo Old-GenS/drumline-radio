@@ -165,7 +165,7 @@ track cello role=counter inst=cello vol=0.7 pan=-0.2
 # Coda: in excelsis Deo (bars 76-79)
 | R | R | R | R |
 
-track harp role=arp inst=bank:concert-harp vol=0.6 pan=-0.3
+track harp role=arp inst=bank:pluck vol=0.6 pan=-0.3
 # Intro: the Gloria on piano (bars 1-4)
 | R | R | R | R |
 # Verse 1: piano over strings (bars 5-25)
@@ -195,7 +195,7 @@ track harp role=arp inst=bank:concert-harp vol=0.6 pan=-0.3
 # Coda: in excelsis Deo (bars 76-79)
 | R | R | v=62 G3/8 B3/8 D4/8 G4/8 B4/8 D5/8 G5/8 B5/8 | R |
 
-track arp role=arp inst=grand-piano vol=0.4 pan=0.25
+track arp role=arp vol=0.4 pan=0.25
 # Intro: the Gloria on piano (bars 1-4)
 | R | R | R | R |
 # Verse 1: piano over strings (bars 5-25)

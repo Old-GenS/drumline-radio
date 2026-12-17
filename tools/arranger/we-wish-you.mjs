@@ -217,7 +217,7 @@ ${block('vibes')}
 track oboe role=lead inst=oboe vol=0.6 pan=-0.1
 ${block('oboe')}
 
-track marimba role=lead inst=marimba vol=0.8
+track marimba role=lead inst=bank:fm-pluck vol=0.8
 ${block('marimba')}
 
 track brass role=lead inst=fm-brass vol=0.7
@@ -226,25 +226,25 @@ ${block('brass')}
 track musicbox role=lead inst=music-box vol=0.8 pan=0.25
 ${block('musicbox')}
 
-track celesta role=lead2 inst=celesta vol=0.8 pan=-0.25
+track celesta role=lead2 inst=bank:fm-pluck-bright vol=0.8 pan=-0.25
 ${block('celesta')}
 
-track glock role=lead2 inst=glockenspiel vol=0.6 pan=0.3
+track glock role=lead2 inst=bank:fm-pluck-bright vol=0.6 pan=0.3
 ${block('glock')}
 
 track cello role=counter inst=cello vol=0.8 pan=-0.2
 ${block('cello')}
 
-track harp role=arp inst=concert-harp vol=0.6 pan=-0.3
+track harp role=arp inst=bank:pluck vol=0.6 pan=-0.3
 ${block('harp')}
 
-track pizz role=chords inst=pizzicato vol=0.9 pan=0.2
+track pizz role=chords inst=bank:poly-stab vol=0.9 pan=0.2
 ${block('pizz')}
 
 track pad role=pad inst=string-pad vol=0.7
 ${block('pad')}
 
-track bass role=bass inst=string-bass vol=0.3
+track bass role=bass inst=round-bass vol=0.3
 ${block('bass')}
 
 track drums role=drums vol=0.6

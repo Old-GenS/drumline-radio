@@ -84,7 +84,7 @@ track bells role=lead2 inst=fm-bells vol=0.5 pan=0.25
 # Coda: the E-minor chord fades (bars 52-53)
 | R | R |
 
-track piano role=chords inst=grand-piano vol=0.5 pan=-0.2
+track piano role=chords vol=0.5 pan=-0.2
 # Intro: pad and sub, the bells call the opening notes (bars 1-4)
 | R | R | R | R |
 # Verse 1: flute over pad and sub (bars 5-23)

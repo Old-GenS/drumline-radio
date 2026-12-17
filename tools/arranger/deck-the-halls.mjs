@@ -212,7 +212,7 @@ ${block('high')}
 track harp role=arp inst=harp vol=0.6 pan=-0.3
 ${block('harp')}
 
-track pizz role=chords inst=pizzicato vol=0.9 pan=0.2
+track pizz role=chords inst=bank:pluck vol=0.9 pan=0.2
 ${block('pizz')}
 
 track pad role=pad inst=string-pad vol=0.6

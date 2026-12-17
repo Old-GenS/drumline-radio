@@ -13,6 +13,7 @@ import {
   MAX_SCENE_RATIO,
   sceneRatio,
   seekPosition,
+  thumbPath,
   LAYER_BANDS,
   LAYER_FOR_ROLE,
   layerRanges,
@@ -131,8 +132,20 @@ describe('backdrops', () => {
     }
   });
 
+  it('has a small list thumbnail in public/xmas/thumbs/ for every carol', () => {
+    const songs = join(__dirname, '../src/songs');
+    const carols = readdirSync(songs)
+      .filter((file) => file.endsWith('.song'))
+      .filter((file) => /^category: carols$/m.test(readFileSync(join(songs, file), 'utf8')))
+      .map((file) => file.replace(/\.song$/, ''));
+    for (const id of carols) {
+      expect(existsSync(join(__dirname, '../public', thumbPath('', id))), id).toBe(true);
+    }
+  });
+
   it('builds the path under the site base', () => {
     expect(backdropPath('/drumline-radio/', 'silent-night')).toBe('/drumline-radio/xmas/silent-night.jpg');
+    expect(thumbPath('/drumline-radio/', 'silent-night')).toBe('/drumline-radio/xmas/thumbs/silent-night.jpg');
   });
 
   it('keeps every band on screen over a backdrop', () => {

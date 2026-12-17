@@ -150,10 +150,10 @@ time: 3/4
 # balance-ok @57-64 bass: the break drops the lead; the bass carries the cycle under the figure
 # balance-ok @57-64 shimmer: the break drops the lead; the shimmer guitar sings the line
 
-track bells role=arp inst=clean-guitar vol=0.7 pan=-0.2 vol@${outroStart}-${outroEnd}=1..0
+track bells role=arp inst=clean-electric vol=0.7 pan=-0.2 vol@${outroStart}-${outroEnd}=1..0
 ${block('bells')}
 
-track shimmer role=counter inst=shimmer-guitar vol=1 pan=0.25
+track shimmer role=counter inst=clean-electric vol=1 pan=0.25
 ${block('shimmer')}
 
 track fuzz role=lead inst=fuzz-lead vol=0.75
@@ -162,7 +162,7 @@ ${block('fuzz')}
 track power role=chords inst=power-chords vol=0.7 pan=0.15
 ${block('power')}
 
-track wall role=pad inst=guitar-wall vol=0.6
+track wall role=pad inst=clean-electric vol=0.6
 ${block('wall')}
 
 track bass role=bass inst=pick-bass vol=0.25

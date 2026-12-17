@@ -125,7 +125,7 @@ track pad role=pad inst=tape-pad vol=0.7
 # Coda: the first line once more, slowing (bars 53-56)
 | v=48 [G3 B3 D4]/2 [G3 B3 E4]/2 | [A3 C4 E4]/2 [G3 B3 D4]/2 | [G3 C4 E4]/2 [F#3 A3 D4]/2 | [G3 B3 D4]/1 |
 
-track bass role=bass inst=upright-bass vol=0.35
+track bass role=bass inst=round-bass vol=0.35
 # Intro: keys, bass and brushes, the trumpet pickup (bars 1-4)
 | v=68 G2/1 | G2/1 | G2/1 | G2/1 |
 # Verse 1: muted trumpet (bars 5-20)

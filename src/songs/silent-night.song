@@ -84,7 +84,7 @@ track musicbox role=lead inst=music-box vol=0.8 pan=0.2
 | R | R | R | R |
 | R | R |
 
-track celesta role=lead inst=celesta vol=0.8 pan=0.15
+track celesta role=lead inst=bank:fm-pluck-bright vol=0.8 pan=0.15
 # Intro: the guitar alone (bars 1-4)
 | R | R | R | R |
 # Verse 1: flute and guitar (bars 5-28)
@@ -130,7 +130,7 @@ track cello role=counter inst=cello vol=0.8 pan=-0.2
 | R | R | R | R |
 | R | R |
 
-track guitar role=arp inst=nylon-guitar vol=0.6 pan=-0.15
+track guitar role=arp inst=plugged-acoustic vol=0.6 pan=-0.15
 # Intro: the guitar alone (bars 1-4)
 | v=62 C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | F2/8 C3/8 F3/8 A3/8 F3/8 C3/8 | G2/8 D3/8 F3/8 G3/8 F3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
 # Verse 1: flute and guitar (bars 5-28)
@@ -176,7 +176,7 @@ track pad role=pad inst=string-pad vol=0.6
 | v=42 [E3 G3 C4]/2. | [F3 G3 B3]/2. | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
 | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
 
-track bass role=bass inst=string-bass vol=0.3
+track bass role=bass inst=round-bass vol=0.3
 # Intro: the guitar alone (bars 1-4)
 | R | R | R | R |
 # Verse 1: flute and guitar (bars 5-28)

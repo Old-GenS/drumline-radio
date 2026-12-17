@@ -15,6 +15,7 @@ import {
   seekPosition,
   shouldHideControls,
   shuffled,
+  thumbPath,
   titleOrder,
 } from './ui/xmas-view';
 import type { PlayOrder } from './ui/xmas-view';
@@ -39,7 +40,17 @@ const wake = createWakeLock();
 
 const carols = carolIndices(LIBRARY.map((entry) => entry.song.meta.category));
 const titles = LIBRARY.map((e) => e.song.meta.title);
-const lengths = new Map(carols.map((i) => [i, buildTimeline(LIBRARY[i].song).duration]));
+// Carol lengths are built on demand: building all of them at load made the page parse every song first.
+const lengths = new Map<number, number>();
+
+function lengthOf(index: number): number {
+  let length = lengths.get(index);
+  if (length === undefined) {
+    length = buildTimeline(LIBRARY[index].song).duration;
+    lengths.set(index, length);
+  }
+  return length;
+}
 let mode: PlayOrder = parseOrder(loadStored(ORDER_KEY));
 let order = mode === 'title' ? titleOrder(carols, titles) : shuffled(carols, Math.random);
 let at = 0;
@@ -60,7 +71,7 @@ function showSong(): void {
   document.title = `${meta.title} · Holiday Radio`;
   scene.setBackdrop(backdropPath(import.meta.env.BASE_URL, current.id));
   // Before the first play there is no engine yet, so the length comes from the song itself.
-  if (!engine) timeEl.textContent = `0:00 / ${formatTime(buildTimeline(current.song).duration)}`;
+  if (!engine) timeEl.textContent = `0:00 / ${formatTime(lengthOf(order[at]))}`;
   renderList();
 }
 
@@ -132,7 +143,7 @@ function renderList(): void {
     if (index === order[at]) button.setAttribute('aria-current', 'true');
     const thumb = document.createElement('img');
     thumb.className = 'xmas-carol-thumb';
-    thumb.src = backdropPath(import.meta.env.BASE_URL, entry.id);
+    thumb.src = thumbPath(import.meta.env.BASE_URL, entry.id);
     thumb.alt = '';
     thumb.loading = 'lazy';
     thumb.width = 96;
@@ -142,7 +153,8 @@ function renderList(): void {
     title.textContent = entry.song.meta.title;
     const length = document.createElement('span');
     length.className = 'xmas-carol-length';
-    length.textContent = formatTime(lengths.get(index) ?? 0);
+    const seconds = lengths.get(index);
+    length.textContent = seconds === undefined ? '' : formatTime(seconds);
     button.append(thumb, title, length);
     item.append(button);
     carolsEl.append(item);
@@ -158,6 +170,10 @@ function syncOrderButtons(): void {
 }
 
 function openPanel(): void {
+  if (lengths.size < carols.length) {
+    for (const index of carols) lengthOf(index);
+    renderList();
+  }
   panel.hidden = false;
   listButton.setAttribute('aria-expanded', 'true');
   carolsEl.querySelector<HTMLElement>('.xmas-carol[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
@@ -294,11 +310,19 @@ document.addEventListener('visibilitychange', () => {
   update();
 });
 
+let lastIdleDraw = 0;
+
 function frame(): void {
   const active = engine;
   const playing = active?.playing ?? false;
   const position = dragTarget ?? active?.position ?? 0;
-  scene.draw(active?.timeline ?? null, position, playing && dragTarget === null);
+  // While paused the scene redraws a few times a second instead of every animation frame: the snow
+  // still drifts, but the canvas isn't repainted 60 times a second for nothing.
+  const now = performance.now();
+  if (playing || dragTarget !== null || now - lastIdleDraw >= 250) {
+    scene.draw(active?.timeline ?? null, position, playing && dragTarget === null);
+    lastIdleDraw = now;
+  }
   const duration = active?.duration ?? 0;
   if (duration > 0) {
     progressEl.style.width = `${((position / duration) * 100).toFixed(2)}%`;

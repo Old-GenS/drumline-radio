@@ -87,7 +87,7 @@ track flute role=lead inst=concert-flute vol=0.6
 # Coda: fading out (bars 51-53)
 | R | R | R |
 
-track bells role=lead2 inst=fm-bells vol=0.55 pan=0.3
+track bells role=lead2 inst=bank:fm-pluck-bright vol=0.55 pan=0.3
 # Intro: a bell over the open pad (bars 1-2)
 | v=60 C6/2 A5/2 | F5/1 |
 # Verse 1: piano alone over bare fifths (bars 3-18)
@@ -108,7 +108,7 @@ track bells role=lead2 inst=fm-bells vol=0.55 pan=0.3
 # Coda: fading out (bars 51-53)
 | v=54 A5/2 F5/2 | C5/1 | R |
 
-track lefthand role=chords inst=grand-piano vol=0.6 pan=-0.1 vol@52-53=1..0
+track lefthand role=chords vol=0.6 pan=-0.1 vol@52-53=1..0
 # Intro: a bell over the open pad (bars 1-2)
 | R | R |
 # Verse 1: piano alone over bare fifths (bars 3-18)
@@ -129,7 +129,7 @@ track lefthand role=chords inst=grand-piano vol=0.6 pan=-0.1 vol@52-53=1..0
 # Coda: fading out (bars 51-53)
 | v=46 [F2 C3]/1 | [F2 C3]/1 | [F2 C3]/1 |
 
-track rhodes role=chords inst=fm-rhodes vol=0.5 pan=-0.2
+track rhodes role=chords inst=bank:warm-pad vol=0.5 pan=-0.2
 # Intro: a bell over the open pad (bars 1-2)
 | R | R |
 # Verse 1: piano alone over bare fifths (bars 3-18)
@@ -150,7 +150,7 @@ track rhodes role=chords inst=fm-rhodes vol=0.5 pan=-0.2
 # Coda: fading out (bars 51-53)
 | R | R | R |
 
-track arp role=arp inst=grand-piano vol=0.5 pan=-0.25
+track arp role=arp inst=bank:fm-pluck vol=0.5 pan=-0.25
 # Intro: a bell over the open pad (bars 1-2)
 | R | R |
 # Verse 1: piano alone over bare fifths (bars 3-18)

@@ -204,7 +204,7 @@ track pad role=pad inst=string-pad vol=0.6
 # Coda: the last line, broad (bars 64-66)
 | v=56 [E3 A3 C#4]/2 [F#3 A3 D4]/2 | [E3 A3 C#4]/1 | [E3 A3 C#4]/1 |
 
-track bass role=bass inst=string-bass vol=0.35
+track bass role=bass inst=round-bass vol=0.35
 # Intro: a snare roll-in and the march (bars 1-4)
 | R | R | v=70 G2/4 r/4 D3/4 r/4 | G2/4 r/4 G2/4 r/4 |
 # Verse 1: flute (bars 5-21)

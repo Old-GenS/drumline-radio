@@ -174,7 +174,7 @@ ${block('keys')}
 track pad role=pad inst=tape-pad vol=0.75
 ${block('pad')}
 
-track bass role=bass inst=upright-bass vol=0.35
+track bass role=bass inst=round-bass vol=0.35
 ${block('bass')}
 
 track drums role=drums vol=0.6
