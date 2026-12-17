@@ -33,10 +33,15 @@ function filesUnder(dir: string, base: string): string[] {
 // and cache version into the template before emitting it.
 function serviceWorker(): Plugin {
   let root = '';
+  let precached: string[] = [];
 
   return {
     name: 'drumline-radio-sw',
     apply: 'build',
+    // After Vite's own plugins, so the bundle no longer holds the empty JavaScript chunks Vite
+    // drops for CSS-only shared code. Listing one of those (it is never written) made every
+    // service worker install fail with a 404 once the holiday page shared code with the radio.
+    enforce: 'post',
     configResolved(config) {
       root = config.root;
     },
@@ -44,9 +49,11 @@ function serviceWorker(): Plugin {
       const template = readFileSync(join(root, 'src/pwa/sw.js'), 'utf8');
       const publicDir = join(root, 'public');
       const publicFiles = existsSync(publicDir) ? filesUnder(publicDir, publicDir) : [];
-      // Vite 8 has not added the pages' HTML to the bundle at this point. The radio and the holiday
-      // player open offline; the instrument page does not.
-      const list = precacheList([...Object.keys(bundle), 'index.html', 'xmas/index.html'], publicFiles);
+      // The radio and the holiday player open offline; the instrument page does not.
+      const pages = ['index.html', 'xmas/index.html'];
+      const files = Object.keys(bundle).filter((file) => file !== 'instruments.html');
+      precached = precacheList([...files, ...pages], publicFiles);
+      const list = precached;
       // Hash the template and public file contents too, so a change to either gives a new cache.
       const contents = publicFiles.map((file) => readFileSync(join(publicDir, file)).toString('base64'));
       const version = cacheVersion([...list, template, ...contents]);
@@ -54,6 +61,15 @@ function serviceWorker(): Plugin {
         .replace('__PRECACHE__', () => JSON.stringify(list))
         .replace('__VERSION__', () => JSON.stringify(version));
       this.emitFile({ type: 'asset', fileName: 'sw.js', source });
+    },
+    // A service worker whose list names a file the build did not write fails to install on every
+    // device, which leaves installed apps stuck on an old or broken copy. Fail the build instead.
+    writeBundle(options) {
+      const dir = options.dir ?? join(root, 'dist');
+      const missing = precached.filter((file) => file !== './' && !existsSync(join(dir, file)));
+      if (missing.length > 0) {
+        throw new Error(`sw.js would precache files the build did not write: ${missing.join(', ')}`);
+      }
     },
   };
 }
