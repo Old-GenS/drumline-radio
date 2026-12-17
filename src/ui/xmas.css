@@ -1,0 +1,206 @@
+:root {
+  color-scheme: dark;
+  --xmas-text: #fff6e6;
+  --xmas-muted: #d9c9b0;
+  --xmas-gold: #f3c969;
+  --xmas-red: #d8354a;
+  --xmas-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #060a1f;
+  color: var(--xmas-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.xmas {
+  position: fixed;
+  inset: 0;
+}
+
+.xmas[data-idle='true'] {
+  cursor: none;
+}
+
+.xmas-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.xmas-fades {
+  transition: opacity 1.2s ease;
+}
+
+.xmas[data-idle='true'] .xmas-fades {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.xmas-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.xmas-back {
+  color: var(--xmas-muted);
+  text-decoration: none;
+}
+
+.xmas-back::before {
+  content: '‹ ';
+}
+
+.xmas-back:hover,
+.xmas-back:focus-visible {
+  color: var(--xmas-text);
+}
+
+.xmas-station {
+  color: var(--xmas-gold);
+  text-shadow: 0 0 12px rgba(243, 201, 105, 0.5);
+}
+
+.xmas-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 48px 32px 26px;
+  background: linear-gradient(to top, rgba(6, 8, 26, 0.75), rgba(6, 8, 26, 0));
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.xmas-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--xmas-gold);
+}
+
+.xmas-title {
+  margin: 0;
+  font-family: var(--xmas-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 60px);
+  line-height: 1.05;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 210, 140, 0.25);
+}
+
+.xmas-byline {
+  margin: 0 0 10px;
+  font-family: var(--xmas-serif);
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: var(--xmas-muted);
+}
+
+.xmas-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.xmas-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 246, 230, 0.25);
+  background: rgba(10, 14, 40, 0.55);
+  color: var(--xmas-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.xmas-button:hover,
+.xmas-button:focus-visible {
+  border-color: var(--xmas-gold);
+  background: rgba(40, 30, 50, 0.7);
+}
+
+.xmas-button:active {
+  transform: scale(0.95);
+}
+
+.xmas-button svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.xmas-play {
+  width: 58px;
+  height: 58px;
+  background: var(--xmas-red);
+  border-color: rgba(255, 220, 200, 0.5);
+  box-shadow: 0 0 24px rgba(216, 53, 74, 0.55);
+}
+
+.xmas-play:hover,
+.xmas-play:focus-visible {
+  background: #e84a5e;
+}
+
+.xmas-play svg {
+  width: 26px;
+  height: 26px;
+}
+
+.xmas-play .icon-pause,
+.xmas[data-playing='true'] .xmas-play .icon-play {
+  display: none;
+}
+
+.xmas[data-playing='true'] .xmas-play .icon-pause {
+  display: block;
+}
+
+.xmas-progress {
+  margin-top: 14px;
+  width: min(420px, 70vw);
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 246, 230, 0.15);
+  overflow: hidden;
+}
+
+.xmas-progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(to right, var(--xmas-red), var(--xmas-gold));
+}
+
+@media (max-width: 600px) {
+  .xmas-now {
+    padding: 36px 18px 20px;
+  }
+
+  .xmas-head {
+    padding: 14px 16px;
+  }
+}

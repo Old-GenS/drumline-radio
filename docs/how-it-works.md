@@ -67,6 +67,13 @@ Songs are sorted by category, then home style (in the order of `STYLES`), then t
   reorder, remove, what plays next), kept pure so it can be tested; `playlist-view.ts` draws the playlist view
   and plays its entries. `share.ts` builds and reads share links (`#song=…&style=…&t=…` and
   `#list=…`), kept pure so it can be tested.
+- The holiday player is its own page, `xmas/index.html`, started by `src/xmas.ts`. It plays every
+  carol in a shuffled loop. `xmas-scene.ts` draws the score as a snowy night, one picture per role:
+  the lead is a string of lights, `lead2` stars, `counter` gold tinsel, the pad an aurora, chords
+  baubles hanging from the top, the arp snowflakes, the bass a row of cottages whose windows light up,
+  and the drums jingle bells in the snow. `xmas-view.ts` holds its pure parts (play order, which
+  layer a role draws in, where a pitch sits), so they can be tested. The radio's header shows a
+  Holiday link to it from December 1 to January 6.
 
 ## Roles: why remix works
 

@@ -328,3 +328,9 @@ export function isMobileDevice(nav: DeviceInfo): boolean {
   if (/Android|iPhone|iPad|iPod|Mobile/i.test(nav.userAgent)) return true;
   return /Macintosh/.test(nav.userAgent) && (nav.maxTouchPoints ?? 0) > 1;
 }
+
+/** Whether the radio shows its Holiday Radio link: from December 1 to January 6, in local time. */
+export function inHolidaySeason(date: Date): boolean {
+  const month = date.getMonth();
+  return month === 11 || (month === 0 && date.getDate() <= 6);
+}

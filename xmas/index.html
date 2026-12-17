@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060a1f" />
+    <meta name="description" content="Drumline Radio's holiday station: carols that play on and on over a snowy night." />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>Holiday Radio · Drumline Radio</title>
+  </head>
+  <body>
+    <main class="xmas" id="xmas">
+      <canvas class="xmas-scene" id="xmas-scene" aria-hidden="true"></canvas>
+      <header class="xmas-head xmas-fades">
+        <a class="xmas-back" href="../">Drumline Radio</a>
+        <span class="xmas-station">Holiday Radio</span>
+      </header>
+      <section class="xmas-now xmas-fades" aria-live="polite">
+        <p class="xmas-eyebrow" id="xmas-eyebrow">Carols by the fire</p>
+        <h1 class="xmas-title" id="xmas-title">Holiday Radio</h1>
+        <p class="xmas-byline" id="xmas-byline">Press play and leave it on</p>
+        <div class="xmas-controls">
+          <button type="button" class="xmas-button" id="xmas-prev" aria-label="Previous carol">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h2v12H7zM10 12l8-6v12z" /></svg>
+          </button>
+          <button type="button" class="xmas-button xmas-play" id="xmas-play" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-play"><path d="M8 5l11 7-11 7z" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+          </button>
+          <button type="button" class="xmas-button" id="xmas-next" aria-label="Next carol">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6h2v12h-2zM6 6l8 6-8 6z" /></svg>
+          </button>
+          <button type="button" class="xmas-button" id="xmas-full" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z" /></svg>
+          </button>
+        </div>
+        <div class="xmas-progress" aria-hidden="true"><div class="xmas-progress-fill" id="xmas-progress"></div></div>
+      </section>
+    </main>
+    <script type="module" src="/src/xmas.ts"></script>
+  </body>
+</html>

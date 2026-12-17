@@ -60,10 +60,11 @@ function serviceWorker(): Plugin {
 export default defineConfig({
   base,
   plugins: [serviceWorker()],
-  // Two pages: the radio, and the instrument page (instruments.html), which the radio doesn't link.
+  // Three pages: the radio, the holiday player (xmas/), and the instrument page (instruments.html),
+  // which the radio doesn't link.
   build: {
     rolldownOptions: {
-      input: { main: 'index.html', instruments: 'instruments.html' },
+      input: { main: 'index.html', xmas: 'xmas/index.html', instruments: 'instruments.html' },
     },
   },
   define: {

@@ -1,0 +1,105 @@
+import type { Role, Song } from 'toneweft';
+
+/**
+ * The holiday player's pure helpers: which songs it plays, in what order, and where each part of
+ * the music sits in the festive scene. No DOM or audio here, so Vitest can test it.
+ */
+
+/** The library indices of every carol, in library order. */
+export function carolIndices(categories: string[]): number[] {
+  const indices: number[] = [];
+  categories.forEach((category, index) => {
+    if (category === 'carols') indices.push(index);
+  });
+  return indices;
+}
+
+/**
+ * A shuffled play order of `items`, from a random source in [0, 1). When `avoidFirst` is given and
+ * there is more than one item, the order never starts with it, so a new round never repeats the
+ * song that just ended.
+ */
+export function shuffled<T>(items: T[], random: () => number, avoidFirst?: T): T[] {
+  const order = items.slice();
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  if (avoidFirst !== undefined && order.length > 1 && order[0] === avoidFirst) {
+    [order[0], order[1]] = [order[1], order[0]];
+  }
+  return order;
+}
+
+/** One layer of the scene: every track that plays one role is drawn the same way. */
+export type Layer = 'lights' | 'stars' | 'tinsel' | 'aurora' | 'ornaments' | 'snowflakes' | 'cottages' | 'bells';
+
+export const LAYER_FOR_ROLE: Record<Role, Layer> = {
+  lead: 'lights',
+  lead2: 'stars',
+  counter: 'tinsel',
+  pad: 'aurora',
+  chords: 'ornaments',
+  arp: 'snowflakes',
+  bass: 'cottages',
+  drums: 'bells',
+};
+
+/** The band of the screen height, as fractions from the top, that each layer draws in. */
+export const LAYER_BANDS: Record<Layer, [number, number]> = {
+  stars: [0.05, 0.22],
+  aurora: [0.04, 0.36],
+  ornaments: [0.05, 0.3],
+  snowflakes: [0.12, 0.6],
+  lights: [0.2, 0.52],
+  tinsel: [0.34, 0.62],
+  cottages: [0.66, 0.8],
+  bells: [0.86, 0.95],
+};
+
+export interface LayerRange {
+  low: number;
+  high: number;
+}
+
+/** The lowest and highest pitch each layer plays in a song, padded by one semitone each way. */
+export function layerRanges(song: Song): Partial<Record<Layer, LayerRange>> {
+  const ranges: Partial<Record<Layer, LayerRange>> = {};
+  for (const track of song.tracks) {
+    const layer = LAYER_FOR_ROLE[track.role];
+    for (const note of track.notes) {
+      for (const pitch of note.pitches) {
+        const range = ranges[layer];
+        if (!range) ranges[layer] = { low: pitch, high: pitch };
+        else {
+          if (pitch < range.low) range.low = pitch;
+          if (pitch > range.high) range.high = pitch;
+        }
+      }
+    }
+  }
+  for (const range of Object.values(ranges)) {
+    range.low -= 1;
+    range.high += 1;
+  }
+  return ranges;
+}
+
+/** Where a pitch sits in its layer, as a fraction of the screen height from the top (high is up). */
+export function layerY(layer: Layer, range: LayerRange | undefined, pitch: number): number {
+  const [top, bottom] = LAYER_BANDS[layer];
+  if (!range || range.high <= range.low) return (top + bottom) / 2;
+  const t = (pitch - range.low) / (range.high - range.low);
+  return bottom - Math.min(1, Math.max(0, t)) * (bottom - top);
+}
+
+/** The colours of the string of lights, taken in turn note by note. */
+export const BULB_COLOURS = ['#ff4d5e', '#ffc94d', '#4dff8a', '#4db8ff', '#ff7ad9', '#ffe9a8'];
+
+/** Seconds of no input before the holiday player hides its controls while playing. */
+export const IDLE_HIDE_MS = 3500;
+
+/** Whether the controls should hide: only while playing, and after the idle time. */
+export function shouldHideControls(idleMs: number, playing: boolean): boolean {
+  return playing && idleMs >= IDLE_HIDE_MS;
+}
