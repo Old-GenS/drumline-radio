@@ -1,0 +1,185 @@
+# Away in a Manger, arranged by DeepSeek Flash, Claude Opus 5.5 and SZ for the Studio style. Built
+# by tools/arranger/away-in-a-manger.mjs: guitar and celesta, the celesta verse, the flute over a
+# cello counter-line, a guitar and celesta interlude, the cello with a flute descant, then the tune in
+# A major on the flute with celesta an octave up and a held A.
+title: Away in a Manger
+composer: William J. Kirkpatrick
+arranger: DeepSeek Flash, Claude Opus 5.5 & SZ
+about: The words first appeared in an American collection in 1885. This tune, Cradle Song, is by William J. Kirkpatrick (1895) and is the one sung in Britain; in the United States the words are usually sung to James R. Murray's tune.
+year: 1895
+source: public-domain
+category: carols
+key: G major
+style: studio
+tempo: 92
+time: 3/4
+
+@bars 73-76 tempo=92..64
+
+track celesta role=lead inst=celesta vol=0.75 pan=0.15
+# Intro: guitar arpeggios and the celesta pickup (bars 1-4)
+| R | R | R | v=72 r/2 D4/4 |
+# Verse 1: celesta melody over guitar and bass (bars 5-20)
+| v=84 G4/4 G4/4 A4/8 B4/8 | G4/4 G4/4 B4/8 C5/8 | D5/4 D5/4 E5/4 | C5/2 A4/8 B4/8 |
+| C5/4 C5/4 D5/4 | B4/4 B4/4 G4/8 B4/8 | A4/4 E4/4 G4/4 | F#4/2 D4/4 |
+| G4/4 G4/4 A4/8 B4/8 | G4/4 G4/4 B4/8 C5/8 | D5/4 D5/4 E5/4 | C5/2 A4/8 B4/8 |
+| C5/4 C5/4 D5/4 | B4/4 B4/4 G4/8 B4/8 | A4/4 E4/4 F#4/4 | G4/2 D4/4 |
+# Verse 2: flute, cello counter-line and pad (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: guitar and celesta, bars 13-16 an octave up (bars 37-40)
+| v=76 C6/4 C6/4 D6/4 | B5/4 B5/4 G5/8 B5/8 | A5/4 E5/4 F#5/4 | G5/2 r/4 |
+# Verse 3: cello melody an octave below, flute descant (bars 41-56)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 4 in A major: flute, celesta an octave up (bars 57-72)
+| v=70 A5/4 A5/4 B5/8 C#6/8 | A5/4 A5/4 C#6/8 D6/8 | E6/4 E6/4 F#6/4 | D6/2 B5/8 C#6/8 |
+| D6/4 D6/4 E6/4 | C#6/4 C#6/4 A5/8 C#6/8 | B5/4 F#5/4 A5/4 | G#5/2 E5/4 |
+| A5/4 A5/4 B5/8 C#6/8 | A5/4 A5/4 C#6/8 D6/8 | E6/4 E6/4 F#6/4 | D6/2 B5/8 C#6/8 |
+| D6/4 D6/4 E6/4 | C#6/4 C#6/4 A5/8 C#6/8 | B5/4 F#5/4 G#5/4 | A5/2 r/4 |
+# Coda: bars 13-16 in A, slowing to a held A (bars 73-76)
+| v=66 D6/4 D6/4 E6/4 | C#6/4 C#6/4 A5/8 C#6/8 | B5/4 F#5/4 G#5/4 | A5/2 r/4 |
+
+track flute role=lead inst=concert-flute vol=0.7 pan=-0.1
+# Intro: guitar arpeggios and the celesta pickup (bars 1-4)
+| R | R | R | R |
+# Verse 1: celesta melody over guitar and bass (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: flute, cello counter-line and pad (bars 21-36)
+| v=84 G4/4 G4/4 A4/8 B4/8 | G4/4 G4/4 B4/8 C5/8 | D5/4 D5/4 E5/4 | C5/2 A4/8 B4/8 |
+| C5/4 C5/4 D5/4 | B4/4 B4/4 G4/8 B4/8 | A4/4 E4/4 G4/4 | F#4/2 D4/4 |
+| G4/4 G4/4 A4/8 B4/8 | G4/4 G4/4 B4/8 C5/8 | D5/4 D5/4 E5/4 | C5/2 A4/8 B4/8 |
+| C5/4 C5/4 D5/4 | B4/4 B4/4 G4/8 B4/8 | A4/4 E4/4 F#4/4 | G4/2 r/4 |
+# Interlude: guitar and celesta, bars 13-16 an octave up (bars 37-40)
+| R | R | R | R |
+# Verse 3: cello melody an octave below, flute descant (bars 41-56)
+| v=66 D5/2 D5/4 | D5/2 E5/4 | D5/2 E5/4 | E5/2. |
+| F#5/2. | G5/2. | G5/2. | F#5/2. |
+| G5/2 F#5/4 | G5/2 G5/4 | G5/2 G5/4 | A5/2. |
+| A5/2. | B5/2. | C6/2 C6/4 | B4/2 E4/4 |
+# Verse 4 in A major: flute, celesta an octave up (bars 57-72)
+| v=88 A4/4 A4/4 B4/8 C#5/8 | A4/4 A4/4 C#5/8 D5/8 | E5/4 E5/4 F#5/4 | D5/2 B4/8 C#5/8 |
+| D5/4 D5/4 E5/4 | C#5/4 C#5/4 A4/8 C#5/8 | B4/4 F#4/4 A4/4 | G#4/2 E4/4 |
+| A4/4 A4/4 B4/8 C#5/8 | A4/4 A4/4 C#5/8 D5/8 | E5/4 E5/4 F#5/4 | D5/2 B4/8 C#5/8 |
+| D5/4 D5/4 E5/4 | C#5/4 C#5/4 A4/8 C#5/8 | B4/4 F#4/4 G#4/4 | A4/2 r/4 |
+# Coda: bars 13-16 in A, slowing to a held A (bars 73-76)
+| v=82 D5/4 D5/4 E5/4 | C#5/4 C#5/4 A4/8 C#5/8 | B4/4 F#4/4 G#4/4 | A4/2 r/4 |
+
+track cello role=counter inst=cello vol=0.75 pan=-0.2
+# Intro: guitar arpeggios and the celesta pickup (bars 1-4)
+| R | R | R | R |
+# Verse 1: celesta melody over guitar and bass (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: flute, cello counter-line and pad (bars 21-36)
+| v=96 G3/2 F#3/4 | G3/2 G3/4 | G3/2 G3/4 | A3/2. |
+| A3/2. | B3/2. | C#4/2. | D4/2. |
+| D4/2 D4/4 | D4/2 E4/4 | D4/2 E4/4 | E4/2. |
+| F#4/2. | G4/2. | E4/2 F#4/4 | G4/2. |
+# Interlude: guitar and celesta, bars 13-16 an octave up (bars 37-40)
+| R | R | R | v=62 r/2 D3/4 |
+# Verse 3: cello melody an octave below, flute descant (bars 41-56)
+| v=80 G3/4 G3/4 A3/8 B3/8 | G3/4 G3/4 B3/8 C4/8 | D4/4 D4/4 E4/4 | C4/2 A3/8 B3/8 |
+| C4/4 C4/4 D4/4 | B3/4 B3/4 G3/8 B3/8 | A3/4 E3/4 G3/4 | F#3/2 D3/4 |
+| G3/4 G3/4 A3/8 B3/8 | G3/4 G3/4 B3/8 C4/8 | D4/4 D4/4 E4/4 | C4/2 A3/8 B3/8 |
+| C4/4 C4/4 D4/4 | B3/4 B3/4 G3/8 B3/8 | A3/4 E3/4 F#3/4 | G3/2 E3/4 |
+# Verse 4 in A major: flute, celesta an octave up (bars 57-72)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: bars 13-16 in A, slowing to a held A (bars 73-76)
+| R | R | R | R |
+
+track guitar role=arp inst=nylon-guitar vol=0.6 pan=-0.25
+# Intro: guitar arpeggios and the celesta pickup (bars 1-4)
+| v=60 D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 G3/8 E4/8 C4/8 G3/8 | D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 |
+# Verse 1: celesta melody over guitar and bass (bars 5-20)
+| v=56 D3/8 B3/8 G3/8 D4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 C4/8 G3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 C4/8 A3/8 |
+| D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 A3/8 G3/8 C#4/8 A3/8 G3/8 | D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 |
+| D3/8 B3/8 G3/8 D4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 C4/8 G3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 C4/8 A3/8 |
+| D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 |
+# Verse 2: flute, cello counter-line and pad (bars 21-36)
+| v=56 D3/8 B3/8 G3/8 D4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 C4/8 G3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 C4/8 A3/8 |
+| D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 A3/8 G3/8 C#4/8 A3/8 G3/8 | D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 |
+| D3/8 B3/8 G3/8 D4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 C4/8 G3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 C4/8 A3/8 |
+| D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 |
+# Interlude: guitar and celesta, bars 13-16 an octave up (bars 37-40)
+| v=56 D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 |
+# Verse 3: cello melody an octave below, flute descant (bars 41-56)
+| v=56 D3/8 B3/8 G3/8 D4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 C4/8 G3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 C4/8 A3/8 |
+| D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 A3/8 G3/8 C#4/8 A3/8 G3/8 | D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 |
+| D3/8 B3/8 G3/8 D4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 C4/8 G3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 C4/8 A3/8 |
+| D3/8 A3/8 F#3/8 C4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 | E3/8 C4/8 A3/8 E4/8 A3/8 F#3/8 | D3/8 B3/8 G3/8 D4/8 B3/8 G3/8 |
+# Verse 4 in A major: flute, celesta an octave up (bars 57-72)
+| v=58 E3/8 C#4/8 A3/8 E4/8 G#3/8 E3/8 | E3/8 C#4/8 A3/8 E4/8 A3/8 F#3/8 | E3/8 C#4/8 A3/8 E4/8 C#4/8 A3/8 | D3/8 B3/8 F#3/8 D4/8 B3/8 F#3/8 |
+| D3/8 G#3/8 E3/8 B3/8 G#3/8 E3/8 | E3/8 C#4/8 A3/8 E4/8 C#4/8 A3/8 | D#3/8 A3/8 F#3/8 B3/8 A3/8 F#3/8 | D3/8 G#3/8 E3/8 B3/8 G#3/8 E3/8 |
+| E3/8 C#4/8 A3/8 E4/8 G#3/8 E3/8 | E3/8 C#4/8 A3/8 E4/8 A3/8 F#3/8 | E3/8 C#4/8 A3/8 E4/8 C#4/8 A3/8 | D3/8 B3/8 F#3/8 D4/8 B3/8 F#3/8 |
+| D3/8 G#3/8 E3/8 B3/8 G#3/8 E3/8 | E3/8 C#4/8 A3/8 E4/8 C#4/8 A3/8 | D3/8 B3/8 F#3/8 D4/8 G#3/8 E3/8 | E3/8 C#4/8 A3/8 E4/8 C#4/8 A3/8 |
+# Coda: bars 13-16 in A, slowing to a held A (bars 73-76)
+| v=56 D3/8 G#3/8 E3/8 B3/8 G#3/8 E3/8 | E3/8 C#4/8 A3/8 E4/8 C#4/8 A3/8 | D3/8 B3/8 F#3/8 D4/8 G#3/8 E3/8 | E3/8 C#4/8 A3/8 E4/8 C#4/8 A3/8 |
+
+track pad role=pad inst=warm-pad vol=0.55
+# Intro: guitar arpeggios and the celesta pickup (bars 1-4)
+| R | R | R | R |
+# Verse 1: celesta melody over guitar and bass (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: flute, cello counter-line and pad (bars 21-36)
+| v=48 [D3 G3 B3]/2 [D3 F#3 C4]/4 | [D3 G3 B3]/2 [E3 G3 C4]/4 | [D3 G3 B3]/2 [E3 G3 B3]/4 | [E3 A3 C4]/2. |
+| [F#3 A3 C4]/2. | [G3 B3 D4]/2. | [G3 A3 C#4]/2. | [F#3 A3 C4]/2. |
+| [G3 B3 D4]/2 [F#3 C4 D4]/4 | [G3 B3 D4]/2 [G3 C4 E4]/4 | [G3 B3 D4]/2 [G3 B3 E4]/4 | [A3 C4 E4]/2. |
+| [F#3 C4 D4]/2. | [G3 B3 D4]/2. | [A3 C4 E4]/2 [F#3 C4 D4]/4 | [G3 B3 D4]/2. |
+# Interlude: guitar and celesta, bars 13-16 an octave up (bars 37-40)
+| R | R | R | R |
+# Verse 3: cello melody an octave below, flute descant (bars 41-56)
+| v=48 [G3 B3 D4]/2 [F#3 C4 D4]/4 | [G3 B3 D4]/2 [G3 C4 E4]/4 | [G3 B3 D4]/2 [G3 B3 E4]/4 | [A3 C4 E4]/2. |
+| [F#3 C4 D4]/2. | [G3 B3 D4]/2. | [G3 A3 C#4]/2. | [F#3 A3 C4]/2. |
+| [G3 B3 D4]/2 [F#3 C4 D4]/4 | [G3 B3 D4]/2 [G3 C4 E4]/4 | [G3 B3 D4]/2 [G3 B3 E4]/4 | [A3 C4 E4]/2. |
+| [F#3 C4 D4]/2. | [G3 B3 D4]/2. | [A3 C4 E4]/2 [F#3 C4 D4]/4 | [G3 B3 D4]/2. |
+# Verse 4 in A major: flute, celesta an octave up (bars 57-72)
+| v=52 [E3 A3 C#4]/2 [E3 G#3 D4]/4 | [E3 A3 C#4]/2 [F#3 A3 D4]/4 | [E3 A3 C#4]/2 [F#3 A3 C#4]/4 | [F#3 B3 D4]/2. |
+| [G#3 B3 D4]/2. | [A3 C#4 E4]/2. | [A3 B3 D#4]/2. | [G#3 B3 D4]/2. |
+| [A3 C#4 E4]/2 [G#3 D4 E4]/4 | [A3 C#4 E4]/2 [F#3 A3 D4]/4 | [E3 A3 C#4]/2 [F#3 A3 C#4]/4 | [F#3 B3 D4]/2. |
+| [G#3 B3 D4]/2. | [A3 C#4 E4]/2. | [F#3 B3 D4]/2 [G#3 B3 D4]/4 | [A3 C#4 E4]/2. |
+# Coda: bars 13-16 in A, slowing to a held A (bars 73-76)
+| v=50 [G#3 D4 E4]/2. | [A3 C#4 E4]/2. | [F#3 B3 D4]/2 [G#3 B3 D4]/4 | [A3 C#4 E4]/2. |
+
+track bass role=bass inst=warm-bass vol=0.35
+# Intro: guitar arpeggios and the celesta pickup (bars 1-4)
+| R | R | R | R |
+# Verse 1: celesta melody over guitar and bass (bars 5-20)
+| v=66 G2/2 D2/4 | G2/2 C2/4 | G1/2 E2/4 | A2/2. |
+| D2/2. | G2/2. | A2/2. | D2/2. |
+| G2/2 D2/4 | G2/2 C2/4 | G1/2 E2/4 | A2/2. |
+| D2/2. | G2/2. | A2/2 D2/4 | G2/2. |
+# Verse 2: flute, cello counter-line and pad (bars 21-36)
+| v=68 G2/2 D2/4 | G2/2 C2/4 | G1/2 E2/4 | A2/2. |
+| D2/2. | G2/2. | A2/2. | D2/2. |
+| G2/2 D2/4 | G2/2 C2/4 | G1/2 E2/4 | A2/2. |
+| D2/2. | G2/2. | A2/2 D2/4 | G2/2. |
+# Interlude: guitar and celesta, bars 13-16 an octave up (bars 37-40)
+| R | R | R | R |
+# Verse 3: cello melody an octave below, flute descant (bars 41-56)
+| v=68 G2/2 D2/4 | G2/2 C2/4 | G1/2 E2/4 | A2/2. |
+| D2/2. | G2/2. | A2/2. | D2/2. |
+| G2/2 D2/4 | G2/2 C2/4 | G1/2 E2/4 | A2/2. |
+| D2/2. | G2/2. | A2/2 D2/4 | G2/2. |
+# Verse 4 in A major: flute, celesta an octave up (bars 57-72)
+| v=70 A2/2 E2/4 | A2/2 D2/4 | A1/2 F#2/4 | B2/2. |
+| E2/2. | A2/2. | B2/2. | E2/2. |
+| A2/2 E2/4 | A2/2 D2/4 | A1/2 F#2/4 | B2/2. |
+| E2/2. | A2/2. | B2/2 E2/4 | A2/2. |
+# Coda: bars 13-16 in A, slowing to a held A (bars 73-76)
+| v=66 E2/2. | A2/2. | B2/2 E2/4 | A2/2. |

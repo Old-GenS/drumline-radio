@@ -1,0 +1,285 @@
+# Carol of the Bells, arranged by DeepSeek Flash, Claude Opus 5.5 and SZ for the Alt rock style.
+# Built by tools/arranger/carol-of-the-bells.mjs: an original rock arrangement on Leontovych's
+# four-note figure, with clean and shimmer guitars, fuzz lead, power chords, a guitar wall, pick bass
+# and rock drums, building through eight sections and fading to a held G power chord.
+title: Carol of the Bells
+composer: Mykola Leontovych
+arranger: DeepSeek Flash, Claude Opus 5.5 & SZ
+about: Mykola Leontovych wrote Shchedryk in 1916 from a Ukrainian New Year's chant in which a swallow promises a family a good year. Its four-note figure never stops. This arrangement uses only Leontovych's tune.
+year: 1916
+source: public-domain
+category: carols
+key: G minor
+style: altrock
+tempo: 132
+time: 3/4
+
+@bars 102-105 tempo=132..92
+# balance-ok @57-64 bass: the break drops the lead; the bass carries the cycle under the figure
+# balance-ok @57-64 shimmer: the break drops the lead; the shimmer guitar sings the line
+
+track bells role=arp inst=clean-guitar vol=0.7 pan=-0.2 vol@97-104=1..0
+# Intro: the figure alone (bars 1-8)
+| v=78 Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+# A: bass cycle and light drums (bars 9-24)
+| v=80 Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+# B: shimmer guitar line and wall (bars 25-40)
+| v=80 Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+# C: power chords, fuzz lead, full drums (bars 41-56)
+| v=82 Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+# Break: bells, bass and shimmer only (bars 57-64)
+| v=78 Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+# D: everything, fuzz on LINE_A an octave up, shimmer on LINE_B (bars 65-80)
+| v=84 Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+# E: as C, with a snare roll in the last bar (bars 81-96)
+| v=84 Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+# Outro: the figure alone, fading (bars 97-104)
+| v=80 Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+| Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 | Bb4/4 A4/8 Bb4/8 G4/4 |
+# Final G power chord (bars 105-105)
+| R |
+
+track shimmer role=counter inst=shimmer-guitar vol=1 pan=0.25
+# Intro: the figure alone (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# A: bass cycle and light drums (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# B: shimmer guitar line and wall (bars 25-40)
+| v=104 D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+# C: power chords, fuzz lead, full drums (bars 41-56)
+| v=104 D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+# Break: bells, bass and shimmer only (bars 57-64)
+| v=98 D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+# D: everything, fuzz on LINE_A an octave up, shimmer on LINE_B (bars 65-80)
+| v=106 G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+| G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+| G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+| G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+# E: as C, with a snare roll in the last bar (bars 81-96)
+| v=106 D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+| D5/4 C5/8 D5/8 Bb4/4 | A4/4 G4/8 A4/8 F4/4 | G4/4 F4/8 G4/8 Eb4/4 | F#4/4 F4/8 F#4/8 D4/4 |
+# Outro: the figure alone, fading (bars 97-104)
+| R | R | R | R |
+| R | R | R | R |
+# Final G power chord (bars 105-105)
+| R |
+
+track fuzz role=lead inst=fuzz-lead vol=0.75
+# Intro: the figure alone (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# A: bass cycle and light drums (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# B: shimmer guitar line and wall (bars 25-40)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# C: power chords, fuzz lead, full drums (bars 41-56)
+| v=92 G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+| G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+| G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+| G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+# Break: bells, bass and shimmer only (bars 57-64)
+| R | R | R | R |
+| R | R | R | R |
+# D: everything, fuzz on LINE_A an octave up, shimmer on LINE_B (bars 65-80)
+| v=98 D6/4 C6/8 D6/8 Bb5/4 | A5/4 G5/8 A5/8 F5/4 | G5/4 F5/8 G5/8 Eb5/4 | Gb5/4 F5/8 Gb5/8 D5/4 |
+| D6/4 C6/8 D6/8 Bb5/4 | A5/4 G5/8 A5/8 F5/4 | G5/4 F5/8 G5/8 Eb5/4 | Gb5/4 F5/8 Gb5/8 D5/4 |
+| D6/4 C6/8 D6/8 Bb5/4 | A5/4 G5/8 A5/8 F5/4 | G5/4 F5/8 G5/8 Eb5/4 | Gb5/4 F5/8 Gb5/8 D5/4 |
+| D6/4 C6/8 D6/8 Bb5/4 | A5/4 G5/8 A5/8 F5/4 | G5/4 F5/8 G5/8 Eb5/4 | Gb5/4 F5/8 Gb5/8 D5/4 |
+# E: as C, with a snare roll in the last bar (bars 81-96)
+| v=96 G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+| G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+| G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+| G5/8 F5/8 Eb5/8 D5/8 C5/8 G4/8 | C5/8 Bb4/8 A4/8 G4/8 F4/8 C4/8 | Bb5/8 G5/8 F5/8 Eb5/8 C5/8 Bb4/8 | A5/8 G5/8 F#5/8 D5/8 C5/8 A4/8 |
+# Outro: the figure alone, fading (bars 97-104)
+| R | R | R | R |
+| R | R | R | R |
+# Final G power chord (bars 105-105)
+| R |
+
+track power role=chords inst=power-chords vol=0.7 pan=0.15
+# Intro: the figure alone (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# A: bass cycle and light drums (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# B: shimmer guitar line and wall (bars 25-40)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# C: power chords, fuzz lead, full drums (bars 41-56)
+| v=84 [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+| [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+| [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+| [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+# Break: bells, bass and shimmer only (bars 57-64)
+| R | R | R | R |
+| R | R | R | R |
+# D: everything, fuzz on LINE_A an octave up, shimmer on LINE_B (bars 65-80)
+| v=88 [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+| [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+| [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+| [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+# E: as C, with a snare roll in the last bar (bars 81-96)
+| v=88 [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+| [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+| [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+| [G3 D4]/2. | [F3 C4]/2. | [Eb3 Bb3]/2. | [D3 A3]/2. |
+# Outro: the figure alone, fading (bars 97-104)
+| R | R | R | R |
+| R | R | R | R |
+# Final G power chord (bars 105-105)
+| v=92 [G3 D4]/2. |
+
+track wall role=pad inst=guitar-wall vol=0.6
+# Intro: the figure alone (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# A: bass cycle and light drums (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# B: shimmer guitar line and wall (bars 25-40)
+| v=54 [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+# C: power chords, fuzz lead, full drums (bars 41-56)
+| v=56 [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+# Break: bells, bass and shimmer only (bars 57-64)
+| R | R | R | R |
+| R | R | R | R |
+# D: everything, fuzz on LINE_A an octave up, shimmer on LINE_B (bars 65-80)
+| v=58 [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+# E: as C, with a snare roll in the last bar (bars 81-96)
+| v=58 [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+| [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. | [G3 Bb3]/2. |
+# Outro: the figure alone, fading (bars 97-104)
+| R | R | R | R |
+| R | R | R | R |
+# Final G power chord (bars 105-105)
+| R |
+
+track bass role=bass inst=pick-bass vol=0.25
+# Intro: the figure alone (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# A: bass cycle and light drums (bars 9-24)
+| v=64 G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+# B: shimmer guitar line and wall (bars 25-40)
+| v=78 G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+# C: power chords, fuzz lead, full drums (bars 41-56)
+| v=82 G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+# Break: bells, bass and shimmer only (bars 57-64)
+| v=80 G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+# D: everything, fuzz on LINE_A an octave up, shimmer on LINE_B (bars 65-80)
+| v=86 G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+# E: as C, with a snare roll in the last bar (bars 81-96)
+| v=86 G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+| G2/2. | F2/2. | Eb2/2. | D2/2. |
+# Outro: the figure alone, fading (bars 97-104)
+| R | R | R | R |
+| R | R | R | R |
+# Final G power chord (bars 105-105)
+| v=60 G2/2. |
+
+track drums role=drums inst=rock-kit vol=0.65
+# Intro: the figure alone (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# A: bass cycle and light drums (bars 9-24)
+| v=64 k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+# B: shimmer guitar line and wall (bars 25-40)
+| v=66 k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+# C: power chords, fuzz lead, full drums (bars 41-56)
+| v=78 [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+| [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+| [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+| [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+# Break: bells, bass and shimmer only (bars 57-64)
+| R | R | R | R |
+| R | R | R | R |
+# D: everything, fuzz on LINE_A an octave up, shimmer on LINE_B (bars 65-80)
+| v=84 [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+| [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+| [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+| [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+# E: as C, with a snare roll in the last bar (bars 81-96)
+| v=86 [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+| [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+| [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 |
+| [k cr h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | [k h]/8 h/8 h/8 h/8 [s h]/8 h/8 | s/16:64 s/16:68 s/16:72 s/16:76 s/16:80 s/16:84 s/16:88 s/16:92 s/16:96 s/16:100 s/16:104 s/16:108 |
+# Outro: the figure alone, fading (bars 97-104)
+| R | R | R | R |
+| R | R | R | R |
+# Final G power chord (bars 105-105)
+| v=94 [k cr]/2. |

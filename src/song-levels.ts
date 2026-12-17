@@ -36,6 +36,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "synthwave": 6,
     "techno": 6.5
   },
+  "away-in-a-manger": {
+    "altrock": 5,
+    "ambient": 5.5,
+    "chiptune": 8,
+    "cinematic": 5,
+    "lofi": 6.5,
+    "orchestral": 10,
+    "studio": 8,
+    "synthwave": 9,
+    "techno": 9
+  },
   "can-can": {
     "altrock": -4.5,
     "ambient": -7,
@@ -57,6 +68,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "studio": 0.5,
     "synthwave": 3.5,
     "techno": -1
+  },
+  "carol-of-the-bells": {
+    "altrock": 2.5,
+    "ambient": 1.5,
+    "chiptune": 4.5,
+    "cinematic": 2.5,
+    "lofi": 2,
+    "orchestral": 3.5,
+    "studio": 2.5,
+    "synthwave": 4,
+    "techno": 5.5
   },
   "cartographer": {
     "altrock": 1,
@@ -443,6 +465,39 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "synthwave": 5.5,
     "techno": 5.5
   },
+  "o-come-o-come-emmanuel": {
+    "altrock": 4,
+    "ambient": 6.5,
+    "chiptune": 9,
+    "cinematic": 4.5,
+    "lofi": 7.5,
+    "orchestral": 12.5,
+    "studio": 7.5,
+    "synthwave": 9,
+    "techno": 8
+  },
+  "o-holy-night": {
+    "altrock": 4,
+    "ambient": 7,
+    "chiptune": 8.5,
+    "cinematic": 8.5,
+    "lofi": 6,
+    "orchestral": 10.5,
+    "studio": 8.5,
+    "synthwave": 8,
+    "techno": 9
+  },
+  "o-little-town-of-bethlehem": {
+    "altrock": 4,
+    "ambient": 8.5,
+    "chiptune": 9,
+    "cinematic": 5.5,
+    "lofi": 9,
+    "orchestral": 10,
+    "studio": 9,
+    "synthwave": 10,
+    "techno": 8
+  },
   "ode-to-joy": {
     "altrock": -4,
     "ambient": -2,
@@ -596,6 +651,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "studio": 2,
     "synthwave": 2,
     "techno": 2
+  },
+  "the-first-noel": {
+    "altrock": 1.5,
+    "ambient": 7.5,
+    "chiptune": 9.5,
+    "cinematic": 5.5,
+    "lofi": 6,
+    "orchestral": 8,
+    "studio": 9,
+    "synthwave": 7,
+    "techno": 8
   },
   "the-gilded-hour": {
     "altrock": 7.5,

@@ -41,9 +41,11 @@ song, fill in the prompt template in [docs/song-prompt.md](docs/song-prompt.md).
 
 ## Songs
 
-Christmas carols, arranged by Claude and SZ, and four more by DeepSeek Flash:
+Christmas carols, arranged by Claude and SZ, and ten more by DeepSeek Flash with Claude and SZ:
 
 - **Angels We Have Heard on High** (traditional French). Cinematic.
+- **Away in a Manger** (William J. Kirkpatrick, 1895). Studio.
+- **Carol of the Bells** (Mykola Leontovych, 1916). Alt rock.
 - **Deck the Halls** (traditional Welsh). Orchestral.
 - **God Rest Ye Merry Gentlemen** (traditional English). Orchestral.
 - **Good King Wenceslas** (melody from *Piae Cantiones*, 1582). Studio.
@@ -53,7 +55,11 @@ Christmas carols, arranged by Claude and SZ, and four more by DeepSeek Flash:
 - **Joy to the World** (arranged by Lowell Mason, 1839). Orchestral.
 - **O Christmas Tree** (traditional German). Orchestral.
 - **O Come, All Ye Faithful** (John Francis Wade, around 1743). Cinematic.
+- **O Come, O Come, Emmanuel** (traditional, tune Veni Emmanuel). Ambient.
+- **O Holy Night** (Adolphe Adam, 1847). Cinematic.
+- **O Little Town of Bethlehem** (traditional English tune Forest Green). Lo-fi.
 - **Silent Night** (Franz Xaver Gruber, 1818). Studio.
+- **The First Noel** (traditional English). Orchestral.
 - **The Holly and the Ivy** (traditional English). Lo-fi.
 - **We Wish You a Merry Christmas** (traditional English). Studio.
 

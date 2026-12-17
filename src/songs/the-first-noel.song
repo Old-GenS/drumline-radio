@@ -1,0 +1,225 @@
+# The First Noel, arranged by DeepSeek Flash, Claude Opus 5.5 and SZ for the Orchestral style. Built
+# by tools/arranger/the-first-noel.mjs: harp and pad, the oboe verse, the strings with the oboe in
+# thirds, a harp interlude, and brass with strings an octave up over timpani before the coda.
+title: The First Noel
+composer: Traditional (English)
+arranger: DeepSeek Flash, Claude Opus 5.5 & SZ
+about: A traditional English carol, first printed in 1823. Nowell, from the French Noël, is an old word for Christmas, and the carol tells of the shepherds and the star.
+year: traditional
+source: public-domain
+category: carols
+key: D major
+style: orchestral
+tempo: 100
+time: 3/4
+
+@bars 81-84 tempo=100..70
+# ok @5 oboe G4: a passing eighth in the tune against the pad chord tone
+# ok @13 oboe G4: a passing eighth in the tune against the pad chord tone
+# ok @73 strings G5: a passing eighth in the tune against the pad chord tone
+# ok @73 brass G4: a passing eighth in the tune against the pad chord tone
+# ok @74 strings D6: a passing eighth in the tune against the pad chord tone
+# ok @74 brass D5: a passing eighth in the tune against the pad chord tone
+
+track oboe role=lead inst=oboe vol=0.7 pan=-0.1
+# Intro: harp and pad, the oboe pickup (bars 1-4)
+| R | R | R | v=78 r/2 F#4/8 E4/8 |
+# Stanza 1: oboe over harp and low strings (bars 5-28)
+| v=86 D4/4. E4/8 F#4/8 G4/8 | A4/2 B4/8 C#5/8 | D5/4 C#5/4 B4/4 | A4/2 B4/8 C#5/8 |
+| D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 F#4/8 E4/8 |
+| D4/4. E4/8 F#4/8 G4/8 | A4/2 B4/8 C#5/8 | D5/4 C#5/4 B4/4 | A4/2 B4/8 C#5/8 |
+| D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 F#4/8 E4/8 |
+| D4/4. E4/8 F#4/8 G4/8 | A4/2 D5/8 C#5/8 | B4/2 B4/4 | A4/2. |
+| D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 F#4/8 E4/8 |
+# Stanza 2: strings, the oboe in thirds over the refrain (bars 29-52)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| v=70 B3/4. C#4/8 D4/8 E4/8 | F#4/2 B4/8 A4/8 | G4/2 G4/4 | F#4/2. |
+| B4/4 A4/4 G4/4 | F#4/4 G4/4 A4/4 | B4/4 F#4/4 E4/4 | D4/2 r/4 |
+# Interlude: harp on the refrain, the pickup back to the tune (bars 53-56)
+| R | R | R | R |
+# Stanza 3: brass, strings an octave up, timpani (bars 57-80)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: the refrain returns, held to the close (bars 81-84)
+| R | R | R | R |
+
+track strings role=lead inst=strings vol=1
+# Intro: harp and pad, the oboe pickup (bars 1-4)
+| R | R | R | R |
+# Stanza 1: oboe over harp and low strings (bars 5-28)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Stanza 2: strings, the oboe in thirds over the refrain (bars 29-52)
+| v=94 D4/4. E4/8 F#4/8 G4/8 | A4/2 B4/8 C#5/8 | D5/4 C#5/4 B4/4 | A4/2 B4/8 C#5/8 |
+| D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 F#4/8 E4/8 |
+| D4/4. E4/8 F#4/8 G4/8 | A4/2 B4/8 C#5/8 | D5/4 C#5/4 B4/4 | A4/2 B4/8 C#5/8 |
+| D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 F#4/8 E4/8 |
+| D4/4. E4/8 F#4/8 G4/8 | A4/2 D5/8 C#5/8 | B4/2 B4/4 | A4/2. |
+| D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 r/4 |
+# Interlude: harp on the refrain, the pickup back to the tune (bars 53-56)
+| R | R | R | v=70 r/2 F#5/8 E5/8 |
+# Stanza 3: brass, strings an octave up, timpani (bars 57-80)
+| v=86 D5/4. E5/8 F#5/8 G5/8 | A5/2 B5/8 C#6/8 | D6/4 C#6/4 B5/4 | A5/2 B5/8 C#6/8 |
+| D6/4 C#6/4 B5/4 | A5/4 B5/4 C#6/4 | D6/4 A5/4 G5/4 | F#5/2 F#5/8 E5/8 |
+| D5/4. E5/8 F#5/8 G5/8 | A5/2 B5/8 C#6/8 | D6/4 C#6/4 B5/4 | A5/2 B5/8 C#6/8 |
+| D6/4 C#6/4 B5/4 | A5/4 B5/4 C#6/4 | D6/4 A5/4 G5/4 | F#5/2 F#5/8 E5/8 |
+| D5/4. E5/8 F#5/8 G5/8 | A5/2 D6/8 C#6/8 | B5/2 B5/4 | A5/2. |
+| D6/4 C#6/4 B5/4 | A5/4 B5/4 C#6/4 | D6/4 A5/4 G5/4 | F#5/2 r/4 |
+# Coda: the refrain returns, held to the close (bars 81-84)
+| v=78 D6/4 C#6/4 B5/4 | A5/4 B5/4 C#6/4 | D6/4 A5/4 G5/4 | F#5/2 r/4 |
+
+track brass role=lead inst=brass vol=0.7
+# Intro: harp and pad, the oboe pickup (bars 1-4)
+| R | R | R | R |
+# Stanza 1: oboe over harp and low strings (bars 5-28)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Stanza 2: strings, the oboe in thirds over the refrain (bars 29-52)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: harp on the refrain, the pickup back to the tune (bars 53-56)
+| R | R | R | v=82 r/2 F#4/8 E4/8 |
+# Stanza 3: brass, strings an octave up, timpani (bars 57-80)
+| v=98 D4/4. E4/8 F#4/8 G4/8 | A4/2 B4/8 C#5/8 | D5/4 C#5/4 B4/4 | A4/2 B4/8 C#5/8 |
+| D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 F#4/8 E4/8 |
+| D4/4. E4/8 F#4/8 G4/8 | A4/2 B4/8 C#5/8 | D5/4 C#5/4 B4/4 | A4/2 B4/8 C#5/8 |
+| D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 F#4/8 E4/8 |
+| D4/4. E4/8 F#4/8 G4/8 | A4/2 D5/8 C#5/8 | B4/2 B4/4 | A4/2. |
+| D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 r/4 |
+# Coda: the refrain returns, held to the close (bars 81-84)
+| v=92 D5/4 C#5/4 B4/4 | A4/4 B4/4 C#5/4 | D5/4 A4/4 G4/4 | F#4/2 r/4 |
+
+track harp role=arp inst=harp vol=0.55 pan=-0.3
+# Intro: harp and pad, the oboe pickup (bars 1-4)
+| v=62 D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | D3/8 B3/8 G3/8 B3/8 G3/8 D4/8 | E3/8 A3/8 G3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 |
+# Stanza 1: oboe over harp and low strings (bars 5-28)
+| v=58 D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | E3/8 C#4/8 A3/8 C#4/8 A3/8 E4/8 | D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 F#3/8 A3/8 A3/8 E4/8 |
+| D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 |
+| D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | E3/8 C#4/8 A3/8 C#4/8 A3/8 E4/8 | D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 F#3/8 A3/8 A3/8 E4/8 |
+| D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 |
+| D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | F#3/8 C#4/8 A3/8 C#4/8 A3/8 F#4/8 | D3/8 B3/8 G3/8 B3/8 G3/8 D4/8 | D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 |
+| D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 |
+# Stanza 2: strings, the oboe in thirds over the refrain (bars 29-52)
+| v=54 D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | E3/8 C#4/8 A3/8 C#4/8 A3/8 E4/8 | D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 F#3/8 A3/8 A3/8 E4/8 |
+| D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 |
+| D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | E3/8 C#4/8 A3/8 C#4/8 A3/8 E4/8 | D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 F#3/8 A3/8 A3/8 E4/8 |
+| D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 |
+| D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | F#3/8 C#4/8 A3/8 C#4/8 A3/8 F#4/8 | D3/8 B3/8 G3/8 B3/8 G3/8 D4/8 | D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 |
+| D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 |
+# Interlude: harp on the refrain, the pickup back to the tune (bars 53-56)
+| v=60 D6/4 C#6/4 B5/4 | A5/4 B5/4 C#6/4 | D6/4 A5/4 G5/4 | F#5/2 r/4 |
+# Stanza 3: brass, strings an octave up, timpani (bars 57-80)
+| v=58 D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | E3/8 C#4/8 A3/8 C#4/8 A3/8 E4/8 | D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 F#3/8 A3/8 A3/8 E4/8 |
+| D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 |
+| D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | E3/8 C#4/8 A3/8 C#4/8 A3/8 E4/8 | D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 F#3/8 A3/8 A3/8 E4/8 |
+| D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 |
+| D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 | F#3/8 C#4/8 A3/8 C#4/8 A3/8 F#4/8 | D3/8 B3/8 G3/8 B3/8 G3/8 D4/8 | D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 |
+| D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 |
+# Coda: the refrain returns, held to the close (bars 81-84)
+| v=56 D3/8 B3/8 A3/8 C#4/8 G3/8 D4/8 | D3/8 A3/8 G3/8 B3/8 A3/8 E4/8 | D3/8 A3/8 F#3/8 A3/8 G3/8 C#4/8 | D3/8 A3/8 F#3/8 A3/8 F#3/8 D4/8 |
+
+track pad role=pad inst=string-pad vol=0.6
+# Intro: harp and pad, the oboe pickup (bars 1-4)
+| v=50 [D3 F#3 A3]/2. | [D3 G3 B3]/2. | [C#3 G3 A3]/2. | [D3 F#3 A3]/2. |
+# Stanza 1: oboe over harp and low strings (bars 5-28)
+| v=74 [D3 F#3 A3]/2. | [C#3 E3 A3]/2. | [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/2 [C#3 E3 A3]/4 |
+| [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 |
+| [D3 F#3 A3]/2. | [C#3 E3 A3]/2. | [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/2 [C#3 E3 A3]/4 |
+| [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 |
+| [D3 F#3 A3]/2. | [C#3 F#3 A3]/2. | [D3 G3 B3]/2. | [D3 F#3 A3]/2. |
+| [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2. |
+# Stanza 2: strings, the oboe in thirds over the refrain (bars 29-52)
+| v=64 [D3 F#3 A3]/2. | [C#3 E3 A3]/2. | [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/2 [C#3 E3 A3]/4 |
+| [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 |
+| [D3 F#3 A3]/2. | [C#3 E3 A3]/2. | [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/2 [C#3 E3 A3]/4 |
+| [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 |
+| [D3 F#3 A3]/2. | [C#3 F#3 A3]/2. | [D3 G3 B3]/2. | [D3 F#3 A3]/2. |
+| [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2. |
+# Interlude: harp on the refrain, the pickup back to the tune (bars 53-56)
+| v=46 [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2. |
+# Stanza 3: brass, strings an octave up, timpani (bars 57-80)
+| v=52 [D3 F#3 A3]/2. | [C#3 E3 A3]/2. | [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/2 [C#3 E3 A3]/4 |
+| [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 |
+| [D3 F#3 A3]/2. | [C#3 E3 A3]/2. | [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/2 [C#3 E3 A3]/4 |
+| [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 |
+| [D3 F#3 A3]/2. | [C#3 F#3 A3]/2. | [D3 G3 B3]/2. | [D3 F#3 A3]/2. |
+| [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2. |
+# Coda: the refrain returns, held to the close (bars 81-84)
+| v=54 [D3 F#3 B3]/4 [C#3 E3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/4 [D3 G3 B3]/4 [C#3 E3 A3]/4 | [D3 F#3 A3]/2 [C#3 G3 A3]/4 | [D3 F#3 A3]/2. |
+
+track low role=bass inst=low-strings vol=0.4
+# Intro: harp and pad, the oboe pickup (bars 1-4)
+| R | R | R | R |
+# Stanza 1: oboe over harp and low strings (bars 5-28)
+| v=62 D2/4 r/2 | A2/4 r/2 | B2/4 r/2 | D2/4 r/2 |
+| B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+| D2/4 r/2 | A2/4 r/2 | B2/4 r/2 | D2/4 r/2 |
+| B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+| D2/4 r/2 | F#2/4 r/2 | G2/4 r/2 | D2/4 r/2 |
+| B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+# Stanza 2: strings, the oboe in thirds over the refrain (bars 29-52)
+| v=60 D2/4 r/2 | A2/4 r/2 | B2/4 r/2 | D2/4 r/2 |
+| B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+| D2/4 r/2 | A2/4 r/2 | B2/4 r/2 | D2/4 r/2 |
+| B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+| D2/4 r/2 | F#2/4 r/2 | G2/4 r/2 | D2/4 r/2 |
+| B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+# Interlude: harp on the refrain, the pickup back to the tune (bars 53-56)
+| v=58 B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+# Stanza 3: brass, strings an octave up, timpani (bars 57-80)
+| v=66 D2/4 r/2 | A2/4 r/2 | B2/4 r/2 | D2/4 r/2 |
+| B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+| D2/4 r/2 | A2/4 r/2 | B2/4 r/2 | D2/4 r/2 |
+| B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+| D2/4 r/2 | F#2/4 r/2 | G2/4 r/2 | D2/4 r/2 |
+| B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+# Coda: the refrain returns, held to the close (bars 81-84)
+| v=64 B2/4 r/2 | D2/4 r/2 | D2/4 r/2 | D2/4 r/2 |
+
+track timpani role=drums vol=0.45
+# Intro: harp and pad, the oboe pickup (bars 1-4)
+| R | R | R | R |
+# Stanza 1: oboe over harp and low strings (bars 5-28)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Stanza 2: strings, the oboe in thirds over the refrain (bars 29-52)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: harp on the refrain, the pickup back to the tune (bars 53-56)
+| R | R | R | R |
+# Stanza 3: brass, strings an octave up, timpani (bars 57-80)
+| v=62 k/4 r/2 | k/4 r/2 | k/4 r/2 | k/4 r/2 |
+| k/4 r/2 | k/4 r/2 | k/4 r/2 | k/4 r/2 |
+| k/4 r/2 | k/4 r/2 | k/4 r/2 | k/4 r/2 |
+| k/4 r/2 | k/4 r/2 | k/4 r/2 | k/16:60 k/16:63 k/16:66 k/16:69 k/16:72 k/16:75 k/16:78 k/16:81 k/16:84 k/16:87 k/16:90 k/16:93 |
+| k/4 r/2 | k/4 r/2 | k/4 r/2 | k/4 r/2 |
+| k/4 r/2 | k/4 r/2 | k/4 r/2 | k/4 r/2 |
+# Coda: the refrain returns, held to the close (bars 81-84)
+| v=72 k/4 r/2 | v=64 k/4 r/2 | k/4 r/4 k/8 k/8 | v=90 k/2. |
