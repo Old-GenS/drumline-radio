@@ -35,6 +35,9 @@
           <button type="button" class="xmas-button" id="xmas-full" aria-label="Full screen">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z" /></svg>
           </button>
+          <button type="button" class="xmas-button" id="xmas-list" aria-label="Carol list" aria-controls="xmas-panel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zM4 11h16v2H4zM4 16h16v2H4z" /></svg>
+          </button>
         </div>
         <div class="xmas-seek-row">
           <div class="xmas-progress" id="xmas-seek" role="slider" tabindex="0" aria-label="Position in the carol" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
@@ -43,6 +46,17 @@
           <span class="xmas-time" id="xmas-time">0:00 / 0:00</span>
         </div>
       </section>
+      <aside class="xmas-panel xmas-fades" id="xmas-panel" aria-label="Carols" hidden>
+        <div class="xmas-panel-head">
+          <h2 class="xmas-panel-title">Carols</h2>
+          <button type="button" class="xmas-panel-close" id="xmas-panel-close" aria-label="Close the carol list">×</button>
+        </div>
+        <div class="xmas-order" role="radiogroup" aria-label="Play order">
+          <button type="button" class="xmas-order-option" role="radio" data-order="shuffle" aria-checked="true">Shuffle</button>
+          <button type="button" class="xmas-order-option" role="radio" data-order="title" aria-checked="false">In order</button>
+        </div>
+        <ol class="xmas-carols" id="xmas-carols"></ol>
+      </aside>
     </main>
     <script type="module" src="/src/xmas.ts"></script>
   </body>

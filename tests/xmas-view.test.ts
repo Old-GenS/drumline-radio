@@ -17,8 +17,11 @@ import {
   LAYER_FOR_ROLE,
   layerRanges,
   layerY,
+  parseOrder,
+  reorder,
   shouldHideControls,
   shuffled,
+  titleOrder,
 } from '../src/ui/xmas-view';
 
 function song(): Song {
@@ -171,5 +174,48 @@ describe('seekPosition', () => {
   it('gives 0 for an empty bar or song', () => {
     expect(seekPosition(300, 100, 0, 150)).toBe(0);
     expect(seekPosition(300, 100, 400, 0)).toBe(0);
+  });
+});
+
+describe('parseOrder', () => {
+  it('reads title, and defaults everything else to shuffle', () => {
+    expect(parseOrder('title')).toBe('title');
+    expect(parseOrder(null)).toBe('shuffle');
+    expect(parseOrder('')).toBe('shuffle');
+    expect(parseOrder('shuffle')).toBe('shuffle');
+    expect(parseOrder('x')).toBe('shuffle');
+  });
+});
+
+describe('titleOrder', () => {
+  it('sorts indices by title ignoring case without changing the input', () => {
+    const indices = [0, 1, 2];
+    expect(titleOrder(indices, ['joy', 'Angels', 'deck'])).toEqual([1, 2, 0]);
+    expect(indices).toEqual([0, 1, 2]);
+  });
+});
+
+describe('reorder', () => {
+  const indices = [0, 1, 2, 3];
+  const titles = ['d', 'a', 'c', 'b'];
+
+  it('orders by title and puts at on the current carol', () => {
+    expect(reorder('title', indices, titles, 2, Math.random)).toEqual({
+      order: [1, 3, 2, 0],
+      at: 2,
+    });
+  });
+
+  it('puts the current carol first when shuffled', () => {
+    const result = reorder('shuffle', indices, titles, 2, () => 0.5);
+    expect(result.at).toBe(0);
+    expect(result.order[0]).toBe(2);
+    expect(result.order.slice().sort()).toEqual([0, 1, 2, 3]);
+  });
+
+  it('shuffles all of them when the current carol is not in the list', () => {
+    const result = reorder('shuffle', indices, titles, 9, () => 0.5);
+    expect(result.at).toBe(0);
+    expect(result.order.slice().sort()).toEqual([0, 1, 2, 3]);
   });
 });

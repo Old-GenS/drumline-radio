@@ -148,3 +148,41 @@ export function seekPosition(clientX: number, left: number, width: number, durat
 /** Seconds the arrow keys move the seek bar, and Page Up and Page Down. */
 export const SEEK_STEP = 5;
 export const SEEK_PAGE = 30;
+
+/** How the holiday player orders the carols: shuffled each round, or by title. */
+export type PlayOrder = 'shuffle' | 'title';
+
+/** The localStorage key for the play order. */
+export const ORDER_KEY = 'drumline-radio-xmas-order';
+
+/** Reads a stored play order; anything missing or unknown gives shuffle. */
+export function parseOrder(stored: string | null): PlayOrder {
+  return stored === 'title' ? 'title' : 'shuffle';
+}
+
+/** The indices sorted by their titles (`titles[index]`), A to Z, ignoring case. */
+export function titleOrder(indices: number[], titles: string[]): number[] {
+  return indices
+    .slice()
+    .sort((a, b) => titles[a].localeCompare(titles[b], undefined, { sensitivity: 'base' }));
+}
+
+/**
+ * The play order after switching to `mode`, keeping `current` playing: by title, the title
+ * order with `at` on `current`; shuffled, `current` first and the rest shuffled after it.
+ * If `current` is not in `indices`, `at` is 0.
+ */
+export function reorder(
+  mode: PlayOrder,
+  indices: number[],
+  titles: string[],
+  current: number,
+  random: () => number,
+): { order: number[]; at: number } {
+  if (mode === 'title') {
+    const order = titleOrder(indices, titles);
+    return { order, at: Math.max(0, order.indexOf(current)) };
+  }
+  if (!indices.includes(current)) return { order: shuffled(indices, random), at: 0 };
+  return { order: [current, ...shuffled(indices.filter((i) => i !== current), random)], at: 0 };
+}

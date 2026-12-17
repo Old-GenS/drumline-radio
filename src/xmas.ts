@@ -2,9 +2,22 @@ import './ui/xmas.css';
 import { buildTimeline, Engine } from 'toneweft';
 import { LIBRARY } from './music/library';
 import { trimFor } from './song-levels';
-import { required } from './ui/dom';
+import { load as loadStored, required, save } from './ui/dom';
 import { createScene } from './ui/xmas-scene';
-import { backdropPath, carolIndices, SEEK_PAGE, SEEK_STEP, seekPosition, shouldHideControls, shuffled } from './ui/xmas-view';
+import {
+  backdropPath,
+  carolIndices,
+  ORDER_KEY,
+  parseOrder,
+  reorder,
+  SEEK_PAGE,
+  SEEK_STEP,
+  seekPosition,
+  shouldHideControls,
+  shuffled,
+  titleOrder,
+} from './ui/xmas-view';
+import type { PlayOrder } from './ui/xmas-view';
 import { formatTime, isMobileDevice } from './ui/view';
 import { createWakeLock } from './ui/wake';
 
@@ -17,11 +30,18 @@ const playButton = required<HTMLButtonElement>('#xmas-play');
 const progressEl = required<HTMLElement>('#xmas-progress');
 const seekEl = required<HTMLElement>('#xmas-seek');
 const timeEl = required<HTMLElement>('#xmas-time');
+const listButton = required<HTMLButtonElement>('#xmas-list');
+const panel = required<HTMLElement>('#xmas-panel');
+const panelClose = required<HTMLButtonElement>('#xmas-panel-close');
+const carolsEl = required<HTMLOListElement>('#xmas-carols');
 const scene = createScene(required<HTMLCanvasElement>('#xmas-scene'), import.meta.env.BASE_URL);
 const wake = createWakeLock();
 
 const carols = carolIndices(LIBRARY.map((entry) => entry.song.meta.category));
-let order = shuffled(carols, Math.random);
+const titles = LIBRARY.map((e) => e.song.meta.title);
+const lengths = new Map(carols.map((i) => [i, buildTimeline(LIBRARY[i].song).duration]));
+let mode: PlayOrder = parseOrder(loadStored(ORDER_KEY));
+let order = mode === 'title' ? titleOrder(carols, titles) : shuffled(carols, Math.random);
 let at = 0;
 let engine: Engine | null = null;
 let lastInput = performance.now();
@@ -41,6 +61,7 @@ function showSong(): void {
   scene.setBackdrop(backdropPath(import.meta.env.BASE_URL, current.id));
   // Before the first play there is no engine yet, so the length comes from the song itself.
   if (!engine) timeEl.textContent = `0:00 / ${formatTime(buildTimeline(current.song).duration)}`;
+  renderList();
 }
 
 function load(): void {
@@ -57,7 +78,7 @@ function load(): void {
 function step(delta: number): void {
   at += delta;
   if (at >= order.length) {
-    order = shuffled(carols, Math.random, order[order.length - 1]);
+    if (mode === 'shuffle') order = shuffled(carols, Math.random, order[order.length - 1]);
     at = 0;
   } else if (at < 0) {
     at = order.length - 1;
@@ -76,6 +97,77 @@ function ensureEngine(): Engine {
   engine = created;
   load();
   return created;
+}
+
+function playCarol(index: number): void {
+  const position = order.indexOf(index);
+  if (position === -1) return;
+  at = position;
+  const hadEngine = engine !== null;
+  const active = ensureEngine();
+  if (hadEngine) load();
+  active.play();
+  update();
+  renderList();
+}
+
+function setMode(next: PlayOrder): void {
+  mode = next;
+  save(ORDER_KEY, next);
+  ({ order, at } = reorder(next, carols, titles, order[at], Math.random));
+  syncOrderButtons();
+  showSong();
+  renderList();
+}
+
+function renderList(): void {
+  carolsEl.replaceChildren();
+  for (const index of order) {
+    const entry = LIBRARY[index];
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'xmas-carol';
+    button.dataset.index = String(index);
+    if (index === order[at]) button.setAttribute('aria-current', 'true');
+    const thumb = document.createElement('img');
+    thumb.className = 'xmas-carol-thumb';
+    thumb.src = backdropPath(import.meta.env.BASE_URL, entry.id);
+    thumb.alt = '';
+    thumb.loading = 'lazy';
+    thumb.width = 96;
+    thumb.height = 54;
+    const title = document.createElement('span');
+    title.className = 'xmas-carol-title';
+    title.textContent = entry.song.meta.title;
+    const length = document.createElement('span');
+    length.className = 'xmas-carol-length';
+    length.textContent = formatTime(lengths.get(index) ?? 0);
+    button.append(thumb, title, length);
+    item.append(button);
+    carolsEl.append(item);
+  }
+}
+
+const orderButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.xmas-order-option'));
+
+function syncOrderButtons(): void {
+  for (const button of orderButtons) {
+    button.setAttribute('aria-checked', String(button.dataset.order === mode));
+  }
+}
+
+function openPanel(): void {
+  panel.hidden = false;
+  listButton.setAttribute('aria-expanded', 'true');
+  carolsEl.querySelector<HTMLElement>('.xmas-carol[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
+}
+
+function closePanel(): void {
+  if (panel.hidden) return;
+  panel.hidden = true;
+  listButton.setAttribute('aria-expanded', 'false');
+  if (panel.contains(document.activeElement)) listButton.focus();
 }
 
 function togglePlay(): void {
@@ -98,6 +190,19 @@ function poke(): void {
 }
 
 playButton.addEventListener('click', togglePlay);
+listButton.addEventListener('click', () => {
+  if (panel.hidden) openPanel();
+  else closePanel();
+});
+panelClose.addEventListener('click', closePanel);
+carolsEl.addEventListener('click', (event) => {
+  const button = event.target instanceof Element ? event.target.closest<HTMLElement>('.xmas-carol') : null;
+  if (button) playCarol(Number(button.dataset.index));
+});
+for (const button of orderButtons) {
+  button.addEventListener('click', () => setMode(button.dataset.order as PlayOrder));
+}
+syncOrderButtons();
 required<HTMLButtonElement>('#xmas-next').addEventListener('click', () => step(1));
 required<HTMLButtonElement>('#xmas-prev').addEventListener('click', () => {
   if (engine && engine.position > 3) engine.seek(0);
@@ -160,6 +265,10 @@ seekEl.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !panel.hidden) {
+    closePanel();
+    return;
+  }
   // A focused button already answers Space and Enter itself.
   const onButton = event.target instanceof HTMLButtonElement;
   if (event.key === ' ' && !onButton) {
