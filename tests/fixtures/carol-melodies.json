@@ -1,0 +1,246 @@
+{
+ "angels-we-have-heard-on-high": {
+  "phrases": [
+   {
+    "notes": "A C Bb A G A C A G F A C Bb A G A C A G F C D C Bb A Bb C Bb A G A Bb A G F G C F G A Bb A G C D C Bb A Bb C Bb A G A Bb A G F G C F G A Bb A G F",
+    "tracks": [
+     "piano",
+     "choir"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "away-in-a-manger": {
+  "phrases": [
+   {
+    "notes": "D G A B G B C D E C A B C D B G B A E G F# D G A B G B C D E C A B C D B G B A E F# G",
+    "tracks": [
+     "celesta",
+     "cello"
+    ]
+   }
+  ],
+  "reference": "plan transcription"
+ },
+ "carol-of-the-bells": {
+  "phrases": [
+   {
+    "notes": "Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G D C D Bb D C D Bb D C D Bb D C D Bb G F Eb D C Bb C D C G D E F# G A Bb C D C Bb D E F# G A Bb C D C Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G D C D Bb D C D Bb D C D Bb D C D Bb G F Eb D C Bb C D C G D E F# G A Bb C D C Bb D E F# G A Bb C D C Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G D C D Bb D C D Bb D C D Bb D C D Bb G F Eb D C Bb C D C G D E F# G A Bb C D C Bb D E F# G A Bb C D C Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G Bb A Bb G",
+    "tracks": [
+     "lead"
+    ]
+   }
+  ],
+  "reference": "SATB score"
+ },
+ "deck-the-halls": {
+  "phrases": [
+   {
+    "notes": "G F E D C D E C D E F D E D C B C G F E D C D E C D E F D E D C B C D E F D E F G D E F# G A B C B A G F E D C D E C A G F E D C",
+    "tracks": [
+     "oboe",
+     "flute",
+     "brass"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "god-rest-ye": {
+  "phrases": [
+   {
+    "notes": "E B A G F# E D E F# G A B E B A G F# E D E F# G A B C A B C D E B A G E F# G A G A B C B A G F# E G F# E A G A B C D E B A G F# E",
+    "tracks": [
+     "oboe",
+     "violins",
+     "brass"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "good-king-wenceslas": {
+  "phrases": [
+   {
+    "notes": "G A G D E D E F# G A G D E D E F# G D C B A B A G E D E F# G D E F# G A D C B A G C G",
+    "tracks": [
+     "flute"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "hark-the-herald": {
+  "phrases": [
+   {
+    "notes": "D G F# G B A D C B A B D G F# G B A D A F# E D G C B A D G C B A E D C B C A B C D G A B E D C B C A B C D G A G",
+    "tracks": [
+     "brass",
+     "violins"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "in-the-bleak-midwinter": {
+  "phrases": [
+   {
+    "notes": "A Bb C A G F G A G F G A Bb C A G F G A G F Bb A Bb C D A C A G F E A Bb C A G F G A G F",
+    "tracks": [
+     "piano",
+     "musicbox",
+     "flute"
+    ]
+   }
+  ],
+  "reference": "plan transcription"
+ },
+ "jingle-bells": {
+  "phrases": [
+   {
+    "notes": "G E D C G E D C A F E D B G F D E G E D C G E D C A F E D G A G F D C",
+    "tracks": [
+     "flute",
+     "trumpet"
+    ]
+   },
+   {
+    "notes": "E G C D E F E D E D G E G C D E F E G F D C",
+    "tracks": [
+     "xylo",
+     "glock"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "joy-to-the-world": {
+  "phrases": [
+   {
+    "notes": "D C# B A G F# E D A B C# D C# B A G F# D C# B A G F# G A G F# E F# G F# E D B A G F# G F# E D",
+    "tracks": [
+     "brass",
+     "strings"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "o-christmas-tree": {
+  "phrases": [
+   {
+    "notes": "G A B A B C F# A G D G A B A B C F# A G D B E D C A D C B D G A B A B C F# A G",
+    "tracks": [
+     "flute",
+     "cello",
+     "oboe",
+     "strings"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "o-come-all-ye-faithful": {
+  "phrases": [
+   {
+    "notes": "G D G A D B A B C B A G F# E F# G A B F# E D C B C B A B G A F# E D G F# G A G D B A B C B A B C B A G F# G C B A G",
+    "tracks": [
+     "piano"
+    ]
+   }
+  ],
+  "reference": "plan transcription"
+ },
+ "o-come-o-come-emmanuel": {
+  "phrases": [
+   {
+    "notes": "E G B A C B A G A B G E G A F# E D E A E F# G F# E D G A B A C B A G D B A C B A G A B G E G A F# E D E",
+    "tracks": [
+     "flute"
+    ]
+   }
+  ],
+  "reference": "plan transcription"
+ },
+ "o-holy-night": {
+  "phrases": [
+   {
+    "notes": "F# A B G B D A F# E D F# G A G E D F# A B G B D A G# F# C# A B C# D C# F# A B E A B A D F# B A B E A B A D F# A",
+    "tracks": [
+     "cello"
+    ]
+   },
+   {
+    "notes": "D C# B C# E B D F# E A D C# B A B A D E A F# E D C# D E D",
+    "tracks": [
+     "strings",
+     "choir"
+    ]
+   }
+  ],
+  "reference": "plan transcription"
+ },
+ "o-little-town-of-bethlehem": {
+  "phrases": [
+   {
+    "notes": "D G A B A B C D B C B G A G B D E D C B A G A B C D G B A G D",
+    "tracks": [
+     "trumpet",
+     "flute"
+    ]
+   }
+  ],
+  "reference": "plan transcription"
+ },
+ "silent-night": {
+  "phrases": [
+   {
+    "notes": "G A G E G A G E D B C G A C B A G A G E A C B A G A G E D F D B C E C G E G F D C",
+    "tracks": [
+     "flute",
+     "choir"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "the-first-noel": {
+  "phrases": [
+   {
+    "notes": "F# E D E F# G A B C# D C# B A B C# D C# B A B C# D A G F# E D E F# G A D C# B A D C# B A B C# D A G F#",
+    "tracks": [
+     "oboe",
+     "strings",
+     "brass"
+    ]
+   }
+  ],
+  "reference": "plan transcription"
+ },
+ "the-holly-and-the-ivy": {
+  "phrases": [
+   {
+    "notes": "F D C A F D C Bb A G F A D C F G A Bb A G F D C A F D C Bb A G F A D C F G A Bb A G F",
+    "tracks": [
+     "trumpet",
+     "flute"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "we-wish-you": {
+  "phrases": [
+   {
+    "notes": "G A G F# E C E A B A G F# D F# B C B A G E D E A F# G D G F# G F# E D A B A G D E A F# G",
+    "tracks": [
+     "vibes",
+     "oboe",
+     "marimba"
+    ]
+   }
+  ],
+  "reference": "pre-rebuild recipe (git 2477e33)"
+ }
+}
