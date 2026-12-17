@@ -224,7 +224,7 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 4.5
   },
   "in-the-bleak-midwinter": {
-    "altrock": 3,
+    "altrock": 2.5,
     "ambient": 9,
     "chiptune": 9.5,
     "cinematic": 3,
@@ -433,15 +433,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 0
   },
   "o-come-all-ye-faithful": {
-    "altrock": 1.5,
-    "ambient": 3,
+    "altrock": 1,
+    "ambient": 3.5,
     "chiptune": 5.5,
     "cinematic": 3.5,
     "lofi": 3.5,
-    "orchestral": 1.5,
+    "orchestral": 2,
     "studio": 4,
     "synthwave": 4,
-    "techno": 4
+    "techno": 3.5
   },
   "ode-to-joy": {
     "altrock": -4,
