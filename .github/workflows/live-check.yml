@@ -2,7 +2,8 @@
 # (Cloudflare Pages), then plays the radio and the holiday page with the network off
 # (tools/browser/offline.mjs). Unit tests never install the service worker, so this is what catches
 # an update that would leave installed apps broken. A failure shows as a red run and GitHub emails it.
-# Runs after every push to main (once Cloudflare has published it), every day, and by hand.
+# Runs after every push to main (once the live site serves that exact commit), every day, and by
+# hand.
 name: Live install check
 
 on:
@@ -28,18 +29,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Cloudflare builds the push on its own; wait until the live service worker changes (a push
-      # that changes no shipped file never changes it, so give up waiting after 6 minutes).
-      - name: Wait for Cloudflare to publish
+      # Cloudflare builds the push on its own. Each build stamps its commit into the page's scripts
+      # (the info panel's build line), so wait until the live site serves this exact commit. If it
+      # never does, Cloudflare didn't publish the push, and that fails the check too.
+      - name: Wait for Cloudflare to publish this commit
         if: github.event_name == 'push'
         run: |
-          before=$(curl -fsS "https://radio.ogsapps.cc/sw.js?t=$(date +%s)" | sha256sum)
-          for i in $(seq 1 36); do
+          sha=${GITHUB_SHA::7}
+          for i in $(seq 1 60); do
+            for js in $(curl -fsS "https://radio.ogsapps.cc/?t=$(date +%s)" | grep -o '/assets/[^"]*\.js'); do
+              if curl -fsS "https://radio.ogsapps.cc${js}" | grep -q "$sha"; then
+                echo "live site serves $sha after $((i * 10)) s"
+                exit 0
+              fi
+            done
             sleep 10
-            now=$(curl -fsS "https://radio.ogsapps.cc/sw.js?t=$(date +%s)" | sha256sum)
-            if [ "$now" != "$before" ]; then echo "published after $((i * 10)) s"; exit 0; fi
           done
-          echo "service worker unchanged after 6 minutes; checking the live site as it is"
+          echo "Cloudflare did not publish $sha within 10 minutes"
+          exit 1
       - name: Install and play offline
         env:
           EDGE_PATH: /usr/bin/google-chrome

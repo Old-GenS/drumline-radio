@@ -124,5 +124,5 @@ before a deploy now, so run `npm test` before pushing.
   and Cloudflare redirects `<page>/index.html` to `<page>/`, so only this check on the real site
   shows that the installed app still opens. Test there, never on another host. The **Live install
   check** workflow (`.github/workflows/live-check.yml`) also runs it after every push, once
-  Cloudflare has published, and every day; a red run means installed apps are broken.
+  the live site serves that exact commit, and every day; a red run means installed apps are broken.
 - Files use LF line endings, UTF-8, and 2-space indents (`.gitattributes`, `.editorconfig`).
