@@ -6,7 +6,10 @@ TypeScript, Vite, and Web Audio, with no framework. Its one runtime dependency i
 Drumline Studio (`stansz/drumline-studio`).
 
 Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`,
-`npm run build`. Pushing to `main` deploys to GitHub Pages, and a failing test blocks the deploy.
+`npm run build`. The live site is https://radio.ogsapps.cc/, on Cloudflare Pages, which rebuilds
+from `main` on every push. It is the only site: GitHub Pages is turned off, and so is its deploy
+workflow (`.github/workflows/deploy.yml`), which used to run the tests first. Nothing runs the tests
+before a deploy now, so run `npm test` before pushing.
 `CLAUDE.md` only imports this file.
 
 ## Read before changing
@@ -115,4 +118,9 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
   doc in the same change.
 - Update `README.md` for features or commands, `docs/song-format.md` for the song format, and
   this file for rules.
+- After a change to the pages, `vite.config.ts`, `public/`, or `src/pwa/` reaches the live site, run
+  `node tools/browser/offline.mjs https://radio.ogsapps.cc/` and see it print `ok`: it installs the
+  app and plays the radio and the holiday page offline. Unit tests never install the service worker,
+  and Cloudflare redirects `<page>/index.html` to `<page>/`, so only this check on the real site
+  shows that the installed app still opens. Test there, never on another host.
 - Files use LF line endings, UTF-8, and 2-space indents (`.gitattributes`, `.editorconfig`).

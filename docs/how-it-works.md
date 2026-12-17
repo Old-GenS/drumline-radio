@@ -136,7 +136,7 @@ time, or **creative**, choices a person or a composing model makes for one song.
 
 ## The checks: gates and reports
 
-A **gate** fails and blocks the GitHub deploy; a **report** prints what it finds and never fails,
+A **gate** fails `npm test` (run it before pushing: nothing runs it before a deploy); a **report** prints what it finds and never fails,
 because judging it is creative. The user listening is the last check for every song.
 
 | Check | Kind | What it looks at |
@@ -182,7 +182,7 @@ track lead role=lead
 | Check a generator script | `npm run check:generators` |
 | Check a song's mix | `npm run balance -- <song>` |
 | Change the engine | change Toneweft and publish it, then `npm install --save-exact toneweft@<version>` |
-| Publish | push to `main`. GitHub Pages and Cloudflare Pages both rebuild; a failing test or song check blocks the GitHub deploy |
+| Publish | run `npm test`, then push to `main`; Cloudflare Pages rebuilds the live site. Then run `node tools/browser/offline.mjs https://radio.ogsapps.cc/` |
 
 Every deploy changes the cache version. An open copy checks for a newer build each time it opens or
 comes back, and reloads into it as soon as it has installed, at once if nothing is playing and
@@ -191,8 +191,8 @@ with (until music plays), or else the song and style tuned, so an update never d
 first song; a link to a song the cached build doesn't know also stays in the address for the new
 build.
 
-Live sites: https://radio.ogsapps.cc/ (Cloudflare Pages, also at https://drumline-radio.pages.dev/) and
-https://stansz.github.io/drumline-radio/
+Live site: https://radio.ogsapps.cc/ (Cloudflare Pages, also at https://drumline-radio.pages.dev/).
+GitHub Pages is turned off.
 
-The build serves from `/drumline-radio/` for GitHub Pages and from `/` on Cloudflare Pages, which sets
-`CF_PAGES`. Set `BASE_PATH` to override it for any other host.
+The build serves from `/` on Cloudflare Pages, which sets `CF_PAGES`, and from `/drumline-radio/`
+everywhere else (a local `npm run build`). Set `BASE_PATH` to override it for any other host.

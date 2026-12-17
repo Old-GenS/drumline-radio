@@ -547,7 +547,7 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   levels > Run workflow, optional `styles` and `songs` inputs) instead of a laptop: it measures one
   style per job in parallel, merges the tables with `--merge <dir>`, and pushes the result to the
   `song-levels` branch with a link to open a PR. It runs only when started by hand and never touches
-  `main` or the deploy.
+  `main` or the live site.
 - **patch-levels:** renders every bank patch through the balance check and prints a table of each
   one's playing loudness at `vol=1`, playing its family's audition phrase from the instrument page.
   The balance check measures a track before the style's effects, so one measurement (in Studio, or
