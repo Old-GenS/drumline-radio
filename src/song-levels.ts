@@ -70,7 +70,7 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": -1
   },
   "carol-of-the-bells": {
-    "altrock": 0,
+    "altrock": -1,
     "ambient": 1.5,
     "chiptune": 4.5,
     "cinematic": 2.5,

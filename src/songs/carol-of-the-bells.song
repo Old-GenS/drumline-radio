@@ -170,7 +170,7 @@ track power role=chords inst=power-chords vol=0.7 pan=0.15
 # Final G power chord (bars 105-105)
 | v=92 [G3 D4]/2. |
 
-track wall role=pad inst=clean-electric vol=0.6
+track wall role=pad inst=bank:string-pad vol=0.6
 # Intro: the figure alone (bars 1-8)
 | R | R | R | R |
 | R | R | R | R |

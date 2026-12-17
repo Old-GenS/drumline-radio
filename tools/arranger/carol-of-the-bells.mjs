@@ -162,7 +162,7 @@ ${block('fuzz')}
 track power role=chords inst=power-chords vol=0.7 pan=0.15
 ${block('power')}
 
-track wall role=pad inst=clean-electric vol=0.6
+track wall role=pad inst=bank:string-pad vol=0.6
 ${block('wall')}
 
 track bass role=bass inst=pick-bass vol=0.25

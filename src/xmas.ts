@@ -69,7 +69,7 @@ function showSong(): void {
   bylineEl.textContent = /\d/.test(meta.year) ? `${meta.composer} · ${meta.year}` : meta.composer;
   eyebrowEl.textContent = `Carol ${at + 1} of ${order.length}`;
   document.title = `${meta.title} · Holiday Radio`;
-  scene.setBackdrop(backdropPath(import.meta.env.BASE_URL, current.id));
+  scene.setBackdrop(backdropPath(import.meta.env.BASE_URL, current.id), wakeScene);
   // Before the first play there is no engine yet, so the length comes from the song itself.
   if (!engine) timeEl.textContent = `0:00 / ${formatTime(lengthOf(order[at]))}`;
   renderList();
@@ -310,18 +310,31 @@ document.addEventListener('visibilitychange', () => {
   update();
 });
 
-let lastIdleDraw = 0;
+// The scene animates while music plays, while the seek bar is dragged, and for a couple of seconds
+// after any change (so a new backdrop can fade in and the snow can settle). Once paused and idle
+// the last frame is held instead of being redrawn: no half-speed snow, no canvas work at all.
+const SCENE_SETTLE_MS = 2800;
+let lastDrawnPosition = Number.NaN;
+let lastDrawnPlaying = false;
+let sceneAwakeUntil = 0;
+
+function wakeScene(): void {
+  lastDrawnPosition = Number.NaN;
+  sceneAwakeUntil = performance.now() + SCENE_SETTLE_MS;
+}
 
 function frame(): void {
   const active = engine;
   const playing = active?.playing ?? false;
   const position = dragTarget ?? active?.position ?? 0;
-  // While paused the scene redraws a few times a second instead of every animation frame: the snow
-  // still drifts, but the canvas isn't repainted 60 times a second for nothing.
   const now = performance.now();
-  if (playing || dragTarget !== null || now - lastIdleDraw >= 250) {
+  if (position !== lastDrawnPosition || playing !== lastDrawnPlaying) {
+    lastDrawnPosition = position;
+    lastDrawnPlaying = playing;
+    sceneAwakeUntil = now + SCENE_SETTLE_MS;
+  }
+  if (playing || dragTarget !== null || now < sceneAwakeUntil) {
     scene.draw(active?.timeline ?? null, position, playing && dragTarget === null);
-    lastIdleDraw = now;
   }
   const duration = active?.duration ?? 0;
   if (duration > 0) {

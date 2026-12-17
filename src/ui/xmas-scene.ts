@@ -28,8 +28,11 @@ import type { SpriteImage, Sprites } from './xmas-sprites';
  */
 export interface Scene {
   draw(timeline: Timeline | null, position: number, playing: boolean): void;
-  /** Shows a painted backdrop behind the music, fading over from the last one; null for none. */
-  setBackdrop(url: string | null): void;
+  /**
+   * Shows a painted backdrop behind the music, fading over from the last one; null for none.
+   * `onReady` is called once the image has loaded and the fade has begun.
+   */
+  setBackdrop(url: string | null, onReady?: () => void): void;
 }
 
 /** Seconds a new backdrop takes to fade in over the last one. */
@@ -117,7 +120,7 @@ export function createScene(canvas: HTMLCanvasElement, base: string): Scene {
   let bankFill: CanvasGradient | string = '#c8d2ee';
 
   return {
-    setBackdrop(url): void {
+    setBackdrop(url, onReady): void {
       wanted = url;
       if (url === null) {
         backdrops = [];
@@ -129,6 +132,7 @@ export function createScene(canvas: HTMLCanvasElement, base: string): Scene {
         // A later song may have asked for another backdrop while this one loaded.
         if (wanted !== url) return;
         backdrops = [...backdrops.slice(-1), { image, shownAt: performance.now() / 1000 }];
+        onReady?.();
       };
       image.src = url;
     },
