@@ -86,7 +86,7 @@ song starts from a blank musical slate. Its exports, by group:
   marked section of only rests is written as one `R*n` line), `barLength`, `TICKS`, `DURATIONS`,
   `durationText`, `splitDuration`, `fillUnits`, `noteName` with `SHARPS`/`FLATS`/`MIXED`,
   `noteMidi`, `chordText`, `transpose`, `offsetText`, `noteText`, `clampVelocity`.
-- chords: `PITCH_CLASS`, `CHORD_QUALITY`, `parseChord`, `chordSpans`, `eachChord`, `chordRuns` (a bar's chords with repeats merged), `chordPitchClasses`, `chordTones` (a chord's notes in a range), `nearestPitch`, `closestVoicing` (the voicing that moves least), `voiceLeader` (a part that keeps voice-leading from chord to chord), `chordBeats` (the chord under each beat); `transposeBars` moves a list of bars, leaving rests.
+- chords: `PITCH_CLASS`, `CHORD_QUALITY`, `parseChord`, `chordSpans`, `eachChord`, `chordRuns` (a bar's chords with repeats merged), `chordPitchClasses`, `chordTones` (a chord's notes in a range), `nearestPitch`, `closestVoicing` (the voicing that moves least), `voiceLeader` (a part that keeps voice-leading from chord to chord), `chordBeats` (the chord under each beat), `heldBar` (a bar of held chords); `transposeBars` moves a list of bars, leaving rests.
 - bars: `R`, `times`, `repeatBar`, `repeatBars`, `cycle`, `entryVelocity`, `valueAt`, `barMarks`.
 - layout: `sectionBuilder` (with `label`, `exact`, `barTicks` — the length every stored non-rest
   bar must be, which throws with the bar's number when wrong — and a section's own `barTicks`,
@@ -175,7 +175,12 @@ up with the bells over the refrain.
 The carols are moving from recipes to scripts of their own, each about two and a half minutes with
 its own lineup per verse, an interlude and a written ending: `we-wish-you.mjs` (a waltz in four
 verses with an E-minor interlude), `jingle-bells.mjs` (a swung sleigh ride with a piano break and a
-tag) and `silent-night.mjs` (a nylon guitar throughout, flute then choir with a cello second voice).
+tag), `silent-night.mjs` (a nylon guitar throughout, flute then choir with a cello second voice),
+`deck-the-halls.mjs` (oboe, flute and oboe in thirds, a climbing fa-la-la interlude, brass, then
+strings and brass a step up), `god-rest-ye.mjs` (off-beat low strings, a cello counter-line, a flute
+interlude, and an ending on E major), `hark-the-herald.mjs` (bell peals, a flute descant, and a turn
+to A-flat) and `in-the-bleak-midwinter.mjs` (piano alone, music box with a humming choir, then flute
+with bells and a heartbeat, fading out).
 They share the chord plumbing in `lib.mjs` (`chordRuns`, `chordTones`, `nearestPitch`,
 `closestVoicing`) and write their own parts.
 

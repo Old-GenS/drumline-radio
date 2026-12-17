@@ -1,180 +1,268 @@
-# God Rest Ye Merry Gentlemen, arranged by Claude and SZ. Off-beat low strings alone, then timpani under the minor-key carol.
+# God Rest Ye Merry Gentlemen, arranged by Claude Opus 5.5 and SZ for the Orchestral style. Built
+# by tools/arranger/god-rest-ye.mjs: oboe over off-beat low strings, the violins with a cello
+# counter-line, a flute interlude, brass and violins, and a last "comfort and joy" onto E major.
 title: God Rest Ye Merry Gentlemen
 composer: Traditional (English)
-arranger: Claude & SZ
+arranger: Claude Opus 5.5 & SZ
 about: One of the oldest English carols. "God rest ye merry" meant "God keep you happy", so the comma belongs after merry. In A Christmas Carol, a boy starts singing it at Scrooge's keyhole and Scrooge chases him away.
 year: traditional
 source: public-domain
 category: carols
 key: E minor
 style: orchestral
-tempo: 126
+tempo: 112
 time: 4/4
 
-track melody role=lead vol=1
-# Intro
-| R | R | R | R |
-# The tune
-| E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. E4/4 |
-| E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. B4/4 |
-| C5/4 A4/4 B4/4 C5/4 | D5/4 E5/4 B4/4 A4/4 | G4/4 E4/4 F#4/4 G4/4 | A4/2 G4/4 A4/4 |
-| B4/2 C5/4 B4/4 | B4/4 A4/4 G4/4 F#4/4 | E4/2 G4/8 F#4/8 E4/4 | A4/2 G4/4 A4/4 |
-| B4/4 C5/4 D5/4 E5/4 | B4/4 A4/4 G4/4 F#4/4 | E4/1 |
-# Pass 2, fuller
-| E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. E4/4 |
-| E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. B4/4 |
-| C5/4 A4/4 B4/4 C5/4 | D5/4 E5/4 B4/4 A4/4 | G4/4 E4/4 F#4/4 G4/4 | A4/2 G4/4 A4/4 |
-| B4/2 C5/4 B4/4 | B4/4 A4/4 G4/4 F#4/4 | E4/2 G4/8 F#4/8 E4/4 | A4/2 G4/4 A4/4 |
-| B4/4 C5/4 D5/4 E5/4 | B4/4 A4/4 G4/4 F#4/4 | E4/1 |
-# Pass 3, fuller
-| E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. E4/4 |
-| E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. B4/4 |
-| C5/4 A4/4 B4/4 C5/4 | D5/4 E5/4 B4/4 A4/4 | G4/4 E4/4 F#4/4 G4/4 | A4/2 G4/4 A4/4 |
-| B4/2 C5/4 B4/4 | B4/4 A4/4 G4/4 F#4/4 | E4/2 G4/8 F#4/8 E4/4 | A4/2 G4/4 A4/4 |
-| B4/4 C5/4 D5/4 E5/4 | B4/4 A4/4 G4/4 F#4/4 | E4/1 |
-# Ending
-| R |
+@bars 71-74 tempo=112..76
 
-track harmony role=lead2 inst=woodwind vol=0.3 pan=0.25
-# Intro
-| R | R | R | R |
-# The tune
+track oboe role=lead inst=oboe vol=0.7
+# Intro: low strings on the off-beats, timpani (bars 1-4)
+| R | R | R | v=84 r/2. E4/4 |
+# Verse 1: oboe (bars 5-23)
+| v=86 E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. E4/4 |
+| E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. B4/4 |
+| C5/4 A4/4 B4/4 C5/4 | D5/4 E5/4 B4/4 A4/4 | G4/4 E4/4 F#4/4 G4/4 | A4/2 G4/4 A4/4 |
+| B4/2 C5/4 B4/4 | B4/4 A4/4 G4/4 F#4/4 | E4/2 G4/8 F#4/8 E4/4 | A4/2 G4/4 A4/4 |
+| B4/4 C5/4 D5/4 E5/4 | B4/4 A4/4 G4/4 F#4/4 | E4/2. E4/4 |
+# Verse 2: violins over a cello counter-line and harp (bars 24-42)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R |
-# Pass 2, fuller
-| E5/4 B5/4 B5/4 A5/4 | G5/4 F#5/4 E5/4 D5/4 | E5/4 F#5/4 G5/4 A5/4 | B5/2. E5/4 |
-| E5/4 B5/4 B5/4 A5/4 | G5/4 F#5/4 E5/4 D5/4 | E5/4 F#5/4 G5/4 A5/4 | B5/2. B5/4 |
-| C6/4 A5/4 B5/4 C6/4 | D6/4 E6/4 B5/4 A5/4 | G5/4 E5/4 F#5/4 G5/4 | A5/2 G5/4 A5/4 |
-| B5/2 C6/4 B5/4 | B5/4 A5/4 G5/4 F#5/4 | E5/2 G5/8 F#5/8 E5/4 | A5/2 G5/4 A5/4 |
-| B5/4 C6/4 D6/4 E6/4 | B5/4 A5/4 G5/4 F#5/4 | E5/1 |
-# Pass 3, fuller
-| E5/4 B5/4 B5/4 A5/4 | G5/4 F#5/4 E5/4 D5/4 | E5/4 F#5/4 G5/4 A5/4 | B5/2. E5/4 |
-| E5/4 B5/4 B5/4 A5/4 | G5/4 F#5/4 E5/4 D5/4 | E5/4 F#5/4 G5/4 A5/4 | B5/2. B5/4 |
-| C6/4 A5/4 B5/4 C6/4 | D6/4 E6/4 B5/4 A5/4 | G5/4 E5/4 F#5/4 G5/4 | A5/2 G5/4 A5/4 |
-| B5/2 C6/4 B5/4 | B5/4 A5/4 G5/4 F#5/4 | E5/2 G5/8 F#5/8 E5/4 | A5/2 G5/4 A5/4 |
-| B5/4 C6/4 D6/4 E6/4 | B5/4 A5/4 G5/4 F#5/4 | E5/1 |
-# Ending
-| R |
-
-track arp role=arp inst=pizzicato vol=0.35 pan=-0.3
-# Intro
+# Interlude: flute, then a brass call (bars 43-50)
 | R | R | R | R |
-# The tune
+| R | R | R | R |
+# Verse 3: brass and violins (bars 51-69)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R |
-# Pass 2, fuller
-| E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | E4/8 G4/8 B4/8 E5/8 D4/8 F#4/8 A4/8 D5/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | B4/8 D#5/8 F#5/8 B5/8 F#5/8 D#5/8 B4/8 D#5/8 |
-| E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | E4/8 G4/8 B4/8 E5/8 D4/8 F#4/8 A4/8 D5/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | B4/8 D#5/8 F#5/8 B5/8 F#5/8 D#5/8 B4/8 D#5/8 |
-| A4/8 C5/8 E5/8 A5/8 E5/8 C5/8 A4/8 C5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | B4/8 D#5/8 F#5/8 B5/8 F#5/8 D#5/8 B4/8 D#5/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 |
-# Pass 3, fuller
-| E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | E4/8 G4/8 B4/8 E5/8 D4/8 F#4/8 A4/8 D5/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | B4/8 D#5/8 F#5/8 B5/8 F#5/8 D#5/8 B4/8 D#5/8 |
-| E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | E4/8 G4/8 B4/8 E5/8 D4/8 F#4/8 A4/8 D5/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | B4/8 D#5/8 F#5/8 B5/8 F#5/8 D#5/8 B4/8 D#5/8 |
-| A4/8 C5/8 E5/8 A5/8 E5/8 C5/8 A4/8 C5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | B4/8 D#5/8 F#5/8 B5/8 F#5/8 D#5/8 B4/8 D#5/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 E4/8 G4/8 |
-# Ending
+# Coda: comfort and joy, onto E major (bars 70-74)
+| R | R | R | R |
 | R |
 
-track pad role=pad vol=0.45
-# Intro
+track violins role=lead inst=strings vol=1
+# Intro: low strings on the off-beats, timpani (bars 1-4)
 | R | R | R | R |
-# The tune
-| [E3 G3 B3]/1 | [E3 G3 B3]/2 [D3 F#3 A3]/2 | [E3 G3 B3]/1 | [B3 D#4 F#4]/1 |
-| [E3 G3 B3]/1 | [E3 G3 B3]/2 [D3 F#3 A3]/2 | [E3 G3 B3]/1 | [B3 D#4 F#4]/1 |
-| [A3 C4 E4]/1 | [G3 B3 D4]/1 | [E3 G3 B3]/1 | [D3 F#3 A3]/1 |
-| [G3 B3 D4]/1 | [E3 G3 B3]/1 | [E3 G3 B3]/1 | [D3 F#3 A3]/1 |
-| [G3 B3 D4]/1 | [B3 D#4 F#4]/1 | [E3 G3 B3]/1 |
-# Pass 2, fuller
-| [E3 G3 B3]/1 | [E3 G3 B3]/2 [D3 F#3 A3]/2 | [E3 G3 B3]/1 | [B3 D#4 F#4]/1 |
-| [E3 G3 B3]/1 | [E3 G3 B3]/2 [D3 F#3 A3]/2 | [E3 G3 B3]/1 | [B3 D#4 F#4]/1 |
-| [A3 C4 E4]/1 | [G3 B3 D4]/1 | [E3 G3 B3]/1 | [D3 F#3 A3]/1 |
-| [G3 B3 D4]/1 | [E3 G3 B3]/1 | [E3 G3 B3]/1 | [D3 F#3 A3]/1 |
-| [G3 B3 D4]/1 | [B3 D#4 F#4]/1 | [E3 G3 B3]/1 |
-# Pass 3, fuller
-| [E3 G3 B3]/1 | [E3 G3 B3]/2 [D3 F#3 A3]/2 | [E3 G3 B3]/1 | [B3 D#4 F#4]/1 |
-| [E3 G3 B3]/1 | [E3 G3 B3]/2 [D3 F#3 A3]/2 | [E3 G3 B3]/1 | [B3 D#4 F#4]/1 |
-| [A3 C4 E4]/1 | [G3 B3 D4]/1 | [E3 G3 B3]/1 | [D3 F#3 A3]/1 |
-| [G3 B3 D4]/1 | [E3 G3 B3]/1 | [E3 G3 B3]/1 | [D3 F#3 A3]/1 |
-| [G3 B3 D4]/1 | [B3 D#4 F#4]/1 | [E3 G3 B3]/1 |
-# Ending
-| [E3 G3 B3]/1 |
+# Verse 1: oboe (bars 5-23)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Verse 2: violins over a cello counter-line and harp (bars 24-42)
+| v=96 E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. E4/4 |
+| E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. B4/4 |
+| C5/4 A4/4 B4/4 C5/4 | D5/4 E5/4 B4/4 A4/4 | G4/4 E4/4 F#4/4 G4/4 | A4/2 G4/4 A4/4 |
+| B4/2 C5/4 B4/4 | B4/4 A4/4 G4/4 F#4/4 | E4/2 G4/8 F#4/8 E4/4 | A4/2 G4/4 A4/4 |
+| B4/4 C5/4 D5/4 E5/4 | B4/4 A4/4 G4/4 F#4/4 | E4/1 |
+# Interlude: flute, then a brass call (bars 43-50)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass and violins (bars 51-69)
+| v=86 E5/4 B5/4 B5/4 A5/4 | G5/4 F#5/4 E5/4 D5/4 | E5/4 F#5/4 G5/4 A5/4 | B5/2. E5/4 |
+| E5/4 B5/4 B5/4 A5/4 | G5/4 F#5/4 E5/4 D5/4 | E5/4 F#5/4 G5/4 A5/4 | B5/2. B5/4 |
+| C6/4 A5/4 B5/4 C6/4 | D6/4 E6/4 B5/4 A5/4 | G5/4 E5/4 F#5/4 G5/4 | A5/2 G5/4 A5/4 |
+| B5/2 C6/4 B5/4 | B5/4 A5/4 G5/4 F#5/4 | E5/2 G5/8 F#5/8 E5/4 | A5/2 G5/4 A5/4 |
+| B5/4 C6/4 D6/4 E6/4 | B5/4 A5/4 G5/4 F#5/4 | E5/2 G5/8 F#5/8 E5/4 |
+# Coda: comfort and joy, onto E major (bars 70-74)
+| v=84 A5/2 G5/4 A5/4 | B5/4 C6/4 D6/4 E6/4 | B5/4 A5/4 G5/4 F#5/4 | E5/1~ |
+| E5/1 |
 
-track bass role=bass vol=0.45
-# Intro
-| r/8 D2/8 r/8 D2/8 r/8 D2/8 r/8 D2/8 | r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 |
-# The tune
-| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 D2/8 r/8 D2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
-| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 D2/8 r/8 D2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
-| r/8 A2/8 r/8 A2/8 r/8 A2/8 r/8 A2/8 | r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 D2/8 r/8 D2/8 |
-| r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 D2/8 r/8 D2/8 |
-| r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 |
-# Pass 2, fuller
-| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 D2/8 r/8 D2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
-| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 D2/8 r/8 D2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
-| r/8 A2/8 r/8 A2/8 r/8 A2/8 r/8 A2/8 | r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 D2/8 r/8 D2/8 |
-| r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 D2/8 r/8 D2/8 |
-| r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 |
-# Pass 3, fuller
-| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 D2/8 r/8 D2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
-| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 D2/8 r/8 D2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
-| r/8 A2/8 r/8 A2/8 r/8 A2/8 r/8 A2/8 | r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 D2/8 r/8 D2/8 |
-| r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 D2/8 r/8 D2/8 |
-| r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 |
-# Ending
+track brass role=lead inst=brass vol=0.7
+# Intro: low strings on the off-beats, timpani (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe (bars 5-23)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Verse 2: violins over a cello counter-line and harp (bars 24-42)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Interlude: flute, then a brass call (bars 43-50)
+| R | R | R | R |
+| R | R | R | v=96 r/2. E4/4 |
+# Verse 3: brass and violins (bars 51-69)
+| v=100 E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. E4/4 |
+| E4/4 B4/4 B4/4 A4/4 | G4/4 F#4/4 E4/4 D4/4 | E4/4 F#4/4 G4/4 A4/4 | B4/2. B4/4 |
+| C5/4 A4/4 B4/4 C5/4 | D5/4 E5/4 B4/4 A4/4 | G4/4 E4/4 F#4/4 G4/4 | A4/2 G4/4 A4/4 |
+| B4/2 C5/4 B4/4 | B4/4 A4/4 G4/4 F#4/4 | E4/2 G4/8 F#4/8 E4/4 | A4/2 G4/4 A4/4 |
+| B4/4 C5/4 D5/4 E5/4 | B4/4 A4/4 G4/4 F#4/4 | E4/2 G4/8 F#4/8 E4/4 |
+# Coda: comfort and joy, onto E major (bars 70-74)
+| v=92 A4/2 G4/4 A4/4 | B4/4 C5/4 D5/4 E5/4 | B4/4 A4/4 G4/4 F#4/4 | E4/1~ |
+| E4/1 |
+
+track flute role=lead inst=woodwind vol=0.7 pan=0.15
+# Intro: low strings on the off-beats, timpani (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe (bars 5-23)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Verse 2: violins over a cello counter-line and harp (bars 24-42)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Interlude: flute, then a brass call (bars 43-50)
+| v=82 B5/4 G5/8 A5/8 B5/4 E6/4 | E6/4 C6/4 G5/2 | A5/4 F#5/8 G5/8 A5/4 D6/4 | B5/4 A5/8 F#5/8 D#5/2 |
+| E5/4 G5/8 B5/8 E6/4 B5/4 | E6/4 C6/4 G5/2 | F#5/4 A5/4 B5/4 D#6/4 | B5/2. r/4 |
+# Verse 3: brass and violins (bars 51-69)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Coda: comfort and joy, onto E major (bars 70-74)
+| R | R | R | R |
+| R |
+
+track cello role=counter inst=bank:cello vol=0.8 pan=-0.2
+# Intro: low strings on the off-beats, timpani (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe (bars 5-23)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Verse 2: violins over a cello counter-line and harp (bars 24-42)
+| v=64 G3/2 B3/2 | B3/4 D4/4 B3/4 A3/4 | G3/4 F#3/4 E3/4 F#3/4 | D#3/2. G3/4 |
+| B3/2 G3/2 | B3/4 D4/4 B3/4 A3/4 | G3/4 F#3/4 E3/4 F#3/4 | D#3/2 F#3/2 |
+| E3/4 C3/4 D3/4 E3/4 | D3/2 G3/2 | B3/4 G3/4 A3/4 B3/4 | F#3/2 E3/4 F#3/4 |
+| D4/2 C4/4 D4/4 | E3/4 F#3/4 G3/4 D#3/4 | G3/2 B3/2 | A3/2 G3/4 F#3/4 |
+| G3/4 A3/4 B3/4 C4/4 | G3/4 F#3/4 E3/4 D#3/4 | E3/1 |
+# Interlude: flute, then a brass call (bars 43-50)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass and violins (bars 51-69)
+| v=72 G3/2 B3/2 | B3/4 D4/4 B3/4 A3/4 | G3/4 F#3/4 E3/4 F#3/4 | D#3/2. G3/4 |
+| B3/2 G3/2 | B3/4 D4/4 B3/4 A3/4 | G3/4 F#3/4 E3/4 F#3/4 | D#3/2 F#3/2 |
+| E3/4 C3/4 D3/4 E3/4 | D3/2 G3/2 | B3/4 G3/4 A3/4 B3/4 | F#3/2 E3/4 F#3/4 |
+| D4/2 C4/4 D4/4 | E3/4 F#3/4 G3/4 D#3/4 | G3/2 B3/2 | A3/2 G3/4 F#3/4 |
+| G3/4 A3/4 B3/4 C4/4 | G3/4 F#3/4 E3/4 D#3/4 | E3/1 |
+# Coda: comfort and joy, onto E major (bars 70-74)
+| v=70 F#3/2 E3/4 F#3/4 | G3/4 A3/4 B3/4 C4/4 | G3/4 F#3/4 E3/4 D#3/4 | G#3/1~ |
+| G#3/1 |
+
+track harp role=arp inst=harp vol=0.6 pan=-0.3
+# Intro: low strings on the off-beats, timpani (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe (bars 5-23)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Verse 2: violins over a cello counter-line and harp (bars 24-42)
+| v=56 E3/8 B3/8 G3/8 E4/8 B3/8 G4/8 E4/8 G3/8 | E3/8 B3/8 B3/8 F#4/8 B3/8 G4/8 F#4/8 A3/8 | E3/8 B3/8 A3/8 F#4/8 B3/8 G4/8 F#4/8 A3/8 | F#3/8 D#4/8 B3/8 F#4/8 D#4/8 B4/8 E4/8 G3/8 |
+| E3/8 B3/8 G3/8 E4/8 B3/8 G4/8 E4/8 G3/8 | E3/8 B3/8 B3/8 F#4/8 B3/8 G4/8 F#4/8 A3/8 | E3/8 B3/8 A3/8 F#4/8 B3/8 G4/8 F#4/8 A3/8 | F#3/8 D#4/8 B3/8 F#4/8 D#4/8 B4/8 F#4/8 B3/8 |
+| E3/8 C4/8 A3/8 E4/8 D4/8 B4/8 E4/8 A3/8 | G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 B3/8 | E3/8 B3/8 G3/8 E4/8 D4/8 A4/8 E4/8 G3/8 | F#3/8 D4/8 A3/8 F#4/8 C4/8 G4/8 F#4/8 A3/8 |
+| G3/8 D4/8 B3/8 G4/8 C4/8 A4/8 G4/8 B3/8 | E3/8 B3/8 A3/8 F#4/8 B3/8 G4/8 F#4/8 B3/8 | E3/8 B3/8 G3/8 E4/8 B3/8 G4/8 E4/8 G3/8 | F#3/8 D4/8 A3/8 F#4/8 C4/8 G4/8 F#4/8 A3/8 |
+| G3/8 D4/8 A3/8 E4/8 D4/8 B4/8 E4/8 G3/8 | E3/8 B3/8 A3/8 F#4/8 B3/8 G4/8 D#4/8 A3/8 | E3/8 B3/8 G3/8 E4/8 B3/8 G4/8 E4/8 G3/8 |
+# Interlude: flute, then a brass call (bars 43-50)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass and violins (bars 51-69)
+| v=60 E3/8 B3/8 G3/8 E4/8 B3/8 G4/8 E4/8 G3/8 | E3/8 B3/8 B3/8 F#4/8 B3/8 G4/8 F#4/8 A3/8 | E3/8 B3/8 A3/8 F#4/8 B3/8 G4/8 F#4/8 A3/8 | F#3/8 D#4/8 B3/8 F#4/8 D#4/8 B4/8 E4/8 G3/8 |
+| E3/8 B3/8 G3/8 E4/8 B3/8 G4/8 E4/8 G3/8 | E3/8 B3/8 B3/8 F#4/8 B3/8 G4/8 F#4/8 A3/8 | E3/8 B3/8 A3/8 F#4/8 B3/8 G4/8 F#4/8 A3/8 | F#3/8 D#4/8 B3/8 F#4/8 D#4/8 B4/8 F#4/8 B3/8 |
+| E3/8 C4/8 A3/8 E4/8 D4/8 B4/8 E4/8 A3/8 | G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 B3/8 | E3/8 B3/8 G3/8 E4/8 D4/8 A4/8 E4/8 G3/8 | F#3/8 D4/8 A3/8 F#4/8 C4/8 G4/8 F#4/8 A3/8 |
+| G3/8 D4/8 B3/8 G4/8 C4/8 A4/8 G4/8 B3/8 | E3/8 B3/8 A3/8 F#4/8 B3/8 G4/8 F#4/8 B3/8 | E3/8 B3/8 G3/8 E4/8 B3/8 G4/8 E4/8 G3/8 | F#3/8 D4/8 A3/8 F#4/8 C4/8 G4/8 F#4/8 A3/8 |
+| G3/8 D4/8 A3/8 E4/8 D4/8 B4/8 E4/8 G3/8 | E3/8 B3/8 A3/8 F#4/8 B3/8 G4/8 D#4/8 A3/8 | E3/8 B3/8 G3/8 E4/8 B3/8 G4/8 E4/8 G3/8 |
+# Coda: comfort and joy, onto E major (bars 70-74)
+| R | R | R | R |
+| R |
+
+track pad role=pad inst=string-pad vol=0.6
+# Intro: low strings on the off-beats, timpani (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe (bars 5-23)
+| v=58 [E3 G3 B3]/1 | [E3 G3 B3]/4 [D3 F#3 B3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [D#3 F#3 B3]/2. [E3 G3 B3]/4 |
+| [E3 G3 B3]/1 | [E3 G3 B3]/4 [D3 F#3 B3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [D#3 F#3 B3]/1 |
+| [E3 A3 C4]/2 [D3 G3 B3]/4 [E3 A3 C4]/4 | [D3 G3 B3]/1 | [E3 G3 B3]/2 [D3 F#3 A3]/4 [E3 G3 B3]/4 | [D3 F#3 A3]/2 [C3 E3 G3]/4 [D3 F#3 A3]/4 |
+| [D3 G3 B3]/2 [E3 A3 C4]/4 [D3 G3 B3]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D#3 F#3 B3]/4 | [E3 G3 B3]/1 | [D3 F#3 A3]/2 [C3 E3 G3]/4 [D3 F#3 A3]/4 |
+| [D3 G3 B3]/4 [E3 A3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D#3 A3 B3]/4 | [E3 G3 B3]/1 |
+# Verse 2: violins over a cello counter-line and harp (bars 24-42)
+| v=48 [E3 G3 B3]/1 | [E3 G3 B3]/4 [D3 F#3 B3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [D#3 F#3 B3]/2. [E3 G3 B3]/4 |
+| [E3 G3 B3]/1 | [E3 G3 B3]/4 [D3 F#3 B3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [D#3 F#3 B3]/1 |
+| [E3 A3 C4]/2 [D3 G3 B3]/4 [E3 A3 C4]/4 | [D3 G3 B3]/1 | [E3 G3 B3]/2 [D3 F#3 A3]/4 [E3 G3 B3]/4 | [D3 F#3 A3]/2 [C3 E3 G3]/4 [D3 F#3 A3]/4 |
+| [D3 G3 B3]/2 [E3 A3 C4]/4 [D3 G3 B3]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D#3 F#3 B3]/4 | [E3 G3 B3]/1 | [D3 F#3 A3]/2 [C3 E3 G3]/4 [D3 F#3 A3]/4 |
+| [D3 G3 B3]/4 [E3 A3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D#3 A3 B3]/4 | [E3 G3 B3]/1 |
+# Interlude: flute, then a brass call (bars 43-50)
+| v=50 [E3 G3 B3]/1 | [E3 G3 C4]/1 | [D3 F#3 A3]/1 | [D#3 F#3 A3]/1 |
+| [E3 G3 B3]/1 | [E3 G3 C4]/1 | [D#3 A3 B3]/1 | [D#3 A3 B3]/2. [E3 G3 B3]/4 |
+# Verse 3: brass and violins (bars 51-69)
+| v=54 [E3 G3 B3]/1 | [E3 G3 B3]/4 [D3 F#3 B3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [D#3 F#3 B3]/2. [E3 G3 B3]/4 |
+| [E3 G3 B3]/1 | [E3 G3 B3]/4 [D3 F#3 B3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [D#3 F#3 B3]/1 |
+| [E3 A3 C4]/2 [D3 G3 B3]/4 [E3 A3 C4]/4 | [D3 G3 B3]/1 | [E3 G3 B3]/2 [D3 F#3 A3]/4 [E3 G3 B3]/4 | [D3 F#3 A3]/2 [C3 E3 G3]/4 [D3 F#3 A3]/4 |
+| [D3 G3 B3]/2 [E3 A3 C4]/4 [D3 G3 B3]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D#3 F#3 B3]/4 | [E3 G3 B3]/1 | [D3 F#3 A3]/2 [C3 E3 G3]/4 [D3 F#3 A3]/4 |
+| [D3 G3 B3]/4 [E3 A3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D#3 A3 B3]/4 | [E3 G3 B3]/1 |
+# Coda: comfort and joy, onto E major (bars 70-74)
+| v=54 [D3 F#3 A3]/2 [C3 E3 G3]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/4 [E3 A3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 | [E3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D#3 A3 B3]/4 | [E3 G#3 B3]/1 |
+| [E3 G#3 B3]/1 |
+
+track low role=bass inst=low-strings vol=0.4
+# Intro: low strings on the off-beats, timpani (bars 1-4)
+| v=70 r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
+# Verse 1: oboe (bars 5-23)
+| v=70 r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 B2/8 r/8 E2/8 r/8 D2/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 D2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 E2/8 |
+| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 B2/8 r/8 E2/8 r/8 D2/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 D2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
+| r/8 A2/8 r/8 A2/8 r/8 G2/8 r/8 A2/8 | r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 E2/8 r/8 E2/8 r/8 D2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 C2/8 r/8 D2/8 |
+| r/8 G2/8 r/8 G2/8 r/8 A2/8 r/8 G2/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 C2/8 r/8 D2/8 |
+| r/8 G2/8 r/8 A2/8 r/8 G2/8 r/8 C3/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 |
+# Verse 2: violins over a cello counter-line and harp (bars 24-42)
+| v=56 r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 B2/8 r/8 E2/8 r/8 D2/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 D2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 E2/8 |
+| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 B2/8 r/8 E2/8 r/8 D2/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 D2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
+| r/8 A2/8 r/8 A2/8 r/8 G2/8 r/8 A2/8 | r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 E2/8 r/8 E2/8 r/8 D2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 C2/8 r/8 D2/8 |
+| r/8 G2/8 r/8 G2/8 r/8 A2/8 r/8 G2/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 C2/8 r/8 D2/8 |
+| r/8 G2/8 r/8 A2/8 r/8 G2/8 r/8 C3/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 |
+# Interlude: flute, then a brass call (bars 43-50)
+| v=64 r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 C2/8 r/8 C2/8 r/8 C2/8 r/8 C2/8 | r/8 D2/8 r/8 D2/8 r/8 D2/8 r/8 D2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
+| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 C2/8 r/8 C2/8 r/8 C2/8 r/8 C2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 E2/8 |
+# Verse 3: brass and violins (bars 51-69)
+| v=74 r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 B2/8 r/8 E2/8 r/8 D2/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 D2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 E2/8 |
+| r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 E2/8 r/8 B2/8 r/8 E2/8 r/8 D2/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 D2/8 | r/8 B2/8 r/8 B2/8 r/8 B2/8 r/8 B2/8 |
+| r/8 A2/8 r/8 A2/8 r/8 G2/8 r/8 A2/8 | r/8 G2/8 r/8 G2/8 r/8 G2/8 r/8 G2/8 | r/8 E2/8 r/8 E2/8 r/8 D2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 C2/8 r/8 D2/8 |
+| r/8 G2/8 r/8 G2/8 r/8 A2/8 r/8 G2/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 | r/8 D2/8 r/8 D2/8 r/8 C2/8 r/8 D2/8 |
+| r/8 G2/8 r/8 A2/8 r/8 G2/8 r/8 C3/8 | r/8 E2/8 r/8 D2/8 r/8 E2/8 r/8 B2/8 | r/8 E2/8 r/8 E2/8 r/8 E2/8 r/8 E2/8 |
+# Coda: comfort and joy, onto E major (bars 70-74)
+| v=72 D2/2 C2/4 D2/4 | G2/4 A2/4 G2/4 C3/4 | E2/4 D2/4 E2/4 B2/4 | E2/1 |
 | E2/1 |
 
-track drums role=drums vol=0.6
-# Intro
-| R | R | k/2 r/2 | k/2 r/2 |
-# The tune
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 |
-# Pass 2, fuller
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-# Pass 3, fuller
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-# Ending
-| k/1 |
-
-track cymbals role=drums vol=0.5
-# Intro
-| R | R | R | R |
-# The tune
+track timpani role=drums vol=0.45
+# Intro: low strings on the off-beats, timpani (bars 1-4)
+| R | v=60 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+# Verse 1: oboe (bars 5-23)
+| v=60 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+# Verse 2: violins over a cello counter-line and harp (bars 24-42)
 | R | R | R | R |
 | R | R | R | R |
+| v=62 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+# Interlude: flute, then a brass call (bars 43-50)
 | R | R | R | R |
-| R | R | R | R |
-| R | R | R |
-# Pass 2, fuller
-| cr/1 | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R |
-# Pass 3, fuller
-| cr/1 | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R |
-# Ending
-| cr/1 |
+| v=58 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | v=60 k/16:60 k/16:62 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 | v=84 k/16:84 k/16:86 k/16:88 k/16:90 k/16:92 k/16:94 k/16:96 k/16:98 k/16:100 k/16:102 k/16:104 k/16:106 r/4 |
+# Verse 3: brass and violins (bars 51-69)
+| v=96 [k cr]/4 r/8 k/8 k/4 k/4 | v=78 k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 |
+| k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 |
+| v=92 [k cr]/4 r/8 k/8 k/4 k/4 | v=80 k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 |
+| k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 |
+| k/4 r/8 k/8 k/4 k/4 | k/4 r/8 k/8 k/4 k/4 | k/4 r/4 k/8 k/8 k/4 |
+# Coda: comfort and joy, onto E major (bars 70-74)
+| v=80 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 k/4 k/4 k/4 | v=60 k/16:60 k/16:62 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 |
+| v=100 [k cr]/1 |

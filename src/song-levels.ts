@@ -92,15 +92,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 4
   },
   "deck-the-halls": {
-    "altrock": -2.5,
-    "ambient": -2,
-    "chiptune": -1,
-    "cinematic": -2,
-    "lofi": -1,
-    "orchestral": 1.5,
-    "studio": 0,
-    "synthwave": 3,
-    "techno": -0.5
+    "altrock": 0,
+    "ambient": 2.5,
+    "chiptune": 6.5,
+    "cinematic": 2.5,
+    "lofi": 2.5,
+    "orchestral": 4.5,
+    "studio": 6,
+    "synthwave": 5,
+    "techno": 6
   },
   "dusk-over-dunmere": {
     "altrock": 1,
@@ -169,15 +169,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 2
   },
   "god-rest-ye": {
-    "altrock": -1.5,
-    "ambient": 0.5,
-    "chiptune": 4,
-    "cinematic": -0.5,
-    "lofi": 2,
-    "orchestral": 1.5,
-    "studio": 2,
-    "synthwave": 3,
-    "techno": 2.5
+    "altrock": 1,
+    "ambient": 4.5,
+    "chiptune": 7.5,
+    "cinematic": 4.5,
+    "lofi": 5,
+    "orchestral": 5,
+    "studio": 7,
+    "synthwave": 6,
+    "techno": 6
   },
   "good-king-wenceslas": {
     "altrock": -1.5,
@@ -202,15 +202,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 13.5
   },
   "hark-the-herald": {
-    "altrock": -3.5,
-    "ambient": -2,
-    "chiptune": -1.5,
-    "cinematic": -2,
-    "lofi": -1.5,
-    "orchestral": -0.5,
-    "studio": -1,
-    "synthwave": 2,
-    "techno": -1.5
+    "altrock": -0.5,
+    "ambient": 4.5,
+    "chiptune": 6.5,
+    "cinematic": 5,
+    "lofi": 3,
+    "orchestral": 6,
+    "studio": 8,
+    "synthwave": 4.5,
+    "techno": 4.5
   },
   "hot-wire": {
     "altrock": 2,
@@ -224,15 +224,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 4.5
   },
   "in-the-bleak-midwinter": {
-    "altrock": 2.5,
-    "ambient": 9,
-    "chiptune": 9.5,
-    "cinematic": 3,
-    "lofi": 7.5,
-    "orchestral": 8,
-    "studio": 7,
-    "synthwave": 7,
-    "techno": 6
+    "altrock": 7,
+    "ambient": 11,
+    "chiptune": 15.5,
+    "cinematic": 7.5,
+    "lofi": 11.5,
+    "orchestral": 14.5,
+    "studio": 11.5,
+    "synthwave": 12,
+    "techno": 10.5
   },
   "ivory-and-ash": {
     "altrock": 6.5,

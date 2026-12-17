@@ -352,3 +352,9 @@ export function voiceLeader(start, lo, hi, name = noteName) {
     return chordText(prev, name);
   };
 }
+
+// A bar of chord symbols as held chords, one per run (see chordRuns): `fn(chord)` gives each run's
+// note or bracket chord text, and the run's length is added.
+export function heldBar(text, fn, barTicks = 3840, shift = 0) {
+  return chordRuns(text, barTicks, shift).map(({ chord, ticks }) => `${fn(chord)}${durationText(ticks)}`).join(' ');
+}

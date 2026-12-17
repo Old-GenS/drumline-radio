@@ -71,20 +71,21 @@ each flagged song before changing it: a flag is either a real mix problem (fix t
 `vol=`, in its generator too if the song is generated) or a deliberate choice (explain it with a
 `# balance-ok` line), and a few may be a track named for the wrong role.
 
-- **The bass rules (25 songs):** bass louder than the lead, or its low end over the kick. The
+- **The bass rules (24 songs):** bass louder than the lead, or its low end over the kick. The
   check flagged these before the playing-loudness rules too. Some suggestions look wrong (Can-Can:
   turn the bass down 27 dB), so check the bass rule itself before changing songs for it. Flagged:
-  Can-Can, Canon in D, Cartographer, Eine Kleine Nachtmusik, Exit Sign, Hark the Herald, Ivory and
+  Can-Can, Canon in D, Cartographer, Eine Kleine Nachtmusik, Exit Sign, Ivory and
   Ash (both), Joy to the World, Korobeiniki, Lantern Ward, Midnight Underpass, Mountain King, Night
   Shift, Nocturne, O Christmas Tree, Ode to Joy, Porch Light, Save Point, Shortwave, Swan Lake,
   Third Rail, Underpass, Valkyries, When the Saints. (God Rest Ye, Good King Wenceslas, Jingle
-  Bells and Silent Night were cleared by the carol re-voicing, `plans/carol-revoicing.md`.)
+  Bells and Silent Night were cleared by the carol re-voicing, `plans/carol-revoicing.md`; Hark the
+  Herald by its rebuild as its own script.)
 - **The playing-loudness rules (16 songs), parts buried under the lead:**
   - Ivory and Ash: strings, synth, cello, arp and piano under the guitar. The guitar is probably
     too loud.
   - The Silent Keep: the strings pad under the lead in 16 sections, the cello in 4.
   - Midnight Arcade: echo, in 6 sections. Shortwave: sample, in 4. Exit Sign: clean, in 3.
-  - Eine Kleine Nachtmusik, God Rest Ye: harmony, in 1 section each.
+  - Eine Kleine Nachtmusik: harmony, in 1 section. (God Rest Ye's was cleared by its rebuild.)
 - **The playing-loudness rules, parts louder than the lead:**
   - Valkyries: brass and winds over the strings.
   - O Christmas Tree: melody and arp over the harmony track. The lead role may be on the wrong

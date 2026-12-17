@@ -1,7 +1,9 @@
-# Deck the Halls, arranged by Claude and SZ. A fa-la-la on the glockenspiel, then brass and strings; last verse up a step.
+# Deck the Halls, arranged by Claude Opus 5.5 and SZ for the Orchestral style. Built by
+# tools/arranger/deck-the-halls.mjs: oboe, then flute and oboe in thirds, an interlude that climbs to a
+# brass call, the brass verse, then strings and brass a step up.
 title: Deck the Halls
 composer: Traditional (Welsh)
-arranger: Claude & SZ
+arranger: Claude Opus 5.5 & SZ
 about: The melody is a Welsh New Year's Eve tune, Nos Galan, from the 1500s. The English words, including the fa-la-las, came in the 1800s.
 year: traditional
 source: public-domain
@@ -11,149 +13,334 @@ style: orchestral
 tempo: 120
 time: 4/4
 
-track melody role=lead inst=brass vol=0.8
-# Intro
-| R | R |
-# The tune
-| G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
-| G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
-| D5/4. E5/8 F5/4 D5/4 | E5/4. F5/8 G5/4 D5/4 | E5/8 F#5/8 G5/4 A5/8 B5/8 C6/4 | B5/4 A5/4 G5/2 |
-| G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | A5/8 A5/8 A5/8 A5/8 G5/4. F5/8 | E5/4 D5/4 C5/2 |
-# Pass 2, fuller
-| G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+@bars 79-81 tempo=120..92
+
+track oboe role=lead inst=oboe vol=0.7 pan=-0.1
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
+| v=86 G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
 | G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
 | D5/4. E5/8 F5/4 D5/4 | E5/4. F5/8 G5/4 D5/4 | E5/8 F#5/8 G5/4 A5/8 B5/8 C6/4 | B5/4 A5/4 G5/2 |
 | G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | A5/8 A5/8 A5/8 A5/8 G5/4. F5/8 | E5/4 D5/4 C5/2 |
-# Up a key (pass 3)
-| A5/4. G5/8 F#5/4 E5/4 | D5/4 E5/4 F#5/4 D5/4 | E5/8 F#5/8 G5/8 E5/8 F#5/4. E5/8 | D5/4 C#5/4 D5/2 |
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| v=66 E5/4. D5/8 C5/4 B4/4 | A4/4 B4/4 C5/4 A4/4 | B4/8 C5/8 D5/8 B4/8 C5/4. B4/8 | A4/4 G4/4 A4/2 |
+| E5/4. D5/8 C5/4 B4/4 | A4/4 B4/4 C5/4 A4/4 | B4/8 C5/8 D5/8 B4/8 C5/4. B4/8 | A4/4 G4/4 A4/2 |
+| B4/4. C5/8 D5/4 B4/4 | C5/4. D5/8 E5/4 B4/4 | C5/8 D5/8 E5/4 F5/8 G5/8 A5/4 | G5/4 F5/4 E5/2 |
+| E5/4. D5/8 C5/4 B4/4 | A4/4 B4/4 C5/4 A4/4 | F5/8 F5/8 F5/8 F5/8 E5/4. D5/8 | C5/4 B4/4 A4/2 |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass under a high string line (bars 45-60)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: one broad fa-la-la (bars 77-81)
+| R | R | R | R |
+| R |
+
+track flute role=lead inst=woodwind vol=0.7 pan=0.1
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| v=84 G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+| G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+| D5/4. E5/8 F5/4 D5/4 | E5/4. F5/8 G5/4 D5/4 | E5/8 F#5/8 G5/4 A5/8 B5/8 C6/4 | B5/4 A5/4 G5/2 |
+| G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | A5/8 A5/8 A5/8 A5/8 G5/4. F5/8 | E5/4 D5/4 C5/2 |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| R | R | v=80 G5/8 A5/8 Bb5/8 G5/8 A5/4. G5/8 | F5/4 E5/4 F5/2 |
+| R | R | R | R |
+# Verse 3: brass under a high string line (bars 45-60)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: one broad fa-la-la (bars 77-81)
+| R | R | R | R |
+| R |
+
+track brass role=lead inst=brass vol=0.7
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| R | R | R | R |
+| R | R | v=96 G4/8 G4/8 G4/4 B4/4 D5/4 | F5/2 G5/4 r/4 |
+# Verse 3: brass under a high string line (bars 45-60)
+| v=98 G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+| G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+| D5/4. E5/8 F5/4 D5/4 | E5/4. F5/8 G5/4 D5/4 | E5/8 F#5/8 G5/4 A5/8 B5/8 C6/4 | B5/4 A5/4 G5/2 |
+| G5/4. F5/8 E5/4 D5/4 | C5/4 D5/4 E5/4 C5/4 | A5/8 A5/8 A5/8 A5/8 G5/4. F5/8 | E5/4 D5/4 C5/2 |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| v=84 A5/4. G5/8 F#5/4 E5/4 | D5/4 E5/4 F#5/4 D5/4 | E5/8 F#5/8 G5/8 E5/8 F#5/4. E5/8 | D5/4 C#5/4 D5/2 |
 | A5/4. G5/8 F#5/4 E5/4 | D5/4 E5/4 F#5/4 D5/4 | E5/8 F#5/8 G5/8 E5/8 F#5/4. E5/8 | D5/4 C#5/4 D5/2 |
 | E5/4. F#5/8 G5/4 E5/4 | F#5/4. G5/8 A5/4 E5/4 | F#5/8 G#5/8 A5/4 B5/8 C#6/8 D6/4 | C#6/4 B5/4 A5/2 |
 | A5/4. G5/8 F#5/4 E5/4 | D5/4 E5/4 F#5/4 D5/4 | B5/8 B5/8 B5/8 B5/8 A5/4. G5/8 | F#5/4 E5/4 D5/2 |
-# Ending
+# Coda: one broad fa-la-la (bars 77-81)
+| v=88 B5/8 B5/8 B5/8 B5/8 A5/4. G5/8 | F#5/4 E5/4 D5/2 | B5/8 B5/8 B5/8 B5/8 A5/4. G5/8 | F#5/4 E5/4 D5/2 |
 | R |
 
-track harmony role=lead2 inst=strings vol=0.45 pan=-0.25
-# Intro
-| R | R |
-# The tune
+track strings role=lead inst=strings vol=1
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Pass 2, fuller
-| G6/4. F6/8 E6/4 D6/4 | C6/4 D6/4 E6/4 C6/4 | D6/8 E6/8 F6/8 D6/8 E6/4. D6/8 | C6/4 B5/4 C6/2 |
-| G6/4. F6/8 E6/4 D6/4 | C6/4 D6/4 E6/4 C6/4 | D6/8 E6/8 F6/8 D6/8 E6/4. D6/8 | C6/4 B5/4 C6/2 |
-| D6/4. E6/8 F6/4 D6/4 | E6/4. F6/8 G6/4 D6/4 | E6/8 F#6/8 G6/4 A6/8 B6/8 C7/4 | B6/4 A6/4 G6/2 |
-| G6/4. F6/8 E6/4 D6/4 | C6/4 D6/4 E6/4 C6/4 | A6/8 A6/8 A6/8 A6/8 G6/4. F6/8 | E6/4 D6/4 C6/2 |
-# Up a key (pass 3)
-| A6/4. G6/8 F#6/4 E6/4 | D6/4 E6/4 F#6/4 D6/4 | E6/8 F#6/8 G6/8 E6/8 F#6/4. E6/8 | D6/4 C#6/4 D6/2 |
-| A6/4. G6/8 F#6/4 E6/4 | D6/4 E6/4 F#6/4 D6/4 | E6/8 F#6/8 G6/8 E6/8 F#6/4. E6/8 | D6/4 C#6/4 D6/2 |
-| E6/4. F#6/8 G6/4 E6/4 | F#6/4. G6/8 A6/4 E6/4 | F#4/8 G#4/8 A4/4 B4/8 C#5/8 D5/4 | C#5/4 B4/4 A4/2 |
-| A6/4. G6/8 F#6/4 E6/4 | D6/4 E6/4 F#6/4 D6/4 | B6/8 B6/8 B6/8 B6/8 A6/4. G6/8 | F#6/4 E6/4 D6/2 |
-# Ending
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass under a high string line (bars 45-60)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| v=100 A5/4. G5/8 F#5/4 E5/4 | D5/4 E5/4 F#5/4 D5/4 | E5/8 F#5/8 G5/8 E5/8 F#5/4. E5/8 | D5/4 C#5/4 D5/2 |
+| A5/4. G5/8 F#5/4 E5/4 | D5/4 E5/4 F#5/4 D5/4 | E5/8 F#5/8 G5/8 E5/8 F#5/4. E5/8 | D5/4 C#5/4 D5/2 |
+| E5/4. F#5/8 G5/4 E5/4 | F#5/4. G5/8 A5/4 E5/4 | F#5/8 G#5/8 A5/4 B5/8 C#6/8 D6/4 | C#6/4 B5/4 A5/2 |
+| A5/4. G5/8 F#5/4 E5/4 | D5/4 E5/4 F#5/4 D5/4 | B5/8 B5/8 B5/8 B5/8 A5/4. G5/8 | F#5/4 E5/4 D5/2 |
+# Coda: one broad fa-la-la (bars 77-81)
+| v=96 B5/8 B5/8 B5/8 B5/8 A5/4. G5/8 | F#5/4 E5/4 D5/2 | B5/8 B5/8 B5/8 B5/8 A5/4. G5/8 | F#5/4 E5/4 D5/2~ |
+| D5/1 |
+
+track bells role=lead2 inst=bells vol=0.6 pan=0.3
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| v=80 D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 | D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
+| R | R | v=62 D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+| R | R | v=62 D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+| R | R | R | R |
+| R | R | v=62 A5/8 A5/8 A5/8 A5/8 G5/4. F5/8 | E5/4 D5/4 C5/2 |
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| R | R | R | R |
+| v=84 A5/8 B5/8 C6/8 A5/8 B5/4. A5/8 | G5/4 F#5/4 G5/2 | R | R |
+# Verse 3: brass under a high string line (bars 45-60)
+| R | R | v=66 D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+| R | R | v=66 D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
+| R | R | R | R |
+| R | R | v=66 A5/8 A5/8 A5/8 A5/8 G5/4. F5/8 | E5/4 D5/4 C5/2 |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| R | R | v=72 E5/8 F#5/8 G5/8 E5/8 F#5/4. E5/8 | D5/4 C#5/4 D5/2 |
+| R | R | v=72 E5/8 F#5/8 G5/8 E5/8 F#5/4. E5/8 | D5/4 C#5/4 D5/2 |
+| R | R | R | R |
+| R | R | v=72 B5/8 B5/8 B5/8 B5/8 A5/4. G5/8 | F#5/4 E5/4 D5/2 |
+# Coda: one broad fa-la-la (bars 77-81)
+| v=76 B5/8 B5/8 B5/8 B5/8 A5/4. G5/8 | F#5/4 E5/4 D5/2 | B5/8 B5/8 B5/8 B5/8 A5/4. G5/8 | F#5/4 E5/4 D5/2 |
+| D6/1 |
+
+track high role=counter inst=strings vol=1 pan=-0.25
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass under a high string line (bars 45-60)
+| v=86 E5/1 | E5/1 | D5/1 | E5/1 |
+| E5/1 | E5/1 | D5/1 | E5/1 |
+| D5/1 | E5/1 | F#5/1 | D5/1 |
+| E5/1 | E5/1 | C5/1 | E5/1 |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: one broad fa-la-la (bars 77-81)
+| R | R | R | R |
 | R |
 
-track arp role=arp vol=0.4 pan=0.3
-# Intro
-| D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 |
-# The tune
+track harp role=arp inst=harp vol=0.6 pan=-0.3
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Pass 2, fuller
-| C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 | C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 |
-| C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 | C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
-| C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 | C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 | F4/8 A4/8 C5/8 F5/8 C5/8 A4/8 F4/8 A4/8 | C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 |
-# Up a key (pass 3)
-| D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-| D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 |
-| D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-# Ending
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| v=58 G3/8 E4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 | G3/8 D4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 |
+| G3/8 E4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 | G3/8 D4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 |
+| G3/8 D4/8 G4/8 B4/8 B3/8 F4/8 G4/8 D4/8 | G3/8 E4/8 G4/8 C5/8 C4/8 G4/8 B4/8 D4/8 | A3/8 D4/8 G4/8 B4/8 D4/8 A4/8 C5/8 E4/8 | G3/8 D4/8 A4/8 D5/8 B3/8 G4/8 B4/8 D4/8 |
+| G3/8 E4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 | A3/8 F4/8 A4/8 C5/8 C4/8 G4/8 G4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass under a high string line (bars 45-60)
+| v=58 G3/8 E4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 | G3/8 D4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 |
+| G3/8 E4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 | G3/8 D4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 |
+| G3/8 D4/8 G4/8 B4/8 B3/8 F4/8 G4/8 D4/8 | G3/8 E4/8 G4/8 C5/8 C4/8 G4/8 B4/8 D4/8 | A3/8 D4/8 G4/8 B4/8 D4/8 A4/8 C5/8 E4/8 | G3/8 D4/8 A4/8 D5/8 B3/8 G4/8 B4/8 D4/8 |
+| G3/8 E4/8 F4/8 G4/8 C4/8 G4/8 B4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 | A3/8 F4/8 A4/8 C5/8 C4/8 G4/8 G4/8 D4/8 | G3/8 E4/8 G4/8 B4/8 C4/8 G4/8 C5/8 E4/8 |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| v=62 A3/8 F#4/8 E4/8 G4/8 D4/8 A4/8 C#5/8 E4/8 | A3/8 F#4/8 A4/8 C#5/8 D4/8 A4/8 D5/8 F#4/8 | G3/8 C#4/8 E4/8 G4/8 D4/8 A4/8 C#5/8 E4/8 | A3/8 F#4/8 A4/8 C#5/8 D4/8 A4/8 D5/8 F#4/8 |
+| A3/8 F#4/8 E4/8 G4/8 D4/8 A4/8 C#5/8 E4/8 | A3/8 F#4/8 A4/8 C#5/8 D4/8 A4/8 D5/8 F#4/8 | G3/8 C#4/8 E4/8 G4/8 D4/8 A4/8 C#5/8 E4/8 | A3/8 F#4/8 A4/8 C#5/8 D4/8 A4/8 D5/8 F#4/8 |
+| A3/8 E4/8 A4/8 C#5/8 A3/8 E4/8 G4/8 C#4/8 | A3/8 F#4/8 A4/8 D5/8 D4/8 A4/8 C#5/8 E4/8 | G#3/8 D4/8 A4/8 C#5/8 B3/8 G#4/8 D5/8 F#4/8 | A3/8 E4/8 G#4/8 B4/8 C#4/8 A4/8 C#5/8 E4/8 |
+| A3/8 F#4/8 E4/8 G4/8 D4/8 A4/8 C#5/8 E4/8 | A3/8 F#4/8 A4/8 C#5/8 D4/8 A4/8 D5/8 F#4/8 | G3/8 D4/8 G4/8 B4/8 D4/8 A4/8 G4/8 C#4/8 | A3/8 F#4/8 A4/8 C#5/8 D4/8 A4/8 D5/8 F#4/8 |
+# Coda: one broad fa-la-la (bars 77-81)
+| v=62 G3/8 D4/8 G4/8 B4/8 D4/8 A4/8 G4/8 C#4/8 | A3/8 F#4/8 A4/8 C#5/8 D4/8 A4/8 D5/8 F#4/8 | G3/8 D4/8 G4/8 B4/8 D4/8 A4/8 G4/8 C#4/8 | A3/8 F#4/8 A4/8 C#5/8 D4/8 A4/8 D5/8 F#4/8 |
+| D3/8 A3/8 D4/8 F#4/8 A4/8 D5/8 F#5/8 A5/8 |
+
+track pizz role=chords inst=pizzicato vol=0.9 pan=0.2
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| v=70 G2/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 | G2/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
+| v=68 C3/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 | G2/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 |
+| C3/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 | G2/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 |
+| G2/4 [B3 D4 G4]/4 G2/4 [B3 D4 F4]/4 | C3/4 [C4 E4 G4]/4 C3/4 [B3 D4 G4]/4 | D3/4 [B3 D4 G4]/4 D3/4 [C4 E4 A4]/4 | G2/4 [D4 F#4 A4]/4 G2/4 [B3 D4 G4]/4 |
+| C3/4 [B3 D4 F4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 | F2/4 [C4 F4 A4]/4 C3/4 [B3 F4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 |
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| v=72 D5/8 E5/8 F5/8 D5/8 E5/4. D5/8 | C5/4 B4/4 C5/2 | R | R |
+| R | R | R | R |
+# Verse 3: brass under a high string line (bars 45-60)
+| v=70 C3/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 | G2/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 |
+| C3/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 | G2/4 [B3 F4 G4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 |
+| G2/4 [B3 D4 G4]/4 G2/4 [B3 D4 F4]/4 | C3/4 [C4 E4 G4]/4 C3/4 [B3 D4 G4]/4 | D3/4 [B3 D4 G4]/4 D3/4 [C4 E4 A4]/4 | G2/4 [D4 F#4 A4]/4 G2/4 [B3 D4 G4]/4 |
+| C3/4 [B3 D4 F4]/4 C3/4 [B3 D4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 | F2/4 [C4 F4 A4]/4 C3/4 [B3 F4 G4]/4 | C3/4 [B3 D4 G4]/4 C3/4 [C4 E4 G4]/4 |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: one broad fa-la-la (bars 77-81)
+| R | R | R | R |
 | R |
 
-track pad role=pad vol=0.45
-# Intro
-| [G3 B3 D4]/1 | [C3 E3 G3]/1 |
-# The tune
-| [C3 E3 G3]/1 | [C3 E3 G3]/1 | [G3 B3 D4]/1 | [C3 E3 G3]/1 |
-| [C3 E3 G3]/1 | [C3 E3 G3]/1 | [G3 B3 D4]/1 | [C3 E3 G3]/1 |
-| [G3 B3 D4]/1 | [C3 E3 G3]/1 | [G3 B3 D4]/1 | [G3 B3 D4]/1 |
-| [C3 E3 G3]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [C3 E3 G3]/1 |
-# Pass 2, fuller
-| [C3 E3 G3]/1 | [C3 E3 G3]/1 | [G3 B3 D4]/1 | [C3 E3 G3]/1 |
-| [C3 E3 G3]/1 | [C3 E3 G3]/1 | [G3 B3 D4]/1 | [C3 E3 G3]/1 |
-| [G3 B3 D4]/1 | [C3 E3 G3]/1 | [G3 B3 D4]/1 | [G3 B3 D4]/1 |
-| [C3 E3 G3]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [C3 E3 G3]/1 |
-# Up a key (pass 3)
-| [D3 F#3 A3]/1 | [D3 F#3 A3]/1 | [A3 C#4 E4]/1 | [D3 F#3 A3]/1 |
-| [D3 F#3 A3]/1 | [D3 F#3 A3]/1 | [A3 C#4 E4]/1 | [D3 F#3 A3]/1 |
-| [A3 C#4 E4]/1 | [D3 F#3 A3]/1 | [A3 C#4 E4]/1 | [A3 C#4 E4]/1 |
-| [D3 F#3 A3]/1 | [D3 F#3 A3]/1 | [G3 B3 D4]/1 | [D3 F#3 A3]/1 |
-# Ending
-| [D3 F#3 A3]/1 |
+track pad role=pad inst=string-pad vol=0.6
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| v=50 [G3 C4 E4]/4 [G3 B3 F4]/4 [G3 C4 E4]/4 [G3 B3 D4]/4 | [G3 C4 E4]/4 [G3 B3 D4]/4 [G3 C4 E4]/2 | [G3 B3 F4]/2 [G3 C4 E4]/4 [G3 B3 D4]/4 | [G3 C4 E4]/4 [G3 B3 D4]/4 [G3 C4 E4]/2 |
+| [G3 C4 E4]/4 [G3 B3 F4]/4 [G3 C4 E4]/4 [G3 B3 D4]/4 | [G3 C4 E4]/4 [G3 B3 D4]/4 [G3 C4 E4]/2 | [G3 B3 F4]/2 [G3 C4 E4]/4 [G3 B3 D4]/4 | [G3 C4 E4]/4 [G3 B3 D4]/4 [G3 C4 E4]/2 |
+| [G3 B3 D4]/2 [F3 B3 D4]/2 | [G3 C4 E4]/2. [G3 B3 D4]/4 | [F#3 C4 D4]/4 [G3 B3 D4]/4 [F#3 A3 D4]/4 [E3 A3 C4]/4 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 |
+| [E3 G3 C4]/4 [F3 G3 B3]/4 [E3 G3 C4]/4 [D3 G3 B3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/2 | [F3 A3 C4]/2 [E3 G3 C4]/4 [F3 G3 B3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/2 |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| v=48 [F3 G3 B3]/2 [E3 G3 C4]/4 [D3 G3 B3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/2 | [E3 G3 A#3]/2 [F3 A3 C4]/4 [E3 G3 C4]/4 | [F3 A3 C4]/4 [E3 G3 C4]/4 [F3 A3 C4]/2 |
+| [F#3 A3 C4]/2 [G3 B3 D4]/4 [F#3 A3 D4]/4 | [G3 B3 D4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/2 | [F3 B3 D4]/1 | [F3 B3 D4]/1 |
+# Verse 3: brass under a high string line (bars 45-60)
+| v=56 [G3 C4 E4]/4 [G3 B3 F4]/4 [G3 C4 E4]/4 [G3 B3 D4]/4 | [G3 C4 E4]/4 [G3 B3 D4]/4 [G3 C4 E4]/2 | [G3 B3 F4]/2 [G3 C4 E4]/4 [G3 B3 D4]/4 | [G3 C4 E4]/4 [G3 B3 D4]/4 [G3 C4 E4]/2 |
+| [G3 C4 E4]/4 [G3 B3 F4]/4 [G3 C4 E4]/4 [G3 B3 D4]/4 | [G3 C4 E4]/4 [G3 B3 D4]/4 [G3 C4 E4]/2 | [G3 B3 F4]/2 [G3 C4 E4]/4 [G3 B3 D4]/4 | [G3 C4 E4]/4 [G3 B3 D4]/4 [G3 C4 E4]/2 |
+| [G3 B3 D4]/2 [F3 B3 D4]/2 | [G3 C4 E4]/2. [G3 B3 D4]/4 | [F#3 C4 D4]/4 [G3 B3 D4]/4 [F#3 A3 D4]/4 [E3 A3 C4]/4 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 |
+| [E3 G3 C4]/4 [F3 G3 B3]/4 [E3 G3 C4]/4 [D3 G3 B3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/2 | [F3 A3 C4]/2 [E3 G3 C4]/4 [F3 G3 B3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/2 |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| v=60 [D3 F#3 A3]/4 [E3 G3 C#4]/4 [F#3 A3 D4]/4 [E3 A3 C#4]/4 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 | [G3 A3 C#4]/2 [F#3 A3 D4]/4 [E3 A3 C#4]/4 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 |
+| [F#3 A3 D4]/4 [G3 A3 C#4]/4 [F#3 A3 D4]/4 [E3 A3 C#4]/4 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 | [G3 A3 C#4]/2 [F#3 A3 D4]/4 [E3 A3 C#4]/4 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 |
+| [E3 A3 C#4]/2 [E3 G3 C#4]/2 | [F#3 A3 D4]/2. [E3 A3 C#4]/4 | [E3 G#3 D4]/4 [E3 A3 C#4]/4 [E3 G#3 B3]/4 [D3 F#3 B3]/4 | [E3 A3 C#4]/4 [E3 G#3 B3]/4 [E3 A3 C#4]/2 |
+| [F#3 A3 D4]/4 [G3 A3 C#4]/4 [F#3 A3 D4]/4 [E3 A3 C#4]/4 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 | [G3 B3 D4]/2 [F#3 A3 D4]/4 [G3 A3 C#4]/4 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 |
+# Coda: one broad fa-la-la (bars 77-81)
+| v=60 [G3 B3 D4]/2 [F#3 A3 D4]/4 [G3 A3 C#4]/4 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 | [G3 B3 D4]/2 [F#3 A3 D4]/4 [G3 A3 C#4]/4 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 |
+| [F#3 A3 D4]/1 |
 
-track bass role=bass vol=0.75
-# Intro
-| R | R |
-# The tune
-| C2/4. C2/8 r/4 G2/4 | C2/4. C2/8 r/4 G2/4 | G2/4. G2/8 r/4 D3/4 | C2/4. C2/8 r/4 G2/4 |
-| C2/4. C2/8 r/4 G2/4 | C2/4. C2/8 r/4 G2/4 | G2/4. G2/8 r/4 D3/4 | C2/4. C2/8 r/4 G2/4 |
-| G2/4. G2/8 r/4 D3/4 | C2/4. C2/8 r/4 G2/4 | G2/4. G2/8 r/4 D3/4 | G2/4. G2/8 r/4 D3/4 |
-| C2/4. C2/8 r/4 G2/4 | C2/4. C2/8 r/4 G2/4 | F2/4. F2/8 r/4 C3/4 | C2/4. C2/8 r/4 G2/4 |
-# Pass 2, fuller
-| C2/4. C2/8 r/4 G2/4 | C2/4. C2/8 r/4 G2/4 | G2/4. G2/8 r/4 D3/4 | C2/4. C2/8 r/4 G2/4 |
-| C2/4. C2/8 r/4 G2/4 | C2/4. C2/8 r/4 G2/4 | G2/4. G2/8 r/4 D3/4 | C2/4. C2/8 r/4 G2/4 |
-| G2/4. G2/8 r/4 D3/4 | C2/4. C2/8 r/4 G2/4 | G2/4. G2/8 r/4 D3/4 | G2/4. G2/8 r/4 D3/4 |
-| C2/4. C2/8 r/4 G2/4 | C2/4. C2/8 r/4 G2/4 | F2/4. F2/8 r/4 C3/4 | C2/4. C2/8 r/4 G2/4 |
-# Up a key (pass 3)
-| D2/4. D2/8 r/4 A2/4 | D2/4. D2/8 r/4 A2/4 | A2/4. A2/8 r/4 E3/4 | D2/4. D2/8 r/4 A2/4 |
-| D2/4. D2/8 r/4 A2/4 | D2/4. D2/8 r/4 A2/4 | A2/4. A2/8 r/4 E3/4 | D2/4. D2/8 r/4 A2/4 |
-| A2/4. A2/8 r/4 E3/4 | D2/4. D2/8 r/4 A2/4 | A2/4. A2/8 r/4 E3/4 | A2/4. A2/8 r/4 E3/4 |
-| D2/4. D2/8 r/4 A2/4 | D2/4. D2/8 r/4 A2/4 | G2/4. G2/8 r/4 D3/4 | D2/4. D2/8 r/4 A2/4 |
-# Ending
-| D2/1 |
+track low role=bass inst=low-strings vol=0.35
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
+| R | R | R | R |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| v=60 C3/4 B2/4 C3/4 G2/4 | C3/4 B2/4 C3/2 | G2/2 C3/4 G2/4 | C3/4 G2/4 C3/2 |
+| C3/4 B2/4 C3/4 G2/4 | C3/4 B2/4 C3/2 | G2/2 C3/4 G2/4 | C3/4 G2/4 C3/2 |
+| G2/2 G2/2 | C3/2. G2/4 | D2/4 G2/4 D2/4 A2/4 | G2/4 D2/4 G2/2 |
+| C3/4 B2/4 C3/4 G2/4 | C3/4 B2/4 C3/2 | F2/2 C2/4 G2/4 | C3/4 G2/4 C3/2 |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
+| v=62 G2/2 C3/4 G2/4 | C3/4 G2/4 C3/2 | C3/2 F2/4 C2/4 | F2/4 C2/4 F2/2 |
+| D2/2 G2/4 D2/4 | G2/4 D2/4 G2/2 | G2/1 | G2/1 |
+# Verse 3: brass under a high string line (bars 45-60)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| v=72 D2/4 C#2/4 D2/4 A2/4 | D3/4 C#3/4 D3/2 | A2/2 D3/4 A2/4 | D3/4 A2/4 D3/2 |
+| D3/4 C#3/4 D3/4 A2/4 | D3/4 C#3/4 D3/2 | A2/2 D3/4 A2/4 | D3/4 A2/4 D3/2 |
+| A2/2 A2/2 | D3/2. A2/4 | E2/4 A2/4 E2/4 B2/4 | A2/4 E2/4 A2/2 |
+| D3/4 C#3/4 D3/4 A2/4 | D3/4 C#3/4 D3/2 | G2/2 D2/4 A2/4 | D3/4 A2/4 D3/2 |
+# Coda: one broad fa-la-la (bars 77-81)
+| v=74 G2/2 D2/4 A2/4 | D3/4 A2/4 D3/2 | G2/2 D2/4 A2/4 | D3/4 A2/4 D3/2 |
+| D3/1 |
 
-track drums role=drums vol=0.55
-# Intro
-| R | R |
-# The tune
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-# Pass 2, fuller
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-# Up a key (pass 3)
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-# Ending
-| k/1 |
-
-track cymbals role=drums vol=0.4
-# Intro
-| R | R |
-# The tune
+track timpani role=drums vol=0.45
+# Intro: pizzicato and the fa-la-la on bells (bars 1-4)
 | R | R | R | R |
+# Verse 1: oboe, bells on the fa-la-las (bars 5-20)
+| v=54 k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/4 k/8 k/8 k/4 |
+# Verse 2: flute and oboe in thirds, harp (bars 21-36)
+| v=58 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/8 k/8 k/8 k/8 k/16 k/16 k/16 k/16 k/4 |
+# Interlude: the fa-la-la climbs to a brass call (bars 37-44)
 | R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-# Pass 2, fuller
-| cr/1 | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-# Up a key (pass 3)
-| cr/1 | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-# Ending
-| cr/1 |
+| v=56 k/2 r/2 | k/2 r/2 | v=60 k/16:60 k/16:62 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 | v=92 k/16:92 k/16:93 k/16:94 k/16:95 k/16:96 k/16:97 k/16:98 k/16:99 r/2 |
+# Verse 3: brass under a high string line (bars 45-60)
+| v=94 [k cr]/4 r/8 k/8 k/4 r/4 | v=76 k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 |
+| k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 |
+| k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 |
+| k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/8 k/8 k/8 k/8 k/16 k/16 k/16 k/16 [k cr]/4 |
+# Verse 4: strings and brass, up a step (bars 61-76)
+| v=100 [k cr]/4 r/8 k/8 k/4 r/4 | v=80 k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 |
+| k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 |
+| k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 |
+| k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/4 r/8 k/8 k/4 r/4 | k/8 k/8 k/8 k/8 k/16 k/16 k/16 k/16 k/4 |
+# Coda: one broad fa-la-la (bars 77-81)
+| v=84 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 k/4 | v=70 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 k/16:92 k/16:94 k/16:96 k/16:98 k/16:100 |
+| v=104 [k cr]/1 |

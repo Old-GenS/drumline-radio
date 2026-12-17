@@ -1,7 +1,8 @@
-// The 15 carols and classics built by the arranger. Each recipe is a melody, chords, and the song's
+// The 11 carols and classics built by the arranger. Each recipe is a melody, chords, and the song's
 // own intro, bass line, and drum groove. Writes .song files to <outDir> (default: src/songs).
 //   node tools/arranger/songs.mjs [outDir] [song-id ...]
-// O Come, All Ye Faithful, We Wish You a Merry Christmas, Jingle Bells, Silent Night, Für Elise, Greensleeves, Mountain King, Swan Lake, and the originals have their own scripts;
+// O Come, All Ye Faithful, We Wish You a Merry Christmas, Jingle Bells, Silent Night, Deck the Halls, God Rest Ye,
+// Hark the Herald, In the Bleak Midwinter, Für Elise, Greensleeves, Mountain King, Swan Lake, and the originals have their own scripts;
 // Valkyries is hand-written.
 import { arrange, arrangeForm, head } from './arranger.mjs';
 import { ABOUT } from './about.mjs';
@@ -97,23 +98,6 @@ A({
 
 // ---------------- Carols ----------------
 A({
-  file: 'deck-the-halls.song', style: 'orchestral', time: [4, 4], tempo: 120, passes: 3, keyUp: 2,
-  intro: { type: 'tease', tease: [2, 3] }, bass: 'syncop', drums: 'orch',
-  head: head('Deck the Halls', 'Traditional (Welsh)', 'traditional', 'C major', 'A fa-la-la on the glockenspiel, then brass and strings; last verse up a step.', 'carols'),
-  melody: [
-    'G5/4. F5/8 E5/4 D5/4', 'C5/4 D5/4 E5/4 C5/4', 'D5/8 E5/8 F5/8 D5/8 E5/4. D5/8', 'C5/4 B4/4 C5/2',
-    'G5/4. F5/8 E5/4 D5/4', 'C5/4 D5/4 E5/4 C5/4', 'D5/8 E5/8 F5/8 D5/8 E5/4. D5/8', 'C5/4 B4/4 C5/2',
-    'D5/4. E5/8 F5/4 D5/4', 'E5/4. F5/8 G5/4 D5/4', 'E5/8 F#5/8 G5/4 A5/8 B5/8 C6/4', 'B5/4 A5/4 G5/2',
-    'G5/4. F5/8 E5/4 D5/4', 'C5/4 D5/4 E5/4 C5/4', 'A5/8 A5/8 A5/8 A5/8 G5/4. F5/8', 'E5/4 D5/4 C5/2',
-  ],
-  chords: ['C', 'C', 'G7', 'C', 'C', 'C', 'G7', 'C', 'G7', 'C', 'G', 'G', 'C', 'C', 'F', 'C'],
-  // Brass tune, strings an octave up, glockenspiel fa-la-las (the arp's role).
-  insts: { lead: 'brass', harm: 'strings' },
-  vols: { drums: 0.55, cym: 0.4 },
-  pans: { harm: -0.25, arp: 0.3 },
-});
-
-A({
   file: 'joy-to-the-world.song', style: 'orchestral', time: [4, 4], tempo: 100, passes: 3, keyUp: 1,
   intro: { type: 'none' }, bass: 'held', drums: 'orch',
   head: head('Joy to the World', 'Traditional, arr. Lowell Mason', '1839', 'D major', 'Straight in with the falling scale; brass joins, then up a key.', 'carols'),
@@ -124,38 +108,6 @@ A({
     'D4/4 D5/2 B4/4', 'A4/4. G4/8 F#4/4 G4/4', 'F#4/2 E4/2', 'D4/1',
   ],
   chords: ['D A', 'A', 'D A', 'D', 'G', 'A', 'D', 'D A', 'D', 'D A', 'D', 'D', 'D', 'A', 'A7', 'D G', 'D A', 'D A', 'D'],
-});
-
-A({
-  file: 'god-rest-ye.song', style: 'orchestral', time: [4, 4], tempo: 126, passes: 3, keyUp: 0,
-  intro: { type: 'bassriff', bars: 4 }, bass: 'offbeat8', drums: 'orch',
-  head: head('God Rest Ye Merry Gentlemen', 'Traditional (English)', 'traditional', 'E minor', 'Off-beat low strings alone, then timpani under the minor-key carol.', 'carols'),
-  melody: [
-    'E4/4 B4/4 B4/4 A4/4', 'G4/4 F#4/4 E4/4 D4/4', 'E4/4 F#4/4 G4/4 A4/4', 'B4/2. E4/4',
-    'E4/4 B4/4 B4/4 A4/4', 'G4/4 F#4/4 E4/4 D4/4', 'E4/4 F#4/4 G4/4 A4/4', 'B4/2. B4/4',
-    'C5/4 A4/4 B4/4 C5/4', 'D5/4 E5/4 B4/4 A4/4', 'G4/4 E4/4 F#4/4 G4/4', 'A4/2 G4/4 A4/4',
-    'B4/2 C5/4 B4/4', 'B4/4 A4/4 G4/4 F#4/4', 'E4/2 G4/8 F#4/8 E4/4', 'A4/2 G4/4 A4/4',
-    'B4/4 C5/4 D5/4 E5/4', 'B4/4 A4/4 G4/4 F#4/4', 'E4/1',
-  ],
-  chords: ['Em', 'Em D', 'Em', 'B', 'Em', 'Em D', 'Em', 'B', 'Am', 'G', 'Em', 'D', 'G', 'Em', 'Em', 'D', 'G', 'B7', 'Em'],
-  // Strings tune, a flute an octave up, pizzicato for the arp.
-  insts: { harm: 'woodwind', arp: 'pizzicato' },
-  vols: { lead: 1, harm: 0.3, bass: 0.45, drums: 0.6 },
-  pans: { harm: 0.25, arp: -0.3 },
-});
-
-A({
-  file: 'hark-the-herald.song', style: 'orchestral', time: [4, 4], tempo: 108, passes: 3, keyUp: 1,
-  intro: { type: 'tease', tease: [0, 1] }, bass: 'walk', drums: 'orch',
-  head: head('Hark! The Herald Angels Sing', 'Felix Mendelssohn', '1840', 'G major', 'Bells ring the opening line, then three verses, the last up a key.', 'carols'),
-  melody: [
-    'D4/4 G4/4 G4/4. F#4/8', 'G4/4 B4/4 B4/4 A4/4', 'D5/4 D5/4 D5/4. C5/8', 'B4/4 A4/4 B4/2',
-    'D4/4 G4/4 G4/4. F#4/8', 'G4/4 B4/4 B4/4 A4/4', 'D5/4 A4/4 A4/4. F#4/8', 'F#4/4 E4/4 D4/2',
-    'D5/4 D5/4 D5/4 G4/4', 'C5/4 B4/4 B4/4 A4/4', 'D5/4 D5/4 D5/4 G4/4', 'C5/4 B4/4 B4/4 A4/4',
-    'E5/4. E5/8 E5/4 D5/4', 'C5/4 B4/4 C5/2', 'A4/4 B4/8 C5/8 D5/4. G4/8', 'G4/4 A4/4 B4/2',
-    'E5/4. E5/8 E5/4 D5/4', 'C5/4 B4/4 C5/2', 'A4/4 B4/8 C5/8 D5/4. G4/8', 'G4/4 A4/4 G4/2',
-  ],
-  chords: ['G', 'G D', 'G D', 'G', 'G', 'G D', 'D', 'A D', 'G', 'C D', 'G', 'C D', 'C', 'Am', 'D7', 'G', 'C', 'Am', 'D7', 'G'],
 });
 
 A({
@@ -226,25 +178,6 @@ A({
   ],
   chords: ['F', 'F', 'F', 'C', 'Bb', 'Dm', 'Bb', 'F', 'F', 'F', 'F', 'C', 'Bb', 'Dm', 'Bb', 'F'],
   final: 'F4/2.', finalChord: 'F', parts: { lead: 'lead2', harm: 'lead' }, vols: { lead: 0.65, harm: 0.6, bass: 0.23 }, ramp: [96, 80],
-});
-
-A({
-  file: 'in-the-bleak-midwinter.song', style: 'ambient', time: [4, 4], tempo: 72, passes: 3, keyUp: 0,
-  intro: { type: 'pad', bars: 2 }, bass: 'held', drums: 'canon', arpUnit: 960, padOpen: true,
-  head: head('In the Bleak Midwinter', 'Gustav Holst', '1906', 'F major', 'A slow music-box carol over an open pad and a heartbeat kick, ending in a long fade.', 'carols', 'DeepSeek Flash & SZ'),
-  pickup: 'r/2. A4/4',
-  melody: [
-    'A4/4. Bb4/8 C5/4 A4/4', 'G4/4. G4/8 F4/2', 'G4/4 A4/4 G4/4. F4/8', 'G4/1',
-    'A4/4. Bb4/8 C5/4 A4/4', 'G4/4. G4/8 F4/4. F4/8', 'G4/4 A4/4 G4/4. F4/8', 'F4/1',
-    'Bb4/4. A4/8 Bb4/4 C5/4', 'D5/4. D5/8 A4/4. A4/8', 'C5/4 A4/4 G4/4 F4/4', 'E4/1',
-    'A4/4. Bb4/8 C5/4 A4/4', 'G4/2 F4/2', 'G4/4 A4/4 G4/4. F4/8', 'F4/2. r/4',
-  ],
-  chords: ['F', 'C', 'Dm', 'C', 'F', 'F', 'F', 'F', 'Bb', 'Dm', 'F', 'C', 'F', 'F', 'F', 'F'],
-  link: 'F4/2. A4/4', final: 'F4/1', finalChord: 'F', ramp: [72, 56],
-  // The music box keeps the tune; piano takes the slow arp, tubular bells double the tune.
-  insts: { harm: 'fm-bells', arp: 'grand-piano' },
-  vols: { harm: 0.25, arp: 0.28, bass: 0.11 },
-  pans: { harm: 0.25, arp: -0.25 },
 });
 
 console.log(`${written} songs written to ${out}`);

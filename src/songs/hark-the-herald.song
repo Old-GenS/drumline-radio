@@ -1,180 +1,224 @@
-# Hark! The Herald Angels Sing, arranged by Claude and SZ. Bells ring the opening line, then three verses, the last up a key.
+# Hark! The Herald Angels Sing, arranged by Claude Opus 5.5 and SZ for the Orchestral style. Built by
+# tools/arranger/hark-the-herald.mjs: bells and a brass introduction, the brass verse, the violins with
+# a flute descant, then strings and brass in A-flat with the bells on the descant.
 title: Hark! The Herald Angels Sing
 composer: Felix Mendelssohn
-arranger: Claude & SZ
+arranger: Claude Opus 5.5 & SZ
 about: Charles Wesley wrote the words in 1739. The tune comes from a cantata Mendelssohn wrote in 1840 to celebrate Gutenberg's printing press. Mendelssohn said it would never suit sacred words, but in 1855 it was paired with Wesley's hymn anyway.
 year: 1840
 source: public-domain
 category: carols
 key: G major
 style: orchestral
-tempo: 108
+tempo: 104
 time: 4/4
 
-track melody role=lead vol=0.8
-# Intro
-| R | R |
-# The tune
-| D4/4 G4/4 G4/4. F#4/8 | G4/4 B4/4 B4/4 A4/4 | D5/4 D5/4 D5/4. C5/8 | B4/4 A4/4 B4/2 |
+@bars 69-71 tempo=104..72
+
+track brass role=lead inst=brass vol=0.7
+# Intro: the bells peal, the brass gives out the last line (bars 1-4)
+| R | R | v=90 A4/4 B4/8 C5/8 D5/4. G4/8 | G4/4 A4/4 G4/2 |
+# Verse 1: brass (bars 5-24)
+| v=94 D4/4 G4/4 G4/4. F#4/8 | G4/4 B4/4 B4/4 A4/4 | D5/4 D5/4 D5/4. C5/8 | B4/4 A4/4 B4/2 |
 | D4/4 G4/4 G4/4. F#4/8 | G4/4 B4/4 B4/4 A4/4 | D5/4 A4/4 A4/4. F#4/8 | F#4/4 E4/4 D4/2 |
 | D5/4 D5/4 D5/4 G4/4 | C5/4 B4/4 B4/4 A4/4 | D5/4 D5/4 D5/4 G4/4 | C5/4 B4/4 B4/4 A4/4 |
 | E5/4. E5/8 E5/4 D5/4 | C5/4 B4/4 C5/2 | A4/4 B4/8 C5/8 D5/4. G4/8 | G4/4 A4/4 B4/2 |
 | E5/4. E5/8 E5/4 D5/4 | C5/4 B4/4 C5/2 | A4/4 B4/8 C5/8 D5/4. G4/8 | G4/4 A4/4 G4/2 |
-# Pass 2, fuller
-| D4/4 G4/4 G4/4. F#4/8 | G4/4 B4/4 B4/4 A4/4 | D5/4 D5/4 D5/4. C5/8 | B4/4 A4/4 B4/2 |
+# Verse 2: violins, a flute descant (bars 25-44)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the bells, and the turn to A-flat (bars 45-48)
+| R | R | v=80 Eb4/4 G4/4 Bb4/4 Db5/4 | Eb5/2 r/2 |
+# Verse 3: strings and brass in A-flat, bells on the descant (bars 49-68)
+| v=86 Eb4/4 Ab4/4 Ab4/4. G4/8 | Ab4/4 C5/4 C5/4 Bb4/4 | Eb5/4 Eb5/4 Eb5/4. Db5/8 | C5/4 Bb4/4 C5/2 |
+| Eb4/4 Ab4/4 Ab4/4. G4/8 | Ab4/4 C5/4 C5/4 Bb4/4 | Eb5/4 Bb4/4 Bb4/4. G4/8 | G4/4 F4/4 Eb4/2 |
+| Eb5/4 Eb5/4 Eb5/4 Ab4/4 | Db5/4 C5/4 C5/4 Bb4/4 | Eb5/4 Eb5/4 Eb5/4 Ab4/4 | Db5/4 C5/4 C5/4 Bb4/4 |
+| F5/4. F5/8 F5/4 Eb5/4 | Db5/4 C5/4 Db5/2 | Bb4/4 C5/8 Db5/8 Eb5/4. Ab4/8 | Ab4/4 Bb4/4 C5/2 |
+| F5/4. F5/8 F5/4 Eb5/4 | Db5/4 C5/4 Db5/2 | Bb4/4 C5/8 Db5/8 Eb5/4. Ab4/8 | Ab4/4 Bb4/4 Ab4/2 |
+# Coda: the newborn King (bars 69-71)
+| v=90 Bb4/4 C5/8 Db5/8 Eb5/4. Ab4/8 | Ab4/4 Bb4/4 Ab4/2~ | Ab4/1 |
+
+track violins role=lead inst=strings vol=1
+# Intro: the bells peal, the brass gives out the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: brass (bars 5-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: violins, a flute descant (bars 25-44)
+| v=98 D4/4 G4/4 G4/4. F#4/8 | G4/4 B4/4 B4/4 A4/4 | D5/4 D5/4 D5/4. C5/8 | B4/4 A4/4 B4/2 |
 | D4/4 G4/4 G4/4. F#4/8 | G4/4 B4/4 B4/4 A4/4 | D5/4 A4/4 A4/4. F#4/8 | F#4/4 E4/4 D4/2 |
 | D5/4 D5/4 D5/4 G4/4 | C5/4 B4/4 B4/4 A4/4 | D5/4 D5/4 D5/4 G4/4 | C5/4 B4/4 B4/4 A4/4 |
 | E5/4. E5/8 E5/4 D5/4 | C5/4 B4/4 C5/2 | A4/4 B4/8 C5/8 D5/4. G4/8 | G4/4 A4/4 B4/2 |
 | E5/4. E5/8 E5/4 D5/4 | C5/4 B4/4 C5/2 | A4/4 B4/8 C5/8 D5/4. G4/8 | G4/4 A4/4 G4/2 |
-# Up a key (pass 3)
-| D#4/4 G#4/4 G#4/4. G4/8 | G#4/4 C5/4 C5/4 A#4/4 | D#5/4 D#5/4 D#5/4. C#5/8 | C5/4 A#4/4 C5/2 |
-| D#4/4 G#4/4 G#4/4. G4/8 | G#4/4 C5/4 C5/4 A#4/4 | D#5/4 A#4/4 A#4/4. G4/8 | G4/4 F4/4 D#4/2 |
-| D#5/4 D#5/4 D#5/4 G#4/4 | C#5/4 C5/4 C5/4 A#4/4 | D#5/4 D#5/4 D#5/4 G#4/4 | C#5/4 C5/4 C5/4 A#4/4 |
-| F5/4. F5/8 F5/4 D#5/4 | C#5/4 C5/4 C#5/2 | A#4/4 C5/8 C#5/8 D#5/4. G#4/8 | G#4/4 A#4/4 C5/2 |
-| F5/4. F5/8 F5/4 D#5/4 | C#5/4 C5/4 C#5/2 | A#4/4 C5/8 C#5/8 D#5/4. G#4/8 | G#4/4 A#4/4 G#4/2 |
-# Ending
-| R |
+# Interlude: the bells, and the turn to A-flat (bars 45-48)
+| R | R | R | R |
+# Verse 3: strings and brass in A-flat, bells on the descant (bars 49-68)
+| v=100 Eb4/4 Ab4/4 Ab4/4. G4/8 | Ab4/4 C5/4 C5/4 Bb4/4 | Eb5/4 Eb5/4 Eb5/4. Db5/8 | C5/4 Bb4/4 C5/2 |
+| Eb4/4 Ab4/4 Ab4/4. G4/8 | Ab4/4 C5/4 C5/4 Bb4/4 | Eb5/4 Bb4/4 Bb4/4. G4/8 | G4/4 F4/4 Eb4/2 |
+| Eb5/4 Eb5/4 Eb5/4 Ab4/4 | Db5/4 C5/4 C5/4 Bb4/4 | Eb5/4 Eb5/4 Eb5/4 Ab4/4 | Db5/4 C5/4 C5/4 Bb4/4 |
+| F5/4. F5/8 F5/4 Eb5/4 | Db5/4 C5/4 Db5/2 | Bb4/4 C5/8 Db5/8 Eb5/4. Ab4/8 | Ab4/4 Bb4/4 C5/2 |
+| F5/4. F5/8 F5/4 Eb5/4 | Db5/4 C5/4 Db5/2 | Bb4/4 C5/8 Db5/8 Eb5/4. Ab4/8 | Ab4/4 Bb4/4 Ab4/2 |
+# Coda: the newborn King (bars 69-71)
+| v=98 Bb4/4 C5/8 Db5/8 Eb5/4. Ab4/8 | Ab4/4 Bb4/4 Ab4/2~ | Ab4/1 |
 
-track harmony role=lead2 vol=0.45
-# Intro
-| R | R |
-# The tune
+track flute role=counter inst=woodwind vol=0.6 pan=0.2
+# Intro: the bells peal, the brass gives out the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: brass (bars 5-24)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Pass 2, fuller
-| D5/4 G5/4 G5/4. F#5/8 | G5/4 B5/4 B5/4 A5/4 | D6/4 D6/4 D6/4. C6/8 | B5/4 A5/4 B5/2 |
-| D5/4 G5/4 G5/4. F#5/8 | G5/4 B5/4 B5/4 A5/4 | D6/4 A5/4 A5/4. F#5/8 | F#5/4 E5/4 D5/2 |
-| D6/4 D6/4 D6/4 G5/4 | C6/4 B5/4 B5/4 A5/4 | D6/4 D6/4 D6/4 G5/4 | C6/4 B5/4 B5/4 A5/4 |
-| E6/4. E6/8 E6/4 D6/4 | C6/4 B5/4 C6/2 | A5/4 B5/8 C6/8 D6/4. G5/8 | G5/4 A5/4 B5/2 |
-| E6/4. E6/8 E6/4 D6/4 | C6/4 B5/4 C6/2 | A5/4 B5/8 C6/8 D6/4. G5/8 | G5/4 A5/4 G5/2 |
-# Up a key (pass 3)
-| D#5/4 G#5/4 G#5/4. G5/8 | G#5/4 C6/4 C6/4 A#5/4 | D#6/4 D#6/4 D#6/4. C#6/8 | C6/4 A#5/4 C6/2 |
-| D#5/4 G#5/4 G#5/4. G5/8 | G#5/4 C6/4 C6/4 A#5/4 | D#6/4 A#5/4 A#5/4. G5/8 | G5/4 F5/4 D#5/2 |
-| D#6/4 D#6/4 D#6/4 G#5/4 | C#6/4 C6/4 C6/4 A#5/4 | D#6/4 D#6/4 D#6/4 G#5/4 | C#6/4 C6/4 C6/4 A#5/4 |
-| F6/4. F6/8 F6/4 D#6/4 | C#6/4 C6/4 C#6/2 | A#5/4 C6/8 C#6/8 D#6/4. G#5/8 | G#5/4 A#5/4 C6/2 |
-| F6/4. F6/8 F6/4 D#6/4 | C#6/4 C6/4 C#6/2 | A#5/4 C6/8 C#6/8 D#6/4. G#5/8 | G#5/4 A#5/4 G#5/2 |
-# Ending
-| R |
+# Verse 2: violins, a flute descant (bars 25-44)
+| R | R | R | R |
+| R | R | R | R |
+| v=74 G5/2 B5/2 | C6/4 B5/4 D6/4 A5/4 | B5/2 D6/2 | E6/4 D6/4 B5/4 A5/4 |
+| G5/2 A5/4 B5/4 | C6/4 D6/4 E6/2 | F#5/2 A5/4 B5/4 | B5/4 A5/4 G5/2 |
+| E6/2 C6/4 D6/4 | E6/4 D6/4 C6/2 | D6/2 A5/4 B5/4 | G5/4 F#5/4 G5/2 |
+# Interlude: the bells, and the turn to A-flat (bars 45-48)
+| R | R | R | R |
+# Verse 3: strings and brass in A-flat, bells on the descant (bars 49-68)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: the newborn King (bars 69-71)
+| R | R | R |
 
-track arp role=arp vol=0.4
-# Intro
-| D4/4 G4/4 G4/4. F#4/8 | G4/4 B4/4 B4/4 A4/4 |
-# The tune
+track bells role=lead2 inst=tubular-bells vol=0.5 pan=0.3
+# Intro: the bells peal, the brass gives out the last line (bars 1-4)
+| v=84 G5/4 F#5/4 E5/4 D5/4 | C5/4 B4/4 A4/4 G4/4 | R | R |
+# Verse 1: brass (bars 5-24)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Pass 2, fuller
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | A4/8 C#5/8 E5/8 A5/8 D4/8 F#4/8 A4/8 D5/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | C4/8 E4/8 G4/8 C5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | C4/8 E4/8 G4/8 C5/8 D4/8 F#4/8 A4/8 D5/8 |
-| C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 | A4/8 C5/8 E5/8 A5/8 E5/8 C5/8 A4/8 C5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
-| C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 C4/8 E4/8 | A4/8 C5/8 E5/8 A5/8 E5/8 C5/8 A4/8 C5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
-# Up a key (pass 3)
-| G#4/8 C5/8 D#5/8 G#5/8 D#5/8 C5/8 G#4/8 C5/8 | G#4/8 C5/8 D#5/8 G#5/8 D#4/8 G4/8 A#4/8 D#5/8 | G#4/8 C5/8 D#5/8 G#5/8 D#4/8 G4/8 A#4/8 D#5/8 | G#4/8 C5/8 D#5/8 G#5/8 D#5/8 C5/8 G#4/8 C5/8 |
-| G#4/8 C5/8 D#5/8 G#5/8 D#5/8 C5/8 G#4/8 C5/8 | G#4/8 C5/8 D#5/8 G#5/8 D#4/8 G4/8 A#4/8 D#5/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 | A#4/8 D5/8 F5/8 A#5/8 D#4/8 G4/8 A#4/8 D#5/8 |
-| G#4/8 C5/8 D#5/8 G#5/8 D#5/8 C5/8 G#4/8 C5/8 | C#4/8 F4/8 G#4/8 C#5/8 D#4/8 G4/8 A#4/8 D#5/8 | G#4/8 C5/8 D#5/8 G#5/8 D#5/8 C5/8 G#4/8 C5/8 | C#4/8 F4/8 G#4/8 C#5/8 D#4/8 G4/8 A#4/8 D#5/8 |
-| C#4/8 F4/8 G#4/8 C#5/8 G#4/8 F4/8 C#4/8 F4/8 | A#4/8 C#5/8 F5/8 A#5/8 F5/8 C#5/8 A#4/8 C#5/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 | G#4/8 C5/8 D#5/8 G#5/8 D#5/8 C5/8 G#4/8 C5/8 |
-| C#4/8 F4/8 G#4/8 C#5/8 G#4/8 F4/8 C#4/8 F4/8 | A#4/8 C#5/8 F5/8 A#5/8 F5/8 C#5/8 A#4/8 C#5/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 | G#4/8 C5/8 D#5/8 G#5/8 D#5/8 C5/8 G#4/8 C5/8 |
-# Ending
-| R |
+# Verse 2: violins, a flute descant (bars 25-44)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the bells, and the turn to A-flat (bars 45-48)
+| v=84 G5/4 F#5/4 E5/4 D5/4 | C5/4 B4/4 A4/4 G4/4 | R | R |
+# Verse 3: strings and brass in A-flat, bells on the descant (bars 49-68)
+| R | R | R | R |
+| R | R | R | R |
+| v=76 Ab5/2 C6/2 | Db6/4 C6/4 Eb6/4 Bb5/4 | C6/2 Eb6/2 | F6/4 Eb6/4 C6/4 Bb5/4 |
+| Ab5/2 Bb5/4 C6/4 | Db6/4 Eb6/4 F6/2 | G5/2 Bb5/4 C6/4 | C6/4 Bb5/4 Ab5/2 |
+| F6/2 Db6/4 Eb6/4 | F6/4 Eb6/4 Db6/2 | Eb6/2 Bb5/4 C6/4 | Ab5/4 G5/4 Ab5/2 |
+# Coda: the newborn King (bars 69-71)
+| R | R | v=80 Ab5/1 |
 
-track pad role=pad vol=0.45
-# Intro
-| [G3 B3 D4]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 |
-# The tune
-| [G3 B3 D4]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 |
-| [G3 B3 D4]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [D3 F#3 A3]/1 | [A3 C#4 E4]/2 [D3 F#3 A3]/2 |
-| [G3 B3 D4]/1 | [C3 E3 G3]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 | [C3 E3 G3]/2 [D3 F#3 A3]/2 |
-| [C3 E3 G3]/1 | [A3 C4 E4]/1 | [D3 F#3 A3]/1 | [G3 B3 D4]/1 |
-| [C3 E3 G3]/1 | [A3 C4 E4]/1 | [D3 F#3 A3]/1 | [G3 B3 D4]/1 |
-# Pass 2, fuller
-| [G3 B3 D4]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 |
-| [G3 B3 D4]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [D3 F#3 A3]/1 | [A3 C#4 E4]/2 [D3 F#3 A3]/2 |
-| [G3 B3 D4]/1 | [C3 E3 G3]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 | [C3 E3 G3]/2 [D3 F#3 A3]/2 |
-| [C3 E3 G3]/1 | [A3 C4 E4]/1 | [D3 F#3 A3]/1 | [G3 B3 D4]/1 |
-| [C3 E3 G3]/1 | [A3 C4 E4]/1 | [D3 F#3 A3]/1 | [G3 B3 D4]/1 |
-# Up a key (pass 3)
-| [G#3 C4 D#4]/1 | [G#3 C4 D#4]/2 [D#3 G3 A#3]/2 | [G#3 C4 D#4]/2 [D#3 G3 A#3]/2 | [G#3 C4 D#4]/1 |
-| [G#3 C4 D#4]/1 | [G#3 C4 D#4]/2 [D#3 G3 A#3]/2 | [D#3 G3 A#3]/1 | [A#3 D4 F4]/2 [D#3 G3 A#3]/2 |
-| [G#3 C4 D#4]/1 | [C#3 F3 G#3]/2 [D#3 G3 A#3]/2 | [G#3 C4 D#4]/1 | [C#3 F3 G#3]/2 [D#3 G3 A#3]/2 |
-| [C#3 F3 G#3]/1 | [A#3 C#4 F4]/1 | [D#3 G3 A#3]/1 | [G#3 C4 D#4]/1 |
-| [C#3 F3 G#3]/1 | [A#3 C#4 F4]/1 | [D#3 G3 A#3]/1 | [G#3 C4 D#4]/1 |
-# Ending
-| [G#3 C4 D#4]/1 |
+track harp role=arp inst=harp vol=0.6 pan=-0.3
+# Intro: the bells peal, the brass gives out the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: brass (bars 5-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: violins, a flute descant (bars 25-44)
+| v=56 G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 D5/8 | G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 A4/8 F#5/8 | G3/8 D4/8 B3/8 G4/8 D4/8 A4/8 F#4/8 C5/8 | G3/8 D4/8 D4/8 A4/8 D4/8 B4/8 G4/8 D5/8 |
+| G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 D5/8 | G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 A4/8 F#5/8 | A3/8 F#4/8 D4/8 A4/8 E4/8 C#5/8 A4/8 E5/8 | A3/8 F#4/8 C#4/8 A4/8 F#4/8 D5/8 A4/8 F#5/8 |
+| G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 D5/8 | G3/8 E4/8 B3/8 G4/8 D4/8 B4/8 A4/8 F#5/8 | G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 D5/8 | G3/8 E4/8 B3/8 G4/8 D4/8 B4/8 A4/8 F#5/8 |
+| G3/8 E4/8 C4/8 G4/8 E4/8 C5/8 G4/8 D5/8 | G3/8 E4/8 B3/8 G4/8 E4/8 C5/8 G4/8 E5/8 | A3/8 F#4/8 D4/8 A4/8 F#4/8 D5/8 G4/8 D5/8 | G3/8 D4/8 D4/8 A4/8 D4/8 B4/8 G4/8 D5/8 |
+| G3/8 E4/8 C4/8 G4/8 E4/8 C5/8 G4/8 D5/8 | G3/8 E4/8 B3/8 G4/8 E4/8 C5/8 G4/8 E5/8 | A3/8 F#4/8 D4/8 A4/8 F#4/8 D5/8 G4/8 D5/8 | G3/8 D4/8 D4/8 A4/8 D4/8 B4/8 G4/8 D5/8 |
+# Interlude: the bells, and the turn to A-flat (bars 45-48)
+| R | R | R | R |
+# Verse 3: strings and brass in A-flat, bells on the descant (bars 49-68)
+| v=62 Ab3/8 Eb4/8 C4/8 Ab4/8 Eb4/8 C5/8 Ab4/8 Eb5/8 | Ab3/8 Eb4/8 C4/8 Ab4/8 Eb4/8 C5/8 G4/8 Eb5/8 | Ab3/8 Eb4/8 C4/8 Ab4/8 Db4/8 G4/8 Eb4/8 Bb4/8 | Ab3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 C5/8 Ab4/8 Eb5/8 |
+| Ab3/8 Eb4/8 C4/8 Ab4/8 Eb4/8 C5/8 Ab4/8 Eb5/8 | Ab3/8 Eb4/8 C4/8 Ab4/8 Eb4/8 C5/8 G4/8 Eb5/8 | G3/8 Eb4/8 Bb3/8 G4/8 F4/8 D5/8 Bb4/8 F5/8 | G3/8 Eb4/8 D4/8 Bb4/8 Eb4/8 Bb4/8 G4/8 Eb5/8 |
+| Ab3/8 Eb4/8 C4/8 Ab4/8 Eb4/8 C5/8 Ab4/8 Eb5/8 | Ab3/8 F4/8 C4/8 Ab4/8 Eb4/8 C5/8 G4/8 Eb5/8 | Ab3/8 Eb4/8 C4/8 Ab4/8 Eb4/8 C5/8 Ab4/8 Eb5/8 | Ab3/8 F4/8 C4/8 Ab4/8 Eb4/8 C5/8 G4/8 Eb5/8 |
+| Ab3/8 F4/8 Db4/8 Ab4/8 F4/8 Db5/8 Ab4/8 Eb5/8 | Ab3/8 F4/8 C4/8 Ab4/8 F4/8 Db5/8 Ab4/8 F5/8 | G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 Ab4/8 Eb5/8 | Ab3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 C5/8 Ab4/8 Eb5/8 |
+| Ab3/8 F4/8 Db4/8 Ab4/8 F4/8 Db5/8 Ab4/8 Eb5/8 | Ab3/8 F4/8 C4/8 Ab4/8 F4/8 Db5/8 Ab4/8 F5/8 | G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 Ab4/8 Eb5/8 | Ab3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 C5/8 Ab4/8 Eb5/8 |
+# Coda: the newborn King (bars 69-71)
+| v=60 G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 Ab4/8 Eb5/8 | Ab3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 C5/8 Ab4/8 Eb5/8 | v=64 Ab3/8 C4/8 Eb4/8 Ab4/8 C5/8 Eb5/8 Ab5/8 C6/8 |
 
-track bass role=bass vol=0.75
-# Intro
-| R | R |
-# The tune
-| G2/4 B2/4 D3/4 E3/4 | G2/4 B2/4 D2/4 F#2/4 | G2/4 B2/4 D2/4 F#2/4 | G2/4 B2/4 D3/4 E3/4 |
-| G2/4 B2/4 D3/4 E3/4 | G2/4 B2/4 D2/4 F#2/4 | D2/4 F#2/4 A2/4 B2/4 | A2/4 C#3/4 D2/4 F#2/4 |
-| G2/4 B2/4 D3/4 E3/4 | C2/4 E2/4 D2/4 F#2/4 | G2/4 B2/4 D3/4 E3/4 | C2/4 E2/4 D2/4 F#2/4 |
-| C2/4 E2/4 G2/4 A2/4 | A2/4 C3/4 E3/4 F#3/4 | D2/4 F#2/4 A2/4 B2/4 | G2/4 B2/4 D3/4 E3/4 |
-| C2/4 E2/4 G2/4 A2/4 | A2/4 C3/4 E3/4 F#3/4 | D2/4 F#2/4 A2/4 B2/4 | G2/4 B2/4 D3/4 E3/4 |
-# Pass 2, fuller
-| G2/4 B2/4 D3/4 E3/4 | G2/4 B2/4 D2/4 F#2/4 | G2/4 B2/4 D2/4 F#2/4 | G2/4 B2/4 D3/4 E3/4 |
-| G2/4 B2/4 D3/4 E3/4 | G2/4 B2/4 D2/4 F#2/4 | D2/4 F#2/4 A2/4 B2/4 | A2/4 C#3/4 D2/4 F#2/4 |
-| G2/4 B2/4 D3/4 E3/4 | C2/4 E2/4 D2/4 F#2/4 | G2/4 B2/4 D3/4 E3/4 | C2/4 E2/4 D2/4 F#2/4 |
-| C2/4 E2/4 G2/4 A2/4 | A2/4 C3/4 E3/4 F#3/4 | D2/4 F#2/4 A2/4 B2/4 | G2/4 B2/4 D3/4 E3/4 |
-| C2/4 E2/4 G2/4 A2/4 | A2/4 C3/4 E3/4 F#3/4 | D2/4 F#2/4 A2/4 B2/4 | G2/4 B2/4 D3/4 E3/4 |
-# Up a key (pass 3)
-| G#2/4 C3/4 D#3/4 F3/4 | G#2/4 C3/4 D#2/4 G2/4 | G#2/4 C3/4 D#2/4 G2/4 | G#2/4 C3/4 D#3/4 F3/4 |
-| G#2/4 C3/4 D#3/4 F3/4 | G#2/4 C3/4 D#2/4 G2/4 | D#2/4 G2/4 A#2/4 C3/4 | A#2/4 D3/4 D#2/4 G2/4 |
-| G#2/4 C3/4 D#3/4 F3/4 | C#2/4 F2/4 D#2/4 G2/4 | G#2/4 C3/4 D#3/4 F3/4 | C#2/4 F2/4 D#2/4 G2/4 |
-| C#2/4 F2/4 G#2/4 A#2/4 | A#2/4 C#3/4 F3/4 G3/4 | D#2/4 G2/4 A#2/4 C3/4 | G#2/4 C3/4 D#3/4 F3/4 |
-| C#2/4 F2/4 G#2/4 A#2/4 | A#2/4 C#3/4 F3/4 G3/4 | D#2/4 G2/4 A#2/4 C3/4 | G#2/4 C3/4 D#3/4 F3/4 |
-# Ending
-| G#2/1 |
+track pad role=pad inst=string-pad vol=0.6
+# Intro: the bells peal, the brass gives out the last line (bars 1-4)
+| v=50 [G3 B3 D4]/4 [F#3 A3 D4]/4 [G3 B3 E4]/4 [F#3 A3 D4]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/4 | [D3 F#3 A3]/2. [D3 G3 B3]/4 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 |
+# Verse 1: brass (bars 5-24)
+| v=54 [D3 G3 B3]/1 | [D3 G3 B3]/2. [D3 F#3 A3]/4 | [D3 G3 B3]/2 [D3 F#3 C4]/2 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 |
+| [D3 G3 B3]/1 | [D3 G3 B3]/2. [D3 F#3 A3]/4 | [D3 F#3 A3]/2 [E3 A3 C#4]/2 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 |
+| [G3 B3 D4]/1 | [G3 C4 E4]/4 [G3 B3 D4]/2 [F#3 A3 D4]/4 | [G3 B3 D4]/1 | [G3 C4 E4]/4 [G3 B3 D4]/2 [F#3 A3 D4]/4 |
+| [E3 G3 C4]/2 [E3 A3 C4]/4 [D3 G3 B3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/2 | [D3 F#3 A3]/2. [D3 G3 B3]/4 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 |
+| [E3 G3 C4]/2 [E3 A3 C4]/4 [D3 G3 B3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/2 | [D3 F#3 A3]/2. [D3 G3 B3]/4 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 |
+# Verse 2: violins, a flute descant (bars 25-44)
+| v=54 [D3 G3 B3]/1 | [D3 G3 B3]/2. [D3 F#3 A3]/4 | [D3 G3 B3]/2 [D3 F#3 C4]/2 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 |
+| [D3 G3 B3]/1 | [D3 G3 B3]/2. [D3 F#3 A3]/4 | [D3 F#3 A3]/2 [E3 A3 C#4]/2 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/2 |
+| [G3 B3 D4]/1 | [G3 C4 E4]/4 [G3 B3 D4]/2 [F#3 A3 D4]/4 | [G3 B3 D4]/1 | [G3 C4 E4]/4 [G3 B3 D4]/2 [F#3 A3 D4]/4 |
+| [E3 G3 C4]/2 [E3 A3 C4]/4 [D3 G3 B3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/2 | [D3 F#3 A3]/2. [D3 G3 B3]/4 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 |
+| [E3 G3 C4]/2 [E3 A3 C4]/4 [D3 G3 B3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/2 | [D3 F#3 A3]/2. [D3 G3 B3]/4 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 |
+# Interlude: the bells, and the turn to A-flat (bars 45-48)
+| v=52 [D3 G3 B3]/4 [D3 F#3 A3]/4 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [E3 G3 C4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/4 | [G3 Db4 Eb4]/1 | [G3 Db4 Eb4]/1 |
+# Verse 3: strings and brass in A-flat, bells on the descant (bars 49-68)
+| v=60 [Ab3 C4 Eb4]/1 | [Ab3 C4 Eb4]/2. [G3 Bb3 Eb4]/4 | [Ab3 C4 Eb4]/2 [G3 Db4 Eb4]/2 | [Ab3 C4 Eb4]/4 [G3 Bb3 Eb4]/4 [Ab3 C4 Eb4]/2 |
+| [Ab3 C4 Eb4]/1 | [Ab3 C4 Eb4]/2. [G3 Bb3 Eb4]/4 | [G3 Bb3 Eb4]/2 [F3 Bb3 D4]/2 | [G3 Bb3 Eb4]/4 [F3 Bb3 D4]/4 [G3 Bb3 Eb4]/2 |
+| [Ab3 C4 Eb4]/1 | [Ab3 Db4 F4]/4 [Ab3 C4 Eb4]/2 [G3 Bb3 Eb4]/4 | [Ab3 C4 Eb4]/1 | [Ab3 Db4 F4]/4 [Ab3 C4 Eb4]/2 [G3 Bb3 Eb4]/4 |
+| [F3 Ab3 Db4]/2 [F3 Bb3 Db4]/4 [Eb3 Ab3 C4]/4 | [F3 Ab3 Db4]/4 [Eb3 Ab3 C4]/4 [F3 Ab3 Db4]/2 | [Eb3 G3 Bb3]/2. [Eb3 Ab3 C4]/4 | [Eb3 Ab3 C4]/4 [Eb3 G3 Bb3]/4 [Eb3 Ab3 C4]/2 |
+| [F3 Ab3 Db4]/2 [F3 Bb3 Db4]/4 [Eb3 Ab3 C4]/4 | [F3 Ab3 Db4]/4 [Eb3 Ab3 C4]/4 [F3 Ab3 Db4]/2 | [Eb3 G3 Bb3]/2. [Eb3 Ab3 C4]/4 | [Eb3 Ab3 C4]/4 [Eb3 G3 Bb3]/4 [Eb3 Ab3 C4]/2 |
+# Coda: the newborn King (bars 69-71)
+| v=60 [Eb3 G3 Bb3]/2. [Eb3 Ab3 C4]/4 | [Eb3 Ab3 C4]/4 [Eb3 G3 Bb3]/4 [Eb3 Ab3 C4]/2 | [Eb3 Ab3 C4]/1 |
 
-track drums role=drums vol=0.8
-# Intro
-| R | R |
-# The tune
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-# Pass 2, fuller
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-# Up a key (pass 3)
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-# Ending
-| k/1 |
+track low role=bass inst=low-strings vol=0.35
+# Intro: the bells peal, the brass gives out the last line (bars 1-4)
+| v=62 G2/4 D2/4 E2/4 D2/4 | C2/4 G2/4 D2/4 G2/4 | D2/2. G2/4 | G2/4 D2/4 G2/2 |
+# Verse 1: brass (bars 5-24)
+| v=68 G2/1 | G2/2. D2/4 | G2/2 D2/2 | G2/4 D2/4 G2/2 |
+| G2/1 | G2/2. D2/4 | D2/2 A2/2 | D3/4 A2/4 D3/2 |
+| G2/1 | C3/4 G2/2 D2/4 | G2/1 | C3/4 G2/2 D2/4 |
+| C2/2 A2/4 G2/4 | C3/4 G2/4 C3/2 | D3/2. G2/4 | G2/4 D2/4 G2/2 |
+| C3/2 A2/4 G2/4 | C3/4 G2/4 C3/2 | D3/2. G2/4 | G2/4 D2/4 G2/2 |
+# Verse 2: violins, a flute descant (bars 25-44)
+| v=66 G2/1 | G2/2. D2/4 | G2/2 D2/2 | G2/4 D2/4 G2/2 |
+| G2/1 | G2/2. D2/4 | D2/2 A2/2 | D3/4 A2/4 D3/2 |
+| G2/1 | C3/4 G2/2 D2/4 | G2/1 | C3/4 G2/2 D2/4 |
+| C2/2 A2/4 G2/4 | C3/4 G2/4 C3/2 | D3/2. G2/4 | G2/4 D2/4 G2/2 |
+| C3/2 A2/4 G2/4 | C3/4 G2/4 C3/2 | D3/2. G2/4 | G2/4 D2/4 G2/2 |
+# Interlude: the bells, and the turn to A-flat (bars 45-48)
+| v=64 G2/4 D2/4 E2/4 D2/4 | C2/4 G2/4 D2/4 G2/4 | Eb2/1 | Eb2/1 |
+# Verse 3: strings and brass in A-flat, bells on the descant (bars 49-68)
+| v=74 Ab2/1 | Ab2/2. Eb2/4 | Ab2/2 Eb2/2 | Ab2/4 Eb2/4 Ab2/2 |
+| Ab2/1 | Ab2/2. Eb2/4 | Eb2/2 Bb2/2 | Eb2/4 Bb2/4 Eb2/2 |
+| Ab2/1 | Db3/4 Ab2/2 Eb2/4 | Ab2/1 | Db3/4 Ab2/2 Eb2/4 |
+| Db2/2 Bb2/4 Ab2/4 | Db3/4 Ab2/4 Db3/2 | Eb2/2. Ab2/4 | Ab2/4 Eb2/4 Ab2/2 |
+| Db3/2 Bb2/4 Ab2/4 | Db3/4 Ab2/4 Db3/2 | Eb2/2. Ab2/4 | Ab2/4 Eb2/4 Ab2/2 |
+# Coda: the newborn King (bars 69-71)
+| v=74 Eb2/2. Ab2/4 | Ab2/4 Eb2/4 Ab2/2 | Ab2/1 |
 
-track cymbals role=drums vol=0.5
-# Intro
-| R | R |
-# The tune
+track timpani role=drums vol=0.45
+# Intro: the bells peal, the brass gives out the last line (bars 1-4)
+| v=70 k/2 r/2 | k/2 r/2 | v=60 k/4 r/4 k/4 r/4 | k/4 r/4 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 |
+# Verse 1: brass (bars 5-24)
+| v=64 k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/4 k/8 k/8 k/4 |
+# Verse 2: violins, a flute descant (bars 25-44)
 | R | R | R | R |
 | R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-# Pass 2, fuller
-| cr/1 | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-# Up a key (pass 3)
-| cr/1 | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-# Ending
-| cr/1 |
+| v=60 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+# Interlude: the bells, and the turn to A-flat (bars 45-48)
+| R | v=60 k/2 r/2 | v=60 k/16:60 k/16:62 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 | v=90 k/16:90 k/16:92 k/16:94 k/16:96 k/16:98 k/16:100 k/16:102 k/16:104 r/2 |
+# Verse 3: strings and brass in A-flat, bells on the descant (bars 49-68)
+| v=96 [k cr]/4 r/4 k/4 r/4 | v=76 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| v=92 [k cr]/4 r/4 k/4 r/4 | v=80 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 k/4 k/8 k/8 k/4 |
+# Coda: the newborn King (bars 69-71)
+| v=84 k/4 r/4 k/4 r/4 | v=60 k/16:60 k/16:62 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 | v=104 [k cr]/1 |

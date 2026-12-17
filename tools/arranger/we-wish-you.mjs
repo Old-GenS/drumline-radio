@@ -7,8 +7,8 @@
 // Built as its own script so each verse has its own lineup and the interlude and coda are written out.
 //   node tools/arranger/we-wish-you.mjs [outDir]
 import {
-  chordBeats, chordRuns, chordTones, durationText, entryVelocity, nearestPitch, noteName, outDir,
-  R, saveSong, sectionBuilder, SHARPS, transposeBars, voiceLeader,
+  chordBeats, chordRuns, chordTones, durationText, entryVelocity, heldBar, nearestPitch, noteName,
+  outDir, R, saveSong, sectionBuilder, SHARPS, transposeBars, voiceLeader,
 } from './lib.mjs';
 import { ABOUT } from './about.mjs';
 
@@ -84,8 +84,7 @@ const bassOneThree = (bar, shift = 0) => {
     ? `${bassNote(b[0])}/4 r/4 ${nm(nearestPitch((b[0].pc + 7) % 12, bassPrev, 40, 52))}/4`
     : bassOne(bar, shift);
 };
-const padBar = (bar, shift = 0) =>
-  chordRuns(bar, BAR, shift).map(({ chord, ticks }) => `${padChord(chord)}${durationText(ticks)}`).join(' ');
+const padBar = (bar, shift = 0) => heldBar(bar, padChord, BAR, shift);
 
 const WALTZ_LIGHT = 'k/4 h/4 h/4';
 const WALTZ_BRUSH = 'k/4 [s h]/4 [s h]/4';
