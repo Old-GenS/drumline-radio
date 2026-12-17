@@ -573,3 +573,15 @@ node tools/icons/make-icons.mjs
 
 It writes `public/favicon.svg` and `public/icons/*.png`. To change the icon, change the colours or
 shapes in the script and rerun it.
+
+## Holiday Radio sprites
+
+`node tools/xmas-sprites.mjs <source.png> <out.png> [max side] [lo] [hi]` turns a Krea image of one
+object on a black background into a sprite for the holiday scene: it keys the black out to
+transparency, crops to the object, scales it down (default 128 px on the long side) and writes a
+PNG. `lo` and `hi` (default 8 and 48) set how far above the background's brightness the object
+starts to show and is fully solid; raise them to drop a soft dark halo. The sprites in
+`public/xmas/sprites/` were made with `128` for the bulb, bauble and bell, `96 50 110` for the star
+and `96 20 80` for the snowflake. Krea's transparent-background models need a paid plan, so the
+sources are generated on black instead.
+

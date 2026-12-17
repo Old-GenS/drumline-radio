@@ -38,6 +38,25 @@ body {
   display: block;
 }
 
+/* The playhead's soft beam of light (at PLAYHEAD_FRACTION in xmas-scene.ts) and the vignette are
+   CSS layers over the canvas, so the browser composites them instead of the scene repainting them. */
+.xmas-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(30% - 40px);
+  width: 80px;
+  background: linear-gradient(to right, rgba(255, 210, 140, 0), rgba(255, 210, 140, 0.09), rgba(255, 210, 140, 0));
+  pointer-events: none;
+}
+
+.xmas-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 8, 0.55) 100%);
+  pointer-events: none;
+}
+
 .xmas-fades {
   transition: opacity 1.2s ease;
 }

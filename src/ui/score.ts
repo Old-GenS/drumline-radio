@@ -9,6 +9,11 @@ export interface Score {
 const PAST_SECONDS = 2;
 const FUTURE_SECONDS = 6;
 const PLAYHEAD_FRACTION = 0.25;
+/** The glow under a sounding note: how far each faint bar spreads past it, and how strong it is. */
+const GLOW: [number, number][] = [
+  [6, 0.12],
+  [3, 0.22],
+];
 
 function roundedRect(
   ctx: CanvasRenderingContext2D,
@@ -103,9 +108,18 @@ export function createScore(canvas: HTMLCanvasElement): Score {
           const barWidth = Math.max(2, note.duration * pxPerSecond);
 
           ctx.fillStyle = colour;
+          // A sounding note glows: two wider, faint bars under it. Canvas shadows did this before, but
+          // they are slow to draw in Firefox on Windows.
+          if (sounding) {
+            for (const [spread, alpha] of GLOW) {
+              ctx.globalAlpha = alpha;
+              for (const pitch of note.pitches) {
+                roundedRect(ctx, startX - spread, noteY(lane, pitch) - spread, barWidth + spread * 2, barHeight + spread * 2, 2 + spread);
+                ctx.fill();
+              }
+            }
+          }
           ctx.globalAlpha = sounding ? 1 : 0.45;
-          ctx.shadowColor = sounding ? colour : 'transparent';
-          ctx.shadowBlur = sounding ? 12 : 0;
           for (const pitch of note.pitches) {
             roundedRect(ctx, startX, noteY(lane, pitch), barWidth, barHeight, 2);
             ctx.fill();
@@ -113,8 +127,6 @@ export function createScore(canvas: HTMLCanvasElement): Score {
         }
 
         ctx.globalAlpha = 1;
-        ctx.shadowBlur = 0;
-        ctx.shadowColor = 'transparent';
       }
 
       ctx.fillStyle = 'rgba(255,255,255,0.7)';

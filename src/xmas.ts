@@ -15,7 +15,7 @@ const bylineEl = required<HTMLElement>('#xmas-byline');
 const eyebrowEl = required<HTMLElement>('#xmas-eyebrow');
 const playButton = required<HTMLButtonElement>('#xmas-play');
 const progressEl = required<HTMLElement>('#xmas-progress');
-const scene = createScene(required<HTMLCanvasElement>('#xmas-scene'));
+const scene = createScene(required<HTMLCanvasElement>('#xmas-scene'), import.meta.env.BASE_URL);
 const wake = createWakeLock();
 
 const carols = carolIndices(LIBRARY.map((entry) => entry.song.meta.category));

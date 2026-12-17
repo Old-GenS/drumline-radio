@@ -10,6 +10,8 @@ import {
   backdropPath,
   carolIndices,
   IDLE_HIDE_MS,
+  MAX_SCENE_RATIO,
+  sceneRatio,
   LAYER_BANDS,
   LAYER_FOR_ROLE,
   layerRanges,
@@ -134,6 +136,24 @@ describe('backdrops', () => {
       expect(top).toBeGreaterThanOrEqual(0);
       expect(bottom).toBeLessThanOrEqual(1);
       expect(top).toBeLessThan(bottom);
+    }
+  });
+});
+
+describe('sceneRatio', () => {
+  it('draws at the screen ratio up to the cap, never below 1', () => {
+    expect(sceneRatio(1)).toBe(1);
+    expect(sceneRatio(0.5)).toBe(1);
+    expect(sceneRatio(1.1)).toBeCloseTo(1.1);
+    expect(sceneRatio(1.5)).toBe(MAX_SCENE_RATIO);
+    expect(sceneRatio(3)).toBe(MAX_SCENE_RATIO);
+  });
+});
+
+describe('sprites', () => {
+  it('has every sprite the scene loads in public/xmas/sprites/', () => {
+    for (const name of ['bulb', 'bauble', 'bell', 'star', 'snowflake']) {
+      expect(existsSync(join(__dirname, '../public/xmas/sprites', `${name}.png`)), name).toBe(true);
     }
   });
 });

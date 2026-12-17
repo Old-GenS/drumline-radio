@@ -71,6 +71,17 @@ export const BACKDROP_BANDS: Record<Layer, [number, number]> = {
 export const GROUND = 0.8;
 export const BACKDROP_GROUND = 0.9;
 
+/**
+ * The most device pixels per CSS pixel the scene is drawn at. Windows laptops often scale the
+ * screen by 150% or more, and drawing a full-screen canvas that sharp every frame made Firefox
+ * stutter; the scene is soft art, so a little less sharpness doesn't show.
+ */
+export const MAX_SCENE_RATIO = 1.25;
+
+export function sceneRatio(devicePixelRatio: number): number {
+  return Math.min(MAX_SCENE_RATIO, Math.max(1, devicePixelRatio));
+}
+
 /** The painted backdrop for a carol, served from public/xmas/. */
 export function backdropPath(base: string, id: string): string {
   return `${base}xmas/${id}.jpg`;
