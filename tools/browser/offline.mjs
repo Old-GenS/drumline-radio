@@ -1,5 +1,5 @@
-// PWA check: confirms the page is installable, the service worker caches the app, and the app still
-// loads and plays with the network switched off.
+// PWA check: confirms the page is installable, the service worker caches the app, and the app and
+// the holiday player (xmas/) still load and play with the network switched off.
 //   node tools/browser/offline.mjs [url]
 // Works on a local `vite preview` or the live site.
 import { DEFAULT_URL, openEdge, sleep } from './cdp.mjs';
@@ -24,8 +24,16 @@ const offline = await page.ev(`({ stations: document.querySelectorAll('.station'
 await page.ev(`document.querySelector('#play').click()`);
 await sleep(1500);
 const playing = await page.ev(`document.querySelector('#play').getAttribute('aria-label') === 'Pause'`);
-const ok = sw === 'activated' && install.length === 0 && offline.stations > 0 && playing;
 console.log(`offline: ${offline.stations} stations, "${offline.title}", playing: ${playing}`);
+
+await page.goto(new URL('xmas/', url).href, 2500);
+const holiday = await page.ev(`({ title: document.querySelector('#xmas-title')?.textContent ?? null })`);
+await page.ev(`document.querySelector('#xmas-play')?.click()`);
+await sleep(1500);
+const holidayPlaying = await page.ev(`document.querySelector('#xmas')?.dataset.playing === 'true'`);
+console.log(`offline holiday player: "${holiday.title}", playing: ${holidayPlaying}`);
+const ok =
+  sw === 'activated' && install.length === 0 && offline.stations > 0 && playing && holiday.title !== null && holidayPlaying;
 console.log(ok ? 'ok' : 'FAIL');
 await page.close();
 process.exit(ok ? 0 : 1);

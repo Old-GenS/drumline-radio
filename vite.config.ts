@@ -44,8 +44,9 @@ function serviceWorker(): Plugin {
       const template = readFileSync(join(root, 'src/pwa/sw.js'), 'utf8');
       const publicDir = join(root, 'public');
       const publicFiles = existsSync(publicDir) ? filesUnder(publicDir, publicDir) : [];
-      // Vite 8 has not added index.html to the bundle at this point.
-      const list = precacheList([...Object.keys(bundle), 'index.html'], publicFiles);
+      // Vite 8 has not added the pages' HTML to the bundle at this point. The radio and the holiday
+      // player open offline; the instrument page does not.
+      const list = precacheList([...Object.keys(bundle), 'index.html', 'xmas/index.html'], publicFiles);
       // Hash the template and public file contents too, so a change to either gives a new cache.
       const contents = publicFiles.map((file) => readFileSync(join(publicDir, file)).toString('base64'));
       const version = cacheVersion([...list, template, ...contents]);
