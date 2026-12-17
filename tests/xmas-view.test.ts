@@ -12,6 +12,7 @@ import {
   IDLE_HIDE_MS,
   MAX_SCENE_RATIO,
   sceneRatio,
+  seekPosition,
   LAYER_BANDS,
   LAYER_FOR_ROLE,
   layerRanges,
@@ -155,5 +156,20 @@ describe('sprites', () => {
     for (const name of ['bulb', 'bauble', 'bell', 'star', 'snowflake']) {
       expect(existsSync(join(__dirname, '../public/xmas/sprites', `${name}.png`)), name).toBe(true);
     }
+  });
+});
+
+describe('seekPosition', () => {
+  it('maps a click across the bar to the song, clamped at both ends', () => {
+    expect(seekPosition(100, 100, 400, 150)).toBe(0);
+    expect(seekPosition(300, 100, 400, 150)).toBe(75);
+    expect(seekPosition(500, 100, 400, 150)).toBe(150);
+    expect(seekPosition(20, 100, 400, 150)).toBe(0);
+    expect(seekPosition(900, 100, 400, 150)).toBe(150);
+  });
+
+  it('gives 0 for an empty bar or song', () => {
+    expect(seekPosition(300, 100, 0, 150)).toBe(0);
+    expect(seekPosition(300, 100, 400, 0)).toBe(0);
   });
 });

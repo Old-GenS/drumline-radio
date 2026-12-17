@@ -138,3 +138,13 @@ export const IDLE_HIDE_MS = 3500;
 export function shouldHideControls(idleMs: number, playing: boolean): boolean {
   return playing && idleMs >= IDLE_HIDE_MS;
 }
+
+/** The song position a click or drag at `clientX` on the seek bar asks for, clamped to the song. */
+export function seekPosition(clientX: number, left: number, width: number, duration: number): number {
+  if (width <= 0 || duration <= 0) return 0;
+  return Math.min(1, Math.max(0, (clientX - left) / width)) * duration;
+}
+
+/** Seconds the arrow keys move the seek bar, and Page Up and Page Down. */
+export const SEEK_STEP = 5;
+export const SEEK_PAGE = 30;

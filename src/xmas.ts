@@ -1,11 +1,11 @@
 import './ui/xmas.css';
-import { Engine } from 'toneweft';
+import { buildTimeline, Engine } from 'toneweft';
 import { LIBRARY } from './music/library';
 import { trimFor } from './song-levels';
 import { required } from './ui/dom';
 import { createScene } from './ui/xmas-scene';
-import { backdropPath, carolIndices, shouldHideControls, shuffled } from './ui/xmas-view';
-import { isMobileDevice } from './ui/view';
+import { backdropPath, carolIndices, SEEK_PAGE, SEEK_STEP, seekPosition, shouldHideControls, shuffled } from './ui/xmas-view';
+import { formatTime, isMobileDevice } from './ui/view';
 import { createWakeLock } from './ui/wake';
 
 // The holiday player: every carol, shuffled, round after round, over the festive scene.
@@ -15,6 +15,8 @@ const bylineEl = required<HTMLElement>('#xmas-byline');
 const eyebrowEl = required<HTMLElement>('#xmas-eyebrow');
 const playButton = required<HTMLButtonElement>('#xmas-play');
 const progressEl = required<HTMLElement>('#xmas-progress');
+const seekEl = required<HTMLElement>('#xmas-seek');
+const timeEl = required<HTMLElement>('#xmas-time');
 const scene = createScene(required<HTMLCanvasElement>('#xmas-scene'), import.meta.env.BASE_URL);
 const wake = createWakeLock();
 
@@ -37,6 +39,8 @@ function showSong(): void {
   eyebrowEl.textContent = `Carol ${at + 1} of ${order.length}`;
   document.title = `${meta.title} · Holiday Radio`;
   scene.setBackdrop(backdropPath(import.meta.env.BASE_URL, current.id));
+  // Before the first play there is no engine yet, so the length comes from the song itself.
+  if (!engine) timeEl.textContent = `0:00 / ${formatTime(buildTimeline(current.song).duration)}`;
 }
 
 function load(): void {
@@ -106,6 +110,55 @@ required<HTMLButtonElement>('#xmas-full').addEventListener('click', () => {
 for (const type of ['pointermove', 'pointerdown', 'keydown', 'touchstart']) {
   window.addEventListener(type, poke, { passive: true });
 }
+// The seek bar: click or drag to move through the carol. While dragging, the scene and the bar
+// follow the pointer; the music moves there when the drag ends, as on the radio's score.
+let dragTarget: number | null = null;
+
+function seekFromPointer(event: PointerEvent): number {
+  const rect = seekEl.getBoundingClientRect();
+  return seekPosition(event.clientX, rect.left, rect.width, engine?.duration ?? 0);
+}
+
+seekEl.addEventListener('pointerdown', (event) => {
+  if (!engine || engine.duration <= 0) return;
+  seekEl.setPointerCapture(event.pointerId);
+  seekEl.dataset.dragging = 'true';
+  dragTarget = seekFromPointer(event);
+});
+seekEl.addEventListener('pointermove', (event) => {
+  if (dragTarget === null) return;
+  dragTarget = seekFromPointer(event);
+});
+const endDrag = (event: PointerEvent): void => {
+  if (dragTarget === null) return;
+  if (event.type === 'pointerup') engine?.seek(seekFromPointer(event));
+  dragTarget = null;
+  seekEl.dataset.dragging = 'false';
+};
+seekEl.addEventListener('pointerup', endDrag);
+seekEl.addEventListener('pointercancel', endDrag);
+seekEl.addEventListener('keydown', (event) => {
+  if (!engine || engine.duration <= 0) return;
+  const moves: Record<string, number> = {
+    ArrowRight: SEEK_STEP,
+    ArrowUp: SEEK_STEP,
+    ArrowLeft: -SEEK_STEP,
+    ArrowDown: -SEEK_STEP,
+    PageUp: SEEK_PAGE,
+    PageDown: -SEEK_PAGE,
+  };
+  let target: number | null = null;
+  if (event.key in moves) target = engine.position + moves[event.key];
+  else if (event.key === 'Home') target = 0;
+  else if (event.key === 'End') target = engine.duration - 0.5;
+  if (target === null) return;
+  // The arrow keys skip carols elsewhere on the page; on the seek bar they move through this one.
+  event.preventDefault();
+  event.stopPropagation();
+  poke();
+  engine.seek(Math.min(Math.max(target, 0), engine.duration));
+});
+
 window.addEventListener('keydown', (event) => {
   // A focused button already answers Space and Enter itself.
   const onButton = event.target instanceof HTMLButtonElement;
@@ -135,9 +188,18 @@ document.addEventListener('visibilitychange', () => {
 function frame(): void {
   const active = engine;
   const playing = active?.playing ?? false;
-  scene.draw(active?.timeline ?? null, active?.position ?? 0, playing);
-  if (active && active.duration > 0) {
-    progressEl.style.width = `${((active.position / active.duration) * 100).toFixed(2)}%`;
+  const position = dragTarget ?? active?.position ?? 0;
+  scene.draw(active?.timeline ?? null, position, playing && dragTarget === null);
+  const duration = active?.duration ?? 0;
+  if (duration > 0) {
+    progressEl.style.width = `${((position / duration) * 100).toFixed(2)}%`;
+    const now = formatTime(position);
+    if (timeEl.textContent !== `${now} / ${formatTime(duration)}`) {
+      timeEl.textContent = `${now} / ${formatTime(duration)}`;
+      seekEl.setAttribute('aria-valuemax', String(Math.round(duration)));
+      seekEl.setAttribute('aria-valuenow', String(Math.round(position)));
+      seekEl.setAttribute('aria-valuetext', `${now} of ${formatTime(duration)}`);
+    }
   }
   root.dataset.idle = String(shouldHideControls(performance.now() - lastInput, playing));
   update();
