@@ -50,7 +50,9 @@ function serviceWorker(): Plugin {
       const publicDir = join(root, 'public');
       const publicFiles = existsSync(publicDir) ? filesUnder(publicDir, publicDir) : [];
       // The radio and the holiday player open offline; the instrument page does not.
-      const pages = ['index.html', 'xmas/index.html'];
+      // The holiday page is cached under its own address, xmas/: Cloudflare redirects xmas/index.html
+      // there, and a stored redirect can't answer a page load.
+      const pages = ['index.html', 'xmas/'];
       const files = Object.keys(bundle).filter((file) => file !== 'instruments.html');
       precached = precacheList([...files, ...pages], publicFiles);
       const list = precached;

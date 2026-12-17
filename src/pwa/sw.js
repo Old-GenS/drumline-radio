@@ -41,10 +41,10 @@ self.addEventListener('fetch', (event) => {
     const root = new URL(self.registration.scope).pathname;
     const page = new URL(request.url).pathname.slice(root.length);
     const cachedPage =
-      page === '' || page === 'index.html' ? './' : page === 'xmas/' || page === 'xmas/index.html' ? 'xmas/index.html' : null;
+      page === '' || page === 'index.html' ? './' : page === 'xmas/' || page === 'xmas/index.html' ? 'xmas/' : null;
     if (cachedPage) {
       event.respondWith(
-        caches.match(cachedPage, { cacheName: CACHE, ignoreVary: true }).then((cached) => cached || fetch(request)),
+        caches.match(cachedPage, { cacheName: CACHE, ignoreVary: true }).then((cached) => (cached ? plain(cached) : fetch(request))),
       );
     }
     return;
@@ -54,3 +54,11 @@ self.addEventListener('fetch', (event) => {
     caches.match(request, { ignoreSearch: true, ignoreVary: true }).then((cached) => cached || fetch(request)),
   );
 });
+
+// A response that came through a redirect can't answer a page load (Chrome shows "This site can't be
+// reached"), and some hosts redirect a page to its folder address. Such a response is copied into a
+// plain one first.
+function plain(response) {
+  if (!response.redirected) return response;
+  return response.blob().then((body) => new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers }));
+}
