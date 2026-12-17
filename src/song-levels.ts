@@ -257,15 +257,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 0
   },
   "jingle-bells": {
-    "altrock": -1.5,
-    "ambient": -0.5,
-    "chiptune": 3,
-    "cinematic": -1,
-    "lofi": 1.5,
-    "orchestral": 1,
-    "studio": 3,
-    "synthwave": 2.5,
-    "techno": 2.5
+    "altrock": 2,
+    "ambient": 4.5,
+    "chiptune": 7.5,
+    "cinematic": 2.5,
+    "lofi": 5,
+    "orchestral": 4.5,
+    "studio": 5.5,
+    "synthwave": 7,
+    "techno": 6.5
   },
   "joy-to-the-world": {
     "altrock": -2.5,
@@ -433,15 +433,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 0
   },
   "o-come-all-ye-faithful": {
-    "altrock": 1,
-    "ambient": 3.5,
-    "chiptune": 5.5,
-    "cinematic": 3.5,
-    "lofi": 3.5,
-    "orchestral": 2,
-    "studio": 4,
-    "synthwave": 4,
-    "techno": 3.5
+    "altrock": 1.5,
+    "ambient": 4.5,
+    "chiptune": 7,
+    "cinematic": 7,
+    "lofi": 5,
+    "orchestral": 6.5,
+    "studio": 7,
+    "synthwave": 5.5,
+    "techno": 5.5
   },
   "ode-to-joy": {
     "altrock": -4,
@@ -532,15 +532,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 4
   },
   "silent-night": {
-    "altrock": -0.5,
-    "ambient": -0.5,
-    "chiptune": 0,
-    "cinematic": 1.5,
-    "lofi": 0.5,
-    "orchestral": 5.5,
-    "studio": 5.5,
-    "synthwave": 5,
-    "techno": 0.5
+    "altrock": 7.5,
+    "ambient": 9,
+    "chiptune": 12.5,
+    "cinematic": 7.5,
+    "lofi": 10,
+    "orchestral": 12.5,
+    "studio": 11,
+    "synthwave": 11,
+    "techno": 11.5
   },
   "starlight-drive": {
     "altrock": 1,
@@ -686,15 +686,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 9.5
   },
   "we-wish-you": {
-    "altrock": -1,
-    "ambient": 0.5,
-    "chiptune": 2,
-    "cinematic": -0.5,
-    "lofi": 1.5,
-    "orchestral": 1.5,
-    "studio": 2,
-    "synthwave": 2.5,
-    "techno": 1
+    "altrock": 3.5,
+    "ambient": 6.5,
+    "chiptune": 9,
+    "cinematic": 3.5,
+    "lofi": 6.5,
+    "orchestral": 7.5,
+    "studio": 7.5,
+    "synthwave": 7.5,
+    "techno": 7.5
   },
   "when-the-saints": {
     "altrock": -3,

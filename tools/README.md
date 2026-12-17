@@ -86,7 +86,7 @@ song starts from a blank musical slate. Its exports, by group:
   marked section of only rests is written as one `R*n` line), `barLength`, `TICKS`, `DURATIONS`,
   `durationText`, `splitDuration`, `fillUnits`, `noteName` with `SHARPS`/`FLATS`/`MIXED`,
   `noteMidi`, `chordText`, `transpose`, `offsetText`, `noteText`, `clampVelocity`.
-- chords: `PITCH_CLASS`, `CHORD_QUALITY`, `parseChord`, `chordSpans`, `eachChord`.
+- chords: `PITCH_CLASS`, `CHORD_QUALITY`, `parseChord`, `chordSpans`, `eachChord`, `chordRuns` (a bar's chords with repeats merged), `chordPitchClasses`, `chordTones` (a chord's notes in a range), `nearestPitch`, `closestVoicing` (the voicing that moves least), `voiceLeader` (a part that keeps voice-leading from chord to chord), `chordBeats` (the chord under each beat); `transposeBars` moves a list of bars, leaving rests.
 - bars: `R`, `times`, `repeatBar`, `repeatBars`, `cycle`, `entryVelocity`, `valueAt`, `barMarks`.
 - layout: `sectionBuilder` (with `label`, `exact`, `barTicks` — the length every stored non-rest
   bar must be, which throws with the bar's number when wrong — and a section's own `barTicks`,
@@ -123,6 +123,10 @@ Song-wide options:
   melody doubled up an octave), or `off`.
 - `arp`: `updown`, `up`, `broken`, or `off`.
 - `pad`: `hold`, `stabs`, or `offbeat`.
+- `pickup`: the melody's last intro bar, so the tune can start on its upbeat;
+- `vols`, `insts`, `pans` and `balanceOk`: as in `arrange()`.
+
+A recipe in `songs.mjs` with a `form` is built by `arrangeForm()` instead of `arrange()`.
 
 The full worked example is `arranger/examples/form-demo.mjs`: verse, chorus, a bridge breakdown,
 and a last chorus up a step.
@@ -160,6 +164,20 @@ by its own script in `arranger/` (`fur-elise.mjs`, `greensleeves.mjs`, `mountain
 Mountain King come from Mutopia Project MIDI files, converted with `midi/midi2song.mjs`; Greensleeves
 from the four voices of a Mutopia hymn setting. Each script holds the converted bars, the fixes (grace
 notes dropped, octaves moved into range), and the form, with repeats unfolded.
+
+O Come, All Ye Faithful is built by `arranger/o-come-all-ye-faithful.mjs` as a hymn in three
+verses: the tune (checked against the standard hymnal melody), a harmony of up to a chord a beat,
+and a cello counter-line and bell descant written out by hand. The script voices the string pad to
+move as little as it can, keeps the bass on each chord's named bass note, and ripples the harp
+through each chord. The verses go from piano alone, to cello, harp and timpani, to the strings a key
+up with the bells over the refrain.
+
+The carols are moving from recipes to scripts of their own, each about two and a half minutes with
+its own lineup per verse, an interlude and a written ending: `we-wish-you.mjs` (a waltz in four
+verses with an E-minor interlude), `jingle-bells.mjs` (a swung sleigh ride with a piano break and a
+tag) and `silent-night.mjs` (a nylon guitar throughout, flute then choir with a cello second voice).
+They share the chord plumbing in `lib.mjs` (`chordRuns`, `chordTones`, `nearestPitch`,
+`closestVoicing`) and write their own parts.
 
 ```bash
 node tools/midi/midi2song.mjs score.mid --time 3/8 --pickup 480 --grid 40 --json bars.json

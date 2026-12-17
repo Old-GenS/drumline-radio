@@ -115,6 +115,19 @@ function writeSong(out, spec, { T, comment, tracks, style, ts }) {
 }
 
 /**
+ * The seven track header lines, as [line, key] pairs. `V` holds each track's volume; a recipe's
+ * optional `insts` and `pans` add `inst=` and `pan=`, written only for the tracks it names.
+ */
+function trackHeads(spec, V, roles) {
+  const I = (k) => (spec.insts?.[k] ? ` inst=${spec.insts[k]}` : '');
+  const N = (k) => (spec.pans?.[k] !== undefined ? ` pan=${spec.pans[k]}` : '');
+  return [
+    ['melody', roles.lead, 'lead'], ['harmony', roles.harm, 'harm'], ['arp', 'arp', 'arp'],
+    ['pad', roles.pad, 'pad'], ['bass', 'bass', 'bass'], ['drums', 'drums', 'drums'], ['cymbals', 'drums', 'cym'],
+  ].map(([name, role, k]) => [`track ${name} role=${role}${I(k)} vol=${V[k]}${N(k)}`, k]);
+}
+
+/**
  * spec: { file, head, style, time, tempo, melody: [bars], chords: [bar chord strings], passes, keyUp,
  *   bass, drums (names above), intro: { type, bars, tease: [melody bar indices] },
  *   pickup, link, final, finalChord, ramp, parts, vols (per-track volume overrides), insts and pans
@@ -202,18 +215,7 @@ export function arrange(out, spec) {
 
   const P = spec.parts;
   const V = { lead: 0.8, harm: 0.45, arp: intro.type === 'tease' ? 0.4 : 0.35, pad: 0.45, bass: 0.75, drums: 0.8, cym: 0.5, ...spec.vols };
-  // Optional per-track `inst=` and `pan=`, written only when a recipe sets them.
-  const I = (k) => (spec.insts?.[k] ? ` inst=${spec.insts[k]}` : '');
-  const N = (k) => (spec.pans?.[k] !== undefined ? ` pan=${spec.pans[k]}` : '');
-  const tracks = [
-    [`track melody role=${P?.lead ?? 'lead'}${I('lead')} vol=${V.lead}${N('lead')}`, 'lead'],
-    [`track harmony role=${P?.harm ?? 'lead2'}${I('harm')} vol=${V.harm}${N('harm')}`, 'harm'],
-    [`track arp role=arp${I('arp')} vol=${V.arp}${N('arp')}`, 'arp'],
-    [`track pad role=${P?.pad ?? 'pad'}${I('pad')} vol=${V.pad}${N('pad')}`, 'pad'],
-    [`track bass role=bass${I('bass')} vol=${V.bass}${N('bass')}`, 'bass'],
-    [`track drums role=drums${I('drums')} vol=${V.drums}${N('drums')}`, 'drums'],
-    [`track cymbals role=drums${I('cym')} vol=${V.cym}${N('cym')}`, 'cym'],
-  ];
+  const tracks = trackHeads(spec, V, { lead: P?.lead ?? 'lead', harm: P?.harm ?? 'lead2', pad: P?.pad ?? 'pad' });
   writeSong(out, spec, { T, comment, tracks, style, ts });
 }
 
@@ -270,7 +272,8 @@ function counterNote(c, below, previous) {
  *   intro: { type, section, bars, tease } (optional; the types are the same as in arrange()),
  *   form: [{ section, name, level: 0-3, shift, melody (default true), fill, dyn: 'build' | 'drop', last }],
  *   harm: 'counter' | 'octave' | 'off', arp: 'updown' | 'up' | 'broken' | 'off',
- *   pad: 'hold' | 'stabs' | 'offbeat', finalChord, ramp, parts }
+ *   pad: 'hold' | 'stabs' | 'offbeat', finalChord, ramp, parts, pickup (the melody's last intro bar),
+ *   vols, insts, pans and balanceOk (as in arrange()) }
  * Levels: 0 = breakdown (pad and melody only), 1 = light (pad, bass, light drums), 2 = full (adds
  * the arp and busier drums), 3 = biggest (adds the harmony part and a crash).
  * A section gets a drum fill on its last bar when the next one is louder (a breakdown included), or
@@ -313,7 +316,7 @@ export function arrangeForm(out, spec) {
       T.bass.push(t === 'vamp' || t === 'bassriff' ? 'v=80 ' + cs.map((c) => bassSpan(spec.bass, c, span)).join(' ') : 'R');
       T.drums.push(t === 'vamp' || t === 'drums' || (t === 'bassriff' && half) ? 'v=80 ' + groove(spec.drums, ts, 1) : 'R');
       T.arp.push(t === 'tease' ? 'v=80 ' + sec.melody[b] : 'R');
-      T.lead.push('R');
+      T.lead.push(i === idx.length - 1 && spec.pickup ? `v=${LEVEL_VELOCITY[spec.form[0].level ?? 1]} ${spec.pickup}` : 'R');
       T.harm.push('R');
       T.cym.push('R');
     });
@@ -377,14 +380,9 @@ export function arrangeForm(out, spec) {
   T.cym.push(`cr${durationText(BT)}`);
 
   const P = spec.parts;
-  const tracks = [
-    [`track melody role=${P?.lead ?? 'lead'} vol=0.8`, 'lead'],
-    [`track harmony role=${P?.harm ?? (harmMode === 'counter' ? 'counter' : 'lead2')} vol=0.4`, 'harm'],
-    [`track arp role=arp vol=0.35`, 'arp'],
-    [`track pad role=${P?.pad ?? 'pad'} vol=0.45`, 'pad'],
-    [`track bass role=bass vol=0.75`, 'bass'],
-    [`track drums role=drums vol=0.8`, 'drums'],
-    [`track cymbals role=drums vol=0.5`, 'cym'],
-  ];
+  const V = { lead: 0.8, harm: 0.4, arp: 0.35, pad: 0.45, bass: 0.75, drums: 0.8, cym: 0.5, ...spec.vols };
+  const tracks = trackHeads(spec, V, {
+    lead: P?.lead ?? 'lead', harm: P?.harm ?? (harmMode === 'counter' ? 'counter' : 'lead2'), pad: P?.pad ?? 'pad',
+  });
   writeSong(out, spec, { T, comment, tracks, style, ts });
 }

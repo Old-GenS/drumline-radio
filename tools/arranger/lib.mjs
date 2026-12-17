@@ -268,3 +268,87 @@ export function saveSong(out, file, text) {
   writeFileSync(join(out, file), text);
   return join(out, file);
 }
+
+// A bar of chord symbols as runs over `barTicks`, each symbol an equal share of the bar, with the
+// same symbol repeated in a row merged into one longer run: [{ symbol, chord, ticks }]. `shift`
+// moves every chord by that many semitones.
+export function chordRuns(text, barTicks = 3840, shift = 0) {
+  const symbols = text.split(' ');
+  const each = barTicks / symbols.length;
+  const runs = [];
+  for (const symbol of symbols) {
+    const last = runs[runs.length - 1];
+    if (last && last.symbol === symbol) last.ticks += each;
+    else runs.push({ symbol, chord: parseChord(symbol, shift), ticks: each });
+  }
+  return runs;
+}
+
+// The chord's pitch classes, root first, in the order of its intervals.
+export function chordPitchClasses({ pc, iv }) {
+  return iv.map((i) => (pc + i) % 12);
+}
+
+// The MIDI notes from lo to hi that belong to the chord, lowest first.
+export function chordTones(chord, lo, hi) {
+  const pcs = chordPitchClasses(chord);
+  const out = [];
+  for (let n = lo; n <= hi; n += 1) if (pcs.includes(n % 12)) out.push(n);
+  return out;
+}
+
+// The note of pitch class `pc` from lo to hi nearest to `prev`.
+export function nearestPitch(pc, prev, lo, hi) {
+  let best = null;
+  for (let n = lo; n <= hi; n += 1) {
+    if (((n % 12) + 12) % 12 === pc && (best === null || Math.abs(n - prev) < Math.abs(best - prev))) best = n;
+  }
+  if (best === null) throw new Error(`no pitch class ${pc} from ${lo} to ${hi}`);
+  return best;
+}
+
+// The voicing of the chord from lo to hi, as many notes as `prev` with no pitch class twice,
+// holding every pitch class in `must`, that moves least in total from `prev`. The song picks the
+// range, the number of voices and what must be held.
+export function closestVoicing(chord, prev, { lo, hi, must = [] }) {
+  const tones = chordTones(chord, lo, hi);
+  let best = null;
+  const pick = (from, chosen) => {
+    if (chosen.length === prev.length) {
+      const pcs = new Set(chosen.map((n) => n % 12));
+      if (pcs.size < chosen.length || !must.every((p) => pcs.has(p))) return;
+      const cost = chosen.reduce((sum, n, i) => sum + Math.abs(n - prev[i]), 0);
+      if (!best || cost < best.cost) best = { notes: chosen, cost };
+      return;
+    }
+    for (let i = from; i < tones.length; i += 1) pick(i + 1, [...chosen, tones[i]]);
+  };
+  pick(0, []);
+  if (!best) throw new Error(`no ${prev.length}-note voicing from ${lo} to ${hi}`);
+  return best.notes;
+}
+
+// Bars moved by `by` semitones, spelled by `name`, with rest bars left as they are.
+export function transposeBars(bars, by, name = noteName) {
+  return bars.map((bar) => (bar === R ? R : transpose(bar, by, name)));
+}
+
+// The chord under each beat of a bar of chord symbols (see chordRuns), as a list of parsed chords;
+// beats under one run share the same chord object.
+export function chordBeats(text, barTicks = 3840, beatTicks = 960, shift = 0) {
+  const list = [];
+  for (const run of chordRuns(text, barTicks, shift)) for (let t = 0; t < run.ticks; t += beatTicks) list.push(run.chord);
+  return list;
+}
+
+// A chord-voicing function for one part: each call returns the bracket chord text of the voicing
+// (see closestVoicing) that moves least from the part's last one and holds the chord's third and
+// any seventh. The song picks the starting voicing, the range and the spelling.
+export function voiceLeader(start, lo, hi, name = noteName) {
+  let prev = start;
+  return (chord) => {
+    const pcs = chordPitchClasses(chord);
+    prev = closestVoicing(chord, prev, { lo, hi, must: [pcs[1], ...pcs.slice(3)] });
+    return chordText(prev, name);
+  };
+}

@@ -1,159 +1,497 @@
-# We Wish You a Merry Christmas, arranged by Claude and SZ. A waltz beat counts in, verse and chorus three times.
+# We Wish You a Merry Christmas, arranged by Claude Opus 5.5 and SZ for the Studio style. Built by
+# tools/arranger/we-wish-you.mjs: a waltz in four verses (vibraphone, oboe, marimba, brass up a step),
+# an E-minor interlude for music box and celesta, and a coda on "a happy new year".
 title: We Wish You a Merry Christmas
 composer: Traditional (English)
-arranger: Claude & SZ
+arranger: Claude Opus 5.5 & SZ
 about: A carol from the West Country of England, sung by carollers going door to door. That is why they ask for figgy pudding and won't go until they get some.
 year: traditional
 source: public-domain
 category: carols
 key: G major
 style: studio
-tempo: 150
+tempo: 120
 time: 3/4
 
-track melody role=lead inst=vibraphone vol=0.8
-# Intro
-| R | r/2 D4/4 |
-# The tune
-| G4/4 G4/8 A4/8 G4/8 F#4/8 | E4/4 C4/4 E4/4 | A4/4 A4/8 B4/8 A4/8 G4/8 | F#4/4 D4/4 F#4/4 |
+@bars 95-98 tempo=120..88
+
+track vibes role=lead inst=vibraphone vol=0.8 pan=0.1
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | v=70 r/2 D4/4 |
+# Verse 1: vibraphone (bars 9-24)
+| v=84 G4/4 G4/8 A4/8 G4/8 F#4/8 | E4/4 C4/4 E4/4 | A4/4 A4/8 B4/8 A4/8 G4/8 | F#4/4 D4/4 F#4/4 |
 | B4/4 B4/8 C5/8 B4/8 A4/8 | G4/4 E4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2 D4/4 |
 | G4/4 G4/4 G4/4 | F#4/2 F#4/4 | G4/4 F#4/4 E4/4 | D4/2 A4/4 |
 | B4/4 A4/4 G4/4 | D5/4 D4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2 D4/4 |
-# Pass 2, fuller
-| G4/4 G4/8 A4/8 G4/8 F#4/8 | E4/4 C4/4 E4/4 | A4/4 A4/8 B4/8 A4/8 G4/8 | F#4/4 D4/4 F#4/4 |
-| B4/4 B4/8 C5/8 B4/8 A4/8 | G4/4 E4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2 D4/4 |
-| G4/4 G4/4 G4/4 | F#4/2 F#4/4 | G4/4 F#4/4 E4/4 | D4/2 A4/4 |
-| B4/4 A4/4 G4/4 | D5/4 D4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2 D4/4 |
-# Up a key (pass 3)
-| A4/4 A4/8 B4/8 A4/8 G#4/8 | F#4/4 D4/4 F#4/4 | B4/4 B4/8 C#5/8 B4/8 A4/8 | G#4/4 E4/4 G#4/4 |
+# Verse 2: oboe and cello (bars 25-40)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Turn to A major (bars 65-65)
+| R |
+# Verse 4: brass, up a step (bars 66-81)
+| v=64 A4/4 A4/8 B4/8 A4/8 G#4/8 | F#4/4 D4/4 F#4/4 | B4/4 B4/8 C#5/8 B4/8 A4/8 | G#4/4 E4/4 G#4/4 |
 | C#5/4 C#5/8 D5/8 C#5/8 B4/8 | A4/4 F#4/4 E4/8 E4/8 | F#4/4 B4/4 G#4/4 | A4/2 E4/4 |
 | A4/4 A4/4 A4/4 | G#4/2 G#4/4 | A4/4 G#4/4 F#4/4 | E4/2 B4/4 |
 | C#5/4 B4/4 A4/4 | E5/4 E4/4 E4/8 E4/8 | F#4/4 B4/4 G#4/4 | A4/2. |
-# Ending
+# Good tidings once more (bars 82-89)
+| R | R | R | R |
+| R | R | R | R |
+# Coda: a happy new year (bars 90-98)
+| R | R | R | R |
+| R | R | R | R |
 | R |
 
-track harmony role=lead2 inst=music-box vol=0.45 pan=0.25
-# Intro
-| R | R |
-# The tune
+track oboe role=lead inst=oboe vol=0.6 pan=-0.1
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: vibraphone (bars 9-24)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Pass 2, fuller
-| G5/4 G5/8 A5/8 G5/8 F#5/8 | E5/4 C5/4 E5/4 | A5/4 A5/8 B5/8 A5/8 G5/8 | F#5/4 D5/4 F#5/4 |
-| B5/4 B5/8 C6/8 B5/8 A5/8 | G5/4 E5/4 D5/8 D5/8 | E5/4 A5/4 F#5/4 | G5/2 D5/4 |
-| G5/4 G5/4 G5/4 | F#5/2 F#5/4 | G5/4 F#5/4 E5/4 | D5/2 A5/4 |
-| B5/4 A5/4 G5/4 | D6/4 D5/4 D5/8 D5/8 | E5/4 A5/4 F#5/4 | G5/2 D5/4 |
-# Up a key (pass 3)
-| A5/4 A5/8 B5/8 A5/8 G#5/8 | F#5/4 D5/4 F#5/4 | B5/4 B5/8 C#6/8 B5/8 A5/8 | G#5/4 E5/4 G#5/4 |
-| C#6/4 C#6/8 D6/8 C#6/8 B5/8 | A5/4 F#5/4 E5/8 E5/8 | F#5/4 B5/4 G#5/4 | A5/2 E5/4 |
-| A5/4 A5/4 A5/4 | G#5/2 G#5/4 | A5/4 G#5/4 F#5/4 | E5/2 B5/4 |
-| C#6/4 B5/4 A5/4 | E6/4 E5/4 E5/8 E5/8 | F#5/4 B5/4 G#5/4 | A5/2. |
-# Ending
+# Verse 2: oboe and cello (bars 25-40)
+| v=80 G4/4 G4/8 A4/8 G4/8 F#4/8 | E4/4 C4/4 E4/4 | A4/4 A4/8 B4/8 A4/8 G4/8 | F#4/4 D4/4 F#4/4 |
+| B4/4 B4/8 C5/8 B4/8 A4/8 | G4/4 E4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2 D4/4 |
+| G4/4 G4/4 G4/4 | F#4/2 F#4/4 | G4/4 F#4/4 E4/4 | D4/2 A4/4 |
+| B4/4 A4/4 G4/4 | D5/4 D4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2. |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Turn to A major (bars 65-65)
+| R |
+# Verse 4: brass, up a step (bars 66-81)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Good tidings once more (bars 82-89)
+| R | R | R | R |
+| R | R | R | R |
+# Coda: a happy new year (bars 90-98)
+| R | R | R | R |
+| R | R | R | R |
 | R |
 
-track arp role=arp inst=concert-harp vol=0.35 pan=-0.3
-# Intro
-| R | R |
-# The tune
+track marimba role=lead inst=marimba vol=0.8
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: vibraphone (bars 9-24)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Pass 2, fuller
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 | C4/8 E4/8 G4/8 C5/8 G4/8 E4/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 |
-| B4/8 D#5/8 F#5/8 B5/8 F#5/8 D#5/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 | C4/8 E4/8 G4/8 D4/8 F#4/8 A4/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 | E4/8 G4/8 B4/8 E5/8 B4/8 G4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 | C4/8 E4/8 G4/8 D4/8 F#4/8 A4/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 |
-# Up a key (pass 3)
-| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 | B4/8 D#5/8 F#5/8 B5/8 F#5/8 D#5/8 | E4/8 G#4/8 B4/8 E5/8 B4/8 G#4/8 |
-| C#4/8 F4/8 G#4/8 C#5/8 G#4/8 F4/8 | F#4/8 A4/8 C#5/8 F#5/8 C#5/8 A4/8 | D4/8 F#4/8 A4/8 E4/8 G#4/8 B4/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 |
-| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 | E4/8 G#4/8 B4/8 E5/8 B4/8 G#4/8 | F#4/8 A4/8 C#5/8 F#5/8 C#5/8 A4/8 | E4/8 G#4/8 B4/8 E5/8 B4/8 G#4/8 |
-| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 | E4/8 G#4/8 B4/8 E5/8 B4/8 G#4/8 | D4/8 F#4/8 A4/8 E4/8 G#4/8 B4/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 |
-# Ending
+# Verse 2: oboe and cello (bars 25-40)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | R | R |
+| R | R | R | v=60 r/2 D4/4 |
+# Verse 3: marimba, building (bars 49-64)
+| v=66 G4/4 G4/8 A4/8 G4/8 F#4/8 | E4/4 C4/4 E4/4 | A4/4 A4/8 B4/8 A4/8 G4/8 | F#4/4 D4/4 F#4/4 |
+| B4/4 B4/8 C5/8 B4/8 A4/8 | G4/4 E4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2 D4/4 |
+| G4/4 G4/4 G4/4 | F#4/2 F#4/4 | G4/4 F#4/4 E4/4 | D4/2 A4/4 |
+| B4/4 A4/4 G4/4 | D5/4 D4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2. |
+# Turn to A major (bars 65-65)
+| R |
+# Verse 4: brass, up a step (bars 66-81)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Good tidings once more (bars 82-89)
+| R | R | R | R |
+| R | R | R | R |
+# Coda: a happy new year (bars 90-98)
+| R | R | R | R |
+| R | R | R | R |
 | R |
 
-track pad role=pad vol=0.45
-# Intro
-| R | R |
-# The tune
-| [G3 B3 D4]/2. | [C3 E3 G3]/2. | [A3 C#4 E4]/2. | [D3 F#3 A3]/2. |
-| [B3 D#4 F#4]/2. | [E3 G3 B3]/2. | [C3 E3 G3]/4. [D3 F#3 A3]/4. | [G3 B3 D4]/2. |
-| [G3 B3 D4]/2. | [D3 F#3 A3]/2. | [E3 G3 B3]/2. | [D3 F#3 A3]/2. |
-| [G3 B3 D4]/2. | [D3 F#3 A3]/2. | [C3 E3 G3]/4. [D3 F#3 A3]/4. | [G3 B3 D4]/2. |
-# Pass 2, fuller
-| [G3 B3 D4]/2. | [C3 E3 G3]/2. | [A3 C#4 E4]/2. | [D3 F#3 A3]/2. |
-| [B3 D#4 F#4]/2. | [E3 G3 B3]/2. | [C3 E3 G3]/4. [D3 F#3 A3]/4. | [G3 B3 D4]/2. |
-| [G3 B3 D4]/2. | [D3 F#3 A3]/2. | [E3 G3 B3]/2. | [D3 F#3 A3]/2. |
-| [G3 B3 D4]/2. | [D3 F#3 A3]/2. | [C3 E3 G3]/4. [D3 F#3 A3]/4. | [G3 B3 D4]/2. |
-# Up a key (pass 3)
-| [A3 C#4 E4]/2. | [D3 F#3 A3]/2. | [B3 D#4 F#4]/2. | [E3 G#3 B3]/2. |
-| [C#3 F3 G#3]/2. | [F#3 A3 C#4]/2. | [D3 F#3 A3]/4. [E3 G#3 B3]/4. | [A3 C#4 E4]/2. |
-| [A3 C#4 E4]/2. | [E3 G#3 B3]/2. | [F#3 A3 C#4]/2. | [E3 G#3 B3]/2. |
-| [A3 C#4 E4]/2. | [E3 G#3 B3]/2. | [D3 F#3 A3]/4. [E3 G#3 B3]/4. | [A3 C#4 E4]/2. |
-# Ending
-| [A3 C#4 E4]/2. |
+track brass role=lead inst=fm-brass vol=0.7
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: vibraphone (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: oboe and cello (bars 25-40)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Turn to A major (bars 65-65)
+| v=86 r/2 E4/4 |
+# Verse 4: brass, up a step (bars 66-81)
+| v=96 A4/4 A4/8 B4/8 A4/8 G#4/8 | F#4/4 D4/4 F#4/4 | B4/4 B4/8 C#5/8 B4/8 A4/8 | G#4/4 E4/4 G#4/4 |
+| C#5/4 C#5/8 D5/8 C#5/8 B4/8 | A4/4 F#4/4 E4/8 E4/8 | F#4/4 B4/4 G#4/4 | A4/2 E4/4 |
+| A4/4 A4/4 A4/4 | G#4/2 G#4/4 | A4/4 G#4/4 F#4/4 | E4/2 B4/4 |
+| C#5/4 B4/4 A4/4 | E5/4 E4/4 E4/8 E4/8 | F#4/4 B4/4 G#4/4 | A4/2. |
+# Good tidings once more (bars 82-89)
+| v=90 A4/4 A4/4 A4/4 | G#4/2 G#4/4 | A4/4 G#4/4 F#4/4 | E4/2 B4/4 |
+| C#5/4 B4/4 A4/4 | E5/4 E4/4 E4/8 E4/8 | F#4/4 B4/4 G#4/4 | A4/2 r/4 |
+# Coda: a happy new year (bars 90-98)
+| v=92 A4/4 F#4/4 E4/8 E4/8 | F#4/4 B4/4 G#4/4 | A4/2. | R |
+| R | R | v=92 v=96 F#4/4 B4/4 G#4/4 | A4/2.~ |
+| A4/2. |
 
-track bass role=bass inst=string-bass vol=0.5
-# Intro
-| R | R |
-# The tune
-| G2/4 r/4 D3/4 | C2/4 r/4 G2/4 | A2/4 r/4 E3/4 | D2/4 r/4 A2/4 |
-| B2/4 r/4 F#3/4 | E2/4 r/4 B2/4 | C2/4. D2/4. | G2/4 r/4 D3/4 |
-| G2/4 r/4 D3/4 | D2/4 r/4 A2/4 | E2/4 r/4 B2/4 | D2/4 r/4 A2/4 |
-| G2/4 r/4 D3/4 | D2/4 r/4 A2/4 | C2/4. D2/4. | G2/4 r/4 D3/4 |
-# Pass 2, fuller
-| G2/4 r/4 D3/4 | C2/4 r/4 G2/4 | A2/4 r/4 E3/4 | D2/4 r/4 A2/4 |
-| B2/4 r/4 F#3/4 | E2/4 r/4 B2/4 | C2/4. D2/4. | G2/4 r/4 D3/4 |
-| G2/4 r/4 D3/4 | D2/4 r/4 A2/4 | E2/4 r/4 B2/4 | D2/4 r/4 A2/4 |
-| G2/4 r/4 D3/4 | D2/4 r/4 A2/4 | C2/4. D2/4. | G2/4 r/4 D3/4 |
-# Up a key (pass 3)
-| A2/4 r/4 E3/4 | D2/4 r/4 A2/4 | B2/4 r/4 F#3/4 | E2/4 r/4 B2/4 |
-| C#2/4 r/4 G#2/4 | F#2/4 r/4 C#3/4 | D2/4. E2/4. | A2/4 r/4 E3/4 |
-| A2/4 r/4 E3/4 | E2/4 r/4 B2/4 | F#2/4 r/4 C#3/4 | E2/4 r/4 B2/4 |
-| A2/4 r/4 E3/4 | E2/4 r/4 B2/4 | D2/4. E2/4. | A2/4 r/4 E3/4 |
-# Ending
-| A2/2. |
+track musicbox role=lead inst=music-box vol=0.8 pan=0.25
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: vibraphone (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: oboe and cello (bars 25-40)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| v=84 B4/4 E5/8 G5/8 B5/8 G5/8 | G5/4 E5/4 C5/4 | R | R |
+| v=84 E5/4 B4/8 E5/8 G5/8 B5/8 | C6/4 G5/4 E5/4 | R | R |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| v=50 G5/4 G5/4 G5/4 | F#5/2 F#5/4 | G5/4 F#5/4 E5/4 | D5/2 A5/4 |
+| R | R | R | R |
+# Turn to A major (bars 65-65)
+| R |
+# Verse 4: brass, up a step (bars 66-81)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Good tidings once more (bars 82-89)
+| R | R | R | R |
+| R | R | R | R |
+# Coda: a happy new year (bars 90-98)
+| R | R | R | v=70 A5/4 F#5/4 E5/8 E5/8 |
+| F#5/4 B5/4 G#5/4 | A5/2. | R | R |
+| R |
 
-track drums role=drums vol=0.8
-# Intro
-| k/4 h/4 h/4 | k/4 h/4 h/4 |
-# The tune
-| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
-| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
-| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
-| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
-# Pass 2, fuller
-| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
-| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
-| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
-| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
-# Up a key (pass 3)
-| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
-| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
-| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
-| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
-# Ending
-| k/2. |
+track celesta role=lead2 inst=celesta vol=0.8 pan=-0.25
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: vibraphone (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: oboe and cello (bars 25-40)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | v=80 A4/4 C5/8 E5/8 C5/8 A4/8 | B4/4 D#5/4 F#5/4 |
+| R | R | v=80 C5/4 A4/4 F#4/4 | A4/2 r/4 |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Turn to A major (bars 65-65)
+| R |
+# Verse 4: brass, up a step (bars 66-81)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Good tidings once more (bars 82-89)
+| R | R | R | R |
+| R | R | R | R |
+# Coda: a happy new year (bars 90-98)
+| R | R | R | R |
+| R | R | R | R |
+| R |
 
-track cymbals role=drums vol=0.5
-# Intro
-| R | R |
-# The tune
+track glock role=lead2 inst=glockenspiel vol=0.6 pan=0.3
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| v=70 B4/4 B4/8 C5/8 B4/8 A4/8 | G4/4 E4/4 D4/8 D4/8 | E4/4 A4/4 F#4/4 | G4/2 r/4 |
+# Verse 1: vibraphone (bars 9-24)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Pass 2, fuller
-| cr/2. | R | R | R |
+# Verse 2: oboe and cello (bars 25-40)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Up a key (pass 3)
-| cr/2. | R | R | R |
+| R | R | R | R |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: marimba, building (bars 49-64)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Ending
-| cr/2. |
+| R | R | R | R |
+# Turn to A major (bars 65-65)
+| R |
+# Verse 4: brass, up a step (bars 66-81)
+| R | R | R | R |
+| R | R | R | R |
+| v=72 E5/2. | E5/2 B4/4 | F#5/4 G#5/4 A5/4 | B5/2. |
+| A5/4 G#5/4 E5/4 | G#5/2 B5/4 | A5/4 B5/2 | A5/2. |
+# Good tidings once more (bars 82-89)
+| v=76 E5/2. | E5/2 B4/4 | F#5/4 G#5/4 A5/4 | B5/2. |
+| A5/4 G#5/4 E5/4 | G#5/2 B5/4 | A5/4 B5/2 | A5/2. |
+# Coda: a happy new year (bars 90-98)
+| R | R | R | R |
+| R | R | R | v=70 A5/2.~ |
+| A5/2. |
+
+track cello role=counter inst=cello vol=0.8 pan=-0.2
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: vibraphone (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: oboe and cello (bars 25-40)
+| v=66 D4/2. | G3/2. | C#4/2. | A3/2. |
+| D#4/2. | B3/2. | C4/4 A3/2 | B3/2 r/4 |
+| D4/2. | A3/2. | B3/4 A3/4 G3/4 | F#3/2. |
+| G3/4 F#3/4 G3/4 | A3/2. | G3/4 F#3/2 | G3/2. |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Turn to A major (bars 65-65)
+| R |
+# Verse 4: brass, up a step (bars 66-81)
+| v=72 E4/2. | A3/2. | D#4/2. | B3/2. |
+| F4/2. | C#4/2. | D4/4 B3/2 | C#4/2 r/4 |
+| E4/2. | B3/2. | C#4/4 B3/4 A3/4 | G#3/2. |
+| A3/4 G#3/4 A3/4 | B3/2. | A3/4 G#3/2 | A3/2. |
+# Good tidings once more (bars 82-89)
+| v=68 E4/2. | B3/2. | C#4/4 B3/4 A3/4 | G#3/2. |
+| A3/4 G#3/4 A3/4 | B3/2. | A3/4 G#3/2 | A3/2. |
+# Coda: a happy new year (bars 90-98)
+| R | R | R | R |
+| R | R | R | R |
+| R |
+
+track harp role=arp inst=concert-harp vol=0.6 pan=-0.3
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: vibraphone (bars 9-24)
+| v=58 r/4 [B3 D4 G4]/4 [B3 D4 G4]/4 | r/4 [C4 E4 G4]/4 [C4 E4 G4]/4 | r/4 [C#4 E4 G4]/4 [C#4 E4 G4]/4 | r/4 [D4 F#4 A4]/4 [D4 F#4 A4]/4 |
+| r/4 [D#4 F#4 A4]/4 [D#4 F#4 A4]/4 | r/4 [B3 E4 G4]/4 [B3 E4 G4]/4 | r/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | r/4 [B3 D4 G4]/4 [B3 D4 G4]/4 |
+| r/4 [B3 D4 G4]/4 [B3 D4 G4]/4 | r/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | r/4 [A3 D4 F#4]/4 [G3 C4 E4]/4 | r/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 |
+| r/4 [A3 D4 F#4]/4 [B3 D4 G4]/4 | r/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | r/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | r/4 [B3 D4 G4]/4 [B3 D4 G4]/4 |
+# Verse 2: oboe and cello (bars 25-40)
+| v=54 G3/8 D4/8 G4/8 B4/8 D4/8 B3/8 | G3/8 E4/8 G4/8 C5/8 E4/8 C4/8 | G3/8 C#4/8 E4/8 G4/8 C#4/8 A3/8 | A3/8 F#4/8 A4/8 D5/8 F#4/8 D4/8 |
+| A3/8 D#4/8 F#4/8 A4/8 D#4/8 B3/8 | G3/8 E4/8 G4/8 B4/8 E4/8 B3/8 | G3/8 E4/8 A4/8 D5/8 F#4/8 D4/8 | G3/8 D4/8 G4/8 B4/8 D4/8 B3/8 |
+| G3/8 D4/8 G4/8 B4/8 D4/8 B3/8 | A3/8 F#4/8 A4/8 D5/8 F#4/8 D4/8 | G3/8 E4/8 A4/8 D5/8 E4/8 C4/8 | A3/8 F#4/8 A4/8 D5/8 F#4/8 D4/8 |
+| G3/8 D4/8 A4/8 D5/8 D4/8 B3/8 | A3/8 F#4/8 A4/8 D5/8 F#4/8 D4/8 | G3/8 E4/8 A4/8 D5/8 F#4/8 D4/8 | G3/8 D4/8 G4/8 B4/8 D4/8 B3/8 |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Turn to A major (bars 65-65)
+| R |
+# Verse 4: brass, up a step (bars 66-81)
+| v=60 A3/8 E4/8 A4/8 C#5/8 E4/8 C#4/8 | A3/8 F#4/8 A4/8 D5/8 F#4/8 D4/8 | A3/8 D#4/8 F#4/8 A4/8 D#4/8 B3/8 | G#3/8 E4/8 G#4/8 B4/8 E4/8 B3/8 |
+| G#3/8 C#4/8 F4/8 G#4/8 C#4/8 B3/8 | A3/8 F#4/8 A4/8 C#5/8 F#4/8 C#4/8 | A3/8 F#4/8 G#4/8 B4/8 E4/8 B3/8 | A3/8 E4/8 A4/8 C#5/8 E4/8 C#4/8 |
+| A3/8 E4/8 A4/8 C#5/8 E4/8 C#4/8 | G#3/8 E4/8 G#4/8 B4/8 E4/8 B3/8 | A3/8 F#4/8 G#4/8 B4/8 F#4/8 D4/8 | G#3/8 E4/8 G#4/8 B4/8 E4/8 B3/8 |
+| A3/8 E4/8 G#4/8 B4/8 E4/8 C#4/8 | G#3/8 E4/8 G#4/8 B4/8 E4/8 B3/8 | A3/8 F#4/8 G#4/8 B4/8 E4/8 B3/8 | A3/8 E4/8 A4/8 C#5/8 E4/8 C#4/8 |
+# Good tidings once more (bars 82-89)
+| R | R | R | R |
+| R | R | R | R |
+# Coda: a happy new year (bars 90-98)
+| R | R | R | R |
+| R | R | R | v=66 A3/8 C#4/8 E4/8 A4/8 C#5/8 E5/8 |
+| v=60 A5/2. |
+
+track pizz role=chords inst=pizzicato vol=0.9 pan=0.2
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| v=70 G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 | C3/4 [C4 E4 G4]/4 [C4 E4 G4]/4 | D3/4 [C4 D4 F#4]/4 [C4 D4 F#4]/4 | G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 |
+| B2/4 [A3 D#4 F#4]/4 [A3 D#4 F#4]/4 | E3/4 [B3 E4 G4]/4 [B3 E4 G4]/4 | C3/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 |
+# Verse 1: vibraphone (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: oboe and cello (bars 25-40)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| v=58 E3/4 [B3 E4 G4]/4 [B3 E4 G4]/4 | C3/4 [C4 E4 G4]/4 [C4 E4 G4]/4 | A2/4 [A3 C4 E4]/4 [A3 C4 E4]/4 | B2/4 [A3 B3 D#4]/4 [A3 B3 D#4]/4 |
+| E3/4 [G3 B3 E4]/4 [G3 B3 E4]/4 | C3/4 [G3 C4 E4]/4 [G3 C4 E4]/4 | A2/4 [A3 C4 E4]/4 [A3 D4 F#4]/4 | D3/4 [A3 C4 F#4]/4 [A3 C4 F#4]/4 |
+# Verse 3: marimba, building (bars 49-64)
+| v=56 G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 | C3/4 [C4 E4 G4]/4 [C4 E4 G4]/4 | A2/4 [C#4 E4 G4]/4 [C#4 E4 G4]/4 | D3/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 |
+| B2/4 [A3 D#4 F#4]/4 [A3 D#4 F#4]/4 | E3/4 [B3 E4 G4]/4 [B3 E4 G4]/4 | C3/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 |
+| G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 | D3/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | E3/4 [A3 D4 F#4]/4 [G3 C4 E4]/4 | D3/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 |
+| G2/4 [A3 D4 F#4]/4 [B3 D4 G4]/4 | D3/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | C3/4 [A3 D4 F#4]/4 [A3 D4 F#4]/4 | G2/4 [B3 D4 G4]/4 [B3 D4 G4]/4 |
+# Turn to A major (bars 65-65)
+| R |
+# Verse 4: brass, up a step (bars 66-81)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Good tidings once more (bars 82-89)
+| v=62 A2/4 [A3 C#4 E4]/4 [A3 C#4 E4]/4 | E3/4 [G#3 B3 E4]/4 [G#3 B3 E4]/4 | F#3/4 [G#3 B3 E4]/4 [A3 D4 F#4]/4 | E3/4 [G#3 B3 E4]/4 [G#3 B3 E4]/4 |
+| A2/4 [G#3 B3 E4]/4 [A3 C#4 E4]/4 | E3/4 [G#3 B3 E4]/4 [G#3 B3 E4]/4 | D3/4 [G#3 B3 E4]/4 [G#3 B3 E4]/4 | A2/4 [A3 C#4 E4]/4 [A3 C#4 E4]/4 |
+# Coda: a happy new year (bars 90-98)
+| R | R | R | v=54 F#3/4 [A3 C#4 F#4]/4 [A3 C#4 F#4]/4 |
+| D3/4 [G#3 B3 E4]/4 [G#3 B3 E4]/4 | A2/4 [A3 C#4 E4]/4 [A3 C#4 E4]/4 | R | R |
+| R |
+
+track pad role=pad inst=string-pad vol=0.7
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: vibraphone (bars 9-24)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: oboe and cello (bars 25-40)
+| v=44 [G3 B3 D4]/2. | [G3 C4 E4]/2. | [G3 C#4 E4]/2. | [A3 D4 F#4]/2. |
+| [A3 D#4 F#4]/2. | [B3 E4 G4]/2. | [C4 E4 G4]/4 [A3 D4 F#4]/2 | [B3 D4 G4]/2. |
+| [B3 D4 G4]/2. | [A3 D4 F#4]/2. | [B3 E4 G4]/4 [A3 D4 F#4]/4 [G3 C4 E4]/4 | [F#3 A3 D4]/2. |
+| [G3 B3 D4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/4 | [F#3 A3 D4]/2. | [E3 G3 C4]/4 [D3 F#3 A3]/2 | [D3 G3 B3]/2. |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| v=46 [E3 G3 B3]/2. | [E3 G3 C4]/2. | [E3 A3 C4]/2. | [D#3 A3 B3]/2. |
+| [E3 G3 B3]/2. | [E3 G3 C4]/2. | [E3 A3 C4]/2 [F#3 A3 D4]/4 | [F#3 A3 C4]/2. |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Turn to A major (bars 65-65)
+| v=60 [E3 G#3 D4]/2. |
+# Verse 4: brass, up a step (bars 66-81)
+| v=54 [E3 A3 C#4]/2. | [F#3 A3 D4]/2. | [F#3 A3 D#4]/2. | [G#3 B3 E4]/2. |
+| [G#3 B3 F4]/2. | [A3 C#4 F#4]/2. | [A3 D4 F#4]/4 [G#3 B3 E4]/2 | [A3 C#4 E4]/2. |
+| [A3 C#4 E4]/2. | [G#3 B3 E4]/2. | [A3 C#4 F#4]/4 [G#3 B3 E4]/4 [F#3 A3 D4]/4 | [E3 G#3 B3]/2. |
+| [E3 A3 C#4]/4 [E3 G#3 B3]/4 [E3 A3 C#4]/4 | [E3 G#3 B3]/2. | [D3 F#3 A3]/4 [E3 G#3 B3]/2 | [E3 A3 C#4]/2. |
+# Good tidings once more (bars 82-89)
+| v=56 [E3 A3 C#4]/2. | [E3 G#3 B3]/2. | [F#3 A3 C#4]/4 [E3 G#3 B3]/4 [D3 F#3 A3]/4 | [E3 G#3 B3]/2. |
+| [E3 A3 C#4]/4 [E3 G#3 B3]/4 [E3 A3 C#4]/4 | [E3 G#3 B3]/2. | [D3 F#3 A3]/4 [E3 G#3 B3]/2 | [E3 A3 C#4]/2. |
+# Coda: a happy new year (bars 90-98)
+| v=54 [F#3 A3 C#4]/2. | [F#3 A3 D4]/4 [E3 G#3 B3]/2 | [E3 A3 C#4]/2. | [F#3 A3 C#4]/2. |
+| [F#3 A3 D4]/4 [E3 G#3 B3]/2 | [E3 A3 C#4]/2. | [F#3 A3 D4]/4 [E3 G#3 B3]/2 | [E3 A3 C#4]/2. |
+| [E3 A3 C#4]/2. |
+
+track bass role=bass inst=string-bass vol=0.3
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: vibraphone (bars 9-24)
+| v=72 G2/4 r/2 | C3/4 r/2 | A2/4 r/2 | D3/4 r/2 |
+| B2/4 r/2 | E3/4 r/2 | C3/4 D3/4 r/4 | G2/4 r/2 |
+| G2/4 r/2 | D3/4 r/2 | E3/4 D3/4 C3/4 | D3/4 r/2 |
+| G2/4 D3/4 G2/4 | D3/4 r/2 | C3/4 D3/4 r/4 | G2/4 r/2 |
+# Verse 2: oboe and cello (bars 25-40)
+| v=74 G2/4 r/4 D3/4 | C3/4 r/4 G2/4 | A2/4 r/4 E2/4 | D3/4 r/4 A2/4 |
+| B2/4 r/4 F#2/4 | E3/4 r/4 B2/4 | C3/4 D3/4 r/4 | G2/4 r/4 D3/4 |
+| G2/4 r/4 D3/4 | D3/4 r/4 A2/4 | E3/4 D3/4 C3/4 | D3/4 r/4 A2/4 |
+| G2/4 D3/4 G2/4 | D3/4 r/4 A2/4 | C3/4 D3/4 r/4 | G2/4 r/4 D3/4 |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| v=64 G2/4 r/2 | D3/4 r/2 | E3/4 D3/4 C3/4 | D3/4 r/2 |
+| G2/4 D3/4 G2/4 | D3/4 r/2 | C3/4 D3/4 r/4 | G2/4 r/2 |
+# Turn to A major (bars 65-65)
+| v=76 E2/4 r/2 |
+# Verse 4: brass, up a step (bars 66-81)
+| v=84 A2/4 r/4 E2/4 | D3/4 r/4 A2/4 | B2/4 r/4 F#2/4 | E3/4 r/4 B2/4 |
+| C#3/4 r/4 G#2/4 | F#2/4 r/4 C#3/4 | D3/4 E3/4 r/4 | A2/4 r/4 E2/4 |
+| A2/4 r/4 E2/4 | E2/4 r/4 B2/4 | F#2/4 E2/4 D3/4 | E3/4 r/4 B2/4 |
+| A2/4 E2/4 A2/4 | E2/4 r/4 B2/4 | D3/4 E3/4 r/4 | A2/4 r/4 E2/4 |
+# Good tidings once more (bars 82-89)
+| v=80 A2/4 r/2 | E2/4 r/2 | F#2/4 E2/4 D3/4 | E3/4 r/2 |
+| A2/4 E2/4 A2/4 | E2/4 r/2 | D3/4 E3/4 r/4 | A2/4 r/2 |
+# Coda: a happy new year (bars 90-98)
+| v=80 F#2/4 r/2 | D3/4 E3/4 r/4 | A2/4 r/2 | R |
+| R | R | v=80 D3/4 E3/4 r/4 | A2/4 r/2 |
+| A2/4 r/2 |
+
+track drums role=drums vol=0.6
+# Intro: pizzicato and glockenspiel (bars 1-8)
+| R | R | R | R |
+| v=50 k/4 r/2 | k/4 r/2 | k/4 r/2 | k/4 h/4 h/4 |
+# Verse 1: vibraphone (bars 9-24)
+| v=56 k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+# Verse 2: oboe and cello (bars 25-40)
+| v=60 k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
+| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
+| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 |
+| k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 s/8 s/8 s/4 |
+# Interlude: music box and celesta, in E minor (bars 41-48)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: marimba, building (bars 49-64)
+| R | R | R | R |
+| R | R | R | R |
+| v=52 k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 | k/4 h/4 h/4 |
+| v=62 k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 s/8 s/8 s/8 s/8 |
+# Turn to A major (bars 65-65)
+| v=70 k/4 s/16:60 s/16:66 s/16:72 s/16:78 s/16:84 s/16:90 s/16:96 s/16:102 |
+# Verse 4: brass, up a step (bars 66-81)
+| v=86 [k cr]/4 [s h]/4 [s h]/4 | v=76 k/4 [s h]/4 [s h]/4 | v=76 k/4 [s h]/4 [s h]/4 | v=76 k/4 [s h]/4 [s h]/4 |
+| v=76 k/4 [s h]/4 [s h]/4 | v=76 k/4 [s h]/4 [s h]/4 | v=76 k/4 [s h]/4 [s h]/4 | v=76 k/4 [s h]/4 [s h]/4 |
+| v=86 [k cr]/4 [s h]/4 [s h]/4 | v=78 k/4 [s h]/4 [s h]/4 | v=78 k/4 [s h]/4 [s h]/4 | v=78 k/4 [s h]/4 [s h]/4 |
+| v=78 k/4 [s h]/4 [s h]/4 | v=78 k/4 [s h]/4 [s h]/4 | v=78 k/4 [s h]/4 [s h]/4 | k/4 s/8 s/8 s/8 s/8 |
+# Good tidings once more (bars 82-89)
+| v=74 k/4 r/2 | k/4 r/2 | k/4 r/2 | k/4 r/2 |
+| k/4 r/2 | k/4 r/2 | k/4 r/2 | k/4 s/8 s/8 s/4 |
+# Coda: a happy new year (bars 90-98)
+| v=70 k/4 [s h]/4 [s h]/4 | k/4 [s h]/4 [s h]/4 | k/4 r/2 | R |
+| R | R | v=72 k/4 s/8 s/8 s/4 | v=90 [k cr]/2. |
+| R |

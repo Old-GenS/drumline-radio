@@ -1,154 +1,200 @@
-# Silent Night, arranged by Claude and SZ. Two gentle verses over a warm pad and a soft rim.
+# Silent Night, arranged by Claude Opus 5.5 and SZ for the Studio style. Built by
+# tools/arranger/silent-night.mjs: a nylon guitar throughout, as Gruber wrote it; the flute in verse 1,
+# a choir and a cello second voice in verse 2, a music-box interlude and a celesta coda. No drums.
 title: Silent Night
 composer: Franz Xaver Gruber
-arranger: Claude & SZ
+arranger: Claude Opus 5.5 & SZ
 about: First sung on Christmas Eve 1818 in the village church of Oberndorf, Austria. Joseph Mohr wrote the words and Franz Xaver Gruber the melody, for two voices and a guitar. Soldiers sang it across the trenches during the 1914 Christmas truce.
 year: 1818
 source: public-domain
 category: carols
 key: C major
 style: studio
-tempo: 78
+tempo: 76
 time: 6/8
 
-@bars 48-51 tempo=78..60
+@bars 59-62 tempo=76..54
 
-track melody role=lead inst=grand-piano vol=0.8
-# Intro
-| R | R |
-# The tune
-| G4/4. A4/8 G4/4 | E4/2. | G4/4. A4/8 G4/4 | E4/2. |
+track flute role=lead inst=concert-flute vol=0.7
+# Intro: the guitar alone (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute and guitar (bars 5-28)
+| v=76 G4/4. A4/8 G4/4 | E4/2. | G4/4. A4/8 G4/4 | E4/2. |
 | D5/2 D5/4 | B4/2. | C5/2 C5/4 | G4/2. |
 | A4/2 A4/4 | C5/4. B4/8 A4/4 | G4/4. A4/8 G4/4 | E4/2. |
 | A4/2 A4/4 | C5/4. B4/8 A4/4 | G4/4. A4/8 G4/4 | E4/2. |
 | D5/2 D5/4 | F5/4. D5/8 B4/4 | C5/2. | E5/2. |
 | C5/4. G4/8 E4/4 | G4/4. F4/8 D4/4 | C4/2. | C4/2. |
-# Pass 2, fuller
-| G4/4. A4/8 G4/4 | E4/2. | G4/4. A4/8 G4/4 | E4/2. |
+# Interlude: music box (bars 29-32)
+| R | R | R | R |
+# Verse 2: choir and cello, two voices (bars 33-56)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: sleep in heavenly peace (bars 57-62)
+| R | R | R | R |
+| R | R |
+
+track choir role=lead inst=choir-ooh vol=0.7
+# Intro: the guitar alone (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute and guitar (bars 5-28)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box (bars 29-32)
+| R | R | R | R |
+# Verse 2: choir and cello, two voices (bars 33-56)
+| v=84 G4/4. A4/8 G4/4 | E4/2. | G4/4. A4/8 G4/4 | E4/2. |
 | D5/2 D5/4 | B4/2. | C5/2 C5/4 | G4/2. |
 | A4/2 A4/4 | C5/4. B4/8 A4/4 | G4/4. A4/8 G4/4 | E4/2. |
 | A4/2 A4/4 | C5/4. B4/8 A4/4 | G4/4. A4/8 G4/4 | E4/2. |
 | D5/2 D5/4 | F5/4. D5/8 B4/4 | C5/2. | E5/2. |
 | C5/4. G4/8 E4/4 | G4/4. F4/8 D4/4 | C4/2. | C4/2. |
-# Ending
-| R |
-
-track harmony role=lead2 inst=music-box vol=0.35 pan=0.25
-# Intro
+# Coda: sleep in heavenly peace (bars 57-62)
+| R | R | R | R |
 | R | R |
-# The tune
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-# Pass 2, fuller
-| G5/4. A5/8 G5/4 | E5/2. | G5/4. A5/8 G5/4 | E5/2. |
-| D6/2 D6/4 | B5/2. | C6/2 C6/4 | G5/2. |
-| A5/2 A5/4 | C6/4. B5/8 A5/4 | G5/4. A5/8 G5/4 | E5/2. |
-| A5/2 A5/4 | C6/4. B5/8 A5/4 | G5/4. A5/8 G5/4 | E5/2. |
-| D6/2 D6/4 | F6/4. D6/8 B5/4 | C6/2. | E6/2. |
-| C6/4. G5/8 E5/4 | G5/4. F5/8 D5/4 | C5/2. | C5/2. |
-# Ending
-| R |
 
-track arp role=arp inst=concert-harp vol=0.45 pan=-0.25
-# Intro
+track musicbox role=lead inst=music-box vol=0.8 pan=0.2
+# Intro: the guitar alone (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute and guitar (bars 5-28)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box (bars 29-32)
+| v=74 D6/2 D6/4 | B5/2. | C6/2 C6/4 | G5/2. |
+# Verse 2: choir and cello, two voices (bars 33-56)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: sleep in heavenly peace (bars 57-62)
+| R | R | R | R |
 | R | R |
-# The tune
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-# Pass 2, fuller
-| C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 |
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 |
-| F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 | F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 |
-| F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 | F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 |
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 |
-| C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 |
-# Ending
-| R |
 
-track pad role=pad vol=0.35
-# Intro
-| [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-# The tune
-| [C3 E3 G3]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [G3 B3 D4]/2. | [G3 B3 D4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [F3 A3 C4]/2. | [F3 A3 C4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [F3 A3 C4]/2. | [F3 A3 C4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [G3 B3 D4]/2. | [G3 B3 D4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [C3 E3 G3]/2. | [G3 B3 D4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-# Pass 2, fuller
-| [C3 E3 G3]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [G3 B3 D4]/2. | [G3 B3 D4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [F3 A3 C4]/2. | [F3 A3 C4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [F3 A3 C4]/2. | [F3 A3 C4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [G3 B3 D4]/2. | [G3 B3 D4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-| [C3 E3 G3]/2. | [G3 B3 D4]/2. | [C3 E3 G3]/2. | [C3 E3 G3]/2. |
-# Ending
-| [C3 E3 G3]/2. |
-
-track bass role=bass inst=string-bass vol=0.6
-# Intro
+track celesta role=lead inst=celesta vol=0.8 pan=0.15
+# Intro: the guitar alone (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute and guitar (bars 5-28)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box (bars 29-32)
+| R | R | R | R |
+# Verse 2: choir and cello, two voices (bars 33-56)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Coda: sleep in heavenly peace (bars 57-62)
+| v=70 C5/4. G4/8 E4/4 | G4/4. F4/8 D4/4 | C4/2. | C4/2. |
 | R | R |
-# The tune
-| C2/2. | C2/2. | C2/2. | C2/2. |
-| G2/2. | G2/2. | C2/2. | C2/2. |
-| F2/2. | F2/2. | C2/2. | C2/2. |
-| F2/2. | F2/2. | C2/2. | C2/2. |
-| G2/2. | G2/2. | C2/2. | C2/2. |
-| C2/2. | G2/2. | C2/2. | C2/2. |
-# Pass 2, fuller
-| C2/2. | C2/2. | C2/2. | C2/2. |
-| G2/2. | G2/2. | C2/2. | C2/2. |
-| F2/2. | F2/2. | C2/2. | C2/2. |
-| F2/2. | F2/2. | C2/2. | C2/2. |
-| G2/2. | G2/2. | C2/2. | C2/2. |
-| C2/2. | G2/2. | C2/2. | C2/2. |
-# Ending
-| C2/2. |
 
-track drums role=drums vol=0.5
-# Intro
+track cello role=counter inst=cello vol=0.8 pan=-0.2
+# Intro: the guitar alone (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute and guitar (bars 5-28)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: music box (bars 29-32)
+| R | R | R | R |
+# Verse 2: choir and cello, two voices (bars 33-56)
+| v=60 E3/2. | G3/2. | E3/2. | C3/2. |
+| B3/2 B3/4 | G3/2. | E3/2 G3/4 | E3/2. |
+| C4/2 C4/4 | A3/4. F3/4. | E3/2. | G3/2. |
+| C4/2 C4/4 | A3/4. F3/4. | E3/2. | C3/2. |
+| B3/2 B3/4 | D4/4. B3/8 G3/4 | G3/2. | C4/2. |
+| G3/4. E3/8 C3/4 | B2/4. D3/8 F3/4 | E3/2. | E3/2. |
+# Coda: sleep in heavenly peace (bars 57-62)
+| R | R | R | R |
 | R | R |
-# The tune
-| k/4. rim/4. | k/4. rim/4. | k/4. rim/4. | k/4. rim/4. |
-| k/4. rim/4. | k/4. rim/4. | k/4. rim/4. | k/4. rim/4. |
-| k/4. rim/4. | k/4. rim/4. | k/4. rim/4. | k/4. rim/4. |
-| k/4. rim/4. | k/4. rim/4. | k/4. rim/4. | k/4. rim/4. |
-| k/4. rim/4. | k/4. rim/4. | k/4. rim/4. | k/4. rim/4. |
-| k/4. rim/4. | k/4. rim/4. | k/4. rim/4. | k/4. rim/4. |
-# Pass 2, fuller
-| k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 |
-| k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 |
-| k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 |
-| k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 |
-| k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 |
-| k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 | k/8 h/8 h/8 [s h]/8 h/8 h/8 |
-# Ending
-| k/2. |
 
-track cymbals role=drums vol=0.3
-# Intro
-| R | R |
-# The tune
+track guitar role=arp inst=nylon-guitar vol=0.6 pan=-0.15
+# Intro: the guitar alone (bars 1-4)
+| v=62 C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | F2/8 C3/8 F3/8 A3/8 F3/8 C3/8 | G2/8 D3/8 F3/8 G3/8 F3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+# Verse 1: flute and guitar (bars 5-28)
+| v=58 C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| G2/8 D3/8 G3/8 B3/8 G3/8 D3/8 | G2/8 D3/8 G3/8 B3/8 G3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| F2/8 C3/8 F3/8 A3/8 F3/8 C3/8 | F2/8 C3/8 F3/8 D3/8 A3/8 D4/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| F2/8 C3/8 F3/8 A3/8 F3/8 C3/8 | F2/8 C3/8 F3/8 D3/8 A3/8 D4/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| G2/8 D3/8 G3/8 B3/8 G3/8 D3/8 | G2/8 D3/8 F3/8 G3/8 F3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | G2/8 D3/8 F3/8 G3/8 F3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+# Interlude: music box (bars 29-32)
+| v=54 G2/8 D3/8 G3/8 B3/8 G3/8 D3/8 | G2/8 D3/8 G3/8 B3/8 G3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+# Verse 2: choir and cello, two voices (bars 33-56)
+| v=56 C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| G2/8 D3/8 G3/8 B3/8 G3/8 D3/8 | G2/8 D3/8 G3/8 B3/8 G3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| F2/8 C3/8 F3/8 A3/8 F3/8 C3/8 | F2/8 C3/8 F3/8 D3/8 A3/8 D4/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| F2/8 C3/8 F3/8 A3/8 F3/8 C3/8 | F2/8 C3/8 F3/8 D3/8 A3/8 D4/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| G2/8 D3/8 G3/8 B3/8 G3/8 D3/8 | G2/8 D3/8 F3/8 G3/8 F3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | G2/8 D3/8 F3/8 G3/8 F3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+# Coda: sleep in heavenly peace (bars 57-62)
+| v=52 C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | G2/8 D3/8 F3/8 G3/8 F3/8 D3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 | C3/8 G3/8 C4/8 E4/8 C4/8 G3/8 |
+| C3/8 G3/8 C4/8 E4/8 G4/8 C5/8 | [C3 G3 C4 E4 G4]/2. |
+
+track pad role=pad inst=string-pad vol=0.6
+# Intro: the guitar alone (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute and guitar (bars 5-28)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Pass 2, fuller
-| cr/2. | R | R | R |
+# Interlude: music box (bars 29-32)
+| v=52 [D3 G3 B3]/2. | [D3 G3 B3]/2. | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
+# Verse 2: choir and cello, two voices (bars 33-56)
+| v=46 [E3 G3 C4]/2. | [E3 G3 C4]/2. | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
+| [D3 G3 B3]/2. | [D3 G3 B3]/2. | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
+| [F3 A3 C4]/2. | [F3 A3 C4]/4. [F3 A3 D4]/4. | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
+| [F3 A3 C4]/2. | [F3 A3 C4]/4. [F3 A3 D4]/4. | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
+| [D3 G3 B3]/2. | [D3 F3 B3]/2. | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
+| [E3 G3 C4]/2. | [F3 G3 B3]/2. | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
+# Coda: sleep in heavenly peace (bars 57-62)
+| v=42 [E3 G3 C4]/2. | [F3 G3 B3]/2. | [E3 G3 C4]/2. | [E3 G3 C4]/2. |
+| [E3 G3 C4]/2. | [E3 G3 C4]/2. |
+
+track bass role=bass inst=string-bass vol=0.3
+# Intro: the guitar alone (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute and guitar (bars 5-28)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
-# Ending
-| cr/2. |
+| R | R | R | R |
+# Interlude: music box (bars 29-32)
+| R | R | R | R |
+# Verse 2: choir and cello, two voices (bars 33-56)
+| v=60 C3/2. | C3/2. | C3/2. | C3/2. |
+| G2/2. | G2/2. | C3/2. | C3/2. |
+| F3/2. | F3/4. D3/4. | C3/2. | C3/2. |
+| F3/2. | F3/4. D3/4. | C3/2. | C3/2. |
+| G2/2. | G2/2. | C3/2. | C3/2. |
+| C3/2. | G2/2. | C3/2. | C3/2. |
+# Coda: sleep in heavenly peace (bars 57-62)
+| R | R | v=54 C3/2. | C3/2. |
+| C3/2. | C3/2. |
