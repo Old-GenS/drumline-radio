@@ -57,6 +57,25 @@ export const LAYER_BANDS: Record<Layer, [number, number]> = {
   bells: [0.86, 0.95],
 };
 
+/**
+ * The bands over a painted backdrop: the painting has its own village in the lower part of the
+ * picture, so the bass cottages and the drum bells move down onto a snow bank along the bottom edge.
+ */
+export const BACKDROP_BANDS: Record<Layer, [number, number]> = {
+  ...LAYER_BANDS,
+  cottages: [0.8, 0.88],
+  bells: [0.93, 0.975],
+};
+
+/** Where the ground line is, as a fraction of the screen height, without and with a backdrop. */
+export const GROUND = 0.8;
+export const BACKDROP_GROUND = 0.9;
+
+/** The painted backdrop for a carol, served from public/xmas/. */
+export function backdropPath(base: string, id: string): string {
+  return `${base}xmas/${id}.jpg`;
+}
+
 export interface LayerRange {
   low: number;
   high: number;
@@ -86,8 +105,13 @@ export function layerRanges(song: Song): Partial<Record<Layer, LayerRange>> {
 }
 
 /** Where a pitch sits in its layer, as a fraction of the screen height from the top (high is up). */
-export function layerY(layer: Layer, range: LayerRange | undefined, pitch: number): number {
-  const [top, bottom] = LAYER_BANDS[layer];
+export function layerY(
+  layer: Layer,
+  range: LayerRange | undefined,
+  pitch: number,
+  bands: Record<Layer, [number, number]> = LAYER_BANDS,
+): number {
+  const [top, bottom] = bands[layer];
   if (!range || range.high <= range.low) return (top + bottom) / 2;
   const t = (pitch - range.low) / (range.high - range.low);
   return bottom - Math.min(1, Math.max(0, t)) * (bottom - top);

@@ -1,9 +1,13 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import fixture from './fixtures/features.song?raw';
 import { parseSong } from 'toneweft';
 import type { Song } from 'toneweft';
 import { inHolidaySeason } from '../src/ui/view';
 import {
+  BACKDROP_BANDS,
+  backdropPath,
   carolIndices,
   IDLE_HIDE_MS,
   LAYER_BANDS,
@@ -105,5 +109,31 @@ describe('inHolidaySeason', () => {
     expect(inHolidaySeason(new Date(2027, 0, 6))).toBe(true);
     expect(inHolidaySeason(new Date(2027, 0, 7))).toBe(false);
     expect(inHolidaySeason(new Date(2027, 6, 4))).toBe(false);
+  });
+});
+
+describe('backdrops', () => {
+  it('has a painted backdrop in public/xmas/ for every carol', () => {
+    const songs = join(__dirname, '../src/songs');
+    const carols = readdirSync(songs)
+      .filter((file) => file.endsWith('.song'))
+      .filter((file) => /^category: carols$/m.test(readFileSync(join(songs, file), 'utf8')))
+      .map((file) => file.replace(/\.song$/, ''));
+    expect(carols.length).toBeGreaterThan(0);
+    for (const id of carols) {
+      expect(existsSync(join(__dirname, '../public', backdropPath('', id))), id).toBe(true);
+    }
+  });
+
+  it('builds the path under the site base', () => {
+    expect(backdropPath('/drumline-radio/', 'silent-night')).toBe('/drumline-radio/xmas/silent-night.jpg');
+  });
+
+  it('keeps every band on screen over a backdrop', () => {
+    for (const [top, bottom] of Object.values(BACKDROP_BANDS)) {
+      expect(top).toBeGreaterThanOrEqual(0);
+      expect(bottom).toBeLessThanOrEqual(1);
+      expect(top).toBeLessThan(bottom);
+    }
   });
 });

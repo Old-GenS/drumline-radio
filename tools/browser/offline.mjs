@@ -27,13 +27,15 @@ const playing = await page.ev(`document.querySelector('#play').getAttribute('ari
 console.log(`offline: ${offline.stations} stations, "${offline.title}", playing: ${playing}`);
 
 await page.goto(new URL('xmas/', url).href, 2500);
-const holiday = await page.ev(`({ title: document.querySelector('#xmas-title')?.textContent ?? null })`);
+const holiday = await page.ev(
+  `caches.keys().then(async (k) => ({ title: document.querySelector('#xmas-title')?.textContent ?? null, backdrops: (await (await caches.open(k[0])).keys()).filter((r) => /\\/xmas\\/[^/]+\\.jpg$/.test(r.url)).length }))`,
+);
 await page.ev(`document.querySelector('#xmas-play')?.click()`);
 await sleep(1500);
 const holidayPlaying = await page.ev(`document.querySelector('#xmas')?.dataset.playing === 'true'`);
-console.log(`offline holiday player: "${holiday.title}", playing: ${holidayPlaying}`);
+console.log(`offline holiday player: "${holiday.title}", ${holiday.backdrops} backdrops cached, playing: ${holidayPlaying}`);
 const ok =
-  sw === 'activated' && install.length === 0 && offline.stations > 0 && playing && holiday.title !== null && holidayPlaying;
+  sw === 'activated' && install.length === 0 && offline.stations > 0 && playing && holiday.title !== null && holiday.backdrops > 0 && holidayPlaying;
 console.log(ok ? 'ok' : 'FAIL');
 await page.close();
 process.exit(ok ? 0 : 1);

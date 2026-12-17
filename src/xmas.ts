@@ -4,7 +4,7 @@ import { LIBRARY } from './music/library';
 import { trimFor } from './song-levels';
 import { required } from './ui/dom';
 import { createScene } from './ui/xmas-scene';
-import { carolIndices, shouldHideControls, shuffled } from './ui/xmas-view';
+import { backdropPath, carolIndices, shouldHideControls, shuffled } from './ui/xmas-view';
 import { isMobileDevice } from './ui/view';
 import { createWakeLock } from './ui/wake';
 
@@ -36,6 +36,7 @@ function showSong(): void {
   bylineEl.textContent = /\d/.test(meta.year) ? `${meta.composer} · ${meta.year}` : meta.composer;
   eyebrowEl.textContent = `Carol ${at + 1} of ${order.length}`;
   document.title = `${meta.title} · Holiday Radio`;
+  scene.setBackdrop(backdropPath(import.meta.env.BASE_URL, current.id));
 }
 
 function load(): void {

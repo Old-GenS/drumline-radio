@@ -1,6 +1,15 @@
 import { notesBetween } from 'toneweft';
 import type { ScheduledNote, Timeline } from 'toneweft';
-import { BULB_COLOURS, LAYER_BANDS, LAYER_FOR_ROLE, layerRanges, layerY } from './xmas-view';
+import {
+  BACKDROP_BANDS,
+  BACKDROP_GROUND,
+  BULB_COLOURS,
+  GROUND,
+  LAYER_BANDS,
+  LAYER_FOR_ROLE,
+  layerRanges,
+  layerY,
+} from './xmas-view';
 import type { Layer, LayerRange } from './xmas-view';
 
 /**
@@ -10,12 +19,21 @@ import type { Layer, LayerRange } from './xmas-view';
  */
 export interface Scene {
   draw(timeline: Timeline | null, position: number, playing: boolean): void;
+  /** Shows a painted backdrop behind the music, fading over from the last one; null for none. */
+  setBackdrop(url: string | null): void;
+}
+
+/** Seconds a new backdrop takes to fade in over the last one. */
+const BACKDROP_FADE = 2.5;
+
+interface Backdrop {
+  image: HTMLImageElement;
+  shownAt: number;
 }
 
 const PAST_SECONDS = 3;
 const FUTURE_SECONDS = 8;
 const PLAYHEAD_FRACTION = 0.3;
-const GROUND = 0.8;
 
 /** Sizes scale with the screen height, so a TV draws the same picture as a laptop. */
 let S = 1;
@@ -71,8 +89,27 @@ export function createScene(canvas: HTMLCanvasElement): Scene {
   let gust = 0;
   let rangesFor: Timeline | null = null;
   let ranges: Partial<Record<Layer, LayerRange>> = {};
+  // The backdrops on screen, oldest first: the newest fades in over the ones below it.
+  let backdrops: Backdrop[] = [];
+  let wanted: string | null = null;
 
   return {
+    setBackdrop(url): void {
+      wanted = url;
+      if (url === null) {
+        backdrops = [];
+        return;
+      }
+      const image = new Image();
+      image.decoding = 'async';
+      image.onload = () => {
+        // A later song may have asked for another backdrop while this one loaded.
+        if (wanted !== url) return;
+        backdrops = [...backdrops.slice(-1), { image, shownAt: performance.now() / 1000 }];
+      };
+      image.src = url;
+    },
+
     draw(timeline, position, playing): void {
       const ctx = maybeContext;
       if (!ctx) return;
@@ -96,13 +133,15 @@ export function createScene(canvas: HTMLCanvasElement): Scene {
       const playheadX = width * PLAYHEAD_FRACTION;
       const pxPerSecond = (width * (1 - PLAYHEAD_FRACTION)) / FUTURE_SECONDS;
       const xAt = (seconds: number): number => playheadX + (seconds - position) * pxPerSecond;
-      const groundY = height * GROUND;
+      const painted = backdrops.length > 0;
+      const bands = painted ? BACKDROP_BANDS : LAYER_BANDS;
+      const groundY = height * (painted ? BACKDROP_GROUND : GROUND);
 
       if (timeline !== rangesFor) {
         rangesFor = timeline;
         ranges = timeline ? layerRanges(timeline.song) : {};
       }
-      const yOf = (layer: Layer, pitch: number): number => layerY(layer, ranges[layer], pitch) * height;
+      const yOf = (layer: Layer, pitch: number): number => layerY(layer, ranges[layer], pitch, bands) * height;
 
       // Every note in view, sorted into the layer its track's role draws in.
       const byLayer = new Map<Layer, ScheduledNote[]>();
@@ -133,16 +172,21 @@ export function createScene(canvas: HTMLCanvasElement): Scene {
       const fade = (x: number): number =>
         x >= playheadX ? 1 : Math.max(0, 1 - (playheadX - x) / (PAST_SECONDS * pxPerSecond));
 
-      drawSky(ctx, width, height, now);
+      if (painted) {
+        drawBackdrops(ctx, width, height, now);
+      } else {
+        drawSky(ctx, width, height, now);
+      }
       drawAurora(ctx, notes('aurora'), xAt, yOf, sounding, fade, width, height, now);
-      drawHills(ctx, width, height, groundY, position, trees);
+      if (!painted) drawHills(ctx, width, height, groundY, position, trees);
       drawOrnaments(ctx, notes('ornaments'), xAt, yOf, sounding, fade, width, now, pxPerSecond);
       drawSnowflakes(ctx, notes('snowflakes'), xAt, yOf, sounding, fade, width, now);
       drawStars(ctx, notes('stars'), xAt, yOf, age, fade, width);
       drawTinsel(ctx, notes('tinsel'), xAt, yOf, sounding, fade, width, now);
       drawLights(ctx, notes('lights'), xAt, yOf, sounding, fade, width);
       drawCottages(ctx, notes('cottages'), xAt, yOf, sounding, fade, width, groundY, pxPerSecond);
-      drawGround(ctx, width, height, groundY);
+      if (painted) drawSnowBank(ctx, width, height, groundY);
+      else drawGround(ctx, width, height, groundY);
       drawBells(ctx, notes('bells'), xAt, yOf, age, fade, width, now);
 
       // Sparks fly up from each melody and bell note as it reaches the playhead; a kick drives the snow.
@@ -181,6 +225,66 @@ export function createScene(canvas: HTMLCanvasElement): Scene {
       drawVignette(ctx, width, height);
     },
   };
+
+  function drawBackdrops(ctx: CanvasRenderingContext2D, width: number, height: number, now: number): void {
+    ctx.fillStyle = '#060a1f';
+    ctx.fillRect(0, 0, width, height);
+    for (const backdrop of backdrops) {
+      const { image } = backdrop;
+      // Cover the screen, keeping the bottom of the painting (its village) in view.
+      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+      const w = image.naturalWidth * scale;
+      const h = image.naturalHeight * scale;
+      ctx.globalAlpha = Math.min(1, (now - backdrop.shownAt) / BACKDROP_FADE);
+      ctx.drawImage(image, (width - w) / 2, height - h, w, h);
+    }
+    ctx.globalAlpha = 1;
+    // Once the newest has faded fully in, the ones under it are hidden and can go.
+    const newest = backdrops[backdrops.length - 1];
+    if (newest && now - newest.shownAt >= BACKDROP_FADE && backdrops.length > 1) backdrops = [newest];
+
+    // A faint mist above the snow bank joins it to the painting, behind the cottages.
+    const groundY = height * BACKDROP_GROUND;
+    const mist = ctx.createLinearGradient(0, groundY - height * 0.1, 0, groundY);
+    mist.addColorStop(0, 'rgba(200,210,238,0)');
+    mist.addColorStop(1, 'rgba(200,210,238,0.3)');
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, groundY - height * 0.1, width, height * 0.1);
+
+    // Darken the sky a little so the lights and stars stand out, then let the sky stars twinkle.
+    const shade = ctx.createLinearGradient(0, 0, 0, height * 0.65);
+    shade.addColorStop(0, 'rgba(4,6,22,0.45)');
+    shade.addColorStop(1, 'rgba(4,6,22,0)');
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, width, height * 0.65);
+    for (const star of skyStars) {
+      if (star.y > 0.4) continue;
+      const twinkle = Math.sin(now * 1.3 + star.phase) ** 2;
+      ctx.globalAlpha = twinkle * 0.5;
+      ctx.fillStyle = '#e8ecff';
+      ctx.beginPath();
+      ctx.arc(star.x * width, star.y * height, star.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawSnowBank(ctx: CanvasRenderingContext2D, width: number, height: number, groundY: number): void {
+    // A drift along the bottom edge for the cottages and bells to stand on, from the ground line down.
+    const bank = ctx.createLinearGradient(0, groundY, 0, height);
+    bank.addColorStop(0, 'rgba(214,222,244,0.95)');
+    bank.addColorStop(1, 'rgba(120,130,180,0.97)');
+    ctx.fillStyle = bank;
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+    for (let x = 0; x <= width + 10; x += 10) {
+      ctx.lineTo(x, groundY + 3 + Math.sin(x * 0.011) * 3 + Math.sin(x * 0.037) * 1.5);
+    }
+    ctx.lineTo(width, height);
+    ctx.lineTo(0, height);
+    ctx.closePath();
+    ctx.fill();
+  }
 
   function drawSky(ctx: CanvasRenderingContext2D, width: number, height: number, now: number): void {
     const sky = ctx.createLinearGradient(0, 0, 0, height);
