@@ -9,7 +9,15 @@ const page = await openEdge();
 await page.viewport(412, 760, 2);
 await page.goto(url, 2500);
 
-const sw = await page.ev(`navigator.serviceWorker.ready.then((r) => r.active?.state ?? 'none')`);
+// Wait for the worker to finish activating (up to 15 s): a slow machine can catch it mid-step.
+const sw = await page.ev(`navigator.serviceWorker.ready.then((r) => new Promise((done) => {
+  const worker = r.active;
+  if (!worker || worker.state === 'activated') return done(worker?.state ?? 'none');
+  const timer = setTimeout(() => done(worker.state), 15000);
+  worker.addEventListener('statechange', () => {
+    if (worker.state === 'activated') { clearTimeout(timer); done('activated'); }
+  });
+}))`);
 const cache = await page.ev(`caches.keys().then(async (k) => ({ name: k[0], files: k[0] ? (await (await caches.open(k[0])).keys()).length : 0 }))`);
 const install = (await page.send('Page.getInstallabilityErrors')).result.installabilityErrors;
 console.log('service worker:', sw);
