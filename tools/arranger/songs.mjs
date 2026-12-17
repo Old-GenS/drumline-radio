@@ -1,9 +1,8 @@
-// The 11 carols and classics built by the arranger. Each recipe is a melody, chords, and the song's
-// own intro, bass line, and drum groove. Writes .song files to <outDir> (default: src/songs).
+// The classics built by the arranger. Each recipe is a melody, chords, and the song's own intro,
+// bass line, and drum groove. Writes .song files to <outDir> (default: src/songs).
 //   node tools/arranger/songs.mjs [outDir] [song-id ...]
-// O Come, All Ye Faithful, We Wish You a Merry Christmas, Jingle Bells, Silent Night, Deck the Halls, God Rest Ye,
-// Hark the Herald, In the Bleak Midwinter, Für Elise, Greensleeves, Mountain King, Swan Lake, and the originals have their own scripts;
-// Valkyries is hand-written.
+// The carols, Für Elise, Greensleeves, Mountain King, Swan Lake, and the originals have their own
+// scripts; Valkyries is hand-written.
 import { arrange, arrangeForm, head } from './arranger.mjs';
 import { ABOUT } from './about.mjs';
 
@@ -97,87 +96,4 @@ A({
 });
 
 // ---------------- Carols ----------------
-A({
-  file: 'joy-to-the-world.song', style: 'orchestral', time: [4, 4], tempo: 100, passes: 3, keyUp: 1,
-  intro: { type: 'none' }, bass: 'held', drums: 'orch',
-  head: head('Joy to the World', 'Traditional, arr. Lowell Mason', '1839', 'D major', 'Straight in with the falling scale; brass joins, then up a key.', 'carols'),
-  melody: [
-    'D5/2 C#5/4. B4/8', 'A4/2. G4/4', 'F#4/2 E4/2', 'D4/2. A4/4', 'B4/2. B4/4', 'C#5/2. C#5/4', 'D5/2. D5/4',
-    'D5/4 C#5/4 B4/4 A4/4', 'A4/4. G4/8 F#4/4 D5/4', 'D5/4 C#5/4 B4/4 A4/4', 'A4/4. G4/8 F#4/4 F#4/4',
-    'F#4/4 F#4/4 F#4/4 F#4/8 G4/8', 'A4/2. G4/8 F#4/8', 'E4/4 E4/4 E4/4 E4/8 F#4/8', 'G4/2. F#4/8 E4/8',
-    'D4/4 D5/2 B4/4', 'A4/4. G4/8 F#4/4 G4/4', 'F#4/2 E4/2', 'D4/1',
-  ],
-  chords: ['D A', 'A', 'D A', 'D', 'G', 'A', 'D', 'D A', 'D', 'D A', 'D', 'D', 'D', 'A', 'A7', 'D G', 'D A', 'D A', 'D'],
-});
-
-A({
-  file: 'good-king-wenceslas.song', style: 'studio', time: [4, 4], tempo: 116, passes: 3, keyUp: 2, arpUnit: 480,
-  intro: { type: 'bassriff', bars: 2 }, bass: 'syncop', drums: 'march',
-  head: head('Good King Wenceslas', 'Traditional (Piae Cantiones)', '1582', 'G major', 'A plucked bass sets off and a march falls in; oboe and flute, last verse up a step.', 'carols'),
-  melody: [
-    'G4/4 G4/4 G4/4 A4/4', 'G4/4 G4/4 D4/2', 'E4/4 D4/4 E4/4 F#4/4', 'G4/2 G4/2',
-    'G4/4 G4/4 G4/4 A4/4', 'G4/4 G4/4 D4/2', 'E4/4 D4/4 E4/4 F#4/4', 'G4/2 G4/2',
-    'D5/4 C5/4 B4/4 A4/4', 'B4/4 A4/4 G4/2', 'E4/4 D4/4 E4/4 F#4/4', 'G4/2 G4/2',
-    'D4/4 D4/4 E4/4 F#4/4', 'G4/4 G4/4 A4/2', 'D5/4 C5/4 B4/4 A4/4', 'G4/2 C5/2', 'G4/1',
-  ],
-  chords: ['G', 'G D', 'C D', 'G', 'G', 'G D', 'C D', 'G', 'G D', 'G', 'C D', 'G', 'D', 'G D', 'G D', 'G C', 'G'],
-  // A small consort: oboe tune, flute an octave up, harp, string pad, plucked double bass.
-  insts: { lead: 'oboe', harm: 'concert-flute', arp: 'concert-harp', pad: 'string-pad', bass: 'string-bass' },
-  vols: { bass: 0.45 },
-  pans: { harm: 0.25, arp: -0.3, cym: 0.2 },
-});
-
-A({
-  file: 'o-christmas-tree.song', style: 'orchestral', time: [3, 4], tempo: 92, passes: 3, keyUp: 0,
-  intro: { type: 'pad', bars: 2 }, bass: 'waltz', drums: 'orch',
-  head: head('O Christmas Tree', 'Traditional (German)', 'traditional', 'G major', 'A soft string chord, then woodwinds over a gentle waltz bass.', 'carols'),
-  pickup: 'r/2 D4/4',
-  melody: [
-    'G4/8. G4/16 G4/4. A4/8', 'B4/8. B4/16 B4/4. B4/8', 'A4/8 B4/8 C5/4 F#4/4', 'A4/4 G4/4 r/8 D4/8',
-    'G4/8. G4/16 G4/4. A4/8', 'B4/8. B4/16 B4/4. B4/8', 'A4/8 B4/8 C5/4 F#4/4', 'A4/4 G4/4 r/8 D5/8',
-    'D5/8 B4/8 E5/4. D5/8', 'D5/8 C5/8 C5/4. C5/8', 'C5/8 A4/8 D5/4. C5/8', 'C5/8 B4/8 B4/4 r/8 D4/8',
-    'G4/8. G4/16 G4/4. A4/8', 'B4/8. B4/16 B4/4. B4/8', 'A4/8 B4/8 C5/4 F#4/4', 'A4/4 G4/4 r/4',
-  ],
-  chords: ['G', 'G', 'D7', 'G', 'G', 'G', 'D7', 'G', 'G C', 'D7', 'D7', 'G', 'G', 'G', 'D7', 'G'],
-  link: 'A4/4 G4/4 D4/4', final: 'A4/4 G4/2',
-  parts: { lead: 'counter', harm: 'lead' },
-  ramp: [92, 70],
-});
-
-A({
-  file: 'angels-we-have-heard-on-high.song', style: 'cinematic', time: [4, 4], tempo: 126, passes: 3, keyUp: 2,
-  intro: { type: 'tease', tease: [8, 9] }, bass: 'walk', drums: 'orch',
-  head: head('Angels We Have Heard on High', 'Traditional (French)', 'traditional', 'F major', 'The Gloria refrain on piano first, then strings and a choir; last verse up a step.', 'carols', 'DeepSeek Flash & SZ'),
-  melody: [
-    'A4/4 A4/4 A4/4 C5/4', 'C5/4. Bb4/8 A4/2', 'A4/4 G4/4 A4/4 C5/4', 'A4/4. G4/8 F4/2',
-    'A4/4 A4/4 A4/4 C5/4', 'C5/4. Bb4/8 A4/2', 'A4/4 G4/4 A4/4 C5/4', 'A4/4. G4/8 F4/2',
-    'C5/2 D5/8 C5/8 Bb4/8 A4/8', 'Bb4/2 C5/8 Bb4/8 A4/8 G4/8', 'A4/2 Bb4/8 A4/8 G4/8 F4/8',
-    'G4/4. C4/8 C4/2', 'F4/4 G4/4 A4/4 Bb4/4', 'A4/2 G4/2',
-    'C5/2 D5/8 C5/8 Bb4/8 A4/8', 'Bb4/2 C5/8 Bb4/8 A4/8 G4/8', 'A4/2 Bb4/8 A4/8 G4/8 F4/8',
-    'G4/4. C4/8 C4/2', 'F4/4 G4/4 A4/4 Bb4/4', 'A4/2 G4/2', 'F4/1',
-  ],
-  chords: ['F', 'C', 'F', 'F', 'F', 'C', 'F', 'F', 'F', 'C', 'F', 'C', 'Bb', 'C',
-    'F', 'C', 'F', 'C', 'Bb', 'C', 'F'],
-  finalChord: 'F',
-  // Strings tune, a choir an octave up (bank: keeps it in every style), piano arp, glass pad.
-  insts: { lead: 'strings', harm: 'bank:choir-aah', arp: 'grand-piano', pad: 'synth-pad' },
-  vols: { lead: 1, harm: 0.25, arp: 0.2, bass: 0.2, drums: 0.55 },
-  pans: { harm: 0.2, arp: -0.3 },
-  balanceOk: ['@65-66 harmony: the choir holds the last Gloria note over the final cadence and swells there on purpose'],
-});
-
-A({
-  file: 'the-holly-and-the-ivy.song', style: 'lofi', time: [3, 4], tempo: 96, passes: 3, keyUp: 0,
-  intro: { type: 'bassriff', bars: 2 }, bass: 'waltz', drums: 'waltz',
-  head: head('The Holly and the Ivy', 'Traditional (English)', 'traditional', 'F major', 'A brushed waltz bass, Rhodes and muted trumpet, and a slow turn at the end.', 'carols', 'DeepSeek Flash & SZ'),
-  melody: [
-    'F4/4 F4/8 F4/8 F4/4', 'D5/4 C5/4 A4/4~', 'A4/8 F4/8 F4/8 F4/8 F4/4', 'D5/4 C5/2',
-    'C5/8 Bb4/8 A4/8 G4/8 F4/4', 'A4/8 A4/8 D4/8 D4/8 C4/4', 'F4/8 G4/8 A4/8 Bb4/8 A4/4', 'G4/4 F4/2',
-    'F4/4 F4/8 F4/8 F4/4', 'D5/4 C5/4 A4/4~', 'A4/8 F4/8 F4/8 F4/8 F4/4', 'D5/4 C5/2',
-    'C5/8 Bb4/8 A4/8 G4/8 F4/4', 'A4/4 D4/8 D4/8 C4/4', 'F4/8 G4/8 A4/8 Bb4/8 A4/4', 'G4/4 F4/2',
-  ],
-  chords: ['F', 'F', 'F', 'C', 'Bb', 'Dm', 'Bb', 'F', 'F', 'F', 'F', 'C', 'Bb', 'Dm', 'Bb', 'F'],
-  final: 'F4/2.', finalChord: 'F', parts: { lead: 'lead2', harm: 'lead' }, vols: { lead: 0.65, harm: 0.6, bass: 0.23 }, ramp: [96, 80],
-});
-
 console.log(`${written} songs written to ${out}`);

@@ -1,7 +1,9 @@
-# Joy to the World, arranged by Claude and SZ. Straight in with the falling scale; brass joins, then up a key.
+# Joy to the World, arranged by Claude Opus 5.5 and SZ for the Orchestral style. Built by
+# tools/arranger/joy-to-the-world.mjs: bells alone, the brass verse, the strings with the cello's echo,
+# then strings and brass in E-flat and the last line once more.
 title: Joy to the World
 composer: Traditional, arr. Lowell Mason
-arranger: Claude & SZ
+arranger: Claude Opus 5.5 & SZ
 about: Isaac Watts wrote the words in 1719 as a version of Psalm 98, about the coming of the Lord rather than the nativity. Lowell Mason set them to this tune in 1839, borrowing phrases that sound like Handel.
 year: 1839
 source: public-domain
@@ -11,156 +13,220 @@ style: orchestral
 tempo: 100
 time: 4/4
 
-track melody role=lead vol=0.8
-# The tune
-| D5/2 C#5/4. B4/8 | A4/2. G4/4 | F#4/2 E4/2 | D4/2. A4/4 |
+@bars 66-69 tempo=100..72
+# ok @16 brass G4: a passing eighth in the tune, as Mason wrote it
+# ok @17 brass G4: a passing eighth in the tune, as Mason wrote it
+# ok @35 strings G4: a passing eighth in the tune, as Mason wrote it
+# ok @36 strings G4: a passing eighth in the tune, as Mason wrote it
+# ok @58 brass Ab4: a passing eighth in the tune, as Mason wrote it
+# ok @59 brass Ab4: a passing eighth in the tune, as Mason wrote it
+# ok @58 strings Ab4: a passing eighth in the tune, as Mason wrote it
+# ok @59 strings Ab4: a passing eighth in the tune, as Mason wrote it
+
+track brass role=lead inst=brass vol=0.7
+# Intro: the bells ring the falling scale (bars 1-4)
+| R | R | R | R |
+# Verse 1: brass (bars 5-23)
+| v=94 D5/2 C#5/4. B4/8 | A4/2. G4/4 | F#4/2 E4/2 | D4/2. A4/4 |
 | B4/2. B4/4 | C#5/2. C#5/4 | D5/2. D5/4 | D5/4 C#5/4 B4/4 A4/4 |
 | A4/4. G4/8 F#4/4 D5/4 | D5/4 C#5/4 B4/4 A4/4 | A4/4. G4/8 F#4/4 F#4/4 | F#4/4 F#4/4 F#4/4 F#4/8 G4/8 |
 | A4/2. G4/8 F#4/8 | E4/4 E4/4 E4/4 E4/8 F#4/8 | G4/2. F#4/8 E4/8 | D4/4 D5/2 B4/4 |
 | A4/4. G4/8 F#4/4 G4/4 | F#4/2 E4/2 | D4/1 |
-# Pass 2, fuller
-| D5/2 C#5/4. B4/8 | A4/2. G4/4 | F#4/2 E4/2 | D4/2. A4/4 |
+# Verse 2: strings, the cello echoing (bars 24-42)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Interlude: the bells, and the turn to E-flat (bars 43-46)
+| R | R | v=82 Bb3/4 D4/4 F4/4 Ab4/4 | Bb4/2. r/4 |
+# Verse 3: strings and brass in E-flat (bars 47-65)
+| v=86 Eb5/2 D5/4. C5/8 | Bb4/2. Ab4/4 | G4/2 F4/2 | Eb4/2. Bb4/4 |
+| C5/2. C5/4 | D5/2. D5/4 | Eb5/2. Eb5/4 | Eb5/4 D5/4 C5/4 Bb4/4 |
+| Bb4/4. Ab4/8 G4/4 Eb5/4 | Eb5/4 D5/4 C5/4 Bb4/4 | Bb4/4. Ab4/8 G4/4 G4/4 | G4/4 G4/4 G4/4 G4/8 Ab4/8 |
+| Bb4/2. Ab4/8 G4/8 | F4/4 F4/4 F4/4 F4/8 G4/8 | Ab4/2. G4/8 F4/8 | Eb4/4 Eb5/2 C5/4 |
+| Bb4/4. Ab4/8 G4/4 Ab4/4 | G4/2 F4/2 | Eb4/1 |
+# Coda: the wonders of his love (bars 66-69)
+| v=90 Eb4/4 Eb5/2 C5/4 | Bb4/4. Ab4/8 G4/4 Ab4/4 | G4/2 F4/2 | Eb4/1 |
+
+track strings role=lead inst=strings vol=1
+# Intro: the bells ring the falling scale (bars 1-4)
+| R | R | R | R |
+# Verse 1: brass (bars 5-23)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Verse 2: strings, the cello echoing (bars 24-42)
+| v=98 D5/2 C#5/4. B4/8 | A4/2. G4/4 | F#4/2 E4/2 | D4/2. A4/4 |
 | B4/2. B4/4 | C#5/2. C#5/4 | D5/2. D5/4 | D5/4 C#5/4 B4/4 A4/4 |
 | A4/4. G4/8 F#4/4 D5/4 | D5/4 C#5/4 B4/4 A4/4 | A4/4. G4/8 F#4/4 F#4/4 | F#4/4 F#4/4 F#4/4 F#4/8 G4/8 |
 | A4/2. G4/8 F#4/8 | E4/4 E4/4 E4/4 E4/8 F#4/8 | G4/2. F#4/8 E4/8 | D4/4 D5/2 B4/4 |
 | A4/4. G4/8 F#4/4 G4/4 | F#4/2 E4/2 | D4/1 |
-# Up a key (pass 3)
-| D#5/2 D5/4. C5/8 | A#4/2. G#4/4 | G4/2 F4/2 | D#4/2. A#4/4 |
-| C5/2. C5/4 | D5/2. D5/4 | D#5/2. D#5/4 | D#5/4 D5/4 C5/4 A#4/4 |
-| A#4/4. G#4/8 G4/4 D#5/4 | D#5/4 D5/4 C5/4 A#4/4 | A#4/4. G#4/8 G4/4 G4/4 | G4/4 G4/4 G4/4 G4/8 G#4/8 |
-| A#4/2. G#4/8 G4/8 | F4/4 F4/4 F4/4 F4/8 G4/8 | G#4/2. G4/8 F4/8 | D#4/4 D#5/2 C5/4 |
-| A#4/4. G#4/8 G4/4 G#4/4 | G4/2 F4/2 | D#4/1 |
-# Ending
-| R |
+# Interlude: the bells, and the turn to E-flat (bars 43-46)
+| R | R | R | R |
+# Verse 3: strings and brass in E-flat (bars 47-65)
+| v=100 Eb5/2 D5/4. C5/8 | Bb4/2. Ab4/4 | G4/2 F4/2 | Eb4/2. Bb4/4 |
+| C5/2. C5/4 | D5/2. D5/4 | Eb5/2. Eb5/4 | Eb5/4 D5/4 C5/4 Bb4/4 |
+| Bb4/4. Ab4/8 G4/4 Eb5/4 | Eb5/4 D5/4 C5/4 Bb4/4 | Bb4/4. Ab4/8 G4/4 G4/4 | G4/4 G4/4 G4/4 G4/8 Ab4/8 |
+| Bb4/2. Ab4/8 G4/8 | F4/4 F4/4 F4/4 F4/8 G4/8 | Ab4/2. G4/8 F4/8 | Eb4/4 Eb5/2 C5/4 |
+| Bb4/4. Ab4/8 G4/4 Ab4/4 | G4/2 F4/2 | Eb4/1 |
+# Coda: the wonders of his love (bars 66-69)
+| v=98 Eb4/4 Eb5/2 C5/4 | Bb4/4. Ab4/8 G4/4 Ab4/4 | G4/2 F4/2 | Eb4/1 |
 
-track harmony role=lead2 vol=0.45
-# The tune
+track bells role=lead2 inst=tubular-bells vol=0.5 pan=0.3
+# Intro: the bells ring the falling scale (bars 1-4)
+| v=84 D5/2 C#5/4. B4/8 | A4/2. G4/4 | F#4/2 E4/2 | D4/2. A4/4 |
+# Verse 1: brass (bars 5-23)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R |
-# Pass 2, fuller
-| D6/2 C#6/4. B5/8 | A5/2. G5/4 | F#5/2 E5/2 | D5/2. A5/4 |
-| B5/2. B5/4 | C#6/2. C#6/4 | D6/2. D6/4 | D6/4 C#6/4 B5/4 A5/4 |
-| A5/4. G5/8 F#5/4 D6/4 | D6/4 C#6/4 B5/4 A5/4 | A5/4. G5/8 F#5/4 F#5/4 | F#5/4 F#5/4 F#5/4 F#5/8 G5/8 |
-| A5/2. G5/8 F#5/8 | E5/4 E5/4 E5/4 E5/8 F#5/8 | G5/2. F#5/8 E5/8 | D5/4 D6/2 B5/4 |
-| A5/4. G5/8 F#5/4 G5/4 | F#5/2 E5/2 | D5/1 |
-# Up a key (pass 3)
-| D#6/2 D6/4. C6/8 | A#5/2. G#5/4 | G5/2 F5/2 | D#5/2. A#5/4 |
-| C6/2. C6/4 | D6/2. D6/4 | D#6/2. D#6/4 | D#6/4 D6/4 C6/4 A#5/4 |
-| A#5/4. G#5/8 G5/4 D#6/4 | D#6/4 D6/4 C6/4 A#5/4 | A#5/4. G#5/8 G5/4 G5/4 | G5/4 G5/4 G5/4 G5/8 G#5/8 |
-| A#5/2. G#5/8 G5/8 | F5/4 F5/4 F5/4 F5/8 G5/8 | G#5/2. G5/8 F5/8 | D#5/4 D#6/2 C6/4 |
-| A#5/4. G#5/8 G5/4 G#5/4 | G5/2 F5/2 | D#5/1 |
-# Ending
-| R |
-
-track arp role=arp vol=0.35
-# The tune
+# Verse 2: strings, the cello echoing (bars 24-42)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R |
-# Pass 2, fuller
-| D4/8 F#4/8 A4/8 D5/8 A4/8 C#5/8 E5/8 A5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 C#5/8 E5/8 A5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 C#5/8 E5/8 A5/8 |
-| D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 C#5/8 E5/8 A5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-| D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 G4/8 B4/8 D5/8 G5/8 |
-| D4/8 F#4/8 A4/8 D5/8 A4/8 C#5/8 E5/8 A5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 C#5/8 E5/8 A5/8 | D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 |
-# Up a key (pass 3)
-| D#4/8 G4/8 A#4/8 D#5/8 A#4/8 D5/8 F5/8 A#5/8 | A#4/8 D5/8 F5/8 A#5/8 F5/8 D5/8 A#4/8 D5/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 D5/8 F5/8 A#5/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 |
-| G#4/8 C5/8 D#5/8 G#5/8 D#5/8 C5/8 G#4/8 C5/8 | A#4/8 D5/8 F5/8 A#5/8 F5/8 D5/8 A#4/8 D5/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 D5/8 F5/8 A#5/8 |
-| D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 D5/8 F5/8 A#5/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 |
-| D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 | A#4/8 D5/8 F5/8 A#5/8 F5/8 D5/8 A#4/8 D5/8 | A#4/8 D5/8 F5/8 A#5/8 F5/8 D5/8 A#4/8 D5/8 | D#4/8 G4/8 A#4/8 D#5/8 G#4/8 C5/8 D#5/8 G#5/8 |
-| D#4/8 G4/8 A#4/8 D#5/8 A#4/8 D5/8 F5/8 A#5/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 D5/8 F5/8 A#5/8 | D#4/8 G4/8 A#4/8 D#5/8 A#4/8 G4/8 D#4/8 G4/8 |
-# Ending
-| R |
+# Interlude: the bells, and the turn to E-flat (bars 43-46)
+| v=84 D5/2 C#5/4. B4/8 | A4/2. G4/4 | R | R |
+# Verse 3: strings and brass in E-flat (bars 47-65)
+| v=70 Eb5/2 D5/4. C5/8 | Bb4/2. Ab4/4 | G4/2 F4/2 | Eb4/2. Bb4/4 |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R |
+# Coda: the wonders of his love (bars 66-69)
+| R | R | R | v=80 Eb5/1 |
 
-track pad role=pad vol=0.45
-# The tune
-| [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [A3 C#4 E4]/1 | [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [D3 F#3 A3]/1 |
-| [G3 B3 D4]/1 | [A3 C#4 E4]/1 | [D3 F#3 A3]/1 | [D3 F#3 A3]/2 [A3 C#4 E4]/2 |
-| [D3 F#3 A3]/1 | [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [D3 F#3 A3]/1 | [D3 F#3 A3]/1 |
-| [D3 F#3 A3]/1 | [A3 C#4 E4]/1 | [A3 C#4 E4]/1 | [D3 F#3 A3]/2 [G3 B3 D4]/2 |
-| [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [D3 F#3 A3]/1 |
-# Pass 2, fuller
-| [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [A3 C#4 E4]/1 | [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [D3 F#3 A3]/1 |
-| [G3 B3 D4]/1 | [A3 C#4 E4]/1 | [D3 F#3 A3]/1 | [D3 F#3 A3]/2 [A3 C#4 E4]/2 |
-| [D3 F#3 A3]/1 | [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [D3 F#3 A3]/1 | [D3 F#3 A3]/1 |
-| [D3 F#3 A3]/1 | [A3 C#4 E4]/1 | [A3 C#4 E4]/1 | [D3 F#3 A3]/2 [G3 B3 D4]/2 |
-| [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [D3 F#3 A3]/2 [A3 C#4 E4]/2 | [D3 F#3 A3]/1 |
-# Up a key (pass 3)
-| [D#3 G3 A#3]/2 [A#3 D4 F4]/2 | [A#3 D4 F4]/1 | [D#3 G3 A#3]/2 [A#3 D4 F4]/2 | [D#3 G3 A#3]/1 |
-| [G#3 C4 D#4]/1 | [A#3 D4 F4]/1 | [D#3 G3 A#3]/1 | [D#3 G3 A#3]/2 [A#3 D4 F4]/2 |
-| [D#3 G3 A#3]/1 | [D#3 G3 A#3]/2 [A#3 D4 F4]/2 | [D#3 G3 A#3]/1 | [D#3 G3 A#3]/1 |
-| [D#3 G3 A#3]/1 | [A#3 D4 F4]/1 | [A#3 D4 F4]/1 | [D#3 G3 A#3]/2 [G#3 C4 D#4]/2 |
-| [D#3 G3 A#3]/2 [A#3 D4 F4]/2 | [D#3 G3 A#3]/2 [A#3 D4 F4]/2 | [D#3 G3 A#3]/1 |
-# Ending
-| [D#3 G3 A#3]/1 |
-
-track bass role=bass vol=0.75
-# The tune
-| D2/2 A2/2 | A2/1 | D2/2 A2/2 | D2/1 |
-| G2/1 | A2/1 | D2/1 | D2/2 A2/2 |
-| D2/1 | D2/2 A2/2 | D2/1 | D2/1 |
-| D2/1 | A2/1 | A2/1 | D2/2 G2/2 |
-| D2/2 A2/2 | D2/2 A2/2 | D2/1 |
-# Pass 2, fuller
-| D2/2 A2/2 | A2/1 | D2/2 A2/2 | D2/1 |
-| G2/1 | A2/1 | D2/1 | D2/2 A2/2 |
-| D2/1 | D2/2 A2/2 | D2/1 | D2/1 |
-| D2/1 | A2/1 | A2/1 | D2/2 G2/2 |
-| D2/2 A2/2 | D2/2 A2/2 | D2/1 |
-# Up a key (pass 3)
-| D#2/2 A#2/2 | A#2/1 | D#2/2 A#2/2 | D#2/1 |
-| G#2/1 | A#2/1 | D#2/1 | D#2/2 A#2/2 |
-| D#2/1 | D#2/2 A#2/2 | D#2/1 | D#2/1 |
-| D#2/1 | A#2/1 | A#2/1 | D#2/2 G#2/2 |
-| D#2/2 A#2/2 | D#2/2 A#2/2 | D#2/1 |
-# Ending
-| D#2/1 |
-
-track drums role=drums vol=0.8
-# The tune
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 |
-# Pass 2, fuller
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-# Up a key (pass 3)
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-# Ending
-| k/1 |
-
-track cymbals role=drums vol=0.5
-# The tune
+track cello role=counter inst=bank:cello vol=0.8 pan=-0.2
+# Intro: the bells ring the falling scale (bars 1-4)
+| R | R | R | R |
+# Verse 1: brass (bars 5-23)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R |
-# Pass 2, fuller
-| cr/1 | R | R | R |
+# Verse 2: strings, the cello echoing (bars 24-42)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| v=76 A3/4 A3/4 A3/4 A3/8 B3/8 | C#4/2. B3/8 A3/8 | R | R |
+| R | R | R |
+# Interlude: the bells, and the turn to E-flat (bars 43-46)
+| R | R | R | R |
+# Verse 3: strings and brass in E-flat (bars 47-65)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| v=80 Bb3/4 Bb3/4 Bb3/4 Bb3/8 C4/8 | D4/2. C4/8 Bb3/8 | R | R |
+| R | R | R |
+# Coda: the wonders of his love (bars 66-69)
+| R | R | R | R |
+
+track harp role=arp inst=harp vol=0.6 pan=-0.3
+# Intro: the bells ring the falling scale (bars 1-4)
+| R | R | R | R |
+# Verse 1: brass (bars 5-23)
+| R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R |
-# Up a key (pass 3)
-| cr/1 | R | R | R |
+# Verse 2: strings, the cello echoing (bars 24-42)
+| v=56 A3/8 F#4/8 D4/8 A4/8 E4/8 C#5/8 A4/8 C#4/8 | A3/8 F#4/8 D4/8 A4/8 F#4/8 D5/8 E4/8 A3/8 | A3/8 F#4/8 D4/8 A4/8 E4/8 C#5/8 A4/8 C#4/8 | A3/8 F#4/8 D4/8 A4/8 F#4/8 D5/8 A4/8 D4/8 |
+| G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 B3/8 | A3/8 E4/8 C#4/8 A4/8 E4/8 C#5/8 A4/8 C#4/8 | A3/8 F#4/8 D4/8 A4/8 F#4/8 D5/8 A4/8 D4/8 | A3/8 F#4/8 C#4/8 A4/8 D4/8 B4/8 A4/8 D4/8 |
+| A3/8 F#4/8 A3/8 E4/8 F#4/8 D5/8 A4/8 D4/8 | A3/8 F#4/8 C#4/8 A4/8 D4/8 B4/8 A4/8 D4/8 | A3/8 F#4/8 A3/8 E4/8 F#4/8 D5/8 A4/8 D4/8 | A3/8 F#4/8 D4/8 A4/8 F#4/8 D5/8 A4/8 D4/8 |
+| A3/8 F#4/8 D4/8 A4/8 F#4/8 D5/8 A4/8 D4/8 | A3/8 E4/8 C#4/8 A4/8 E4/8 C#5/8 A4/8 C#4/8 | G3/8 C#4/8 A3/8 E4/8 C#4/8 G4/8 E4/8 A3/8 | A3/8 F#4/8 D4/8 A4/8 F#4/8 D5/8 G4/8 B3/8 |
+| A3/8 F#4/8 A3/8 E4/8 F#4/8 D5/8 G4/8 B3/8 | A3/8 F#4/8 D4/8 A4/8 E4/8 C#5/8 A4/8 C#4/8 | A3/8 F#4/8 D4/8 A4/8 F#4/8 D5/8 A4/8 D4/8 |
+# Interlude: the bells, and the turn to E-flat (bars 43-46)
+| R | R | R | R |
+# Verse 3: strings and brass in E-flat (bars 47-65)
+| v=62 G3/8 Eb4/8 Bb3/8 G4/8 F4/8 D5/8 Bb4/8 D4/8 | G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 F4/8 Bb3/8 | G3/8 Eb4/8 Bb3/8 G4/8 F4/8 D5/8 Bb4/8 D4/8 | G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 G4/8 Bb3/8 |
+| Ab3/8 Eb4/8 C4/8 Ab4/8 Eb4/8 C5/8 Ab4/8 C4/8 | Bb3/8 F4/8 D4/8 Bb4/8 F4/8 D5/8 Bb4/8 D4/8 | G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 G4/8 Bb3/8 | G3/8 Eb4/8 D4/8 Bb4/8 Eb4/8 C5/8 G4/8 Bb3/8 |
+| G3/8 Eb4/8 Bb3/8 F4/8 Eb4/8 Bb4/8 G4/8 Bb3/8 | G3/8 Eb4/8 D4/8 Bb4/8 Eb4/8 C5/8 G4/8 Bb3/8 | G3/8 Eb4/8 Bb3/8 F4/8 Eb4/8 Bb4/8 G4/8 Bb3/8 | G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 G4/8 Bb3/8 |
+| G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 G4/8 Bb3/8 | Bb3/8 F4/8 D4/8 Bb4/8 F4/8 D5/8 Bb4/8 D4/8 | Ab3/8 D4/8 Bb3/8 F4/8 D4/8 Ab4/8 F4/8 Bb3/8 | G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 Ab4/8 C4/8 |
+| G3/8 Eb4/8 Bb3/8 F4/8 Eb4/8 Bb4/8 Ab4/8 C4/8 | G3/8 Eb4/8 Bb3/8 G4/8 F4/8 D5/8 Bb4/8 D4/8 | G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 G4/8 Bb3/8 |
+# Coda: the wonders of his love (bars 66-69)
+| v=60 G3/8 Eb4/8 Bb3/8 G4/8 Eb4/8 Bb4/8 Ab4/8 C4/8 | G3/8 Eb4/8 Bb3/8 F4/8 Eb4/8 Bb4/8 Ab4/8 C4/8 | G3/8 Eb4/8 Bb3/8 G4/8 F4/8 D5/8 Bb4/8 D4/8 | v=64 Eb3/8 G3/8 Bb3/8 Eb4/8 G4/8 Bb4/8 Eb5/8 G5/8 |
+
+track pad role=pad inst=string-pad vol=0.6
+# Intro: the bells ring the falling scale (bars 1-4)
+| R | R | R | R |
+# Verse 1: brass (bars 5-23)
+| v=54 [F#3 A3 D4]/2 [E3 A3 C#4]/2 | [F#3 A3 D4]/2. [G3 A3 C#4]/4 | [F#3 A3 D4]/2 [E3 A3 C#4]/2 | [F#3 A3 D4]/1 |
+| [G3 B3 D4]/1 | [E3 A3 C#4]/1 | [F#3 A3 D4]/1 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 |
+| [D3 F#3 A3]/4 [E3 G3 C#4]/4 [F#3 A3 D4]/2 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 | [D3 F#3 A3]/4 [E3 G3 C#4]/4 [F#3 A3 D4]/2 | [F#3 A3 D4]/1 |
+| [F#3 A3 D4]/1 | [E3 A3 C#4]/1 | [E3 G3 C#4]/1 | [F#3 A3 D4]/2. [G3 B3 D4]/4 |
+| [F#3 A3 D4]/4 [G3 A3 C#4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/4 | [F#3 A3 D4]/2 [E3 A3 C#4]/2 | [F#3 A3 D4]/1 |
+# Verse 2: strings, the cello echoing (bars 24-42)
+| v=54 [F#3 A3 D4]/2 [E3 A3 C#4]/2 | [F#3 A3 D4]/2. [G3 A3 C#4]/4 | [F#3 A3 D4]/2 [E3 A3 C#4]/2 | [F#3 A3 D4]/1 |
+| [G3 B3 D4]/1 | [E3 A3 C#4]/1 | [F#3 A3 D4]/1 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 |
+| [D3 F#3 A3]/4 [E3 G3 C#4]/4 [F#3 A3 D4]/2 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 | [D3 F#3 A3]/4 [E3 G3 C#4]/4 [F#3 A3 D4]/2 | [F#3 A3 D4]/1 |
+| [F#3 A3 D4]/1 | [E3 A3 C#4]/1 | [E3 G3 C#4]/1 | [F#3 A3 D4]/2. [G3 B3 D4]/4 |
+| [F#3 A3 D4]/4 [G3 A3 C#4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/4 | [F#3 A3 D4]/2 [E3 A3 C#4]/2 | [F#3 A3 D4]/1 |
+# Interlude: the bells, and the turn to E-flat (bars 43-46)
+| v=52 [F#3 A3 D4]/2 [E3 A3 C#4]/2 | [F#3 A3 D4]/2. [G3 A3 C#4]/4 | [Ab3 Bb3 D4]/1 | [Ab3 Bb3 D4]/1 |
+# Verse 3: strings and brass in E-flat (bars 47-65)
+| v=60 [G3 Bb3 Eb4]/2 [F3 Bb3 D4]/2 | [G3 Bb3 Eb4]/2. [Ab3 Bb3 D4]/4 | [G3 Bb3 Eb4]/2 [F3 Bb3 D4]/2 | [G3 Bb3 Eb4]/1 |
+| [Ab3 C4 Eb4]/1 | [F3 Bb3 D4]/1 | [G3 Bb3 Eb4]/1 | [G3 Bb3 Eb4]/4 [F3 Bb3 D4]/4 [Eb3 Ab3 C4]/4 [Eb3 G3 Bb3]/4 |
+| [Eb3 G3 Bb3]/4 [D3 Ab3 Bb3]/4 [Eb3 G3 Bb3]/2 | [Eb3 G3 Bb3]/4 [D3 F3 Bb3]/4 [Eb3 Ab3 C4]/4 [Eb3 G3 Bb3]/4 | [Eb3 G3 Bb3]/4 [D3 Ab3 Bb3]/4 [Eb3 G3 Bb3]/2 | [Eb3 G3 Bb3]/1 |
+| [Eb3 G3 Bb3]/1 | [D3 F3 Bb3]/1 | [D3 F3 Ab3]/1 | [Eb3 G3 Bb3]/2. [Eb3 Ab3 C4]/4 |
+| [Eb3 G3 Bb3]/4 [D3 Ab3 Bb3]/4 [Eb3 G3 Bb3]/4 [Eb3 Ab3 C4]/4 | [Eb3 G3 Bb3]/2 [D3 F3 Bb3]/2 | [Eb3 G3 Bb3]/1 |
+# Coda: the wonders of his love (bars 66-69)
+| v=60 [Eb3 G3 Bb3]/2. [Eb3 Ab3 C4]/4 | [Eb3 G3 Bb3]/4 [D3 Ab3 Bb3]/4 [Eb3 G3 Bb3]/4 [Eb3 Ab3 C4]/4 | [Eb3 G3 Bb3]/2 [D3 F3 Bb3]/2 | [Eb3 G3 Bb3]/1 |
+
+track low role=bass inst=low-strings vol=0.35
+# Intro: the bells ring the falling scale (bars 1-4)
+| R | R | R | R |
+# Verse 1: brass (bars 5-23)
+| v=66 D2/2 A2/2 | D3/2. A2/4 | D3/2 A2/2 | D3/1 |
+| G2/1 | A2/1 | D3/1 | D3/4 A2/4 G2/4 D2/4 |
+| D2/4 A2/4 D3/2 | D3/4 A2/4 G2/4 D2/4 | D2/4 A2/4 D3/2 | D3/1 |
+| D3/1 | A2/1 | A2/1 | D3/2. G2/4 |
+| D2/4 A2/4 D3/4 G2/4 | D2/2 A2/2 | D3/1 |
+# Verse 2: strings, the cello echoing (bars 24-42)
+| v=64 D3/2 A2/2 | D3/2. A2/4 | D3/2 A2/2 | D3/1 |
+| G2/1 | A2/1 | D3/1 | D3/4 A2/4 G2/4 D2/4 |
+| D2/4 A2/4 D3/2 | D3/4 A2/4 G2/4 D2/4 | D2/4 A2/4 D3/2 | D3/1 |
+| D3/1 | A2/1 | A2/1 | D3/2. G2/4 |
+| D2/4 A2/4 D3/4 G2/4 | D2/2 A2/2 | D3/1 |
+# Interlude: the bells, and the turn to E-flat (bars 43-46)
+| v=64 D2/1 | D2/1 | Bb1/1 | Bb1/1 |
+# Verse 3: strings and brass in E-flat (bars 47-65)
+| v=74 Eb2/2 Bb2/2 | Eb2/2. Bb2/4 | Eb2/2 Bb2/2 | Eb2/1 |
+| Ab2/1 | Bb2/1 | Eb2/1 | Eb2/4 Bb2/4 Ab2/4 Eb2/4 |
+| Eb2/4 Bb2/4 Eb2/2 | Eb2/4 Bb2/4 Ab2/4 Eb2/4 | Eb2/4 Bb2/4 Eb2/2 | Eb2/1 |
+| Eb2/1 | Bb2/1 | Bb2/1 | Eb2/2. Ab2/4 |
+| Eb2/4 Bb2/4 Eb2/4 Ab2/4 | Eb2/2 Bb2/2 | Eb2/1 |
+# Coda: the wonders of his love (bars 66-69)
+| v=74 Eb2/2. Ab2/4 | Eb2/4 Bb2/4 Eb2/4 Ab2/4 | Eb2/2 Bb2/2 | Eb2/1 |
+
+track timpani role=drums vol=0.45
+# Intro: the bells ring the falling scale (bars 1-4)
+| R | R | R | v=70 r/2. k/4 |
+# Verse 1: brass (bars 5-23)
+| v=62 k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/2. | k/4 r/2. |
+| k/4 r/2. | k/4 r/2. | k/4 r/4 k/8 k/8 k/4 |
+# Verse 2: strings, the cello echoing (bars 24-42)
 | R | R | R | R |
 | R | R | R | R |
-| R | R | R | R |
-| R | R | R |
-# Ending
-| cr/1 |
+| R | R | R | v=60 k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+# Interlude: the bells, and the turn to E-flat (bars 43-46)
+| R | v=60 k/2 r/2 | v=60 k/16:60 k/16:62 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 | v=90 k/16:90 k/16:92 k/16:94 k/16:96 k/16:98 k/16:100 k/16:102 k/16:104 r/2 |
+# Verse 3: strings and brass in E-flat (bars 47-65)
+| v=96 [k cr]/4 r/4 k/4 r/4 | v=76 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | v=90 [k cr]/4 r/4 k/4 r/4 |
+| v=80 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 k/4 k/8 k/8 k/4 |
+# Coda: the wonders of his love (bars 66-69)
+| v=84 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | v=60 k/16:60 k/16:62 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 | v=104 [k cr]/1 |

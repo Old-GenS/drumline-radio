@@ -23,6 +23,7 @@ const ALIKE = [
   [['club.mjs:bassNote', 'ivory-and-ash.mjs:bassNote'], 'each song picks its own bass register'],
   [['sunliner.mjs:stabBar', 'velvet-freeway.mjs:stabBar'], 'each song keeps its own stab pattern'],
   [['sunliner.mjs:answered', 'velvet-freeway.mjs:hookBar'], 'each song keeps its own hook shape'],
+  [['hark-the-herald.mjs:nameFor', 'joy-to-the-world.mjs:nameFor'], 'each song spells its own keys (both turn up to a flat key)'],
 ];
 
 // Top-level functions in a module: `function f() {}` and `const f = (...) => ...` / `function`.

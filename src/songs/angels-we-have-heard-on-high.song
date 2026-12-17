@@ -1,202 +1,316 @@
-# Angels We Have Heard on High, arranged by DeepSeek Flash and SZ. The Gloria refrain on piano first, then strings and a choir; last verse up a step.
+# Angels We Have Heard on High, arranged by DeepSeek Flash, Claude Opus 5.5 and SZ for the Cinematic
+# style. Built by tools/arranger/angels-we-have-heard-on-high.mjs: the piano's verse over strings, a
+# choir over cello and harp, the Gloria on bells lifting a step, then strings and choir in G.
 title: Angels We Have Heard on High
 composer: Traditional (French)
-arranger: DeepSeek Flash & SZ
+arranger: DeepSeek Flash, Claude Opus 5.5 & SZ
 about: A French carol, Les anges dans nos campagnes. James Chadwick translated it in 1862, keeping the Latin refrain Gloria in excelsis Deo, which imitates the angels' chorus from the Christmas story. Its tune is sometimes called Gloria, and the same melody carries Angels from the Realms of Glory.
 year: traditional
 source: public-domain
 category: carols
 key: F major
 style: cinematic
-tempo: 126
+tempo: 112
 time: 4/4
-# balance-ok @65-66 harmony: the choir holds the last Gloria note over the final cadence and swells there on purpose
 
-track melody role=lead inst=strings vol=1
-# Intro
-| R | R |
-# The tune
-| A4/4 A4/4 A4/4 C5/4 | C5/4. Bb4/8 A4/2 | A4/4 G4/4 A4/4 C5/4 | A4/4. G4/8 F4/2 |
+@bars 76-79 tempo=112..76
+
+track piano role=lead inst=grand-piano vol=0.8
+# Intro: the Gloria on piano (bars 1-4)
+| v=66 C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 | A4/2 Bb4/8 A4/8 G4/8 F4/8 | G4/4. C4/8 C4/2 |
+# Verse 1: piano over strings (bars 5-25)
+| v=80 A4/4 A4/4 A4/4 C5/4 | C5/4. Bb4/8 A4/2 | A4/4 G4/4 A4/4 C5/4 | A4/4. G4/8 F4/2 |
 | A4/4 A4/4 A4/4 C5/4 | C5/4. Bb4/8 A4/2 | A4/4 G4/4 A4/4 C5/4 | A4/4. G4/8 F4/2 |
 | C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 | A4/2 Bb4/8 A4/8 G4/8 F4/8 | G4/4. C4/8 C4/2 |
 | F4/4 G4/4 A4/4 Bb4/4 | A4/2 G4/2 | C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 |
 | A4/2 Bb4/8 A4/8 G4/8 F4/8 | G4/4. C4/8 C4/2 | F4/4 G4/4 A4/4 Bb4/4 | A4/2 G4/2 |
 | F4/1 |
-# Pass 2, fuller
-| A4/4 A4/4 A4/4 C5/4 | C5/4. Bb4/8 A4/2 | A4/4 G4/4 A4/4 C5/4 | A4/4. G4/8 F4/2 |
-| A4/4 A4/4 A4/4 C5/4 | C5/4. Bb4/8 A4/2 | A4/4 G4/4 A4/4 C5/4 | A4/4. G4/8 F4/2 |
-| C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 | A4/2 Bb4/8 A4/8 G4/8 F4/8 | G4/4. C4/8 C4/2 |
-| F4/4 G4/4 A4/4 Bb4/4 | A4/2 G4/2 | C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 |
-| A4/2 Bb4/8 A4/8 G4/8 F4/8 | G4/4. C4/8 C4/2 | F4/4 G4/4 A4/4 Bb4/4 | A4/2 G4/2 |
-| F4/1 |
-# Up a key (pass 3)
-| B4/4 B4/4 B4/4 D5/4 | D5/4. C5/8 B4/2 | B4/4 A4/4 B4/4 D5/4 | B4/4. A4/8 G4/2 |
-| B4/4 B4/4 B4/4 D5/4 | D5/4. C5/8 B4/2 | B4/4 A4/4 B4/4 D5/4 | B4/4. A4/8 G4/2 |
-| D5/2 E5/8 D5/8 C5/8 B4/8 | C5/2 D5/8 C5/8 B4/8 A4/8 | B4/2 C5/8 B4/8 A4/8 G4/8 | A4/4. D4/8 D4/2 |
-| G4/4 A4/4 B4/4 C5/4 | B4/2 A4/2 | D5/2 E5/8 D5/8 C5/8 B4/8 | C5/2 D5/8 C5/8 B4/8 A4/8 |
-| B4/2 C5/8 B4/8 A4/8 G4/8 | A4/4. D4/8 D4/2 | G4/4 A4/4 B4/4 C5/4 | B4/2 A4/2 |
-| G4/1 |
-# Ending
-| R |
-
-track harmony role=lead2 inst=bank:choir-aah vol=0.25 pan=0.2
-# Intro
-| R | R |
-# The tune
+# Verse 2: a choir over the cello and harp (bars 26-46)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R |
-# Pass 2, fuller
-| A5/4 A5/4 A5/4 C6/4 | C6/4. A#5/8 A5/2 | A5/4 G5/4 A5/4 C6/4 | A5/4. G5/8 F5/2 |
-| A5/4 A5/4 A5/4 C6/4 | C6/4. A#5/8 A5/2 | A5/4 G5/4 A5/4 C6/4 | A5/4. G5/8 F5/2 |
-| C6/2 D6/8 C6/8 A#5/8 A5/8 | A#5/2 C6/8 A#5/8 A5/8 G5/8 | A5/2 A#5/8 A5/8 G5/8 F5/8 | G5/4. C5/8 C5/2 |
-| F5/4 G5/4 A5/4 A#5/4 | A5/2 G5/2 | C6/2 D6/8 C6/8 A#5/8 A5/8 | A#5/2 C6/8 A#5/8 A5/8 G5/8 |
-| A5/2 A#5/8 A5/8 G5/8 F5/8 | G5/4. C5/8 C5/2 | F5/4 G5/4 A5/4 A#5/4 | A5/2 G5/2 |
-| F5/1 |
-# Up a key (pass 3)
-| B5/4 B5/4 B5/4 D6/4 | D6/4. C6/8 B5/2 | B5/4 A5/4 B5/4 D6/4 | B5/4. A5/8 G5/2 |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Coda: in excelsis Deo (bars 76-79)
+| R | R | R | R |
+
+track choir role=lead inst=bank:choir-aah vol=0.8
+# Intro: the Gloria on piano (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano over strings (bars 5-25)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Verse 2: a choir over the cello and harp (bars 26-46)
+| v=90 A4/4 A4/4 A4/4 C5/4 | C5/4. Bb4/8 A4/2 | A4/4 G4/4 A4/4 C5/4 | A4/4. G4/8 F4/2 |
+| A4/4 A4/4 A4/4 C5/4 | C5/4. Bb4/8 A4/2 | A4/4 G4/4 A4/4 C5/4 | A4/4. G4/8 F4/2 |
+| C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 | A4/2 Bb4/8 A4/8 G4/8 F4/8 | G4/4. C4/8 C4/2 |
+| F4/4 G4/4 A4/4 Bb4/4 | A4/2 G4/2 | C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 |
+| A4/2 Bb4/8 A4/8 G4/8 F4/8 | G4/4. C4/8 C4/2 | F4/4 G4/4 A4/4 Bb4/4 | A4/2 G4/2 |
+| F4/1 |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| v=60 B5/4 B5/4 B5/4 D6/4 | D6/4. C6/8 B5/2 | B5/4 A5/4 B5/4 D6/4 | B5/4. A5/8 G5/2 |
 | B5/4 B5/4 B5/4 D6/4 | D6/4. C6/8 B5/2 | B5/4 A5/4 B5/4 D6/4 | B5/4. A5/8 G5/2 |
 | D6/2 E6/8 D6/8 C6/8 B5/8 | C6/2 D6/8 C6/8 B5/8 A5/8 | B5/2 C6/8 B5/8 A5/8 G5/8 | A5/4. D5/8 D5/2 |
 | G5/4 A5/4 B5/4 C6/4 | B5/2 A5/2 | D6/2 E6/8 D6/8 C6/8 B5/8 | C6/2 D6/8 C6/8 B5/8 A5/8 |
 | B5/2 C6/8 B5/8 A5/8 G5/8 | A5/4. D5/8 D5/2 | G5/4 A5/4 B5/4 C6/4 | B5/2 A5/2 |
 | G5/1 |
-# Ending
-| R |
+# Coda: in excelsis Deo (bars 76-79)
+| v=60 G5/4 A5/4 B5/4 C6/4 | B5/2 A5/2 | G5/1 | R |
 
-track arp role=arp inst=grand-piano vol=0.2 pan=-0.3
-# Intro
-| C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 |
-# The tune
+track strings role=lead inst=strings vol=1
+# Intro: the Gloria on piano (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano over strings (bars 5-25)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R |
-# Pass 2, fuller
-| F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 | F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 | F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 |
-| F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 | F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 | F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 |
-| F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 | F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 |
-| A#4/16 D5/16 F5/16 A#5/16 F5/16 D5/16 A#4/16 D5/16 F5/16 A#5/16 F5/16 D5/16 A#4/16 D5/16 F5/16 A#5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 | F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 |
-| F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 | A#4/16 D5/16 F5/16 A#5/16 F5/16 D5/16 A#4/16 D5/16 F5/16 A#5/16 F5/16 D5/16 A#4/16 D5/16 F5/16 A#5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 |
-| F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 C5/16 A4/16 F4/16 A4/16 C5/16 F5/16 |
-# Up a key (pass 3)
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 |
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 |
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 |
-| C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 | G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 |
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 | C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 G4/16 E4/16 C4/16 E4/16 G4/16 C5/16 | D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 A4/16 F#4/16 D4/16 F#4/16 A4/16 D5/16 |
-| G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 D5/16 B4/16 G4/16 B4/16 D5/16 G5/16 |
-# Ending
+# Verse 2: a choir over the cello and harp (bars 26-46)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
 | R |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| R | R | R | R |
+| v=84 D4/2 F#4/2 | A4/2 C5/2 | D5/1 | C5/2 r/2 |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| v=100 B4/4 B4/4 B4/4 D5/4 | D5/4. C5/8 B4/2 | B4/4 A4/4 B4/4 D5/4 | B4/4. A4/8 G4/2 |
+| B4/4 B4/4 B4/4 D5/4 | D5/4. C5/8 B4/2 | B4/4 A4/4 B4/4 D5/4 | B4/4. A4/8 G4/2 |
+| D5/2 E5/8 D5/8 C5/8 B4/8 | C5/2 D5/8 C5/8 B4/8 A4/8 | B4/2 C5/8 B4/8 A4/8 G4/8 | A4/4. D4/8 D4/2 |
+| G4/4 A4/4 B4/4 C5/4 | B4/2 A4/2 | D5/2 E5/8 D5/8 C5/8 B4/8 | C5/2 D5/8 C5/8 B4/8 A4/8 |
+| B4/2 C5/8 B4/8 A4/8 G4/8 | A4/4. D4/8 D4/2 | G4/4 A4/4 B4/4 C5/4 | B4/2 A4/2 |
+| G4/1 |
+# Coda: in excelsis Deo (bars 76-79)
+| v=98 G4/4 A4/4 B4/4 C5/4 | B4/2 A4/2 | G4/1~ | G4/1 |
 
-track pad role=pad inst=synth-pad vol=0.45
-# Intro
-| [F3 A3 C4]/1 | [C3 E3 G3]/1 |
-# The tune
-| [F3 A3 C4]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [F3 A3 C4]/1 |
-| [F3 A3 C4]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [F3 A3 C4]/1 |
-| [F3 A3 C4]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [C3 E3 G3]/1 |
-| [A#3 D4 F4]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [C3 E3 G3]/1 |
-| [F3 A3 C4]/1 | [C3 E3 G3]/1 | [A#3 D4 F4]/1 | [C3 E3 G3]/1 |
+track bells role=lead2 inst=bank:fm-bells vol=0.5 pan=0.3
+# Intro: the Gloria on piano (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano over strings (bars 5-25)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Verse 2: a choir over the cello and harp (bars 26-46)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| v=80 C5/2 D5/8 C5/8 Bb4/8 A4/8 | Bb4/2 C5/8 Bb4/8 A4/8 G4/8 | A4/2 Bb4/8 A4/8 G4/8 F4/8 | G4/4. C4/8 C4/2 |
+| R | R | R | R |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Coda: in excelsis Deo (bars 76-79)
+| R | R | v=74 G5/1 | R |
+
+track cello role=counter inst=cello vol=0.7 pan=-0.2
+# Intro: the Gloria on piano (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano over strings (bars 5-25)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Verse 2: a choir over the cello and harp (bars 26-46)
+| v=70 C4/1 | A3/4 Bb3/4 A3/2 | C4/4 E4/4 C4/2 | A3/4 G3/4 A3/2 |
+| C4/1 | A3/4 Bb3/4 A3/2 | C4/4 E4/4 C4/2 | A3/4 G3/4 A3/2 |
+| C4/2 Bb3/4 A3/4 | Bb3/1 | A3/2 Bb3/4 A3/4 | G3/1 |
+| A3/4 G3/4 A3/4 Bb3/4 | A3/2 G3/2 | A3/2 Bb3/4 A3/4 | Bb3/1 |
+| A3/2 Bb3/4 A3/4 | G3/1 | A3/4 G3/4 A3/4 Bb3/4 | A3/2 G3/2 |
+| A3/1 |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| v=70 G3/1 | B3/4 C4/4 B3/2 | D4/4 A3/4 G3/2 | B3/4 A3/4 G3/2 |
+| B3/1 | D4/4 C4/4 B3/2 | D4/4 A3/4 G3/2 | B3/4 A3/4 G3/2 |
+| B3/2 C4/4 B3/4 | C4/1 | B3/2 C4/4 B3/4 | A3/1 |
+| G3/4 A3/4 G3/4 C4/4 | B3/2 A3/2 | G3/2 C4/4 B3/4 | C4/1 |
+| B3/2 C4/4 B3/4 | A3/1 | G3/4 A3/4 G3/4 C4/4 | B3/2 A3/2 |
+| G3/1 |
+# Coda: in excelsis Deo (bars 76-79)
+| R | R | R | R |
+
+track harp role=arp inst=bank:concert-harp vol=0.6 pan=-0.3
+# Intro: the Gloria on piano (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano over strings (bars 5-25)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Verse 2: a choir over the cello and harp (bars 26-46)
+| v=56 F3/8 C4/8 A3/8 F4/8 C4/8 A4/8 F4/8 A3/8 | F3/8 C4/8 Bb3/8 E4/8 C4/8 A4/8 F4/8 A3/8 | F3/8 C4/8 C4/8 G4/8 C4/8 A4/8 F4/8 A3/8 | F3/8 C4/8 C4/8 G4/8 C4/8 A4/8 F4/8 A3/8 |
+| F3/8 C4/8 A3/8 F4/8 C4/8 A4/8 F4/8 A3/8 | F3/8 C4/8 Bb3/8 E4/8 C4/8 A4/8 F4/8 A3/8 | F3/8 C4/8 C4/8 G4/8 C4/8 A4/8 F4/8 A3/8 | F3/8 C4/8 C4/8 G4/8 C4/8 A4/8 F4/8 A3/8 |
+| F3/8 C4/8 A3/8 F4/8 D4/8 Bb4/8 F4/8 A3/8 | G3/8 C4/8 Bb3/8 E4/8 C4/8 G4/8 E4/8 Bb3/8 | F3/8 C4/8 A3/8 F4/8 D4/8 Bb4/8 F4/8 A3/8 | G3/8 E4/8 C4/8 G4/8 E4/8 C5/8 G4/8 C4/8 |
+| F3/8 D4/8 C4/8 G4/8 C4/8 A4/8 F4/8 Bb3/8 | F3/8 C4/8 A3/8 F4/8 E4/8 C5/8 G4/8 C4/8 | F3/8 C4/8 A3/8 F4/8 D4/8 Bb4/8 F4/8 A3/8 | G3/8 C4/8 Bb3/8 E4/8 C4/8 G4/8 E4/8 Bb3/8 |
+| F3/8 C4/8 A3/8 F4/8 D4/8 Bb4/8 F4/8 A3/8 | G3/8 E4/8 C4/8 G4/8 E4/8 C5/8 G4/8 C4/8 | F3/8 D4/8 C4/8 G4/8 C4/8 A4/8 F4/8 Bb3/8 | F3/8 C4/8 A3/8 F4/8 E4/8 C5/8 G4/8 C4/8 |
+| F3/8 C4/8 A3/8 F4/8 C4/8 A4/8 F4/8 A3/8 |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Coda: in excelsis Deo (bars 76-79)
+| R | R | v=62 G3/8 B3/8 D4/8 G4/8 B4/8 D5/8 G5/8 B5/8 | R |
+
+track arp role=arp inst=grand-piano vol=0.4 pan=0.25
+# Intro: the Gloria on piano (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano over strings (bars 5-25)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Verse 2: a choir over the cello and harp (bars 26-46)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| v=54 G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 B3/8 | G3/8 D4/8 A3/8 D4/8 D4/8 B4/8 G4/8 B3/8 | G3/8 D4/8 A3/8 F#4/8 D4/8 B4/8 G4/8 B3/8 | G3/8 D4/8 A3/8 F#4/8 D4/8 B4/8 G4/8 B3/8 |
+| G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 B3/8 | G3/8 D4/8 A3/8 D4/8 D4/8 B4/8 G4/8 B3/8 | G3/8 D4/8 A3/8 F#4/8 D4/8 B4/8 G4/8 B3/8 | G3/8 D4/8 A3/8 F#4/8 D4/8 B4/8 G4/8 B3/8 |
+| G3/8 D4/8 B3/8 G4/8 E4/8 C5/8 G4/8 B3/8 | F#3/8 C4/8 A3/8 D4/8 C4/8 F#4/8 D4/8 A3/8 | G3/8 D4/8 B3/8 G4/8 E4/8 C5/8 G4/8 B3/8 | F#3/8 D4/8 A3/8 F#4/8 D4/8 A4/8 F#4/8 A3/8 |
+| G3/8 E4/8 A3/8 F#4/8 D4/8 B4/8 G4/8 C4/8 | G3/8 D4/8 B3/8 G4/8 D4/8 A4/8 F#4/8 A3/8 | G3/8 D4/8 B3/8 G4/8 E4/8 C5/8 G4/8 B3/8 | F#3/8 C4/8 A3/8 D4/8 C4/8 F#4/8 D4/8 A3/8 |
+| G3/8 D4/8 B3/8 G4/8 E4/8 C5/8 G4/8 B3/8 | F#3/8 D4/8 A3/8 F#4/8 D4/8 A4/8 F#4/8 A3/8 | G3/8 E4/8 A3/8 F#4/8 D4/8 B4/8 G4/8 C4/8 | G3/8 D4/8 B3/8 G4/8 D4/8 A4/8 F#4/8 A3/8 |
+| G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 G4/8 B3/8 |
+# Coda: in excelsis Deo (bars 76-79)
+| R | R | R | R |
+
+track pad role=pad vol=1
+# Intro: the Gloria on piano (bars 1-4)
+| v=48 [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 Bb3 C4]/1 | [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 G3 C4]/1 |
+# Verse 1: piano over strings (bars 5-25)
+| v=52 [F3 A3 C4]/1 | [F3 A3 C4]/4 [E3 Bb3 C4]/4 [F3 A3 C4]/2 | [F3 A3 C4]/4 [E3 G3 C4]/4 [F3 A3 C4]/2 | [F3 A3 C4]/4 [E3 G3 C4]/4 [F3 A3 C4]/2 |
+| [F3 A3 C4]/1 | [F3 A3 C4]/4 [E3 Bb3 C4]/4 [F3 A3 C4]/2 | [F3 A3 C4]/4 [E3 G3 C4]/4 [F3 A3 C4]/2 | [F3 A3 C4]/4 [E3 G3 C4]/4 [F3 A3 C4]/2 |
+| [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 Bb3 C4]/1 | [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 G3 C4]/1 |
+| [F3 A3 D4]/4 [E3 G3 C4]/4 [F3 A3 C4]/4 [F3 Bb3 D4]/4 | [F3 A3 C4]/2 [E3 G3 C4]/2 | [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 Bb3 C4]/1 |
+| [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 G3 C4]/1 | [F3 A3 D4]/4 [E3 G3 C4]/4 [F3 A3 C4]/4 [F3 Bb3 D4]/4 | [F3 A3 C4]/2 [E3 G3 C4]/2 |
 | [F3 A3 C4]/1 |
-# Pass 2, fuller
-| [F3 A3 C4]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [F3 A3 C4]/1 |
-| [F3 A3 C4]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [F3 A3 C4]/1 |
-| [F3 A3 C4]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [C3 E3 G3]/1 |
-| [A#3 D4 F4]/1 | [C3 E3 G3]/1 | [F3 A3 C4]/1 | [C3 E3 G3]/1 |
-| [F3 A3 C4]/1 | [C3 E3 G3]/1 | [A#3 D4 F4]/1 | [C3 E3 G3]/1 |
+# Verse 2: a choir over the cello and harp (bars 26-46)
+| v=50 [F3 A3 C4]/1 | [F3 A3 C4]/4 [E3 Bb3 C4]/4 [F3 A3 C4]/2 | [F3 A3 C4]/4 [E3 G3 C4]/4 [F3 A3 C4]/2 | [F3 A3 C4]/4 [E3 G3 C4]/4 [F3 A3 C4]/2 |
+| [F3 A3 C4]/1 | [F3 A3 C4]/4 [E3 Bb3 C4]/4 [F3 A3 C4]/2 | [F3 A3 C4]/4 [E3 G3 C4]/4 [F3 A3 C4]/2 | [F3 A3 C4]/4 [E3 G3 C4]/4 [F3 A3 C4]/2 |
+| [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 Bb3 C4]/1 | [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 G3 C4]/1 |
+| [F3 A3 D4]/4 [E3 G3 C4]/4 [F3 A3 C4]/4 [F3 Bb3 D4]/4 | [F3 A3 C4]/2 [E3 G3 C4]/2 | [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 Bb3 C4]/1 |
+| [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 G3 C4]/1 | [F3 A3 D4]/4 [E3 G3 C4]/4 [F3 A3 C4]/4 [F3 Bb3 D4]/4 | [F3 A3 C4]/2 [E3 G3 C4]/2 |
 | [F3 A3 C4]/1 |
-# Up a key (pass 3)
-| [G3 B3 D4]/1 | [D3 F#3 A3]/1 | [G3 B3 D4]/1 | [G3 B3 D4]/1 |
-| [G3 B3 D4]/1 | [D3 F#3 A3]/1 | [G3 B3 D4]/1 | [G3 B3 D4]/1 |
-| [G3 B3 D4]/1 | [D3 F#3 A3]/1 | [G3 B3 D4]/1 | [D3 F#3 A3]/1 |
-| [C3 E3 G3]/1 | [D3 F#3 A3]/1 | [G3 B3 D4]/1 | [D3 F#3 A3]/1 |
-| [G3 B3 D4]/1 | [D3 F#3 A3]/1 | [C3 E3 G3]/1 | [D3 F#3 A3]/1 |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| v=54 [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 Bb3 C4]/1 | [F3 A3 C4]/2 [F3 Bb3 D4]/4 [F3 A3 C4]/4 | [E3 G3 C4]/1 |
+| [D3 F#3 C4]/1 | [D3 F#3 C4]/1 | [D3 F#3 C4]/1 | [D3 F#3 C4]/1 |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| v=58 [G3 B3 D4]/1 | [G3 B3 D4]/4 [F#3 C4 D4]/4 [G3 B3 D4]/2 | [G3 B3 D4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/2 | [G3 B3 D4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/2 |
+| [G3 B3 D4]/1 | [G3 B3 D4]/4 [F#3 C4 D4]/4 [G3 B3 D4]/2 | [G3 B3 D4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/2 | [G3 B3 D4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/2 |
+| [G3 B3 D4]/2 [G3 C4 E4]/4 [G3 B3 D4]/4 | [F#3 C4 D4]/1 | [G3 B3 D4]/2 [G3 C4 E4]/4 [G3 B3 D4]/4 | [F#3 A3 D4]/1 |
+| [G3 B3 E4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/4 [G3 C4 E4]/4 | [G3 B3 D4]/2 [F#3 A3 D4]/2 | [G3 B3 D4]/2 [G3 C4 E4]/4 [G3 B3 D4]/4 | [F#3 C4 D4]/1 |
+| [G3 B3 D4]/2 [G3 C4 E4]/4 [G3 B3 D4]/4 | [F#3 A3 D4]/1 | [G3 B3 E4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/4 [G3 C4 E4]/4 | [G3 B3 D4]/2 [F#3 A3 D4]/2 |
 | [G3 B3 D4]/1 |
-# Ending
-| [G3 B3 D4]/1 |
+# Coda: in excelsis Deo (bars 76-79)
+| v=58 [G3 B3 E4]/4 [F#3 A3 D4]/4 [G3 B3 D4]/4 [G3 C4 E4]/4 | [G3 B3 D4]/2 [F#3 A3 D4]/2 | [G3 B3 D4]/1 | [G3 B3 D4]/1 |
 
 track bass role=bass vol=0.2
-# Intro
-| R | R |
-# The tune
-| F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 | F2/4 A2/4 C3/4 D3/4 | F2/4 A2/4 C3/4 D3/4 |
-| F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 | F2/4 A2/4 C3/4 D3/4 | F2/4 A2/4 C3/4 D3/4 |
-| F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 | F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 |
-| A#2/4 D3/4 F3/4 G3/4 | C2/4 E2/4 G2/4 A2/4 | F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 |
-| F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 | A#2/4 D3/4 F3/4 G3/4 | C2/4 E2/4 G2/4 A2/4 |
-| F2/4 A2/4 C3/4 D3/4 |
-# Pass 2, fuller
-| F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 | F2/4 A2/4 C3/4 D3/4 | F2/4 A2/4 C3/4 D3/4 |
-| F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 | F2/4 A2/4 C3/4 D3/4 | F2/4 A2/4 C3/4 D3/4 |
-| F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 | F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 |
-| A#2/4 D3/4 F3/4 G3/4 | C2/4 E2/4 G2/4 A2/4 | F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 |
-| F2/4 A2/4 C3/4 D3/4 | C2/4 E2/4 G2/4 A2/4 | A#2/4 D3/4 F3/4 G3/4 | C2/4 E2/4 G2/4 A2/4 |
-| F2/4 A2/4 C3/4 D3/4 |
-# Up a key (pass 3)
-| G2/4 B2/4 D3/4 E3/4 | D2/4 F#2/4 A2/4 B2/4 | G2/4 B2/4 D3/4 E3/4 | G2/4 B2/4 D3/4 E3/4 |
-| G2/4 B2/4 D3/4 E3/4 | D2/4 F#2/4 A2/4 B2/4 | G2/4 B2/4 D3/4 E3/4 | G2/4 B2/4 D3/4 E3/4 |
-| G2/4 B2/4 D3/4 E3/4 | D2/4 F#2/4 A2/4 B2/4 | G2/4 B2/4 D3/4 E3/4 | D2/4 F#2/4 A2/4 B2/4 |
-| C2/4 E2/4 G2/4 A2/4 | D2/4 F#2/4 A2/4 B2/4 | G2/4 B2/4 D3/4 E3/4 | D2/4 F#2/4 A2/4 B2/4 |
-| G2/4 B2/4 D3/4 E3/4 | D2/4 F#2/4 A2/4 B2/4 | C2/4 E2/4 G2/4 A2/4 | D2/4 F#2/4 A2/4 B2/4 |
-| G2/4 B2/4 D3/4 E3/4 |
-# Ending
+# Intro: the Gloria on piano (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano over strings (bars 5-25)
+| R | R | R | R |
+| R | R | R | R |
+| v=64 F2/2 Bb2/4 F2/4 | C2/1 | F2/2 Bb2/4 F2/4 | C2/1 |
+| D2/4 C2/4 F2/4 Bb2/4 | C3/2 C3/2 | F2/2 Bb2/4 F2/4 | C2/1 |
+| F2/2 Bb2/4 F2/4 | C2/1 | D2/4 C2/4 F2/4 Bb2/4 | C3/2 C3/2 |
+| F2/1 |
+# Verse 2: a choir over the cello and harp (bars 26-46)
+| v=66 F2/1 | F2/4 C2/4 F2/2 | F2/4 C2/4 F2/2 | F2/4 C2/4 F2/2 |
+| F2/1 | F2/4 C2/4 F2/2 | F2/4 C2/4 F2/2 | F2/4 C2/4 F2/2 |
+| F2/2 Bb2/4 F2/4 | C2/1 | F2/2 Bb2/4 F2/4 | C2/1 |
+| D2/4 C2/4 F2/4 Bb2/4 | C3/2 C3/2 | F2/2 Bb2/4 F2/4 | C2/1 |
+| F2/2 Bb2/4 F2/4 | C2/1 | D2/4 C2/4 F2/4 Bb2/4 | C3/2 C3/2 |
+| F2/1 |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| v=64 F2/2 Bb2/4 F2/4 | C2/1 | F2/2 Bb2/4 F2/4 | C2/1 |
+| D2/1 | D2/1 | D2/1 | D2/1 |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| v=74 G2/1 | G2/4 D2/4 G2/2 | G2/4 D2/4 G2/2 | G2/4 D2/4 G2/2 |
+| G2/1 | G2/4 D2/4 G2/2 | G2/4 D2/4 G2/2 | G2/4 D2/4 G2/2 |
+| G2/2 C3/4 G2/4 | D2/1 | G2/2 C3/4 G2/4 | D2/1 |
+| E2/4 D2/4 G2/4 C3/4 | D2/2 D2/2 | G2/2 C3/4 G2/4 | D2/1 |
+| G2/2 C3/4 G2/4 | D2/1 | E2/4 D2/4 G2/4 C3/4 | D2/2 D2/2 |
 | G2/1 |
+# Coda: in excelsis Deo (bars 76-79)
+| v=72 E2/4 D2/4 G2/4 C3/4 | D2/2 D2/2 | G2/1 | G2/1 |
 
-track drums role=drums vol=0.55
-# Intro
-| R | R |
-# The tune
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 | k/2 r/2 | k/2 r/2 | k/2 r/2 |
-| k/2 r/2 |
-# Pass 2, fuller
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 |
-# Up a key (pass 3)
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 | k/4 r/4 k/4 k/4 |
-| k/4 r/4 k/4 k/4 |
-# Ending
-| k/1 |
-
-track cymbals role=drums vol=0.5
-# Intro
-| R | R |
-# The tune
+track timpani role=drums inst=bank:orchestra-kit vol=0.45
+# Intro: the Gloria on piano (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano over strings (bars 5-25)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R |
-# Pass 2, fuller
-| cr/1 | R | R | R |
+# Verse 2: a choir over the cello and harp (bars 26-46)
 | R | R | R | R |
 | R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R |
-# Up a key (pass 3)
-| cr/1 | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R |
-# Ending
-| cr/1 |
+| v=58 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 |
+# Interlude: the Gloria on bells, and up a step (bars 47-54)
+| R | R | v=56 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| v=58 k/2 r/2 | k/2 r/2 | v=60 k/16:60 k/16:62 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 | v=90 k/16:90 k/16:92 k/16:94 k/16:96 k/16:98 k/16:100 k/16:102 k/16:104 r/2 |
+# Verse 3: strings and choir in G, timpani (bars 55-75)
+| v=94 [k cr]/4 r/4 k/4 r/4 | v=70 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| v=92 [k cr]/4 r/4 k/4 r/4 | v=78 k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 | k/4 r/4 k/4 r/4 |
+| k/4 k/4 k/8 k/8 k/4 |
+# Coda: in excelsis Deo (bars 76-79)
+| v=84 k/4 r/4 k/4 r/4 | v=60 k/16:60 k/16:62 k/16:64 k/16:66 k/16:68 k/16:70 k/16:72 k/16:74 k/16:76 k/16:78 k/16:80 k/16:82 k/16:84 k/16:86 k/16:88 k/16:90 | v=100 [k cr]/1 | R |

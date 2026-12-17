@@ -6,8 +6,8 @@
 // Built as its own script so the descant, the peals and the key change are written out.
 //   node tools/arranger/hark-the-herald.mjs [outDir]
 import {
-  chordBeats, chordRuns, chordTones, durationText, entryVelocity, FLATS, nearestPitch, noteName, outDir,
-  R, saveSong, sectionBuilder, SHARPS, transposeBars, voiceLeader,
+  chordBeats, chordRuns, chordTones, durationText, entryVelocity, FLATS, nearestPitch, noteName,
+  outDir, R, rampHits, saveSong, sectionBuilder, SHARPS, transposeBars, voiceLeader,
 } from './lib.mjs';
 import { ABOUT } from './about.mjs';
 
@@ -70,7 +70,7 @@ const harpBar = (bar, shift = 0) => beats(bar, shift).map((c, i) => {
 
 const TIMP = 'k/4 r/2.';
 const TIMP2 = 'k/4 r/4 k/4 r/4';
-const ROLL = (from, n = 16) => Array.from({ length: n }, (_, i) => `k/16:${from + i * 2}`).join(' ');
+const ROLL = (from, n = 16) => rampHits('k', n, 16, from, 2);
 
 // ---------------------------------------------------------------- the arrangement
 

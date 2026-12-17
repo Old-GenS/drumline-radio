@@ -236,7 +236,9 @@ export function sectionBuilder(keys, { label, exact = false, barTicks } = {}) {
       }
     }
   }
-  return { tracks, marks, sections, section, block: (key, options) => writeBlock(tracks[key], marks, options) };
+  // The first bar of the first section whose name starts with `name`.
+  const startOf = (name) => sections.find((s) => s.name.startsWith(name)).start;
+  return { tracks, marks, sections, section, startOf, block: (key, options) => writeBlock(tracks[key], marks, options) };
 }
 
 // The chords, section starts, chord-range lookup and `# chords:`/`# <start>-<end>:` header lines
@@ -357,4 +359,10 @@ export function voiceLeader(start, lo, hi, name = noteName) {
 // note or bracket chord text, and the run's length is added.
 export function heldBar(text, fn, barTicks = 3840, shift = 0) {
   return chordRuns(text, barTicks, shift).map(({ chord, ticks }) => `${fn(chord)}${durationText(ticks)}`).join(' ');
+}
+
+// `count` hits of one drum (or notes of one pitch) as song text, each `/<duration>` long, with the
+// velocity starting at `from` and moving by `step` each hit: a roll that swells or dies away.
+export function rampHits(name, count, duration, from, step) {
+  return Array.from({ length: count }, (_, i) => `${name}/${duration}:${from + i * step}`).join(' ');
 }

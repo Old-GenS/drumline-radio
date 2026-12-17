@@ -38,9 +38,9 @@ that get fuller each time, and a held ending.
   first pass and a busier one after.
 - **Chords:** major, `m`, `7`, `m7`, `maj7`, and `dim`, for example `C`, `Am`, `G7`, `Bbmaj7`.
 
-The simple `arrange()` covers most carols and classics. `arranger/songs.mjs` holds the recipes for
-the 19 arranged carols and classics, and `arranger/about.mjs` holds the story for each public-domain
-song.
+The simple `arrange()` covers the short classics. `arranger/songs.mjs` holds the recipes for the six
+arranged classics, and `arranger/about.mjs` holds the story for each public-domain song. The carols
+have scripts of their own (below).
 
 Recipe options beyond the melody, chords, style, tempo, time signature, passes, key change, intro,
 bass line, and drum groove:
@@ -90,7 +90,9 @@ song starts from a blank musical slate. Its exports, by group:
 - bars: `R`, `times`, `repeatBar`, `repeatBars`, `cycle`, `entryVelocity`, `valueAt`, `barMarks`.
 - layout: `sectionBuilder` (with `label`, `exact`, `barTicks` — the length every stored non-rest
   bar must be, which throws with the bar's number when wrong — and a section's own `barTicks`,
-  `map` and `block`, plus the `sections` list) and `formHeader`.
+  `map` and `block`, plus the `sections` list and `startOf`, a section's first bar by the start of
+  its name) and `formHeader`.
+- drums: `rampHits` (a roll of one drum whose velocity swells or dies away).
 - files: `outDir`, `saveSong`.
 
 Ride of the Valkyries and Midnight Arcade are hand-written. Edit their `.song` files directly.
@@ -172,15 +174,19 @@ move as little as it can, keeps the bass on each chord's named bass note, and ri
 through each chord. The verses go from piano alone, to cello, harp and timpani, to the strings a key
 up with the bells over the refrain.
 
-The carols are moving from recipes to scripts of their own, each about two and a half minutes with
+The carols are built by scripts of their own, each about two and a half minutes with
 its own lineup per verse, an interlude and a written ending: `we-wish-you.mjs` (a waltz in four
 verses with an E-minor interlude), `jingle-bells.mjs` (a swung sleigh ride with a piano break and a
 tag), `silent-night.mjs` (a nylon guitar throughout, flute then choir with a cello second voice),
 `deck-the-halls.mjs` (oboe, flute and oboe in thirds, a climbing fa-la-la interlude, brass, then
 strings and brass a step up), `god-rest-ye.mjs` (off-beat low strings, a cello counter-line, a flute
 interlude, and an ending on E major), `hark-the-herald.mjs` (bell peals, a flute descant, and a turn
-to A-flat) and `in-the-bleak-midwinter.mjs` (piano alone, music box with a humming choir, then flute
-with bells and a heartbeat, fading out).
+to A-flat), `in-the-bleak-midwinter.mjs` (piano alone, music box with a humming choir, then flute
+with bells and a heartbeat, fading out), `good-king-wenceslas.mjs` (a march, the king and the page as
+cello and oboe, a snowstorm interlude), `joy-to-the-world.mjs` (bells alone, a cello echo, a turn to
+E-flat), `o-christmas-tree.mjs` (a slow waltz with a celesta interlude), `angels-we-have-heard-on-high.mjs`
+(piano, then a choir, the Gloria on bells lifting a step) and `the-holly-and-the-ivy.mjs` (a brushed
+Lo-fi waltz with muted trumpet, flute and a plucked solo). Every carol is now built this way.
 They share the chord plumbing in `lib.mjs` (`chordRuns`, `chordTones`, `nearestPitch`,
 `closestVoicing`) and write their own parts.
 

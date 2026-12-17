@@ -1,180 +1,259 @@
-# Good King Wenceslas, arranged by Claude and SZ. A plucked bass sets off and a march falls in; oboe and flute, last verse up a step.
+# Good King Wenceslas, arranged by Claude Opus 5.5 and SZ for the Studio style. Built by
+# tools/arranger/good-king-wenceslas.mjs: a march; the flute, then the king (cello) and the page (oboe)
+# in turn, a snowstorm interlude, and the brass a step up.
 title: Good King Wenceslas
 composer: Traditional (Piae Cantiones)
-arranger: Claude & SZ
+arranger: Claude Opus 5.5 & SZ
 about: The tune is from Piae Cantiones, a 1582 songbook from Finland, where it was a spring song. John Mason Neale added the Christmas story in 1853. Wenceslas was a real duke of Bohemia in the 900s, and is now the patron saint of the Czech Republic.
 year: 1582
 source: public-domain
 category: carols
 key: G major
 style: studio
-tempo: 116
+tempo: 108
 time: 4/4
 
-track melody role=lead inst=oboe vol=0.8
-# Intro
-| R | R |
-# The tune
-| G4/4 G4/4 G4/4 A4/4 | G4/4 G4/4 D4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
-| G4/4 G4/4 G4/4 A4/4 | G4/4 G4/4 D4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
-| D5/4 C5/4 B4/4 A4/4 | B4/4 A4/4 G4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
-| D4/4 D4/4 E4/4 F#4/4 | G4/4 G4/4 A4/2 | D5/4 C5/4 B4/4 A4/4 | G4/2 C5/2 |
-| G4/1 |
-# Pass 2, fuller
-| G4/4 G4/4 G4/4 A4/4 | G4/4 G4/4 D4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
-| G4/4 G4/4 G4/4 A4/4 | G4/4 G4/4 D4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
-| D5/4 C5/4 B4/4 A4/4 | B4/4 A4/4 G4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
-| D4/4 D4/4 E4/4 F#4/4 | G4/4 G4/4 A4/2 | D5/4 C5/4 B4/4 A4/4 | G4/2 C5/2 |
-| G4/1 |
-# Up a key (pass 3)
-| A4/4 A4/4 A4/4 B4/4 | A4/4 A4/4 E4/2 | F#4/4 E4/4 F#4/4 G#4/4 | A4/2 A4/2 |
-| A4/4 A4/4 A4/4 B4/4 | A4/4 A4/4 E4/2 | F#4/4 E4/4 F#4/4 G#4/4 | A4/2 A4/2 |
-| E5/4 D5/4 C#5/4 B4/4 | C#5/4 B4/4 A4/2 | F#4/4 E4/4 F#4/4 G#4/4 | A4/2 A4/2 |
-| E4/4 E4/4 F#4/4 G#4/4 | A4/4 A4/4 B4/2 | E5/4 D5/4 C#5/4 B4/4 | A4/2 D5/2 |
-| A4/1 |
-# Ending
-| R |
+@bars 64-66 tempo=108..80
 
-track harmony role=lead2 inst=concert-flute vol=0.45 pan=0.25
-# Intro
-| R | R |
-# The tune
+track flute role=lead inst=concert-flute vol=0.7
+# Intro: a snare roll-in and the march (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute (bars 5-21)
+| v=84 G4/4 G4/4 G4/4 A4/4 | G4/4 G4/4 D4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
+| G4/4 G4/4 G4/4 A4/4 | G4/4 G4/4 D4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
+| D5/4 C5/4 B4/4 A4/4 | B4/4 A4/4 G4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
+| D4/4 D4/4 E4/4 F#4/4 | G4/4 G4/4 A4/2 | D5/4 C5/4 B4/4 A4/4 | G4/2 C5/2 |
+| G4/1 |
+# Verse 2: the king on cello, the page on oboe (bars 22-38)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R |
-# Pass 2, fuller
-| G5/4 G5/4 G5/4 A5/4 | G5/4 G5/4 D5/2 | E5/4 D5/4 E5/4 F#5/4 | G5/2 G5/2 |
-| G5/4 G5/4 G5/4 A5/4 | G5/4 G5/4 D5/2 | E5/4 D5/4 E5/4 F#5/4 | G5/2 G5/2 |
-| D6/4 C6/4 B5/4 A5/4 | B5/4 A5/4 G5/2 | E5/4 D5/4 E5/4 F#5/4 | G5/2 G5/2 |
-| D5/4 D5/4 E5/4 F#5/4 | G5/4 G5/4 A5/2 | D6/4 C6/4 B5/4 A5/4 | G5/2 C6/2 |
-| G5/1 |
-# Up a key (pass 3)
-| A5/4 A5/4 A5/4 B5/4 | A5/4 A5/4 E5/2 | F#5/4 E5/4 F#5/4 G#5/4 | A5/2 A5/2 |
+# Interlude: the snowstorm, in E minor (bars 39-46)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass, up a step (bars 47-63)
+| v=70 A5/4 A5/4 A5/4 B5/4 | A5/4 A5/4 E5/2 | F#5/4 E5/4 F#5/4 G#5/4 | A5/2 A5/2 |
 | A5/4 A5/4 A5/4 B5/4 | A5/4 A5/4 E5/2 | F#5/4 E5/4 F#5/4 G#5/4 | A5/2 A5/2 |
 | E6/4 D6/4 C#6/4 B5/4 | C#6/4 B5/4 A5/2 | F#5/4 E5/4 F#5/4 G#5/4 | A5/2 A5/2 |
 | E5/4 E5/4 F#5/4 G#5/4 | A5/4 A5/4 B5/2 | E6/4 D6/4 C#6/4 B5/4 | A5/2 D6/2 |
 | A5/1 |
-# Ending
-| R |
+# Coda: the last line, broad (bars 64-66)
+| v=72 A5/2 D6/2 | A5/1~ | A5/1 |
 
-track arp role=arp inst=concert-harp vol=0.35 pan=-0.3
-# Intro
-| R | R |
-# The tune
+track cello role=lead inst=cello vol=0.9 pan=-0.15
+# Intro: a snare roll-in and the march (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute (bars 5-21)
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R | R | R | R |
 | R |
-# Pass 2, fuller
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | C4/8 E4/8 G4/8 C5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | C4/8 E4/8 G4/8 C5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
-| G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 | C4/8 E4/8 G4/8 C5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
-| D4/8 F#4/8 A4/8 D5/8 A4/8 F#4/8 D4/8 F#4/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 D4/8 F#4/8 A4/8 D5/8 | G4/8 B4/8 D5/8 G5/8 C4/8 E4/8 G4/8 C5/8 |
-| G4/8 B4/8 D5/8 G5/8 D5/8 B4/8 G4/8 B4/8 |
-# Up a key (pass 3)
-| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | D4/8 F#4/8 A4/8 D5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 |
-| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | D4/8 F#4/8 A4/8 D5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 |
-| A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 | D4/8 F#4/8 A4/8 D5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 |
-| E4/8 G#4/8 B4/8 E5/8 B4/8 G#4/8 E4/8 G#4/8 | A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 E4/8 G#4/8 B4/8 E5/8 | A4/8 C#5/8 E5/8 A5/8 D4/8 F#4/8 A4/8 D5/8 |
-| A4/8 C#5/8 E5/8 A5/8 E5/8 C#5/8 A4/8 C#5/8 |
-# Ending
+# Verse 2: the king on cello, the page on oboe (bars 22-38)
+| v=84 G3/4 G3/4 G3/4 A3/4 | G3/4 G3/4 D3/2 | E3/4 D3/4 E3/4 F#3/4 | G3/2 G3/2 |
+| G3/4 G3/4 G3/4 A3/4 | G3/4 G3/4 D3/2 | E3/4 D3/4 E3/4 F#3/4 | G3/2 G3/2 |
+| R | R | R | R |
+| R | R | R | R |
 | R |
+# Interlude: the snowstorm, in E minor (bars 39-46)
+| v=70 E3/1 | E3/1 | E3/1 | D#3/1 |
+| E3/1 | E3/1 | F#3/1 | F#3/2 A3/2 |
+# Verse 3: brass, up a step (bars 47-63)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Coda: the last line, broad (bars 64-66)
+| R | R | R |
 
-track pad role=pad inst=string-pad vol=0.45
-# Intro
-| R | R |
-# The tune
-| [G3 B3 D4]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [C3 E3 G3]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 |
-| [G3 B3 D4]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [C3 E3 G3]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 |
-| [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 | [C3 E3 G3]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 |
-| [D3 F#3 A3]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/2 [C3 E3 G3]/2 |
-| [G3 B3 D4]/1 |
-# Pass 2, fuller
-| [G3 B3 D4]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [C3 E3 G3]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 |
-| [G3 B3 D4]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [C3 E3 G3]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 |
-| [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 | [C3 E3 G3]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/1 |
-| [D3 F#3 A3]/1 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/2 [D3 F#3 A3]/2 | [G3 B3 D4]/2 [C3 E3 G3]/2 |
-| [G3 B3 D4]/1 |
-# Up a key (pass 3)
-| [A3 C#4 E4]/1 | [A3 C#4 E4]/2 [E3 G#3 B3]/2 | [D3 F#3 A3]/2 [E3 G#3 B3]/2 | [A3 C#4 E4]/1 |
-| [A3 C#4 E4]/1 | [A3 C#4 E4]/2 [E3 G#3 B3]/2 | [D3 F#3 A3]/2 [E3 G#3 B3]/2 | [A3 C#4 E4]/1 |
-| [A3 C#4 E4]/2 [E3 G#3 B3]/2 | [A3 C#4 E4]/1 | [D3 F#3 A3]/2 [E3 G#3 B3]/2 | [A3 C#4 E4]/1 |
-| [E3 G#3 B3]/1 | [A3 C#4 E4]/2 [E3 G#3 B3]/2 | [A3 C#4 E4]/2 [E3 G#3 B3]/2 | [A3 C#4 E4]/2 [D3 F#3 A3]/2 |
-| [A3 C#4 E4]/1 |
-# Ending
-| [A3 C#4 E4]/1 |
+track oboe role=lead inst=oboe vol=0.7 pan=0.15
+# Intro: a snare roll-in and the march (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute (bars 5-21)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Verse 2: the king on cello, the page on oboe (bars 22-38)
+| R | R | R | R |
+| R | R | R | R |
+| v=84 D5/4 C5/4 B4/4 A4/4 | B4/4 A4/4 G4/2 | E4/4 D4/4 E4/4 F#4/4 | G4/2 G4/2 |
+| D4/4 D4/4 E4/4 F#4/4 | G4/4 G4/4 A4/2 | D5/4 C5/4 B4/4 A4/4 | G4/2 C5/2 |
+| G4/1 |
+# Interlude: the snowstorm, in E minor (bars 39-46)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass, up a step (bars 47-63)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Coda: the last line, broad (bars 64-66)
+| R | R | R |
 
-track bass role=bass inst=string-bass vol=0.45
-# Intro
-| G2/4. D3/8 C2/4. G2/8 | G2/4. G2/8 r/4 D3/4 |
-# The tune
-| G2/4. G2/8 r/4 D3/4 | G2/4. D3/8 D2/4. A2/8 | C2/4. G2/8 D2/4. A2/8 | G2/4. G2/8 r/4 D3/4 |
-| G2/4. G2/8 r/4 D3/4 | G2/4. D3/8 D2/4. A2/8 | C2/4. G2/8 D2/4. A2/8 | G2/4. G2/8 r/4 D3/4 |
-| G2/4. D3/8 D2/4. A2/8 | G2/4. G2/8 r/4 D3/4 | C2/4. G2/8 D2/4. A2/8 | G2/4. G2/8 r/4 D3/4 |
-| D2/4. D2/8 r/4 A2/4 | G2/4. D3/8 D2/4. A2/8 | G2/4. D3/8 D2/4. A2/8 | G2/4. D3/8 C2/4. G2/8 |
-| G2/4. G2/8 r/4 D3/4 |
-# Pass 2, fuller
-| G2/4. G2/8 r/4 D3/4 | G2/4. D3/8 D2/4. A2/8 | C2/4. G2/8 D2/4. A2/8 | G2/4. G2/8 r/4 D3/4 |
-| G2/4. G2/8 r/4 D3/4 | G2/4. D3/8 D2/4. A2/8 | C2/4. G2/8 D2/4. A2/8 | G2/4. G2/8 r/4 D3/4 |
-| G2/4. D3/8 D2/4. A2/8 | G2/4. G2/8 r/4 D3/4 | C2/4. G2/8 D2/4. A2/8 | G2/4. G2/8 r/4 D3/4 |
-| D2/4. D2/8 r/4 A2/4 | G2/4. D3/8 D2/4. A2/8 | G2/4. D3/8 D2/4. A2/8 | G2/4. D3/8 C2/4. G2/8 |
-| G2/4. G2/8 r/4 D3/4 |
-# Up a key (pass 3)
-| A2/4. A2/8 r/4 E3/4 | A2/4. E3/8 E2/4. B2/8 | D2/4. A2/8 E2/4. B2/8 | A2/4. A2/8 r/4 E3/4 |
-| A2/4. A2/8 r/4 E3/4 | A2/4. E3/8 E2/4. B2/8 | D2/4. A2/8 E2/4. B2/8 | A2/4. A2/8 r/4 E3/4 |
-| A2/4. E3/8 E2/4. B2/8 | A2/4. A2/8 r/4 E3/4 | D2/4. A2/8 E2/4. B2/8 | A2/4. A2/8 r/4 E3/4 |
-| E2/4. E2/8 r/4 B2/4 | A2/4. E3/8 E2/4. B2/8 | A2/4. E3/8 E2/4. B2/8 | A2/4. E3/8 D2/4. A2/8 |
-| A2/4. A2/8 r/4 E3/4 |
-# Ending
-| A2/1 |
+track brass role=lead inst=fm-brass vol=0.8
+# Intro: a snare roll-in and the march (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute (bars 5-21)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Verse 2: the king on cello, the page on oboe (bars 22-38)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Interlude: the snowstorm, in E minor (bars 39-46)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass, up a step (bars 47-63)
+| v=96 A4/4 A4/4 A4/4 B4/4 | A4/4 A4/4 E4/2 | F#4/4 E4/4 F#4/4 G#4/4 | A4/2 A4/2 |
+| A4/4 A4/4 A4/4 B4/4 | A4/4 A4/4 E4/2 | F#4/4 E4/4 F#4/4 G#4/4 | A4/2 A4/2 |
+| E5/4 D5/4 C#5/4 B4/4 | C#5/4 B4/4 A4/2 | F#4/4 E4/4 F#4/4 G#4/4 | A4/2 A4/2 |
+| E4/4 E4/4 F#4/4 G#4/4 | A4/4 A4/4 B4/2 | E5/4 D5/4 C#5/4 B4/4 | A4/2 D5/2 |
+| A4/1 |
+# Coda: the last line, broad (bars 64-66)
+| v=94 A4/2 D5/2 | A4/1~ | A4/1 |
 
-track drums role=drums vol=0.8
-# Intro
-| R | k/4 s/8 s/8 k/4 s/4 |
-# The tune
+track glock role=lead2 inst=glockenspiel vol=0.5 pan=0.3
+# Intro: a snare roll-in and the march (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute (bars 5-21)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Verse 2: the king on cello, the page on oboe (bars 22-38)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Interlude: the snowstorm, in E minor (bars 39-46)
+| v=56 E6/16 B5/16 G5/16 E5/16 E6/16 B5/16 G5/16 E5/16 E6/16 B5/16 G5/16 E5/16 E6/16 B5/16 G5/16 E5/16 | E6/16 C6/16 G5/16 E5/16 E6/16 C6/16 G5/16 E5/16 E6/16 C6/16 G5/16 E5/16 E6/16 C6/16 G5/16 E5/16 | E6/16 C6/16 A5/16 E5/16 E6/16 C6/16 A5/16 E5/16 E6/16 C6/16 A5/16 E5/16 E6/16 C6/16 A5/16 E5/16 | D#6/16 B5/16 A5/16 F#5/16 D#6/16 B5/16 A5/16 F#5/16 D#6/16 B5/16 A5/16 F#5/16 D#6/16 B5/16 A5/16 F#5/16 |
+| E6/16 B5/16 G5/16 E5/16 E6/16 B5/16 G5/16 E5/16 E6/16 B5/16 G5/16 E5/16 E6/16 B5/16 G5/16 E5/16 | E6/16 C6/16 G5/16 E5/16 E6/16 C6/16 G5/16 E5/16 E6/16 C6/16 G5/16 E5/16 E6/16 C6/16 G5/16 E5/16 | D6/16 A5/16 F#5/16 D5/16 D6/16 A5/16 F#5/16 D5/16 D6/16 A5/16 F#5/16 D5/16 D6/16 A5/16 F#5/16 D5/16 | D6/16 C6/16 A5/16 F#5/16 D6/16 C6/16 A5/16 F#5/16 D6/16 C6/16 A5/16 F#5/16 D6/16 C6/16 A5/16 F#5/16 |
+# Verse 3: brass, up a step (bars 47-63)
+| R | R | R | R |
+| R | R | R | R |
+| v=64 E5/4 D5/4 C#5/4 B4/4 | C#5/4 B4/4 A4/2 | F#4/4 E4/4 F#4/4 G#4/4 | A4/2 A4/2 |
+| E4/4 E4/4 F#4/4 G#4/4 | A4/4 A4/4 B4/2 | E5/4 D5/4 C#5/4 B4/4 | A4/2 D5/2 |
+| A4/1 |
+# Coda: the last line, broad (bars 64-66)
+| R | R | R |
+
+track harp role=arp inst=concert-harp vol=0.6 pan=-0.3
+# Intro: a snare roll-in and the march (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute (bars 5-21)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R |
+# Verse 2: the king on cello, the page on oboe (bars 22-38)
+| v=56 G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 D4/8 A4/8 | G3/8 D4/8 B3/8 G4/8 F#4/8 D5/8 D4/8 A4/8 | G3/8 E4/8 B3/8 G4/8 E4/8 C5/8 D4/8 A4/8 | G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 B3/8 G4/8 |
+| G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 D4/8 A4/8 | G3/8 D4/8 B3/8 G4/8 F#4/8 D5/8 D4/8 A4/8 | G3/8 E4/8 B3/8 G4/8 E4/8 C5/8 D4/8 A4/8 | G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 B3/8 G4/8 |
+| G3/8 D4/8 C4/8 G4/8 D4/8 B4/8 D4/8 A4/8 | G3/8 D4/8 D4/8 A4/8 D4/8 B4/8 B3/8 G4/8 | G3/8 E4/8 B3/8 G4/8 E4/8 C5/8 D4/8 A4/8 | G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 B3/8 G4/8 |
+| A3/8 F#4/8 D4/8 A4/8 E4/8 B4/8 D4/8 A4/8 | G3/8 D4/8 B3/8 G4/8 F#4/8 D5/8 D4/8 A4/8 | G3/8 D4/8 C4/8 G4/8 D4/8 B4/8 D4/8 A4/8 | G3/8 D4/8 B3/8 G4/8 E4/8 C5/8 C4/8 G4/8 |
+| G3/8 D4/8 B3/8 G4/8 D4/8 B4/8 B3/8 G4/8 |
+# Interlude: the snowstorm, in E minor (bars 39-46)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: brass, up a step (bars 47-63)
+| v=60 A3/8 E4/8 C#4/8 A4/8 E4/8 C#5/8 B3/8 G#4/8 | A3/8 E4/8 C#4/8 A4/8 E4/8 B4/8 B3/8 G#4/8 | A3/8 F#4/8 C#4/8 A4/8 F#4/8 D5/8 B3/8 G#4/8 | A3/8 E4/8 C#4/8 A4/8 E4/8 C#5/8 C#4/8 A4/8 |
+| A3/8 E4/8 C#4/8 A4/8 E4/8 C#5/8 B3/8 G#4/8 | A3/8 E4/8 C#4/8 A4/8 E4/8 B4/8 B3/8 G#4/8 | A3/8 F#4/8 C#4/8 A4/8 F#4/8 D5/8 B3/8 G#4/8 | A3/8 E4/8 C#4/8 A4/8 E4/8 C#5/8 C#4/8 A4/8 |
+| A3/8 E4/8 D4/8 A4/8 E4/8 C#5/8 B3/8 G#4/8 | A3/8 E4/8 B3/8 G#4/8 E4/8 C#5/8 C#4/8 A4/8 | A3/8 F#4/8 C#4/8 A4/8 F#4/8 D5/8 B3/8 G#4/8 | A3/8 E4/8 C#4/8 A4/8 E4/8 C#5/8 C#4/8 A4/8 |
+| G#3/8 E4/8 B3/8 G#4/8 F#4/8 C#5/8 B3/8 G#4/8 | A3/8 E4/8 C#4/8 A4/8 E4/8 B4/8 B3/8 G#4/8 | A3/8 E4/8 D4/8 A4/8 E4/8 C#5/8 B3/8 G#4/8 | A3/8 E4/8 C#4/8 A4/8 F#4/8 D5/8 D4/8 A4/8 |
+| A3/8 E4/8 C#4/8 A4/8 E4/8 C#5/8 C#4/8 A4/8 |
+# Coda: the last line, broad (bars 64-66)
+| R | v=62 A3/8 C#4/8 E4/8 A4/8 C#5/8 E5/8 A5/8 C#6/8 | R |
+
+track pad role=pad inst=string-pad vol=0.6
+# Intro: a snare roll-in and the march (bars 1-4)
+| R | R | R | R |
+# Verse 1: flute (bars 5-21)
+| v=60 [G3 B3 D4]/2. [F#3 A3 D4]/4 | [G3 B3 D4]/2 [F#3 A3 D4]/2 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/1 |
+| [D3 G3 B3]/2. [D3 F#3 A3]/4 | [D3 G3 B3]/2 [D3 F#3 A3]/2 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/1 |
+| [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/1 |
+| [D3 F#3 A3]/2 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/2 [D3 F#3 A3]/2 | [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/2 [E3 G3 C4]/2 |
+| [D3 G3 B3]/1 |
+# Verse 2: the king on cello, the page on oboe (bars 22-38)
+| v=60 [D3 G3 B3]/2. [D3 F#3 A3]/4 | [D3 G3 B3]/2 [D3 F#3 A3]/2 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/1 |
+| [D3 G3 B3]/2. [D3 F#3 A3]/4 | [D3 G3 B3]/2 [D3 F#3 A3]/2 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/1 |
+| [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/4 [D3 F#3 A3]/4 [D3 G3 B3]/2 | [E3 G3 C4]/4 [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/1 |
+| [D3 F#3 A3]/2 [E3 G3 B3]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/2 [D3 F#3 A3]/2 | [D3 G3 B3]/4 [E3 G3 C4]/4 [D3 G3 B3]/4 [D3 F#3 A3]/4 | [D3 G3 B3]/2 [E3 G3 C4]/2 |
+| [D3 G3 B3]/1 |
+# Interlude: the snowstorm, in E minor (bars 39-46)
+| v=56 [E3 G3 B3]/1 | [E3 G3 C4]/1 | [E3 A3 C4]/1 | [D#3 A3 B3]/1 |
+| [E3 G3 B3]/1 | [E3 G3 C4]/1 | [D3 F#3 A3]/1 | [D3 F#3 C4]/1 |
+# Verse 3: brass, up a step (bars 47-63)
+| v=56 [E3 A3 C#4]/2. [E3 G#3 B3]/4 | [E3 A3 C#4]/2 [E3 G#3 B3]/2 | [D3 F#3 A3]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/4 [E3 G#3 B3]/4 | [E3 A3 C#4]/1 |
+| [E3 A3 C#4]/2. [E3 G#3 B3]/4 | [E3 A3 C#4]/2 [E3 G#3 B3]/2 | [D3 F#3 A3]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/4 [E3 G#3 B3]/4 | [E3 A3 C#4]/1 |
+| [E3 A3 C#4]/4 [F#3 A3 D4]/4 [E3 A3 C#4]/4 [E3 G#3 B3]/4 | [E3 A3 C#4]/4 [E3 G#3 B3]/4 [E3 A3 C#4]/2 | [F#3 A3 D4]/4 [E3 A3 C#4]/4 [F#3 A3 D4]/4 [E3 G#3 B3]/4 | [E3 A3 C#4]/1 |
+| [E3 G#3 B3]/2 [F#3 A3 C#4]/4 [E3 G#3 B3]/4 | [E3 A3 C#4]/2 [E3 G#3 B3]/2 | [E3 A3 C#4]/4 [F#3 A3 D4]/4 [E3 A3 C#4]/4 [E3 G#3 B3]/4 | [E3 A3 C#4]/2 [F#3 A3 D4]/2 |
+| [E3 A3 C#4]/1 |
+# Coda: the last line, broad (bars 64-66)
+| v=56 [E3 A3 C#4]/2 [F#3 A3 D4]/2 | [E3 A3 C#4]/1 | [E3 A3 C#4]/1 |
+
+track bass role=bass inst=string-bass vol=0.35
+# Intro: a snare roll-in and the march (bars 1-4)
+| R | R | v=70 G2/4 r/4 D3/4 r/4 | G2/4 r/4 G2/4 r/4 |
+# Verse 1: flute (bars 5-21)
+| v=72 G2/4 r/4 G2/4 r/4 | G2/4 r/4 D3/4 r/4 | C3/4 r/4 C3/4 r/4 | G2/4 r/4 G2/4 r/4 |
+| G2/4 r/4 G2/4 r/4 | G2/4 r/4 D3/4 r/4 | C3/4 r/4 C3/4 r/4 | G2/4 r/4 G2/4 r/4 |
+| G2/4 r/4 G2/4 r/4 | G2/4 r/4 G2/4 r/4 | C3/4 r/4 C3/4 r/4 | G2/4 r/4 G2/4 r/4 |
+| D3/4 r/4 E3/4 r/4 | G2/4 r/4 D3/4 r/4 | G2/4 r/4 G2/4 r/4 | G2/4 r/4 C3/4 r/4 |
+| G2/4 r/4 G2/4 r/4 |
+# Verse 2: the king on cello, the page on oboe (bars 22-38)
+| v=68 G2/4 r/4 G2/4 r/4 | G2/4 r/4 D3/4 r/4 | C3/4 r/4 C3/4 r/4 | G2/4 r/4 G2/4 r/4 |
+| G2/4 r/4 G2/4 r/4 | G2/4 r/4 D3/4 r/4 | C3/4 r/4 C3/4 r/4 | G2/4 r/4 G2/4 r/4 |
+| G2/4 r/4 G2/4 r/4 | G2/4 r/4 G2/4 r/4 | C3/4 r/4 C3/4 r/4 | G2/4 r/4 G2/4 r/4 |
+| D3/4 r/4 E3/4 r/4 | G2/4 r/4 D3/4 r/4 | G2/4 r/4 G2/4 r/4 | G2/4 r/4 C3/4 r/4 |
+| G2/4 r/4 G2/4 r/4 |
+# Interlude: the snowstorm, in E minor (bars 39-46)
+| v=60 E2/4 r/4 E2/4 r/4 | C3/4 r/4 C3/4 r/4 | A2/4 r/4 A2/4 r/4 | B2/4 r/4 B2/4 r/4 |
+| E3/4 r/4 E3/4 r/4 | C3/4 r/4 C3/4 r/4 | D3/4 r/4 D3/4 r/4 | D3/4 r/4 D3/4 r/4 |
+# Verse 3: brass, up a step (bars 47-63)
+| v=78 A2/4 r/4 A2/4 r/4 | A2/4 r/4 E2/4 r/4 | D3/4 r/4 D3/4 r/4 | A2/4 r/4 A2/4 r/4 |
+| A2/4 r/4 A2/4 r/4 | A2/4 r/4 E2/4 r/4 | D3/4 r/4 D3/4 r/4 | A2/4 r/4 A2/4 r/4 |
+| A2/4 r/4 A2/4 r/4 | A2/4 r/4 A2/4 r/4 | D3/4 r/4 D3/4 r/4 | A2/4 r/4 A2/4 r/4 |
+| E2/4 r/4 F#2/4 r/4 | A2/4 r/4 E2/4 r/4 | A2/4 r/4 A2/4 r/4 | A2/4 r/4 D3/4 r/4 |
+| A2/4 r/4 A2/4 r/4 |
+# Coda: the last line, broad (bars 64-66)
+| v=76 A2/2 D3/2 | A2/1 | A2/1 |
+
+track drums role=drums vol=0.55
+# Intro: a snare roll-in and the march (bars 1-4)
+| v=70 s/8 s/16 s/16 s/8 s/8 s/8 s/16 s/16 s/4 | s/8 s/16 s/16 s/8 s/8 s/8 s/16 s/16 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
+# Verse 1: flute (bars 5-21)
+| v=64 k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
-| k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 | k/4 s/8 s/8 k/4 s/4 |
-| k/4 s/8 s/8 k/4 s/4 |
-# Pass 2, fuller
+| s/8 s/16 s/16 s/8 s/8 s/8 s/16 s/16 s/4 |
+# Verse 2: the king on cello, the page on oboe (bars 22-38)
+| v=56 k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 |
+| k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 |
+| k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 |
+| k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 | k/4 h/4 k/4 h/4 |
+| k/4 s/8 s/8 s/8 s/8 s/4 |
+# Interlude: the snowstorm, in E minor (bars 39-46)
+| R | R | R | R |
+| v=48 k/2 k/2 | k/2 k/2 | v=56 s/8 s/16 s/16 s/8 s/8 s/8 s/16 s/16 s/4 | v=70 s/16 s/16 s/16 s/16 s/16 s/16 s/16 s/16 s/16 s/16 s/16 s/16 s/16 s/16 s/16 s/16 |
+# Verse 3: brass, up a step (bars 47-63)
+| v=88 [k cr]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | v=76 [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
-| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
-| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
-# Up a key (pass 3)
-| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
-| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
-| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
-| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 | [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
-| [k s]/8 s/16 s/16 s/8 s/8 [k s]/8 s/16 s/16 s/4 |
-# Ending
-| k/1 |
-
-track cymbals role=drums vol=0.5 pan=0.2
-# Intro
-| R | R |
-# The tune
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R |
-# Pass 2, fuller
-| cr/1 | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R |
-# Up a key (pass 3)
-| cr/1 | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R | R | R | R |
-| R |
-# Ending
-| cr/1 |
+| s/8 s/16 s/16 s/8 s/8 s/8 s/16 s/16 s/4 |
+# Coda: the last line, broad (bars 64-66)
+| v=80 k/4 s/8 s/8 k/4 s/4 | s/8 s/16 s/16 s/8 s/8 s/8 s/16 s/16 s/4 | v=96 [k cr]/1 |

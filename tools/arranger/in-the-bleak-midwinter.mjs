@@ -62,7 +62,7 @@ const HEART = 'k/8 k/8 r/4 r/2';
 // ---------------------------------------------------------------- the arrangement
 
 const KEYS = ['piano', 'musicbox', 'flute', 'bells', 'lefthand', 'rhodes', 'arp', 'choir', 'pad', 'sub', 'kick'];
-const { tracks, section, block, sections } = sectionBuilder(KEYS, {
+const { tracks, section, block, sections, startOf } = sectionBuilder(KEYS, {
   barTicks: BAR,
   label: (name, start, end) => `${name} (bars ${start}-${end})`,
 });
@@ -105,7 +105,6 @@ section('Coda: fading out', 3, {
 const total = tracks.piano.length;
 
 // The tune's passing B-flat in "In the bleak" brushes the held A of the F chord, as Holst wrote it.
-const startOf = (name) => sections.find((x) => x.name.startsWith(name)).start;
 const ok = [['Verse 1', 'piano'], ['Verse 2', 'musicbox'], ['Verse 3', 'flute']].flatMap(([name, track]) =>
   [0, 4, 12].map((b) => `# ok @${startOf(name) + b} ${track} Bb4: the tune's passing note over the F chord, as Holst wrote it`)).join('\n');
 const fade = `vol@${total - 1}-${total}=1..0`;

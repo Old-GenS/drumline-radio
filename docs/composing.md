@@ -52,8 +52,8 @@ list and take the first that fits.
    - Add the script to `tests/drift.test.ts` and give it a paragraph in `tools/README.md`. Edit
      the script and regenerate, never the generated `.song` file.
 2. **A recipe for the shared arranger,** in `tools/arranger/songs.mjs`. Only for a public-domain
-   tune whose melody, chords and form the arranger already handles, like the carols and most of the
-   classics. `arrangeForm()` adds verse/chorus/breakdown shape; see
+   tune whose melody, chords and form the arranger already handles, like the short classics. (The
+   carols started as recipes and sounded alike, so each now has its own script.) `arrangeForm()` adds verse/chorus/breakdown shape; see
    [tools/README.md](../tools/README.md).
 3. **A hand-written `.song` file.** Only when a script would be overkill: a short or
    through-composed piece with no repeated sections.

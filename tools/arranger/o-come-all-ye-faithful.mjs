@@ -95,7 +95,7 @@ const verseHarmony = (turn) => (turn ? [...HARMONY.slice(0, 19), TURN.harmony] :
 // ---------------------------------------------------------------- the arrangement
 
 const KEYS = ['piano', 'strings', 'cello', 'bells', 'harp', 'pad', 'bass', 'timpani'];
-const { tracks, section, block, sections } = sectionBuilder(KEYS, {
+const { tracks, section, block, sections, startOf } = sectionBuilder(KEYS, {
   barTicks: BAR,
   label: (name, start, end) => `${name} (bars ${start}-${end})`,
 });
@@ -164,7 +164,6 @@ const total = tracks.piano.length;
 
 // The eighth-note anticipations before the cadences in tune bars 7 and 19 sound over the dominant
 // seventh's leading note, as in the hymnal; each is marked as explained for the clash check.
-const startOf = (name) => sections.find((s) => s.name.startsWith(name)).start;
 const ANTICIPATE = 'the tune anticipates the cadence note over the dominant chord, as the hymn does';
 const ok = [
   [startOf('Intro') + 2, 'piano', 'G4'],

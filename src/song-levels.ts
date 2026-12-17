@@ -26,15 +26,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 1.5
   },
   "angels-we-have-heard-on-high": {
-    "altrock": -0.5,
-    "ambient": 3,
-    "chiptune": 6.5,
-    "cinematic": 4.5,
-    "lofi": 3.5,
-    "orchestral": 2,
-    "studio": 4.5,
-    "synthwave": 3.5,
-    "techno": 3.5
+    "altrock": 3,
+    "ambient": 5,
+    "chiptune": 7.5,
+    "cinematic": 7,
+    "lofi": 5.5,
+    "orchestral": 7.5,
+    "studio": 7,
+    "synthwave": 6,
+    "techno": 6.5
   },
   "can-can": {
     "altrock": -4.5,
@@ -180,15 +180,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 6
   },
   "good-king-wenceslas": {
-    "altrock": -1.5,
-    "ambient": 0.5,
-    "chiptune": 2,
-    "cinematic": 0,
-    "lofi": 1.5,
-    "orchestral": -0.5,
-    "studio": 1,
-    "synthwave": 2,
-    "techno": 1
+    "altrock": 3,
+    "ambient": 6.5,
+    "chiptune": 9.5,
+    "cinematic": 4.5,
+    "lofi": 7,
+    "orchestral": 8,
+    "studio": 7.5,
+    "synthwave": 8,
+    "techno": 7.5
   },
   "greensleeves": {
     "altrock": 5.5,
@@ -268,15 +268,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 6.5
   },
   "joy-to-the-world": {
-    "altrock": -2.5,
-    "ambient": -1,
-    "chiptune": -2,
-    "cinematic": -1.5,
-    "lofi": -1,
-    "orchestral": 0,
-    "studio": -0.5,
-    "synthwave": 2.5,
-    "techno": -1.5
+    "altrock": -0.5,
+    "ambient": 6,
+    "chiptune": 7,
+    "cinematic": 5.5,
+    "lofi": 3.5,
+    "orchestral": 7,
+    "studio": 8.5,
+    "synthwave": 5,
+    "techno": 4
   },
   "korobeiniki": {
     "altrock": -1.5,
@@ -422,15 +422,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 5.5
   },
   "o-christmas-tree": {
-    "altrock": -1.5,
-    "ambient": -1,
-    "chiptune": -0.5,
-    "cinematic": 0,
-    "lofi": -0.5,
-    "orchestral": 0,
-    "studio": 0,
-    "synthwave": 3,
-    "techno": 0
+    "altrock": 4.5,
+    "ambient": 7,
+    "chiptune": 9,
+    "cinematic": 6.5,
+    "lofi": 6.5,
+    "orchestral": 8.5,
+    "studio": 9,
+    "synthwave": 8,
+    "techno": 8
   },
   "o-come-all-ye-faithful": {
     "altrock": 1.5,
@@ -609,15 +609,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 7.5
   },
   "the-holly-and-the-ivy": {
-    "altrock": 3.5,
-    "ambient": 3,
-    "chiptune": 6,
-    "cinematic": 3,
-    "lofi": 4,
-    "orchestral": 2.5,
-    "studio": 4,
-    "synthwave": 4.5,
-    "techno": 7
+    "altrock": 4.5,
+    "ambient": 9.5,
+    "chiptune": 10.5,
+    "cinematic": 5.5,
+    "lofi": 9,
+    "orchestral": 10.5,
+    "studio": 9,
+    "synthwave": 9.5,
+    "techno": 8.5
   },
   "the-silent-keep": {
     "altrock": 0.5,
