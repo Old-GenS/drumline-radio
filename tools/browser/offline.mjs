@@ -24,12 +24,6 @@ console.log('service worker:', sw);
 console.log('cache:', cache.name, `${cache.files} files`);
 console.log('installable:', install.length === 0 ? 'yes' : JSON.stringify(install));
 
-// The holiday backdrops are cached on demand, not precached: open the holiday player once while
-// online so the worker stores the first carol's backdrop before the network is switched off.
-await page.goto(new URL('xmas/', url).href, 2500);
-await sleep(1500);
-await page.goto(url, 1500);
-
 await page.send('Network.enable');
 await page.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
 await page.send('Page.reload', {});

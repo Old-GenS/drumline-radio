@@ -54,11 +54,9 @@ function serviceWorker(): Plugin {
       // there, and a stored redirect can't answer a page load.
       const pages = ['index.html', 'xmas/'];
       const files = Object.keys(bundle).filter((file) => file !== 'instruments.html');
-      // A carol's full-size backdrop is loaded and cached on demand by the holiday player, not
-      // precached: 19 backdrops are 2.6 MB, half the install, for art the radio never shows. The
-      // small list thumbnails and the sprites stay precached.
-      const precachedPublic = publicFiles.filter((file) => !/^xmas\/[^/]+\.jpe?g$/i.test(file));
-      precached = precacheList([...files, ...pages], precachedPublic);
+      // Everything public, including the carol backdrops, is precached: a fresh install is whole
+      // offline, and every update keeps it that way.
+      precached = precacheList([...files, ...pages], publicFiles);
       const list = precached;
       // Hash the template and public file contents too, so a change to either gives a new cache.
       const contents = publicFiles.map((file) => readFileSync(join(publicDir, file)).toString('base64'));
