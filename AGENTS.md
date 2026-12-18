@@ -122,7 +122,5 @@ before a deploy now, so run `npm test` before pushing.
   `node tools/browser/offline.mjs https://radio.ogsapps.cc/` and see it print `ok`: it installs the
   app and plays the radio and the holiday page offline. Unit tests never install the service worker,
   and Cloudflare redirects `<page>/index.html` to `<page>/`, so only this check on the real site
-  shows that the installed app still opens. Test there, never on another host. The **Live install
-  check** workflow (`.github/workflows/live-check.yml`) also runs it after every push, once
-  the live site serves that exact commit, and every day; a red run means installed apps are broken.
+  shows that the installed app still opens. Test there, never on another host.
 - Files use LF line endings, UTF-8, and 2-space indents (`.gitattributes`, `.editorconfig`).
