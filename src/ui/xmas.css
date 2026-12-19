@@ -57,6 +57,7 @@ body {
   pointer-events: none;
 }
 
+/* The parts that hide while playing and idle. The carol's name (in .xmas-now) always stays. */
 .xmas-fades {
   transition: opacity 1.2s ease;
 }
