@@ -313,14 +313,14 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
 
   const rand = seeded(4242);
   const tongues: FlameTongue[] = Array.from({ length: 12 }, (_, i) => {
-    const pos = Math.min(1, Math.max(0, i / 11 + (rand() - 0.5) * 0.08));
+    const pos = Math.min(0.92, Math.max(0.08, 0.08 + (i / 11) * 0.84 + (rand() - 0.5) * 0.08));
     return {
       phase1: rand() * Math.PI * 2,
       phase2: rand() * Math.PI * 2,
       speed1: 1.5 + rand() * 2.5,
       speed2: 1.5 + rand() * 2.5,
       pos,
-      size: 0.55 + 0.75 * Math.sin(Math.PI * pos) + (rand() - 0.5) * 0.25,
+      size: 0.35 + 0.95 * Math.sin(Math.PI * pos) + (rand() - 0.5) * 0.3,
       lean: (rand() - 0.5) * 0.25,
     };
   });
@@ -484,7 +484,7 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
       ctx.globalCompositeOperation = 'lighter';
 
       // Flames: twelve uneven tongues rising from among the logs, outer flames then bright cores.
-      const flameBaseY = baseY + unit * 0.012;
+      const flameBaseY = baseY;
       for (let i = 0; i < tongues.length; i += 1) {
         const tongue = tongues[i];
         flickers[i] =
@@ -501,7 +501,7 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
         const x = fireLeft + tongue.pos * (fireRight - fireLeft);
         const w = flameH * 0.75;
         const h = flameH * 1.15;
-        ctx.globalAlpha = 0.45 + 0.25 * flicker;
+        ctx.globalAlpha = 0.3 + 0.2 * flicker;
         ctx.setTransform(ratio, 0, ratio * (tongue.lean + sway), ratio, ratio * x, ratio * flameBaseY);
         ctx.drawImage(outerFlameSprite, -w / 2, -h, w, h);
       }
@@ -513,7 +513,7 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
         const x = fireLeft + tongue.pos * (fireRight - fireLeft);
         const w = flameH * 0.42;
         const h = flameH * 0.8;
-        ctx.globalAlpha = 0.55 + 0.35 * flicker;
+        ctx.globalAlpha = 0.35 + 0.3 * flicker;
         ctx.setTransform(ratio, 0, ratio * (tongue.lean + sway), ratio, ratio * x, ratio * flameBaseY);
         ctx.drawImage(flameSprite, -w / 2, -h, w, h);
       }
@@ -529,7 +529,7 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
         const x = fireLeft + (ember.u / 0.36 + 0.5) * (fireRight - fireLeft);
         const y = baseY + unit * (0.005 + (ember.v / 0.03 + 0.5) * 0.035);
         const pulse = 0.5 + 0.5 * Math.sin(now * ember.speed + ember.phase);
-        ctx.globalAlpha = 0.4 + 0.6 * pulse;
+        ctx.globalAlpha = 0.15 + 0.35 * pulse;
         ctx.drawImage(sparkSprite, x - ember.size / 2, y - ember.size / 2, ember.size, ember.size);
       }
 

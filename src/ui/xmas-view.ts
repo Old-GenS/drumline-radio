@@ -206,7 +206,7 @@ export function scenePath(base: string, name: SceneName): string {
  * the flames stand on the logs between `left` and `right` with their base at `base`; `top` is
  * the top of the firebox opening, where sparks fade out up the chimney.
  */
-export const FIREPLACE_FIRE = { left: 0.43, right: 0.6, base: 0.8, top: 0.53, cx: 0.51 };
+export const FIREPLACE_FIRE = { left: 0.45, right: 0.575, base: 0.755, top: 0.5, cx: 0.51 };
 
 /** Where the chosen scene is remembered on this device. */
 export const SCENE_KEY = 'drumline-radio-xmas-scene';
