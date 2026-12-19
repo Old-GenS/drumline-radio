@@ -83,7 +83,7 @@ Songs are sorted by category, then home style (in the order of `STYLES`), then t
   a cached layer only when it changes, the canvas capped at 1.25 device pixels per CSS pixel, and the
   vignette and the playhead's beam done in CSS. `xmas-view.ts` holds its pure parts (play order, which
   layer a role draws in, where a pitch sits), so they can be tested. A ☰ button opens a list of the carols in play order (`renderList` in `src/xmas.ts`), where a click plays one and a Shuffle / In order switch sets the order, saved under `drumline-radio-xmas-order`; `reorder` in `xmas-view.ts` keeps the playing carol in place when the order changes. The radio's header shows a
-  Holiday link to it from December 1 to January 6. When a carol ends, `onEnded` in `src/xmas.ts` shows the next carol at once and starts it after `CAROL_GAP_MS` (`xmas-view.ts`), so its backdrop fades in during the quiet; next, previous, play/pause and the carol list end the gap at once.
+  Holiday link to it from December 1 to January 6. When a carol ends, `onEnded` in `src/xmas.ts` shows the next carol at once and starts it after `CAROL_GAP_MS` (`xmas-view.ts`), so its backdrop fades in during the quiet; next, previous, play/pause and the carol list end the gap at once. The Media Session API gives the system's media controls the carol's title, composer and backdrop (`carolMediaInfo` in `xmas-view.ts`) and answers play, pause, next and previous; on a phone, play from those controls is ignored while the page is hidden.
 
 ## Roles: why remix works
 

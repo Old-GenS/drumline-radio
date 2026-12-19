@@ -8,8 +8,11 @@ import { inHolidaySeason } from '../src/ui/view';
 import {
   BACKDROP_BANDS,
   backdropPath,
+  BACKDROP_SIZE,
   CAROL_GAP_MS,
+  carolByline,
   carolIndices,
+  carolMediaInfo,
   IDLE_HIDE_MS,
   MAX_SCENE_RATIO,
   sceneRatio,
@@ -161,6 +164,45 @@ describe('backdrops', () => {
       expect(top).toBeGreaterThanOrEqual(0);
       expect(bottom).toBeLessThanOrEqual(1);
       expect(top).toBeLessThan(bottom);
+    }
+  });
+});
+
+describe('media info', () => {
+  it('puts a numeric year after the composer, and omits anything else', () => {
+    expect(carolByline('Felix Mendelssohn', '1840')).toBe('Felix Mendelssohn · 1840');
+    expect(carolByline('Traditional (English)', '')).toBe('Traditional (English)');
+    expect(carolByline('Traditional', 'c. medieval')).toBe('Traditional');
+  });
+
+  it('builds the metadata the system media controls show', () => {
+    expect(
+      carolMediaInfo('Silent Night', 'Franz Xaver Gruber', '1818', 'https://x.test/xmas/silent-night.jpg'),
+    ).toEqual({
+      title: 'Silent Night',
+      artist: 'Franz Xaver Gruber · 1818',
+      album: 'Holiday Radio',
+      artwork: [{ src: 'https://x.test/xmas/silent-night.jpg', sizes: BACKDROP_SIZE, type: 'image/jpeg' }],
+    });
+  });
+
+  it('matches BACKDROP_SIZE to every painted backdrop', () => {
+    const dir = join(__dirname, '../public/xmas');
+    const backdrops = readdirSync(dir).filter((file) => file.endsWith('.jpg'));
+    expect(backdrops.length).toBeGreaterThan(0);
+    for (const file of backdrops) {
+      const data = readFileSync(join(dir, file));
+      let marker = -1;
+      for (let i = 0; i + 7 < data.length; i += 1) {
+        if (data[i] === 0xff && (data[i + 1] === 0xc0 || data[i + 1] === 0xc2)) {
+          marker = i;
+          break;
+        }
+      }
+      expect(marker, file).toBeGreaterThan(-1);
+      const height = data.readUInt16BE(marker + 5);
+      const width = data.readUInt16BE(marker + 7);
+      expect(`${width}x${height}`, file).toBe(BACKDROP_SIZE);
     }
   });
 });

@@ -92,6 +92,31 @@ export function thumbPath(base: string, id: string): string {
   return `${base}xmas/thumbs/${id}.jpg`;
 }
 
+/** The line under a carol's title: its composer, and the year when the year holds a number. */
+export function carolByline(composer: string, year: string): string {
+  return /\d/.test(year) ? `${composer} · ${year}` : composer;
+}
+
+/** Width and height of the painted backdrops in public/xmas/, for the media artwork. */
+export const BACKDROP_SIZE = '1376x768';
+
+export interface CarolMediaInfo {
+  title: string;
+  artist: string;
+  album: string;
+  artwork: { src: string; sizes: string; type: string }[];
+}
+
+/** What the system media controls show for a carol; `artworkUrl` is the backdrop's absolute URL. */
+export function carolMediaInfo(title: string, composer: string, year: string, artworkUrl: string): CarolMediaInfo {
+  return {
+    title,
+    artist: carolByline(composer, year),
+    album: 'Holiday Radio',
+    artwork: [{ src: artworkUrl, sizes: BACKDROP_SIZE, type: 'image/jpeg' }],
+  };
+}
+
 export interface LayerRange {
   low: number;
   high: number;

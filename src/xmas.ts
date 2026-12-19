@@ -7,7 +7,9 @@ import { createScene } from './ui/xmas-scene';
 import {
   backdropPath,
   CAROL_GAP_MS,
+  carolByline,
   carolIndices,
+  carolMediaInfo,
   ORDER_KEY,
   parseOrder,
   reorder,
@@ -70,10 +72,12 @@ function showSong(): void {
   if (!current) return;
   const meta = current.song.meta;
   titleEl.textContent = meta.title;
-  bylineEl.textContent = /\d/.test(meta.year) ? `${meta.composer} · ${meta.year}` : meta.composer;
+  bylineEl.textContent = carolByline(meta.composer, meta.year);
   eyebrowEl.textContent = `Carol ${at + 1} of ${order.length}`;
   document.title = `${meta.title} · Holiday Radio`;
-  scene.setBackdrop(backdropPath(import.meta.env.BASE_URL, current.id), wakeScene);
+  const backdrop = backdropPath(import.meta.env.BASE_URL, current.id);
+  scene.setBackdrop(backdrop, wakeScene);
+  setMediaInfo(meta.title, meta.composer, meta.year, backdrop);
   // Before the first play there is no engine yet, so the length comes from the song itself.
   if (!engine) timeEl.textContent = `0:00 / ${formatTime(lengthOf(order[at]))}`;
   renderList();
@@ -230,6 +234,7 @@ function update(): void {
   root.dataset.playing = String(playing);
   playButton.setAttribute('aria-label', playing ? 'Pause' : 'Play');
   wake.set(playing);
+  setMediaState(playing);
 }
 
 function poke(): void {
@@ -346,6 +351,42 @@ document.addEventListener('visibilitychange', () => {
   }
   update();
 });
+
+// The system's media controls (media keys, the lock screen and notification pop-ups).
+const mediaSession = 'mediaSession' in navigator ? navigator.mediaSession : null;
+let mediaState: MediaSessionPlaybackState = 'none';
+
+function setMediaInfo(title: string, composer: string, year: string, backdrop: string): void {
+  if (!mediaSession || typeof MediaMetadata === 'undefined') return;
+  const artwork = new URL(backdrop, document.baseURI).href;
+  mediaSession.metadata = new MediaMetadata(carolMediaInfo(title, composer, year, artwork));
+}
+
+function setMediaState(playing: boolean): void {
+  const next: MediaSessionPlaybackState = playing ? 'playing' : 'paused';
+  if (!mediaSession || next === mediaState) return;
+  mediaState = next;
+  mediaSession.playbackState = next;
+}
+
+function onMediaAction(action: MediaSessionAction, handler: () => void): void {
+  try {
+    mediaSession?.setActionHandler(action, handler);
+  } catch {
+    // This browser doesn't offer this action.
+  }
+}
+
+const isPlaying = () => (engine?.playing ?? false) || inGap();
+onMediaAction('play', () => {
+  if (pauseWhenHidden && document.hidden) return;
+  if (!isPlaying()) togglePlay();
+});
+onMediaAction('pause', () => {
+  if (isPlaying()) togglePlay();
+});
+onMediaAction('nexttrack', () => required<HTMLButtonElement>('#xmas-next').click());
+onMediaAction('previoustrack', () => required<HTMLButtonElement>('#xmas-prev').click());
 
 // The scene animates while music plays, while the seek bar is dragged, and for a couple of seconds
 // after any change (so a new backdrop can fade in and the snow can settle). Once paused and idle
