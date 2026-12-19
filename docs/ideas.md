@@ -94,6 +94,60 @@ each flagged song before changing it: a flag is either a real mix problem (fix t
 
 Start with The Silent Keep and Ivory and Ash, which have the most buried parts.
 
+## Holiday Radio: quick wins and ambient scenes
+
+Ideas for the holiday page (`xmas/`, `src/xmas.ts`, `src/ui/xmas-*.ts`), discussed in December 2026.
+Suggested order: the gap between carols and the media controls first, then the Fireplace scene.
+
+### Quick wins
+
+- **A gap between carols:** `onEnded` in `src/xmas.ts` starts the next carol on the very next frame,
+  while its backdrop is still fading in (`BACKDROP_FADE`, 2.5 s, in `src/ui/xmas-scene.ts`). Leave
+  2 to 3 seconds of silence and let the new backdrop fade in during it, as a radio would.
+- **Media controls:** neither page uses the Media Session API. Set the title and composer, and answer
+  play, pause, next and previous, so the keyboard's media keys and the system's media pop-up work.
+- **A sleep timer:** 30, 60 or 90 minutes, or "after this carol". When the time is up it finishes the
+  carol that's playing and stops, rather than cutting off mid-phrase.
+- **Up next:** show the next carol's name under the title for the last 15 seconds or so of each carol.
+- **A clock:** an optional small clock in a corner, for a TV left on all evening.
+
+### Ambient scenes
+
+A second way to show the page: instead of the score scrolling past as lights and cottages, a calm
+scene plays while the carols go on as now. The scene is already its own piece (`createScene()`
+returns a `Scene` with `draw(timeline, position, playing)` and `setBackdrop()`), so an ambient scene
+is another `Scene`. A switch next to the ☰ button (Score / Fireplace / …) picks one and is
+remembered on the device (a `drumline-radio-` key, with `localStorage` in `try`/`catch`). The player,
+controls, carol list and play order stay the same.
+
+- **Ambient, but listening:** no score, but the scene still reacts a little to the music: the fire
+  swells slightly on bass notes and throws a few more sparks on loud drum hits. It gets the notes
+  from the timeline it is already given.
+- **Light to load:** one painted background per scene (made with Krea, as the carol backdrops are),
+  with the motion drawn on the canvas over it: flames, embers, snow, candlelight. No video loops:
+  the service worker precaches every file in `public/`, so a video would add tens of megabytes to
+  the installed app. The holiday images are 2.7 MB now.
+- **Keep it smooth:** the same rules as the score scene: sprites made once, no canvas shadows or
+  gradients made per frame, and nothing redrawn while paused.
+- **Crackle sound (maybe):** a faint fire crackle made in the browser with no audio file, with its
+  own switch, off by default, since it would sit under every carol.
+
+Scene ideas, the first one first:
+
+1. **Fireplace:** a stone hearth with stockings and a mantel clock, the flames drawn live, embers
+   drifting up, an occasional log pop.
+2. **Frosted window:** looking out from a dark room at a snowy street. Snow falls outside, frost
+   slowly creeps in at the corners of the glass, a candle on the sill flickers.
+3. **Snow globe:** the village inside a glass globe. The snow settles over time, and the globe gets
+   a gentle shake at the start of each carol.
+4. **Tree close-up:** soft, out-of-focus tree lights that breathe slowly, with brighter twinkles on
+   the melody notes.
+5. **Cabin under the northern lights:** reuses the aurora the score scene already draws for the pad.
+6. **Model train round the tree:** a small train circles the base of the tree, with steam puffs on
+   the beat. Charming, but the most work.
+
+Until a scene's painting is made, the scene can draw a simple placeholder of its own on the canvas.
+
 ## Smaller ideas
 
 - **Safe-notes helper for composers:** list the notes that fit each chord of a song's `# chords:`
