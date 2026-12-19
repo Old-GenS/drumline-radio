@@ -6,6 +6,7 @@ import { load as loadStored, required, save } from './ui/dom';
 import { createScene } from './ui/xmas-scene';
 import {
   backdropPath,
+  CAROL_GAP_MS,
   carolIndices,
   ORDER_KEY,
   parseOrder,
@@ -57,6 +58,9 @@ let at = 0;
 let engine: Engine | null = null;
 let lastInput = performance.now();
 
+/** The timer that starts the next carol after the gap, while one is pending. */
+let gapTimer: number | null = null;
+
 function entry() {
   return LIBRARY[order[at]];
 }
@@ -87,6 +91,7 @@ function load(): void {
 
 /** Moves `delta` carols on; past the last one, a new shuffled round starts. */
 function step(delta: number): void {
+  const resume = cancelGap();
   at += delta;
   if (at >= order.length) {
     if (mode === 'shuffle') order = shuffled(carols, Math.random, order[order.length - 1]);
@@ -94,8 +99,25 @@ function step(delta: number): void {
   } else if (at < 0) {
     at = order.length - 1;
   }
-  if (engine) load();
-  else showSong();
+  if (engine) {
+    load();
+    if (resume) engine.play();
+  } else {
+    showSong();
+  }
+}
+
+/** True while the radio is between two carols: counted as playing, though the engine is silent. */
+function inGap(): boolean {
+  return gapTimer !== null;
+}
+
+/** Ends the gap early; returns whether there was one. */
+function cancelGap(): boolean {
+  if (gapTimer === null) return false;
+  window.clearTimeout(gapTimer);
+  gapTimer = null;
+  return true;
 }
 
 function ensureEngine(): Engine {
@@ -103,7 +125,12 @@ function ensureEngine(): Engine {
   const created = new Engine(new AudioContext());
   created.onEnded = () => {
     step(1);
-    created.play();
+    gapTimer = window.setTimeout(() => {
+      gapTimer = null;
+      created.play();
+      update();
+    }, CAROL_GAP_MS);
+    update();
   };
   engine = created;
   load();
@@ -113,6 +140,7 @@ function ensureEngine(): Engine {
 function playCarol(index: number): void {
   const position = order.indexOf(index);
   if (position === -1) return;
+  cancelGap();
   at = position;
   const hadEngine = engine !== null;
   const active = ensureEngine();
@@ -187,6 +215,10 @@ function closePanel(): void {
 }
 
 function togglePlay(): void {
+  if (cancelGap()) {
+    update();
+    return;
+  }
   const active = ensureEngine();
   if (active.playing) active.pause();
   else active.play();
@@ -194,7 +226,7 @@ function togglePlay(): void {
 }
 
 function update(): void {
-  const playing = engine?.playing ?? false;
+  const playing = (engine?.playing ?? false) || inGap();
   root.dataset.playing = String(playing);
   playButton.setAttribute('aria-label', playing ? 'Pause' : 'Play');
   wake.set(playing);
@@ -300,6 +332,11 @@ const pauseWhenHidden = isMobileDevice(navigator);
 let pausedWhenHidden = false;
 document.addEventListener('visibilitychange', () => {
   if (!pauseWhenHidden || !engine) return;
+  if (document.hidden && cancelGap()) {
+    pausedWhenHidden = true;
+    update();
+    return;
+  }
   if (document.hidden && engine.playing) {
     engine.pause();
     pausedWhenHidden = true;

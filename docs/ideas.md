@@ -97,13 +97,10 @@ Start with The Silent Keep and Ivory and Ash, which have the most buried parts.
 ## Holiday Radio: quick wins and ambient scenes
 
 Ideas for the holiday page (`xmas/`, `src/xmas.ts`, `src/ui/xmas-*.ts`), discussed in December 2026.
-Suggested order: the gap between carols and the media controls first, then the Fireplace scene.
+Suggested order: the media controls first, then the Fireplace scene.
 
 ### Quick wins
 
-- **A gap between carols:** `onEnded` in `src/xmas.ts` starts the next carol on the very next frame,
-  while its backdrop is still fading in (`BACKDROP_FADE`, 2.5 s, in `src/ui/xmas-scene.ts`). Leave
-  2 to 3 seconds of silence and let the new backdrop fade in during it, as a radio would.
 - **Media controls:** neither page uses the Media Session API. Set the title and composer, and answer
   play, pause, next and previous, so the keyboard's media keys and the system's media pop-up work.
 - **A sleep timer:** 30, 60 or 90 minutes, or "after this carol". When the time is up it finishes the

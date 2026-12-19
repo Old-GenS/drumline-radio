@@ -139,6 +139,9 @@ export const BULB_COLOURS = ['#ff4d5e', '#ffc94d', '#4dff8a', '#4db8ff', '#ff7ad
 /** Seconds of no input before the holiday player hides its controls while playing. */
 export const IDLE_HIDE_MS = 3500;
 
+/** Silence between two carols, in ms, long enough for the next backdrop to fade in (BACKDROP_FADE). */
+export const CAROL_GAP_MS = 2800;
+
 /** Whether the controls should hide: only while playing, and after the idle time. */
 export function shouldHideControls(idleMs: number, playing: boolean): boolean {
   return playing && idleMs >= IDLE_HIDE_MS;

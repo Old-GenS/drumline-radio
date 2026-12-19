@@ -8,6 +8,7 @@ import { inHolidaySeason } from '../src/ui/view';
 import {
   BACKDROP_BANDS,
   backdropPath,
+  CAROL_GAP_MS,
   carolIndices,
   IDLE_HIDE_MS,
   MAX_SCENE_RATIO,
@@ -97,6 +98,13 @@ describe('layers', () => {
     expect(layerY('lights', range, 66)).toBeLessThan(layerY('lights', range, 64));
     expect(layerY('lights', range, 90)).toBeCloseTo(top);
     expect(layerY('lights', undefined, 60)).toBeCloseTo((top + bottom) / 2);
+  });
+});
+
+describe('CAROL_GAP_MS', () => {
+  it('is between 2000 and 3000 inclusive', () => {
+    expect(CAROL_GAP_MS).toBeGreaterThanOrEqual(2000);
+    expect(CAROL_GAP_MS).toBeLessThanOrEqual(3000);
   });
 });
 
