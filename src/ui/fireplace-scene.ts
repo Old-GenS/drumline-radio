@@ -2,7 +2,8 @@ import { notesBetween } from 'toneweft';
 import type { ScheduledNote, Timeline } from 'toneweft';
 import type { Scene } from './xmas-scene';
 import { FIREPLACE_FIRE, sceneRatio } from './xmas-view';
-import { fireResponse, nextSwell } from './fireplace-view';
+import { fireProfile, fireResponse, fireSize, nextEnergy, nextSwell } from './fireplace-view';
+import type { FireProfile } from './fireplace-view';
 import type { FireNote } from './fireplace-view';
 
 /**
@@ -335,6 +336,9 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
   const sparks: FireSpark[] = [];
   let sparkAccumulator = 0;
   let swell = 0;
+  let energy = 0;
+  let profiled: Timeline | null = null;
+  let profile: FireProfile | null = null;
   let lastTime = performance.now() / 1000;
   let lastPosition = 0;
   let painting: HTMLImageElement | null = null;
@@ -444,8 +448,19 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
         }
       }
       lastPosition = position;
-      const { swell: push, sparks: sparkCount } = fireResponse(started);
+      if (timeline && timeline !== profiled) {
+        profiled = timeline;
+        profile = fireProfile(
+          timeline.notes.map((note) => ({ role: timeline.song.tracks[note.track]?.role ?? 'lead', velocity: note.velocity })),
+          timeline.duration,
+        );
+      }
+      const { swell: push, sparks: sparkCount, loudness } = profile
+        ? fireResponse(started, profile)
+        : { swell: 0, sparks: 0, loudness: 0 };
       swell = nextSwell(swell, push, dt);
+      energy = nextEnergy(energy, loudness, dt, profile?.rate ?? 1);
+      const size = fireSize(energy, swell);
 
       const cx = width / 2;
       const H = height;
@@ -482,7 +497,7 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
         const tongue = tongues[i];
         const flicker = flickers[i];
         const sway = Math.sin(now * (tongue.speed1 * 0.7) * Math.PI * 2 + tongue.phase2) * 0.08;
-        const flameH = unit * 0.15 * tongue.size * (0.7 + 0.3 * flicker) * (1 + swell);
+        const flameH = unit * 0.15 * tongue.size * (0.7 + 0.3 * flicker) * size;
         const x = fireLeft + tongue.pos * (fireRight - fireLeft);
         const w = flameH * 0.75;
         const h = flameH * 1.15;
@@ -494,7 +509,7 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
         const tongue = tongues[i];
         const flicker = flickers[i];
         const sway = Math.sin(now * (tongue.speed1 * 0.7) * Math.PI * 2 + tongue.phase2) * 0.08;
-        const flameH = unit * 0.15 * tongue.size * (0.7 + 0.3 * flicker) * (1 + swell);
+        const flameH = unit * 0.15 * tongue.size * (0.7 + 0.3 * flicker) * size;
         const x = fireLeft + tongue.pos * (fireRight - fireLeft);
         const w = flameH * 0.42;
         const h = flameH * 0.8;
@@ -505,8 +520,8 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
       // Glow over the fire, brightening with the flame.
-      const glowSize = (fireRight - fireLeft) * (3.2 + swell * 2);
-      ctx.globalAlpha = Math.min(1, 0.35 + 0.15 * (flickers[0] ?? 0) + swell);
+      const glowSize = (fireRight - fireLeft) * (2.4 + size * 1.2);
+      ctx.globalAlpha = Math.min(1, 0.15 + 0.25 * size + 0.15 * (flickers[0] ?? 0));
       ctx.drawImage(glowSprite, fireCx - glowSize / 2, baseY - unit * 0.06 - glowSize / 2, glowSize, glowSize);
 
       // Embers along the logs.
