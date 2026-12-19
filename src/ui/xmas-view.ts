@@ -193,6 +193,29 @@ export function parseOrder(stored: string | null): PlayOrder {
   return stored === 'title' ? 'title' : 'shuffle';
 }
 
+/** Which picture plays behind the carols. */
+export type SceneName = 'score' | 'fireplace';
+
+/** The painted background of an ambient scene, served from public/xmas/scenes/. */
+export function scenePath(base: string, name: SceneName): string {
+  return `${base}xmas/scenes/${name}.jpg`;
+}
+
+/**
+ * Where the fire sits in the fireplace painting, as fractions of the image's width and height:
+ * the flames stand on the logs between `left` and `right` with their base at `base`; `top` is
+ * the top of the firebox opening, where sparks fade out up the chimney.
+ */
+export const FIREPLACE_FIRE = { left: 0.43, right: 0.6, base: 0.8, top: 0.53, cx: 0.51 };
+
+/** Where the chosen scene is remembered on this device. */
+export const SCENE_KEY = 'drumline-radio-xmas-scene';
+
+/** The stored scene, or the score scene when nothing (or something unknown) is stored. */
+export function parseSceneName(stored: string | null): SceneName {
+  return stored === 'fireplace' ? 'fireplace' : 'score';
+}
+
 /** The indices sorted by their titles (`titles[index]`), A to Z, ignoring case. */
 export function titleOrder(indices: number[], titles: string[]): number[] {
   return indices

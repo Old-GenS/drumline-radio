@@ -4,6 +4,8 @@ import { LIBRARY } from './music/library';
 import { trimFor } from './song-levels';
 import { load as loadStored, required, save } from './ui/dom';
 import { createScene } from './ui/xmas-scene';
+import type { Scene } from './ui/xmas-scene';
+import { createFireplaceScene } from './ui/fireplace-scene';
 import {
   backdropPath,
   CAROL_GAP_MS,
@@ -12,7 +14,10 @@ import {
   carolMediaInfo,
   ORDER_KEY,
   parseOrder,
+  parseSceneName,
   reorder,
+  SCENE_KEY,
+  scenePath,
   SEEK_PAGE,
   SEEK_STEP,
   seekPosition,
@@ -21,7 +26,7 @@ import {
   thumbPath,
   titleOrder,
 } from './ui/xmas-view';
-import type { PlayOrder } from './ui/xmas-view';
+import type { PlayOrder, SceneName } from './ui/xmas-view';
 import { formatTime, isMobileDevice } from './ui/view';
 import { createWakeLock } from './ui/wake';
 
@@ -38,7 +43,13 @@ const listButton = required<HTMLButtonElement>('#xmas-list');
 const panel = required<HTMLElement>('#xmas-panel');
 const panelClose = required<HTMLButtonElement>('#xmas-panel-close');
 const carolsEl = required<HTMLOListElement>('#xmas-carols');
-const scene = createScene(required<HTMLCanvasElement>('#xmas-scene'), import.meta.env.BASE_URL);
+const canvas = required<HTMLCanvasElement>('#xmas-scene');
+const scoreScene = createScene(canvas, import.meta.env.BASE_URL);
+const fireplaceScene = createFireplaceScene(canvas);
+fireplaceScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'fireplace'), wakeScene);
+let sceneName: SceneName = parseSceneName(loadStored(SCENE_KEY));
+let scene: Scene = sceneName === 'fireplace' ? fireplaceScene : scoreScene;
+root.dataset.scene = sceneName;
 const wake = createWakeLock();
 
 const carols = carolIndices(LIBRARY.map((entry) => entry.song.meta.category));
@@ -76,7 +87,7 @@ function showSong(): void {
   eyebrowEl.textContent = `Carol ${at + 1} of ${order.length}`;
   document.title = `${meta.title} · Holiday Radio`;
   const backdrop = backdropPath(import.meta.env.BASE_URL, current.id);
-  scene.setBackdrop(backdrop, wakeScene);
+  scoreScene.setBackdrop(backdrop, wakeScene);
   setMediaInfo(meta.title, meta.composer, meta.year, backdrop);
   // Before the first play there is no engine yet, so the length comes from the song itself.
   if (!engine) timeEl.textContent = `0:00 / ${formatTime(lengthOf(order[at]))}`;
@@ -201,6 +212,23 @@ function syncOrderButtons(): void {
   }
 }
 
+const sceneButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.xmas-scene-option'));
+
+function syncSceneButtons(): void {
+  for (const button of sceneButtons) {
+    button.setAttribute('aria-checked', String(button.dataset.scene === sceneName));
+  }
+}
+
+function setScene(next: SceneName): void {
+  sceneName = next;
+  save(SCENE_KEY, next);
+  scene = next === 'fireplace' ? fireplaceScene : scoreScene;
+  root.dataset.scene = next;
+  syncSceneButtons();
+  wakeScene();
+}
+
 function openPanel(): void {
   if (lengths.size < carols.length) {
     for (const index of carols) lengthOf(index);
@@ -256,6 +284,10 @@ for (const button of orderButtons) {
   button.addEventListener('click', () => setMode(button.dataset.order as PlayOrder));
 }
 syncOrderButtons();
+for (const button of sceneButtons) {
+  button.addEventListener('click', () => setScene(parseSceneName(button.dataset.scene ?? null)));
+}
+syncSceneButtons();
 required<HTMLButtonElement>('#xmas-next').addEventListener('click', () => step(1));
 required<HTMLButtonElement>('#xmas-prev').addEventListener('click', () => {
   if (engine && engine.position > 3) engine.seek(0);

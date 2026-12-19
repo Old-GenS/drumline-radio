@@ -13,8 +13,10 @@ import {
   carolByline,
   carolIndices,
   carolMediaInfo,
+  FIREPLACE_FIRE,
   IDLE_HIDE_MS,
   MAX_SCENE_RATIO,
+  scenePath,
   sceneRatio,
   seekPosition,
   thumbPath,
@@ -23,7 +25,9 @@ import {
   layerRanges,
   layerY,
   parseOrder,
+  parseSceneName,
   reorder,
+  SCENE_KEY,
   shouldHideControls,
   shuffled,
   titleOrder,
@@ -159,6 +163,25 @@ describe('backdrops', () => {
     expect(thumbPath('/drumline-radio/', 'silent-night')).toBe('/drumline-radio/xmas/thumbs/silent-night.jpg');
   });
 
+  it('builds a scene painting path under the site base', () => {
+    expect(scenePath('/drumline-radio/', 'fireplace')).toBe('/drumline-radio/xmas/scenes/fireplace.jpg');
+  });
+
+  it('has the Fireplace painting in public/xmas/scenes/', () => {
+    expect(existsSync(join(__dirname, '../public', scenePath('', 'fireplace')))).toBe(true);
+  });
+
+  it('places the fireplace fire inside the painting', () => {
+    const { left, right, base, top, cx } = FIREPLACE_FIRE;
+    expect(left).toBeGreaterThan(0);
+    expect(cx).toBeGreaterThan(left);
+    expect(right).toBeGreaterThan(cx);
+    expect(right).toBeLessThan(1);
+    expect(top).toBeGreaterThan(0);
+    expect(base).toBeGreaterThan(top);
+    expect(base).toBeLessThan(1);
+  });
+
   it('keeps every band on screen over a backdrop', () => {
     for (const [top, bottom] of Object.values(BACKDROP_BANDS)) {
       expect(top).toBeGreaterThanOrEqual(0);
@@ -247,6 +270,19 @@ describe('parseOrder', () => {
     expect(parseOrder('')).toBe('shuffle');
     expect(parseOrder('shuffle')).toBe('shuffle');
     expect(parseOrder('x')).toBe('shuffle');
+  });
+});
+
+describe('parseSceneName', () => {
+  it('reads fireplace, and defaults everything else to score', () => {
+    expect(parseSceneName('fireplace')).toBe('fireplace');
+    expect(parseSceneName('score')).toBe('score');
+    expect(parseSceneName(null)).toBe('score');
+    expect(parseSceneName('bogus')).toBe('score');
+  });
+
+  it('stores the choice under a drumline-radio- key', () => {
+    expect(SCENE_KEY.startsWith('drumline-radio-')).toBe(true);
   });
 });
 

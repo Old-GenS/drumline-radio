@@ -97,7 +97,7 @@ Start with The Silent Keep and Ivory and Ash, which have the most buried parts.
 ## Holiday Radio: quick wins and ambient scenes
 
 Ideas for the holiday page (`xmas/`, `src/xmas.ts`, `src/ui/xmas-*.ts`), discussed in December 2026.
-Suggested order: the Fireplace scene first.
+Suggested order: the other scenes, one at a time.
 
 ### Quick wins
 
@@ -109,16 +109,8 @@ Suggested order: the Fireplace scene first.
 
 ### Ambient scenes
 
-A second way to show the page: instead of the score scrolling past as lights and cottages, a calm
-scene plays while the carols go on as now. The scene is already its own piece (`createScene()`
-returns a `Scene` with `draw(timeline, position, playing)` and `setBackdrop()`), so an ambient scene
-is another `Scene`. A switch next to the ☰ button (Score / Fireplace / …) picks one and is
-remembered on the device (a `drumline-radio-` key, with `localStorage` in `try`/`catch`). The player,
-controls, carol list and play order stay the same.
+The Fireplace scene is built (`src/ui/fireplace-scene.ts`, Score / Fireplace switch next to the ☰ button, painted hearth in `public/xmas/scenes/`). Next: more scenes, each another `Scene` with its painting in `public/xmas/scenes/`, added to the switch.
 
-- **Ambient, but listening:** no score, but the scene still reacts a little to the music: the fire
-  swells slightly on bass notes and throws a few more sparks on loud drum hits. It gets the notes
-  from the timeline it is already given.
 - **Light to load:** one painted background per scene (made with Krea, as the carol backdrops are),
   with the motion drawn on the canvas over it: flames, embers, snow, candlelight. No video loops:
   the service worker precaches every file in `public/`, so a video would add tens of megabytes to
@@ -130,8 +122,7 @@ controls, carol list and play order stay the same.
 
 Scene ideas, the first one first:
 
-1. **Fireplace:** a stone hearth with stockings and a mantel clock, the flames drawn live, embers
-   drifting up, an occasional log pop.
+1. **Fireplace:** built. Still to do: an occasional log pop.
 2. **Frosted window:** looking out from a dark room at a snowy street. Snow falls outside, frost
    slowly creeps in at the corners of the glass, a candle on the sill flickers.
 3. **Snow globe:** the village inside a glass globe. The snow settles over time, and the globe gets
@@ -142,7 +133,7 @@ Scene ideas, the first one first:
 6. **Model train round the tree:** a small train circles the base of the tree, with steam puffs on
    the beat. Charming, but the most work.
 
-Until a scene's painting is made, the scene can draw a simple placeholder of its own on the canvas.
+Each scene can draw a simple placeholder of its own until its painting loads, as the Fireplace does.
 
 ## Smaller ideas
 

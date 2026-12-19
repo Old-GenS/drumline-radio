@@ -50,6 +50,10 @@ body {
   pointer-events: none;
 }
 
+.xmas[data-scene='fireplace'] .xmas-beam {
+  display: none;
+}
+
 .xmas-vignette {
   position: absolute;
   inset: 0;
@@ -108,8 +112,29 @@ body {
   padding: 48px 32px 26px;
   background: linear-gradient(to top, rgba(6, 8, 26, 0.75), rgba(6, 8, 26, 0));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 4px;
+}
+
+/* In the Fireplace the fire sits low in the middle, so the carol's name moves up over the mantel
+   and the controls stay along the bottom, below the logs. */
+.xmas[data-scene='fireplace'] .xmas-now {
+  top: 56px;
+  padding-top: 8px;
+  grid-template-rows: auto auto auto 1fr auto;
+  background: linear-gradient(to top, rgba(6, 8, 26, 0.75), rgba(6, 8, 26, 0) 140px);
+}
+
+/* The shade behind the name is on the vignette, which starts at the top edge, so it has no seam. */
+.xmas[data-scene='fireplace'] .xmas-vignette {
+  background:
+    linear-gradient(to bottom, rgba(6, 8, 26, 0.6), rgba(6, 8, 26, 0) 260px),
+    radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 8, 0.55) 100%);
+}
+
+.xmas[data-scene='fireplace'] .xmas-controls {
+  align-self: end;
 }
 
 .xmas-eyebrow {
@@ -139,6 +164,7 @@ body {
 
 .xmas-controls {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: center;
 }
@@ -321,7 +347,14 @@ body {
   gap: 6px;
 }
 
-.xmas-order-option {
+.xmas-scene-switch {
+  display: flex;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.xmas-order-option,
+.xmas-scene-option {
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 246, 230, 0.25);
@@ -332,10 +365,15 @@ body {
   cursor: pointer;
 }
 
-.xmas-order-option[aria-checked='true'] {
+.xmas-order-option[aria-checked='true'],
+.xmas-scene-option[aria-checked='true'] {
   border-color: var(--xmas-gold);
   color: var(--xmas-gold);
   background: rgba(243, 201, 105, 0.12);
+}
+
+.xmas-scene-option {
+  background: rgba(10, 14, 40, 0.55);
 }
 
 .xmas-carols {
