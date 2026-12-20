@@ -19,6 +19,7 @@ import {
   scrubTarget,
   shouldStartSaver,
   shownComposer,
+  songMediaInfo,
   stationsIn,
   stepStation,
   stylesIn,
@@ -65,6 +66,34 @@ export function startUi(): void {
   const saverTitle = required<HTMLElement>('#saver-title');
   const saverTime = required<HTMLElement>('#saver-time');
   const root = document.documentElement;
+
+  // The system's media controls (media keys, the lock screen and notification pop-ups).
+  const mediaSession = 'mediaSession' in navigator ? navigator.mediaSession : null;
+  let mediaState: MediaSessionPlaybackState = 'none';
+
+  function setMediaInfo(): void {
+    if (!mediaSession || typeof MediaMetadata === 'undefined') return;
+    const entry = LIBRARY[current];
+    if (!entry) return;
+    const meta = entry.song.meta;
+    const artwork = new URL(`${import.meta.env.BASE_URL}icons/icon-512.png`, document.baseURI).href;
+    mediaSession.metadata = new MediaMetadata(songMediaInfo(meta.title, meta.composer, meta.year, artwork));
+  }
+
+  function setMediaState(playing: boolean): void {
+    const next: MediaSessionPlaybackState = playing ? 'playing' : 'paused';
+    if (!mediaSession || next === mediaState) return;
+    mediaState = next;
+    mediaSession.playbackState = next;
+  }
+
+  function onMediaAction(action: MediaSessionAction, handler: () => void): void {
+    try {
+      mediaSession?.setActionHandler(action, handler);
+    } catch {
+      // This browser doesn't offer this action.
+    }
+  }
 
   const titleMarquee = createMarquee(titleEl);
   const subtitleMarquee = createMarquee(subtitleEl);
@@ -212,6 +241,7 @@ export function startUi(): void {
     if (!entry) return;
     const song = entry.song;
     titleMarquee.set(song.meta.title);
+    setMediaInfo();
     const name = STYLE_DEFS[style].name;
     const remix = style !== song.meta.style ? ' (remix)' : '';
     const byline =
@@ -253,6 +283,7 @@ export function startUi(): void {
     playButton.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     // Keep the screen awake whenever music plays: the phone pauses the synth when it locks.
     wake.set(playing);
+    setMediaState(playing);
     root.dataset.playing = String(playing); // read by the service worker's update reload
     if (playing && linkHash !== '') {
       linkHash = '';
@@ -315,6 +346,7 @@ export function startUi(): void {
       pendingStyle = null;
       pendingSeek = null;
       titleMarquee.set(entry.song.meta.title);
+      setMediaInfo();
       subtitleMarquee.set('Press play');
       updateBands(entry.song.meta.style);
       root.dataset.style = entry.song.meta.style;
@@ -769,6 +801,7 @@ export function startUi(): void {
   current = visible()[0] ?? 0;
   const first = LIBRARY[current];
   titleMarquee.set(first.song.meta.title);
+  setMediaInfo();
   subtitleMarquee.set('Press play');
   root.dataset.style = first.song.meta.style;
   updateBands(first.song.meta.style);
@@ -796,6 +829,15 @@ export function startUi(): void {
       updatePlayButton();
     }
   });
+  onMediaAction('play', () => {
+    if (pauseWhenHidden && document.hidden) return;
+    if (!engine?.playing) togglePlay();
+  });
+  onMediaAction('pause', () => {
+    if (engine?.playing) togglePlay();
+  });
+  onMediaAction('nexttrack', () => next());
+  onMediaAction('previoustrack', () => previous());
   consumeHash();
   requestAnimationFrame(frame);
 }

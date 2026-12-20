@@ -13,24 +13,33 @@ import {
   carolByline,
   carolIndices,
   carolMediaInfo,
+  CLOCK_KEY,
+  clockText,
   FIREPLACE_FIRE,
   IDLE_HIDE_MS,
   MAX_SCENE_RATIO,
+  nextCarol,
+  parseClock,
+  parseOrder,
+  parseSceneName,
+  parseSleepChoice,
+  reorder,
+  SCENE_KEY,
   scenePath,
   sceneRatio,
   seekPosition,
+  shouldHideControls,
+  shuffled,
+  sleepLabel,
+  sleepMinutes,
   thumbPath,
+  titleOrder,
+  UP_NEXT_SECONDS,
+  upNextText,
   LAYER_BANDS,
   LAYER_FOR_ROLE,
   layerRanges,
   layerY,
-  parseOrder,
-  parseSceneName,
-  reorder,
-  SCENE_KEY,
-  shouldHideControls,
-  shuffled,
-  titleOrder,
 } from '../src/ui/xmas-view';
 
 function song(): Song {
@@ -316,5 +325,78 @@ describe('reorder', () => {
     const result = reorder('shuffle', indices, titles, 9, () => 0.5);
     expect(result.at).toBe(0);
     expect(result.order.slice().sort()).toEqual([0, 1, 2, 3]);
+  });
+});
+
+describe('nextCarol', () => {
+  const order = [10, 20, 30];
+
+  it('gives the next carol in the middle of the order', () => {
+    expect(nextCarol(order, 0, 'shuffle')).toBe(20);
+    expect(nextCarol(order, 1, 'title')).toBe(30);
+  });
+
+  it('wraps to the first carol at the last one in title mode', () => {
+    expect(nextCarol(order, 2, 'title')).toBe(10);
+  });
+
+  it('has no next carol at the last one in shuffle mode', () => {
+    expect(nextCarol(order, 2, 'shuffle')).toBeNull();
+  });
+});
+
+describe('upNextText', () => {
+  it('shows only in the last seconds of a carol and when there is a next title', () => {
+    expect(UP_NEXT_SECONDS).toBe(15);
+    expect(upNextText(20, 'Silent Night')).toBeNull();
+    expect(upNextText(10, 'Silent Night')).toBe('Up next: Silent Night');
+    expect(upNextText(15, 'Silent Night')).toBe('Up next: Silent Night');
+    expect(upNextText(0, 'Silent Night')).toBeNull();
+    expect(upNextText(10, null)).toBeNull();
+  });
+});
+
+describe('sleep timer', () => {
+  it('reads a sleep choice and falls back to off', () => {
+    expect(parseSleepChoice('off')).toBe('off');
+    expect(parseSleepChoice('30')).toBe('30');
+    expect(parseSleepChoice('60')).toBe('60');
+    expect(parseSleepChoice('90')).toBe('90');
+    expect(parseSleepChoice('carol')).toBe('carol');
+    expect(parseSleepChoice(null)).toBe('off');
+    expect(parseSleepChoice('45')).toBe('off');
+  });
+
+  it('gives minutes for a timed choice and null otherwise', () => {
+    expect(sleepMinutes('off')).toBeNull();
+    expect(sleepMinutes('30')).toBe(30);
+    expect(sleepMinutes('60')).toBe(60);
+    expect(sleepMinutes('90')).toBe(90);
+    expect(sleepMinutes('carol')).toBeNull();
+  });
+
+  it('labels the sleep timer and rounds the time up to the minute', () => {
+    expect(sleepLabel('off', 60000)).toBe('');
+    expect(sleepLabel('carol', 60000)).toBe('Stops after this carol');
+    expect(sleepLabel('30', 29.5 * 60000)).toBe('Stops in 30 min');
+    expect(sleepLabel('30', 0)).toBe('Stops after this carol');
+  });
+});
+
+describe('clock', () => {
+  it('reads only on as on', () => {
+    expect(parseClock('on')).toBe(true);
+    expect(parseClock('off')).toBe(false);
+    expect(parseClock(null)).toBe(false);
+    expect(parseClock('')).toBe(false);
+  });
+
+  it('formats the time in the given locale', () => {
+    const text = clockText(new Date(2026, 11, 24, 21, 5), 'en-US');
+    expect(text.replace(/\s/g, ' ')).toBe('9:05 PM');
+  });
+
+  it('uses a drumline-radio- key', () => {
+    expect(CLOCK_KEY.startsWith('drumline-radio-')).toBe(true);
   });
 });

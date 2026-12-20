@@ -13,6 +13,7 @@
       <canvas class="xmas-scene" id="xmas-scene" aria-hidden="true"></canvas>
       <div class="xmas-beam" aria-hidden="true"></div>
       <div class="xmas-vignette" aria-hidden="true"></div>
+      <time class="xmas-clock" id="xmas-clock" hidden></time>
       <header class="xmas-head xmas-fades">
         <a class="xmas-back" href="../">Drumline Radio</a>
         <span class="xmas-station">Holiday Radio</span>
@@ -21,6 +22,7 @@
         <p class="xmas-eyebrow" id="xmas-eyebrow">Carols by the fire</p>
         <h1 class="xmas-title" id="xmas-title">Holiday Radio</h1>
         <p class="xmas-byline" id="xmas-byline">Press play and leave it on</p>
+        <p class="xmas-up-next" id="xmas-up-next" hidden></p>
         <div class="xmas-controls xmas-fades">
           <button type="button" class="xmas-button" id="xmas-prev" aria-label="Previous carol">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h2v12H7zM10 12l8-6v12z" /></svg>
@@ -58,6 +60,20 @@
         <div class="xmas-order" role="radiogroup" aria-label="Play order">
           <button type="button" class="xmas-order-option" role="radio" data-order="shuffle" aria-checked="true">Shuffle</button>
           <button type="button" class="xmas-order-option" role="radio" data-order="title" aria-checked="false">In order</button>
+        </div>
+        <p class="xmas-panel-label">Sleep timer</p>
+        <div class="xmas-order xmas-sleep" role="radiogroup" aria-label="Sleep timer">
+          <button type="button" class="xmas-order-option xmas-sleep-option" role="radio" data-sleep="off" aria-checked="true">Off</button>
+          <button type="button" class="xmas-order-option xmas-sleep-option" role="radio" data-sleep="30" aria-checked="false">30 min</button>
+          <button type="button" class="xmas-order-option xmas-sleep-option" role="radio" data-sleep="60" aria-checked="false">60 min</button>
+          <button type="button" class="xmas-order-option xmas-sleep-option" role="radio" data-sleep="90" aria-checked="false">90 min</button>
+          <button type="button" class="xmas-order-option xmas-sleep-option" role="radio" data-sleep="carol" aria-checked="false">After this carol</button>
+        </div>
+        <p class="xmas-sleep-left" id="xmas-sleep-left"></p>
+        <p class="xmas-panel-label">Clock in the corner</p>
+        <div class="xmas-order xmas-clock-switch" role="radiogroup" aria-label="Clock">
+          <button type="button" class="xmas-order-option" role="radio" data-clock="off" aria-checked="true">Off</button>
+          <button type="button" class="xmas-order-option" role="radio" data-clock="on" aria-checked="false">On</button>
         </div>
         <ol class="xmas-carols" id="xmas-carols"></ol>
       </aside>

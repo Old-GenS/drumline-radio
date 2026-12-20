@@ -26,6 +26,7 @@ import {
   shouldStartSaver,
   shownComposer,
   songFacts,
+  songMediaInfo,
   stationLabel,
   stationsIn,
   stepStation,
@@ -214,6 +215,28 @@ describe('songFacts', () => {
       ['Time', '4/4'],
       ['Length', '1:49'],
     ]);
+  });
+});
+
+describe('songMediaInfo', () => {
+  const artworkUrl = 'https://x.test/icons/icon-512.png';
+
+  it('puts the year after the composer when the year holds a digit', () => {
+    expect(songMediaInfo('Midnight Arcade', 'Claude, MiMo v2.6 Pro & SZ', '2026', artworkUrl)).toEqual({
+      title: 'Midnight Arcade',
+      artist: 'Claude, MiMo v2.6 Pro & SZ · 2026',
+      album: 'Drumline Radio',
+      artwork: [{ src: artworkUrl, sizes: '512x512', type: 'image/png' }],
+    });
+  });
+
+  it('omits the year when it holds no digit', () => {
+    expect(songMediaInfo('Silent Night', 'Traditional', 'c. medieval', artworkUrl).artist).toBe('Traditional');
+    expect(songMediaInfo('Silent Night', 'Traditional', '', artworkUrl).artist).toBe('Traditional');
+  });
+
+  it('gives an empty composer an empty artist even with a year', () => {
+    expect(songMediaInfo('Unknown', '', '2026', artworkUrl).artist).toBe('');
   });
 });
 

@@ -12,9 +12,14 @@ import {
   carolByline,
   carolIndices,
   carolMediaInfo,
+  CLOCK_KEY,
+  clockText,
+  nextCarol,
   ORDER_KEY,
+  parseClock,
   parseOrder,
   parseSceneName,
+  parseSleepChoice,
   reorder,
   SCENE_KEY,
   scenePath,
@@ -23,10 +28,13 @@ import {
   seekPosition,
   shouldHideControls,
   shuffled,
+  sleepLabel,
+  sleepMinutes,
   thumbPath,
   titleOrder,
+  upNextText,
 } from './ui/xmas-view';
-import type { PlayOrder, SceneName } from './ui/xmas-view';
+import type { PlayOrder, SceneName, SleepChoice } from './ui/xmas-view';
 import { formatTime, isMobileDevice } from './ui/view';
 import { createWakeLock } from './ui/wake';
 
@@ -34,7 +42,10 @@ import { createWakeLock } from './ui/wake';
 const root = required<HTMLElement>('#xmas');
 const titleEl = required<HTMLElement>('#xmas-title');
 const bylineEl = required<HTMLElement>('#xmas-byline');
+const upNextEl = required<HTMLElement>('#xmas-up-next');
 const eyebrowEl = required<HTMLElement>('#xmas-eyebrow');
+const sleepLeftEl = required<HTMLElement>('#xmas-sleep-left');
+const clockEl = required<HTMLElement>('#xmas-clock');
 const playButton = required<HTMLButtonElement>('#xmas-play');
 const progressEl = required<HTMLElement>('#xmas-progress');
 const seekEl = required<HTMLElement>('#xmas-seek');
@@ -70,6 +81,9 @@ let order = mode === 'title' ? titleOrder(carols, titles) : shuffled(carols, Mat
 let at = 0;
 let engine: Engine | null = null;
 let lastInput = performance.now();
+let sleepChoice: SleepChoice = 'off';
+let sleepDeadline: number | null = null;
+let stopAfterCarol = false;
 
 /** The timer that starts the next carol after the gap, while one is pending. */
 let gapTimer: number | null = null;
@@ -139,6 +153,15 @@ function ensureEngine(): Engine {
   if (engine) return engine;
   const created = new Engine(new AudioContext());
   created.onEnded = () => {
+    if (stopAfterCarol) {
+      step(1);
+      stopAfterCarol = false;
+      sleepDeadline = null;
+      sleepChoice = 'off';
+      syncSleepButtons();
+      update();
+      return;
+    }
     step(1);
     gapTimer = window.setTimeout(() => {
       gapTimer = null;
@@ -204,12 +227,51 @@ function renderList(): void {
   }
 }
 
-const orderButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.xmas-order-option'));
+const orderButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.xmas-order-option[data-order]'));
 
 function syncOrderButtons(): void {
   for (const button of orderButtons) {
     button.setAttribute('aria-checked', String(button.dataset.order === mode));
   }
+}
+
+const sleepButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.xmas-sleep-option'));
+
+function syncSleepButtons(): void {
+  for (const button of sleepButtons) {
+    button.setAttribute('aria-checked', String(button.dataset.sleep === sleepChoice));
+  }
+}
+
+function setSleepChoice(next: SleepChoice): void {
+  sleepChoice = next;
+  const minutes = sleepMinutes(next);
+  if (minutes !== null) {
+    sleepDeadline = Date.now() + minutes * 60000;
+    stopAfterCarol = false;
+  } else if (next === 'carol') {
+    stopAfterCarol = true;
+    sleepDeadline = null;
+  } else {
+    stopAfterCarol = false;
+    sleepDeadline = null;
+  }
+  syncSleepButtons();
+}
+
+const clockButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.xmas-clock-switch [data-clock]'));
+let clockOn = parseClock(loadStored(CLOCK_KEY));
+
+function syncClockButtons(): void {
+  for (const button of clockButtons) {
+    button.setAttribute('aria-checked', String((button.dataset.clock === 'on') === clockOn));
+  }
+}
+
+function applyClock(on: boolean): void {
+  root.dataset.clock = String(on);
+  clockEl.hidden = !on;
+  syncClockButtons();
 }
 
 const sceneButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.xmas-scene-option'));
@@ -284,6 +346,18 @@ for (const button of orderButtons) {
   button.addEventListener('click', () => setMode(button.dataset.order as PlayOrder));
 }
 syncOrderButtons();
+for (const button of sleepButtons) {
+  button.addEventListener('click', () => setSleepChoice(parseSleepChoice(button.dataset.sleep ?? null)));
+}
+syncSleepButtons();
+for (const button of clockButtons) {
+  button.addEventListener('click', () => {
+    clockOn = parseClock(button.dataset.clock ?? null);
+    save(CLOCK_KEY, clockOn ? 'on' : 'off');
+    applyClock(clockOn);
+  });
+}
+applyClock(clockOn);
 for (const button of sceneButtons) {
   button.addEventListener('click', () => setScene(parseSceneName(button.dataset.scene ?? null)));
 }
@@ -456,6 +530,25 @@ function frame(): void {
       seekEl.setAttribute('aria-valuenow', String(Math.round(position)));
       seekEl.setAttribute('aria-valuetext', `${now} of ${formatTime(duration)}`);
     }
+  }
+  const remaining = playing && !inGap() ? duration - position : Number.POSITIVE_INFINITY;
+  const nextIndex = nextCarol(order, at, mode);
+  const nextTitle = nextIndex === null ? null : LIBRARY[nextIndex].song.meta.title;
+  const upNext = upNextText(remaining, nextTitle);
+  const upNextHidden = upNext === null;
+  if (upNextEl.hidden !== upNextHidden) upNextEl.hidden = upNextHidden;
+  const upNextContent = upNext ?? '';
+  if (upNextEl.textContent !== upNextContent) upNextEl.textContent = upNextContent;
+  if (sleepDeadline !== null && Date.now() >= sleepDeadline) {
+    stopAfterCarol = true;
+    sleepDeadline = null;
+  }
+  const msLeft = sleepDeadline === null ? 0 : sleepDeadline - Date.now();
+  const sleepText = sleepLabel(sleepChoice, msLeft);
+  if (sleepLeftEl.textContent !== sleepText) sleepLeftEl.textContent = sleepText;
+  if (clockOn) {
+    const clock = clockText(new Date());
+    if (clockEl.textContent !== clock) clockEl.textContent = clock;
   }
   root.dataset.idle = String(shouldHideControls(performance.now() - lastInput, playing));
   update();

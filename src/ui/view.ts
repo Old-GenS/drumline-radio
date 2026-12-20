@@ -70,6 +70,17 @@ export function formatTime(seconds: number): string {
   return `${minutes}:${String(rest).padStart(2, '0')}`;
 }
 
+/** What the system media controls show for a song; `artworkUrl` is the app icon's absolute URL. */
+export function songMediaInfo(title: string, composer: string, year: string, artworkUrl: string) {
+  const artist = composer !== '' && /\d/.test(year) ? `${composer} · ${year}` : composer;
+  return {
+    title,
+    artist,
+    album: 'Drumline Radio',
+    artwork: [{ src: artworkUrl, sizes: '512x512', type: 'image/png' }],
+  };
+}
+
 /** How far and how long a too-long readout line scrolls back and forth. */
 export function marqueeTiming(overflowPx: number): { shift: number; seconds: number } {
   return {

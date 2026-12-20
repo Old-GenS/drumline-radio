@@ -61,6 +61,17 @@ body {
   pointer-events: none;
 }
 
+.xmas-clock {
+  position: absolute;
+  top: 52px;
+  right: 32px;
+  font-family: var(--xmas-serif);
+  font-size: clamp(18px, 2.2vw, 28px);
+  color: var(--xmas-muted);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 210, 140, 0.25);
+  pointer-events: none;
+}
+
 /* The parts that hide while playing and idle. The carol's name (in .xmas-now) always stays. */
 .xmas-fades {
   transition: opacity 1.2s ease;
@@ -122,8 +133,12 @@ body {
 .xmas[data-scene='fireplace'] .xmas-now {
   top: 56px;
   padding-top: 8px;
-  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-rows: auto auto auto auto 1fr auto;
   background: linear-gradient(to top, rgba(6, 8, 26, 0.75), rgba(6, 8, 26, 0) 140px);
+}
+
+.xmas[data-clock='true'][data-scene='fireplace'] .xmas-now {
+  padding-right: 140px;
 }
 
 /* The shade behind the name is on the vignette, which starts at the top edge, so it has no seam. */
@@ -160,6 +175,20 @@ body {
   font-family: var(--xmas-serif);
   font-size: clamp(14px, 1.6vw, 18px);
   color: var(--xmas-muted);
+}
+
+.xmas-up-next {
+  margin: 0 0 8px;
+  font-family: var(--xmas-serif);
+  font-style: italic;
+  font-size: clamp(13px, 1.4vw, 16px);
+  color: var(--xmas-gold);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 210, 140, 0.25);
+}
+
+.xmas-up-next[hidden] {
+  display: block;
+  visibility: hidden;
 }
 
 .xmas-controls {
@@ -347,6 +376,30 @@ body {
   gap: 6px;
 }
 
+.xmas-sleep {
+  flex-wrap: wrap;
+}
+
+.xmas-panel-label {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--xmas-gold);
+}
+
+/* The clock sits where the open carol list is, so it steps aside while the list is open. */
+.xmas:has(.xmas-panel:not([hidden])) .xmas-clock {
+  visibility: hidden;
+}
+
+.xmas-sleep-left {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--xmas-muted);
+  min-height: 1.2em;
+}
+
 .xmas-scene-switch {
   display: flex;
   gap: 6px;
@@ -440,6 +493,16 @@ body {
 @media (max-width: 600px) {
   .xmas-now {
     padding: 36px 18px 20px;
+  }
+
+  .xmas-clock {
+    top: 46px;
+    right: 16px;
+    font-size: 16px;
+  }
+
+  .xmas[data-clock='true'][data-scene='fireplace'] .xmas-now {
+    padding-right: 90px;
   }
 
   .xmas-head {

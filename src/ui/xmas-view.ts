@@ -193,6 +193,61 @@ export function parseOrder(stored: string | null): PlayOrder {
   return stored === 'title' ? 'title' : 'shuffle';
 }
 
+/** Seconds before a carol ends that "Up next" appears under the title. */
+export const UP_NEXT_SECONDS = 15;
+
+/**
+ * The carol after `at` in the play order. At the last carol, title order wraps to the first;
+ * shuffled order has no next until the round is shuffled again.
+ */
+export function nextCarol(order: number[], at: number, mode: PlayOrder): number | null {
+  if (order[at + 1] !== undefined) return order[at + 1];
+  return mode === 'title' ? (order[0] ?? null) : null;
+}
+
+/** The "Up next" line for the last seconds of a carol, or null when it should not show. */
+export function upNextText(remaining: number, nextTitle: string | null): string | null {
+  if (nextTitle === null || remaining <= 0 || remaining > UP_NEXT_SECONDS) return null;
+  return `Up next: ${nextTitle}`;
+}
+
+/** How long the holiday player runs before stopping, or after this carol. */
+export type SleepChoice = 'off' | '30' | '60' | '90' | 'carol';
+
+/** Reads a sleep choice; anything missing or unknown gives off. */
+export function parseSleepChoice(value: string | null): SleepChoice {
+  if (value === '30' || value === '60' || value === '90' || value === 'carol') return value;
+  return 'off';
+}
+
+/** Minutes a timed sleep choice runs; null for off and after-this-carol. */
+export function sleepMinutes(choice: SleepChoice): number | null {
+  if (choice === '30') return 30;
+  if (choice === '60') return 60;
+  if (choice === '90') return 90;
+  return null;
+}
+
+/** The sleep timer's status line. */
+export function sleepLabel(choice: SleepChoice, msLeft: number): string {
+  if (choice === 'off') return '';
+  if (choice === 'carol' || msLeft <= 0) return 'Stops after this carol';
+  return `Stops in ${Math.ceil(msLeft / 60000)} min`;
+}
+
+/** The localStorage key for the corner clock. */
+export const CLOCK_KEY = 'drumline-radio-xmas-clock';
+
+/** The stored clock switch: only 'on' turns it on. */
+export function parseClock(stored: string | null): boolean {
+  return stored === 'on';
+}
+
+/** The corner clock's text for a date, in the given locale (or the browser's). */
+export function clockText(date: Date, locale?: string): string {
+  return date.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
+}
+
 /** Which picture plays behind the carols. */
 export type SceneName = 'score' | 'fireplace';
 

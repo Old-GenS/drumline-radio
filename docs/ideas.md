@@ -99,14 +99,6 @@ Start with The Silent Keep and Ivory and Ash, which have the most buried parts.
 Ideas for the holiday page (`xmas/`, `src/xmas.ts`, `src/ui/xmas-*.ts`), discussed in December 2026.
 Suggested order: the other scenes, one at a time.
 
-### Quick wins
-
-- **Media controls on the radio:** the radio page doesn't use the Media Session API yet; the holiday page does (`src/xmas.ts`).
-- **A sleep timer:** 30, 60 or 90 minutes, or "after this carol". When the time is up it finishes the
-  carol that's playing and stops, rather than cutting off mid-phrase.
-- **Up next:** show the next carol's name under the title for the last 15 seconds or so of each carol.
-- **A clock:** an optional small clock in a corner, for a TV left on all evening.
-
 ### Ambient scenes
 
 The Fireplace scene is built (`src/ui/fireplace-scene.ts`, Score / Fireplace switch next to the ☰ button, painted hearth in `public/xmas/scenes/`). Next: more scenes, each another `Scene` with its painting in `public/xmas/scenes/`, added to the switch.
