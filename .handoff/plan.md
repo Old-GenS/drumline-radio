@@ -1,105 +1,213 @@
 ## Goal
 
-Add six public-domain carols to Drumline Radio, each built by its own generator script in `tools/arranger/`, the same way as the existing carol scripts (model: `tools/arranger/the-holly-and-the-ivy.mjs`). Each song is 2:20 to 3:00 long, has 0 unexplained clashes in the song checker, and plays in Holiday Radio (its backdrop `public/xmas/<id>.jpg` already exists). Song ids:
+Add a third ambient scene, **Window**, to the Holiday Radio page (`xmas/`): item 2 ("Frosted window") of the
+"Ambient scenes" list in `docs/ideas.md`. The painting already exists at `public/xmas/scenes/window.jpg`
+(1376 × 768, made with Krea): a dark wood-panelled room looking out through a two-sash window at a snowy
+village street at dusk, with a lit candle in a brass holder and a sprig of holly on the sill. Draw live over it:
 
-- `the-first-noel`, `o-holy-night`, `o-come-o-come-emmanuel`, `o-little-town-of-bethlehem`, `away-in-a-manger`, `carol-of-the-bells`
+1. **Snow** falling outside, seen only through the glass.
+2. **Frost** creeping in from the edges and corners of each sash as the carol plays.
+3. **Candle** flame flicker and a soft warm glow on the sill, flaring a little on the carol's accents.
+
+The scene is picked from the Score / Fireplace switch, which gets a third option, "Window".
+
+Read `AGENTS.md` first and follow its rules. Model the new scene on the Fireplace scene
+(`src/ui/fireplace-scene.ts`, `src/ui/fireplace-view.ts`): same backdrop loading, cover-fit placement, cached
+background layer, sprite approach and performance rules.
 
 ## Files to touch
 
-- `tools/arranger/the-first-noel.mjs`, `tools/arranger/o-holy-night.mjs`, `tools/arranger/o-come-o-come-emmanuel.mjs`, `tools/arranger/o-little-town-of-bethlehem.mjs`, `tools/arranger/away-in-a-manger.mjs`, `tools/arranger/carol-of-the-bells.mjs` (new)
-- `src/songs/<id>.song` for the six ids (new, written only by running the scripts)
-- `tools/arranger/about.mjs`
-- `tests/drift.test.ts`
+- `src/ui/window-view.ts` (new)
+- `tests/window-view.test.ts` (new)
+- `src/ui/window-scene.ts` (new)
+- `src/ui/xmas-view.ts`
+- `tests/xmas-view.test.ts`
+- `src/xmas.ts`
+- `xmas/index.html`
+- `src/ui/xmas.css`
+- `docs/ideas.md`
+- `docs/how-it-works.md`
 - `README.md`
-- `tools/README.md`
-- `.handoff/report.md`
 
 ## Steps
 
-### Rules for every script
+### 1. Scene name and painting layout (`src/ui/xmas-view.ts`)
 
-1. Copy the shape of `tools/arranger/the-holly-and-the-ivy.mjs`: a header comment (what the arrangement is, and the run line `node tools/arranger/<id>.mjs [outDir]`), imports only from `./lib.mjs` and `./about.mjs`, `const out = outDir();`, the tune and harmony as constants, small part-writing functions, `sectionBuilder(...)` with `section(...)` calls, then the song text with `saveSong(out, '<id>.song', text)` and a `console.log` line. Use only functions that `tools/arranger/lib.mjs` already exports (`chordBeats`, `chordRuns`, `chordTones`, `entryVelocity`, `FLATS`, `SHARPS`, `MIXED`, `heldBar`, `nearestPitch`, `noteMidi`, `noteName`, `outDir`, `R`, `saveSong`, `sectionBuilder`, `voiceLeader`, `transposeBars`, `rampHits`, and the others it exports). Do not change `lib.mjs`. Do not copy a helper function from another song's script (`npm run check:generators`, part of `npm test`, fails on copied helpers); write each song's own part functions.
-2. Song header lines, in this order: `title`, `composer`, `arranger: DeepSeek Flash, Claude Opus 5.5 & SZ`, `about: ${ABOUT['<id>']}`, `year`, `source: public-domain`, `category: carols`, `key`, `style`, `tempo`, `time`, then an `@bars <last-3>-<last> tempo=<tempo>..<about 70% of tempo>` ritardando line, then the tracks. Header comment lines start with `# <Title>, arranged by DeepSeek Flash, Claude Opus 5.5 and SZ for the <Style> style. Built by tools/arranger/<id>.mjs: ...`.
-3. Each song has **at most 8 tracks** and **at most 2 tracks on measured instruments** (measured: `grand-piano`, `concert-harp`, `harp`, `celesta`, `glockenspiel`, `tubular-bells`, `bells`, `music-box`, `nylon-guitar`, `string-bass`, `upright-bass`, `pizzicato`, `tine-keys`, `fm-rhodes`, `xylophone`, `marimba`, `vibraphone`). Synth instruments (`strings`, `string-pad`, `cello`, `concert-flute`, `oboe`, `woodwind`, `brass`, `choir-ooh`, `fm-bells`, `synth-pad`, `warm-pad`, `warm-bass`, guitars, pads, subs) are free.
-4. The melody bars below are verified against a published transcription. Use them exactly: do not change a note or a rhythm. Durations use the song format (`/4.` dotted quarter, `~` tie). Each song's first list entry is its pickup; put the pickup at the end of the bar before the melody starts (its rest fills the rest of that bar), as `the-holly-and-the-ivy.mjs` and the other carol scripts do.
-5. The bass role is written as it should sound, except `string-bass` and `upright-bass`, which sound an octave below the written note (write them an octave up). Keep bass notes in MIDI 28 to 52 as sounding pitch.
-6. Harmony: one chord symbol per bar, or one per beat (3/4: three names; 4/4: four names; 6/8: two names, one per dotted quarter), as given below. Pad and chord voicings use `voiceLeader` and `heldBar`/`chordBeats` as in the model script.
-7. After writing each script: run `node tools/arranger/<id>.mjs`, then `SONG=<id> CHECK_DETAIL=1 npm run -s check:songs`. The report line must say `0 clashes` and a length from 2:20 to 3:00. A clash is a supporting part a half step from the pad or bass. Fix clashes by changing the clashing pad/chord/bass/counter notes (or the chord of that beat), never the melody bars. Only a passing melody note that cannot be harmonized better may be explained with a song-text line `# ok @<bar> <track> <note>: <reason>`, written by the script into the song text (as `o-come-all-ye-faithful.mjs` does); at most 6 such lines per song.
+1. Change `SceneName` to `'score' | 'fireplace' | 'window'`.
+2. `parseSceneName(stored)` returns `'fireplace'` for `'fireplace'`, `'window'` for `'window'`, otherwise
+   `'score'`.
+3. `scenePath` stays as it is (`${base}xmas/scenes/${name}.jpg`), so `'window'` maps to
+   `public/xmas/scenes/window.jpg`.
+4. Next to `FIREPLACE_FIRE`, add and export, as fractions of the painting's width and height:
 
-### The songs
+   ```ts
+   /** Where the glass and the candle sit in the window painting (fractions of its width and height). */
+   export const WINDOW_LAYOUT = {
+     panes: [
+       { left: 0.175, right: 0.461, top: 0, bottom: 0.765 },
+       { left: 0.544, right: 0.828, top: 0, bottom: 0.765 },
+     ],
+     candle: { cx: 0.272, tip: 0.612, wick: 0.697 },
+   } as const;
+   ```
 
-8. **`the-first-noel.mjs`** — title `The First Noel`, composer `Traditional (English)`, year `traditional`, key `D major`, style `orchestral`, tempo `100`, time `3/4`, names `SHARPS`.
-   - Verse bars (pickup first):
-     `VERSE = ["F#4/8 E4/8","D4/4. E4/8 F#4/8 G4/8","A4/2 B4/8 C#5/8","D5/4 C#5/4 B4/4","A4/2 B4/8 C#5/8","D5/4 C#5/4 B4/4","A4/4 B4/4 C#5/4","D5/4 A4/4 G4/4","F#4/2"]`
-     Refrain bars (pickup first):
-     `REFRAIN = ["F#4/8 E4/8","D4/4. E4/8 F#4/8 G4/8","A4/2 D5/8 C#5/8","B4/2 B4/4","A4/2.","D5/4 C#5/4 B4/4","A4/4 B4/4 C#5/4","D5/4 A4/4 G4/4","F#4/2"]`
-   - A stanza is the 8 verse bars twice, then the 8 refrain bars (24 bars). Where a stanza part is followed by another, its last bar is `F#4/2 F#4/8 E4/8` (the next pickup).
-   - Verse harmony (bars 1-8): `["D","A","Bm A G","D D A","Bm A G","D G A","D D A7","D D A7"]`. Refrain harmony: `["D","F#m","G","D","Bm A G","D G A","D D A7","D"]`.
-   - Tracks: `oboe role=lead inst=oboe`, `strings role=lead inst=strings`, `brass role=lead inst=brass`, `harp role=arp inst=harp`, `pad role=pad inst=string-pad`, `low role=bass inst=low-strings`, `timpani role=drums` (orchestral kit; `k` is the timpani).
-   - Sections: Intro 4 bars (harp arpeggios and pad on `D`, `G`, `A7`, `D`; the oboe's pickup at the end of bar 4); Stanza 1 (oboe melody, harp eighth-note arpeggios, pad, low strings root on beat 1); Stanza 2 (strings melody, oboe a third below the melody in the refrain only, harp, pad, low strings); Interlude 4 bars (harp plays refrain bars 5-8 an octave up, pad); Stanza 3 (brass melody, strings the melody an octave up, harp, pad, low strings, timpani `k` on beat 1 of every bar and a `rampHits` roll into the last refrain); Coda 4 bars (refrain bars 5-8 again, brass and strings, held last chord).
-9. **`o-holy-night.mjs`** — title `O Holy Night`, composer `Adolphe Adam`, year `1847`, key `D major`, style `cinematic`, tempo `84`, time `6/8` (bar 2880 ticks, beat 1440), names `SHARPS`, and the Eb section spelled with `FLATS`.
-   - Melody, 50 bars (no pickup):
-     `TUNE = ["F#4/4. F#4/4 F#4/8","A4/4.~ A4/4 A4/8","B4/4 B4/8 G4/4 B4/8","D5/2.","A4/4 A4/8 F#4/4 E4/8","D4/4. F#4/4 G4/8","A4/4. G4/4 E4/8","D4/2.~","D4/2 r/4","F#4/4. F#4/4 F#4/8","A4/4.~ A4/4 A4/8","B4/4 B4/8 G4/4 B4/8","D5/2.","A4/4 A4/8 G#4/4 F#4/8","C#5/4. A4/4 B4/8","C#5/4. D5/4 C#5/8","F#4/2.~","F#4/4. r/4 A4/8","A4/4. B4/4.","E4/4. A4/4.","B4/4 A4/8 D5/4 F#4/8","B4/4. A4/4 A4/8","A4/4. B4/4.","E4/4. A4/4.","B4/4 A4/8 D5/4 F#4/8","A4/4.~ A4/4 r/8","D5/2.~","D5/4 r/8 C#5/4 B4/8","C#5/2.~","C#5/4 r/8 C#5/4.","E5/2.~","E5/8 r/8 B4/8 B4/4 B4/8","D5/2.~","D5/4. r/4 D5/8","F#5/2.","E5/4.~ E5/4 A4/8","D5/2.~","D5/4 r/8 C#5/4 B4/8","A4/2.~","A4/8 r/8 A4/8 B4/4 A4/8","A4/2.~","A4/4 r/8 D5/4.","E5/2.~","E5/4 r/8 A4/4.","F#5/2.~","F#5/4. E5/4.","D5/4.~ D5/4 r/8","C#5/4. D5/4 E5/8","D5/2.~","D5/2 r/4"]`
-     Bars 1-26 are the verse; bars 27-50 are the refrain ("Fall on your knees").
-   - Harmony, 50 bars: `["D","D","G","D","D","D","A","D","D", "D","D","G","D","D C#","F#m","C#","F#m","F#m A", "A","A","D","G D","A","A","D","D", "Bm","Bm","F#m","F#m","Em","Em","Bm","Bm", "D","A","D","G","D","A","D","D", "A","A","D","D A","D","A","D","D"]`
-   - Tracks: `piano role=arp inst=grand-piano` (the rolling 6/8 accompaniment: six eighths per bar, root-fifth-tenth up and back down, per half-bar chord), `cello role=lead inst=cello`, `strings role=lead inst=strings`, `choir role=lead2 inst=bank:choir-aah`, `pad role=pad inst=synth-pad`, `bass role=bass inst=warm-bass` (root as a dotted half per half-bar chord change, else one per bar).
-   - Sections: Intro 2 bars (piano alone on `D`); Verse (bars 1-26: cello melody, piano, bass; pad from bar 19); Refrain (bars 27-50: strings melody, choir doubling the melody, piano, pad, bass); Interlude 2 bars (piano alone on `D`, then on `Bb`); Refrain in E-flat (bars 27-50 and their harmony transposed up 1 semitone with `transposeBars`, spelled with `FLATS`: strings melody, choir, cello an octave below the melody, piano, pad, bass); Coda 2 bars (Eb held: pad, piano, bass).
-10. **`o-come-o-come-emmanuel.mjs`** — title `O Come, O Come, Emmanuel`, composer `Traditional (tune Veni Emmanuel)`, year `traditional`, key `E minor`, style `ambient`, tempo `76`, time `4/4`, names `SHARPS`.
-    - Melody (pickup first, then 19 bars):
-      `TUNE = ["E4/4","G4/4 B4/4 B4/4 B4/4","A4/4 C5/4 B4/4 A4/4","G4/2. A4/4","B4/4 G4/4 E4/4 G4/4","A4/4 F#4/4 E4/4 D4/4","E4/2. A4/4","A4/4 E4/4 E4/4 F#4/4","G4/2 F#4/4 E4/4","D4/2. G4/4","A4/4 B4/4 B4/4 B4/4","A4/4 C5/4 B4/4 A4/4","G4/2. D5/4","D5/2. B4/4","B4/2. B4/4","A4/4 C5/4 B4/4 A4/4","G4/2. A4/4","B4/4 G4/4 E4/4 G4/4","A4/4 F#4/4 E4/4 D4/4","E4/2."]`
-      Bars 13-19 are the refrain ("Rejoice! Rejoice!"). Where a verse is followed by another, its last bar is `E4/2. E4/4` (the next pickup).
-    - Harmony, bars 1-19: `["Em","Am Am D D","G","Em","D","Em","Am","C C D C","D D D G","Em","Am Am D D","G","D","B7 B7 B7 Em","Am Am D D","G","Em","Am Am D D","Em"]`
-    - Tracks: `flute role=lead inst=concert-flute`, `choir role=lead inst=choir-ooh`, `bells role=lead2 inst=fm-bells`, `piano role=chords inst=grand-piano`, `pad role=pad inst=ambient-pad`, `sub role=bass inst=ambient-sub`.
-    - Sections: Intro 4 bars (pad and sub on `Em`; bells play the opening four notes of the tune, `E5 G5 B5 B5`, softly, once per two bars; the flute pickup `E4/4` at the end of bar 4); Verse 1 (19 bars: flute melody, pad, sub roots); Verse 2 (19 bars: choir melody, flute a held descant on chord tones above it, piano chords on beat 1 and 3, pad, sub); Interlude 2 bars (bells, pad on `Em`); Refrain (bars 13-19 again: choir and flute in unison, bells doubling the melody an octave up, piano, pad, sub); Coda 2 bars (`Em` held, fading with `vol@` ramps on pad and sub).
-11. **`o-little-town-of-bethlehem.mjs`** — title `O Little Town of Bethlehem`, composer `Traditional (English, tune Forest Green)`, year `traditional`, key `G major`, style `lofi`, tempo `88`, time `4/4`, names `SHARPS`.
-    - Phrase A (pickup first, then 4 bars): `A = ["D4/4","G4/4 G4/4 G4/4 A4/4","B4/8 A4/8 B4/8 C5/8 D5/4 B4/4","C5/4 B4/8 G4/8 A4/4 A4/4","G4/2."]`
-      Phrase B (pickup first, then 4 bars): `B = ["G4/8 B4/8","D5/4. E5/8 D5/8 C5/8 B4/8 A4/8","G4/8 A4/8 B4/8 C5/8 D5/4 D4/4","G4/4 B4/4 A4/4 G4/4","D4/2 r/4"]`
-      A stanza is A, A, B, A (16 bars). Fill each phrase's last beat with the next phrase's pickup: A's last bar becomes `G4/2. D4/4` before an A, `G4/2. G4/8 B4/8` before B; B's last bar becomes `D4/2 r/4 D4/4` before A.
-    - Harmony: A bars `["G G Em Em","Am Am G G","C C D D","G"]`; B bars `["G G C D","G G G D","Em Em A7 A7","D"]`.
-    - Tracks: `trumpet role=lead inst=soft-lead`, `flute role=lead inst=soft-flute`, `keys role=chords inst=tine-keys`, `pluck role=arp inst=muted-pluck`, `pad role=pad inst=tape-pad`, `bass role=bass inst=upright-bass`, `drums role=drums` (brushes: `k`, `h`, `s` with offsets, as in the model).
-    - Sections: Intro 4 bars (keys, bass, brushes; trumpet pickup at the end of bar 4); Verse 1 (trumpet melody over keys, bass, brushes); Verse 2 (flute melody over a plucked eighth-note arpeggio, keys held, bass, brushes); Verse 3 (trumpet melody and flute a third above it along the G-major scale, keys, pluck, pad, bass, brushes); Coda 4 bars (A phrase bars 1-4 once more, trumpet, slowing).
-12. **`away-in-a-manger.mjs`** — title `Away in a Manger`, composer `William J. Kirkpatrick`, year `1895`, key `G major`, style `studio`, tempo `92`, time `3/4`, names `SHARPS`.
-    - Melody (pickup first, then 16 bars):
-      `TUNE = ["D4/4","G4/4 G4/4 A4/8 B4/8","G4/4 G4/4 B4/8 C5/8","D5/4 D5/4 E5/4","C5/2 A4/8 B4/8","C5/4 C5/4 D5/4","B4/4 B4/4 G4/8 B4/8","A4/4 E4/4 G4/4","F#4/2 D4/4","G4/4 G4/4 A4/8 B4/8","G4/4 G4/4 B4/8 C5/8","D5/4 D5/4 E5/4","C5/2 A4/8 B4/8","C5/4 C5/4 D5/4","B4/4 B4/4 G4/8 B4/8","A4/4 E4/4 F#4/4","G4/2"]`
-      Where a stanza is followed by another, its last bar is `G4/2 D4/4`.
-    - Harmony, bars 1-16: `["G G D7","G","G G Em","Am","D7","G","A7","D7","G G D7","G","G G Em","Am","D7","G","Am Am D7","G"]`
-    - Tracks: `celesta role=lead inst=celesta`, `flute role=lead inst=concert-flute`, `cello role=counter inst=cello`, `guitar role=arp inst=nylon-guitar`, `pad role=pad inst=warm-pad`, `bass role=bass inst=warm-bass`. No drums.
-    - Sections: Intro 4 bars (guitar arpeggios on `G`, `C`, `D7`, `G`; celesta pickup at the end of bar 4); Verse 1 (celesta melody, guitar, bass); Verse 2 (flute melody, cello a slow counter-line in half notes on chord tones, guitar, pad, bass); Interlude 4 bars (guitar and celesta, bars 13-16 of the tune an octave up); Verse 3 (cello melody an octave below, flute a held descant, guitar, pad, bass); Verse 4 in A major (melody and harmony transposed up 2 semitones with `transposeBars`: flute melody, celesta doubling an octave up, guitar, pad, bass; the bar before it ends with the transposed pickup `E4/4`); Coda 4 bars (bars 13-16 in A, slowing, ending on a held `A`).
-13. **`carol-of-the-bells.mjs`** — title `Carol of the Bells`, composer `Mykola Leontovych`, year `1916`, key `G minor`, style `altrock`, tempo `132`, time `3/4`, names `FLATS`. An original rock arrangement built on Leontovych's four-note figure; it uses no later lyrics or arrangement.
-    - The figure (one bar): `OSTINATO = 'Bb4/4 A4/8 Bb4/8 G4/4'`. It plays in every bar of the song except the last, on the `bells` track, unchanged.
-    - The bass cycle, one note per bar, 4 bars: G, F, Eb, D (dotted halves). The pad holds `Gm` throughout; the power chords follow the bass (`G5`, `F5`, `Eb5`, `D5` as two-note root-fifth chords).
-    - Write two lines of your own in G minor (G A Bb C D Eb F, plus F# only over a `D` bass bar): `LINE_A`, 4 bars, the figure's shape a third higher, adjusted so no note is a half step from that bar's bass note; and `LINE_B`, 4 bars of falling eighth-note runs (six eighths per bar) ending each bar on a chord tone of that bar's bass. Check them with the clash checker.
-    - Tracks: `bells role=arp inst=clean-guitar`, `shimmer role=counter inst=shimmer-guitar`, `fuzz role=lead inst=fuzz-lead`, `power role=chords inst=power-chords`, `wall role=pad inst=guitar-wall`, `bass role=bass inst=pick-bass`, `drums role=drums inst=rock-kit`.
-    - Sections (bars): Intro 8 (the figure alone); A 16 (+ bass cycle, + light drums: `k` on beat 1, `h` on 2 and 3); B 16 (+ shimmer playing LINE_A, + wall); C 16 (+ power chords, + fuzz playing LINE_B, full drums: `k` on 1, `s` on 3, `h` eighths, `cr` on bar 1 of each 4); Break 8 (drums and power chords out; bells, bass, shimmer only); D 16 (everything; fuzz plays LINE_A an octave up, shimmer plays LINE_B); E 16 (as C, with a `rampHits` snare roll in the last bar); Outro 8 (the figure alone with `vol@` fading on its track), then 1 final bar: a `G` power chord, bass `G`, and `k` + `cr`, held.
+5. In `tests/xmas-view.test.ts`:
+   - extend the `parseSceneName` test: `'window'` → `'window'`;
+   - add `scenePath('/drumline-radio/', 'window')` → `'/drumline-radio/xmas/scenes/window.jpg'`;
+   - add the same `existsSync(...)` check the fireplace test uses, for `scenePath('', 'window')`.
 
-### Registration and docs
+### 2. Pure helpers (`src/ui/window-view.ts`, new; no DOM, no audio)
 
-14. In `tools/arranger/about.mjs`, add six entries to `ABOUT` (keep the existing entries unchanged):
-    - `'the-first-noel'`: "A traditional English carol, first printed in 1823. Nowell, from the French Noël, is an old word for Christmas, and the carol tells of the shepherds and the star."
-    - `'o-holy-night'`: "Adolphe Adam set Placide Cappeau's poem Minuit, chrétiens in 1847 for Christmas Eve in the French town of Roquemaure. John Sullivan Dwight wrote the English words in 1855."
-    - `'o-come-o-come-emmanuel'`: "The words come from the O Antiphons, sung in the last days of Advent since the Middle Ages. John Mason Neale translated them in 1851, and Thomas Helmore published this tune, Veni Emmanuel, the same year from a 15th-century French source."
-    - `'o-little-town-of-bethlehem'`: "Phillips Brooks wrote the words in 1868 after visiting Bethlehem. This is the English folk tune Forest Green, which Ralph Vaughan Williams collected in Surrey and paired with the words in 1906."
-    - `'away-in-a-manger'`: "The words first appeared in an American collection in 1885. This tune, Cradle Song, is by William J. Kirkpatrick (1895) and is the one sung in Britain; in the United States the words are usually sung to James R. Murray's tune."
-    - `'carol-of-the-bells'`: "Mykola Leontovych wrote Shchedryk in 1916 from a Ukrainian New Year's chant in which a swallow promises a family a good year. Its four-note figure never stops. This arrangement uses only Leontovych's tune."
-15. In `tests/drift.test.ts`, add the six script paths to the list, after `'tools/arranger/the-holly-and-the-ivy.mjs',`.
-16. In `README.md`, in the carols list under "## Songs" (alphabetical order), add:
-    - `- **Away in a Manger** (William J. Kirkpatrick, 1895). Studio.`
-    - `- **Carol of the Bells** (Mykola Leontovych, 1916). Alt rock.`
-    - `- **O Come, O Come, Emmanuel** (traditional, tune Veni Emmanuel). Ambient.`
-    - `- **O Holy Night** (Adolphe Adam, 1847). Cinematic.`
-    - `- **O Little Town of Bethlehem** (traditional English tune Forest Green). Lo-fi.`
-    - `- **The First Noel** (traditional English). Orchestral.`
-17. In `tools/README.md`, after the paragraph that mentions `the-holly-and-the-ivy.mjs`, add one sentence per new script saying what its arrangement is (style and lineup), in the same style as that paragraph.
-18. Run the Acceptance commands and write `.handoff/report.md`, including the `check:songs` report line for each song and every `# ok` line you added.
+Export:
+
+- `FROST_REACH = { start: 0.06, end: 0.42 }`: how far frost reaches in from a sash's edges, as a fraction of
+  the sash's half-width, at the start and the end of a carol.
+- `FROST_STAGES = 16`.
+- `frostReach(position: number, duration: number): number`: with `t = duration > 0 ? clamp(position / duration,
+  0, 1) : 0`, returns `FROST_REACH.start + (FROST_REACH.end - FROST_REACH.start) * (1 - (1 - t) ** 2)`.
+- `frostStage(reach: number): number`: `Math.round(clamp((reach - FROST_REACH.start) / (FROST_REACH.end -
+  FROST_REACH.start), 0, 1) * FROST_STAGES)`, an integer `0..FROST_STAGES`.
+- `stageReach(stage: number): number`: the inverse, `FROST_REACH.start + (stage / FROST_STAGES) *
+  (FROST_REACH.end - FROST_REACH.start)`.
+- `edgeDepth(u: number, v: number): number` for a point in a sash, `u` and `v` each in `0..1` across the sash:
+  the distance to the nearest edge as a fraction of half the shorter side,
+  `Math.min(u, 1 - u, v, 1 - v) * 2`, then reduced near corners:
+  `Math.max(0, depth - 0.35 * (1 - Math.min(1, Math.hypot(Math.min(u, 1 - u), Math.min(v, 1 - v)) * 2.5)))`.
+  The result is in `0..1`; 0 is on an edge. Frost crystals with `edgeDepth <= reach` are drawn.
+- `MAX_FLAKES = 160`.
+- `snowShare(energy: number): number`: the share of `MAX_FLAKES` that falls, `0.55 + 0.45 * clamp(energy / 2,
+  0, 1)`. `energy` is the running value from `nextEnergy` in `fireplace-view.ts` (0 silence, 1 the carol's
+  average, 2 loud).
+- `CANDLE_FLARE = 0.35`: the flare an accent gives the candle.
+- `candleFlare(flare: number, push: number, dt: number): number`: `clamp(flare * Math.exp(-Math.max(0, dt) /
+  0.35) + push, 0, 0.6)`.
+
+`clamp` is a local, unexported helper. Write a short doc comment on each export.
+
+### 3. Tests (`tests/window-view.test.ts`, new)
+
+- `frostReach`: `(0, 100)` → `FROST_REACH.start`; `(100, 100)` → `FROST_REACH.end`; `(50, 100)` lies strictly
+  between them; `(10, 0)` → `FROST_REACH.start`; `(200, 100)` → `FROST_REACH.end`.
+- `frostStage` / `stageReach`: `frostStage(FROST_REACH.start)` is 0, `frostStage(FROST_REACH.end)` is
+  `FROST_STAGES`, and `frostStage(stageReach(k)) === k` for every `k` from 0 to `FROST_STAGES`.
+- `edgeDepth`: `(0, 0.5)` is 0; `(0.5, 0.5)` is 1; `(0.05, 0.05)` is less than `(0.05, 0.5)`; every value for
+  `u, v` in `{0, 0.1, …, 1}` lies in `0..1`.
+- `snowShare`: `(0)` is 0.55, `(2)` is 1, `(5)` is 1, and `(1)` lies between.
+- `candleFlare`: `(0, CANDLE_FLARE, 0)` is `CANDLE_FLARE`; `(0.5, 0, 10)` is below 0.001; `(0.5, 0.5, 0)` is 0.6.
+
+### 4. The scene (`src/ui/window-scene.ts`, new)
+
+Export `createWindowScene(canvas: HTMLCanvasElement): Scene` (`Scene` from `./xmas-scene`). Follow
+`createFireplaceScene` for structure:
+
+1. **Backdrop:** `setBackdrop(url, onReady)` exactly as in `fireplace-scene.ts` (load the image, keep only the
+   latest wanted URL, call `onReady` on load, reset the layer key). `paintingPlacement(width, height)` is the
+   same cover-fit as in `fireplace-scene.ts`, keeping the painting's bottom in view.
+2. **Canvas size:** the same `sceneRatio(window.devicePixelRatio || 1)` sizing and `dt` handling (capped at
+   0.1 s) as `fireplace-scene.ts`.
+3. **Room layer:** a cached offscreen canvas, rebuilt only when the pixel size changes or the painting loads,
+   holding the painting cover-fitted on a `#07060a` fill. Until the painting loads, paint a simple placeholder
+   into it instead: a dark brown room fill, two dark blue rectangles where the panes sit (use `WINDOW_LAYOUT`
+   on a 1376 × 768 box cover-fitted the same way), and a lighter strip for the sill.
+4. **Frost layer:** a second cached offscreen canvas at the same pixel size, rebuilt only when the pixel size
+   changes, the painting loads, or `frostStage(frostReach(position, duration))` changes (at most
+   `FROST_STAGES + 1` rebuilds per carol). Build it from a crystal list made once with a seeded random
+   (`seeded()` as in `fireplace-scene.ts`, seed 1225): 700 crystals per pane, each `{ u, v, size, angle,
+   alpha }` with `u, v` in `0..1`, `size` 0.006–0.02 of the pane's height, `angle` random, and `alpha`
+   0.25–0.6. On rebuild, clear the layer, then for each pane and each crystal with `edgeDepth(u, v) <=
+   stageReach(stage)` draw the crystal sprite at the pane position `(left + u * (right - left), top + v *
+   (bottom - top))` in placement coordinates, rotated by `angle`, at `globalAlpha = alpha * (1 -
+   edgeDepth(u, v) / stageReach(stage)) ** 0.5`. The crystal sprite is made once: a small offscreen canvas
+   (32 × 32) with six thin pale blue-white strokes (`rgba(225, 240, 255, 0.9)`) radiating from the centre,
+   each with two short side branches. After the crystals, fill a faint even haze over each pane with
+   `rgba(220, 235, 255, 0.05)`, clipped to the panes, and keep it within the frosted depth only: draw it
+   as four edge strips each `stageReach(stage) * 0.5 * min(paneWidth, paneHeight)` thick.
+   When no timeline is playing (`timeline === null`), use stage 0.
+5. **Draw order each frame:** room layer → snow (clipped to the panes) → frost layer → candle glow and flame.
+6. **Snow:** a fixed pool of `MAX_FLAKES` flakes made once, in pane-space coordinates across the whole window
+   span (`x` from the left pane's left to the right pane's right, `y` from the panes' top to bottom), each with
+   a size of 2.5–5.5 CSS px, a fall speed of 18–45 px/s, a sway phase, and a depth in `0..1` (bigger and faster
+   when nearer). Only the first `Math.round(MAX_FLAKES * snowShare(energy))` flakes are drawn and moved. A
+   flake that falls below the panes' bottom wraps to the top at a new random `x`. Draw them with a flake
+   sprite made once: a soft round dot, white at the centre fading to `rgba(200, 220, 255, 0)`, drawn at
+   `globalAlpha` 0.55–0.95 (by depth), slightly bluish so it shows against the bright snowy street. Clip to the
+   two pane rectangles with one `ctx.save()`, one path of two `rect()`s, `ctx.clip()`, then `ctx.restore()`
+   after the flakes. The flakes move only while `playing` is true.
+7. **Music link:** measure the carol once with `fireProfile` and keep `energy` with `nextEnergy`, exactly as
+   `fireplace-scene.ts` does (import both from `./fireplace-view`, plus `fireResponse` and the `FireNote`
+   type). Each frame, from the notes that just started (collected the same way as in `fireplace-scene.ts`),
+   take `fireResponse(started, profile)`; feed its `loudness` to `nextEnergy`, and when its `sparks` is above
+   0, push the candle by `CANDLE_FLARE`. Keep `flare = candleFlare(flare, push, dt)`.
+8. **Candle:** at `WINDOW_LAYOUT.candle` mapped through the placement (`cx`, `tip`, `wick` give the flame's
+   x, its top and its base; `unit = place.h`). Sprites made once: a flame sprite (a narrow teardrop, white-gold
+   core to orange edge to transparent) and a glow sprite (a round soft warm orange glow), each built once with
+   gradients at creation, as `makeFlameSprite`/`makeGlowSprite` do in `fireplace-scene.ts`. Each frame, with
+   `flicker = 0.5 + 0.25 * (sin(now * 2π * 3.1 + a) + sin(now * 2π * 5.3 + b))` for two fixed phases `a`, `b`:
+   - draw the glow with `globalCompositeOperation = 'lighter'`, centred halfway between `tip` and `wick`,
+     size `unit * (0.32 + 0.06 * flicker + 0.25 * flare)`, `globalAlpha = 0.22 + 0.12 * flicker + 0.3 * flare`;
+   - draw a second, wider and flatter glow on the sill below the candle (centre at `wick + 0.05` of the
+     painting's height, width `unit * 0.55`, height `unit * 0.14`), `globalAlpha = 0.12 + 0.08 * flicker +
+     0.15 * flare`;
+   - draw the flame sprite over the painted flame, base at `wick`, height `(wick - tip) * unit * (0.95 + 0.12 *
+     flicker + 0.4 * flare)`, width 0.32 of its height, with a small horizontal sway
+     (`sin(now * 2π * 1.7) * 0.04` as a skew, the way the fireplace tongues use `setTransform`),
+     `globalAlpha = 0.55 + 0.25 * flicker`.
+   The flame and glow move only while `playing` is true; when paused, keep `now` fixed at the last playing
+   time so the paused frame is still.
+9. **Performance rules:** no canvas shadows, no gradients made per frame (sprites and layers only), nothing
+   allocated per frame beyond what `fireplace-scene.ts` already does for `started`, and reset
+   `globalAlpha`/`globalCompositeOperation`/transform at the end of `draw`. The page's own loop in
+   `src/xmas.ts` already stops drawing while paused; don't change that loop.
+10. Put a doc comment at the top of the file like the one in `fireplace-scene.ts`.
+
+### 5. Wire it in
+
+1. `src/xmas.ts`:
+   - import `createWindowScene` from `./ui/window-scene`;
+   - after the fireplace setup, add
+     `const windowScene = createWindowScene(canvas);`
+     `windowScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'window'), wakeScene);`
+   - add a function `sceneFor(name: SceneName): Scene` returning `fireplaceScene` for `'fireplace'`,
+     `windowScene` for `'window'`, else `scoreScene`, and use it in both places that choose the scene today
+     (the `let scene` start-up line and `setScene`).
+   - Leave the crackle logic as it is (it stays Fireplace-only).
+2. `xmas/index.html`: in `.xmas-scene-switch`, after the Fireplace button, add
+   `<button type="button" class="xmas-scene-option" role="radio" data-scene="window" aria-checked="false">Window</button>`.
+3. `src/ui/xmas.css`: every rule whose selector has `.xmas[data-scene='fireplace']` gets the same rule for
+   `'window'`, by adding a second selector to that rule (for example
+   `.xmas[data-scene='fireplace'] .xmas-now, .xmas[data-scene='window'] .xmas-now { … }`), including the ones
+   inside media queries and the `data-clock` ones. Update the comment above the `.xmas-now` rule to say it is
+   for the Fireplace and the Window. Check that the switch's three buttons still fit on one row at 360 px wide
+   by reading the `.xmas-scene-switch`/`.xmas-scene-option` rules; if their padding would not fit three, reduce
+   the option's horizontal padding in a rule scoped to `.xmas-scene-option` only.
+
+### 6. Docs
+
+1. `docs/ideas.md`, "Ambient scenes" section:
+   - in the opening paragraph, say the Fireplace and the Window (`src/ui/window-scene.ts`) are built;
+   - change item 2 to `**Frosted window:** built.`
+   Leave items 1 and 3–6 and the rest of the file as they are.
+2. `README.md`, Holiday Radio bullet: change "A Score / Fireplace switch" to "A Score / Fireplace / Window
+   switch", and after the crackle sentence add one sentence: the Window scene looks out of a dark room at a
+   snowy village street (painted with Krea), with snow falling past the glass, frost creeping in from the
+   edges as the carol goes on, and a candle on the sill that flickers and flares on the carol's accents.
+3. `docs/how-it-works.md`, in the holiday paragraph: change "A Score / Fireplace switch picks the `Scene`" to
+   name the third scene, and after the crackle sentence add a short description: `createWindowScene()` in
+   `window-scene.ts` draws `public/xmas/scenes/window.jpg` (`WINDOW_LAYOUT` in `xmas-view.ts` gives its panes
+   and candle) into a cached layer, with snow clipped to the panes (`snowShare` sets how much falls from the
+   music's energy), a frost layer rebuilt only when `frostStage(frostReach(...))` changes, so the frost creeps
+   in over each carol (`window-view.ts`), and a candle flame and glow drawn from sprites made once that flare
+   on accents (`candleFlare`).
 
 ## Acceptance
 
-- `for s in the-first-noel o-holy-night o-come-o-come-emmanuel o-little-town-of-bethlehem away-in-a-manger carol-of-the-bells; do node tools/arranger/$s.mjs || echo FAIL $s; done` prints six `wrote ...` lines and no `FAIL`.
-- `for s in the-first-noel o-holy-night o-come-o-come-emmanuel o-little-town-of-bethlehem away-in-a-manger carol-of-the-bells; do SONG=$s CHECK_DETAIL=1 npm run -s check:songs 2>&1 | grep "\.song"; done` prints six lines, each with `0 clashes` and a length from `2:20` to `3:00`.
-- `npm test` exits 0 (this includes the drift test, every song parsing, every carol having a backdrop, and the generator copy check).
 - `npm run typecheck` exits 0.
+- `npm test` exits 0.
 - `npm run build` exits 0.
-- `git status --porcelain` lists only the files in **Files to touch** (plus `.handoff/`).
+- `grep -c 'data-scene="window"' xmas/index.html` prints `1`.
+- `grep -c "Frosted window:\*\* built" docs/ideas.md` prints `1`.
+- `grep -c "Tree close-up" docs/ideas.md` prints `1`.
+- `git diff --name-only -- src/ui/ui.ts src/main.ts index.html vite.config.ts src/pwa public package.json package-lock.json` prints nothing.
 
 ## Parallel work
 
@@ -108,17 +216,19 @@ None — do it sequentially.
 ## Constraints
 
 - Do not commit, push, or switch branches.
-- Do not touch files outside **Files to touch** except `.handoff/report.md`.
-- Do not edit any existing song in `src/songs/`, `tools/arranger/lib.mjs`, `tools/arranger/arranger.mjs`, `tools/arranger/songs.mjs`, anything in `src/` other than the six new song files, `public/`, `vite.config.ts`, or `.github/`.
-- Write the six `.song` files only by running their scripts; never edit a generated song by hand.
-- Do not start a dev server or open a browser. Do not run `npm run balance` or `npm run song-levels` (they need a browser; the owner runs them).
-- Melody bars are fixed: never change a note, octave or rhythm in them.
-- 2-space indents, LF line endings, single quotes, matching the existing scripts.
+- Do not touch files outside **Files to touch**, except `.handoff/report.md`. `public/xmas/scenes/window.jpg`
+  already exists: don't change, move or re-encode it.
+- Don't change `src/ui/fireplace-scene.ts` or `src/ui/fireplace-view.ts`; only import from `fireplace-view.ts`.
+- `src/ui/window-view.ts` and `src/ui/xmas-view.ts` stay free of the DOM and audio.
+- No `localStorage` calls except through the existing `load`/`save` helpers.
+- No new dependencies. Do not run `npm install`. Do not start a dev server.
 
 ## Out of scope
 
-- Loudness levels (`src/song-levels.ts`), the balance check, backdrops, Holiday Radio code, and any other song.
+Other scenes (Snow globe, Tree close-up, Northern lights, Model train), any sound for the Window scene, and
+any change to the radio page or to the shared build, PWA or service-worker code.
 
 ## If blocked
 
-If a step cannot be done as written (a clash that can't be fixed without changing the melody, a song that can't reach 2:20 with the given sections, a missing lib export), stop work on that song, leave the others done, and write in `.handoff/report.md` which song, what failed, the exact checker output, and what you would need.
+Stop and write the reason in `.handoff/report.md`, naming the step, the file and the exact error. Do not
+improvise around a failing command.

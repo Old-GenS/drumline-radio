@@ -257,7 +257,7 @@ export function clockText(date: Date, locale?: string): string {
 }
 
 /** Which picture plays behind the carols. */
-export type SceneName = 'score' | 'fireplace';
+export type SceneName = 'score' | 'fireplace' | 'window';
 
 /** The painted background of an ambient scene, served from public/xmas/scenes/. */
 export function scenePath(base: string, name: SceneName): string {
@@ -271,12 +271,21 @@ export function scenePath(base: string, name: SceneName): string {
  */
 export const FIREPLACE_FIRE = { left: 0.45, right: 0.575, base: 0.755, top: 0.5, cx: 0.51 };
 
+/** Where the glass and the candle sit in the window painting (fractions of its width and height). */
+export const WINDOW_LAYOUT = {
+  panes: [
+    { left: 0.175, right: 0.461, top: 0, bottom: 0.765 },
+    { left: 0.544, right: 0.828, top: 0, bottom: 0.765 },
+  ],
+  candle: { cx: 0.272, tip: 0.612, wick: 0.697 },
+} as const;
+
 /** Where the chosen scene is remembered on this device. */
 export const SCENE_KEY = 'drumline-radio-xmas-scene';
 
 /** The stored scene, or the score scene when nothing (or something unknown) is stored. */
 export function parseSceneName(stored: string | null): SceneName {
-  return stored === 'fireplace' ? 'fireplace' : 'score';
+  return stored === 'fireplace' ? 'fireplace' : stored === 'window' ? 'window' : 'score';
 }
 
 /** The indices sorted by their titles (`titles[index]`), A to Z, ignoring case. */

@@ -50,7 +50,8 @@ body {
   pointer-events: none;
 }
 
-.xmas[data-scene='fireplace'] .xmas-beam {
+.xmas[data-scene='fireplace'] .xmas-beam,
+.xmas[data-scene='window'] .xmas-beam {
   display: none;
 }
 
@@ -128,27 +129,31 @@ body {
   gap: 4px;
 }
 
-/* In the Fireplace the fire sits low in the middle, so the carol's name moves up over the mantel
-   and the controls stay along the bottom, below the logs. */
-.xmas[data-scene='fireplace'] .xmas-now {
+/* In the Fireplace and the Window the painting fills the screen, so the carol's name moves up and
+   the controls stay along the bottom, clear of the fire and the candle. */
+.xmas[data-scene='fireplace'] .xmas-now,
+.xmas[data-scene='window'] .xmas-now {
   top: 56px;
   padding-top: 8px;
   grid-template-rows: auto auto auto auto 1fr auto;
   background: linear-gradient(to top, rgba(6, 8, 26, 0.75), rgba(6, 8, 26, 0) 140px);
 }
 
-.xmas[data-clock='true'][data-scene='fireplace'] .xmas-now {
+.xmas[data-clock='true'][data-scene='fireplace'] .xmas-now,
+.xmas[data-clock='true'][data-scene='window'] .xmas-now {
   padding-right: 140px;
 }
 
 /* The shade behind the name is on the vignette, which starts at the top edge, so it has no seam. */
-.xmas[data-scene='fireplace'] .xmas-vignette {
+.xmas[data-scene='fireplace'] .xmas-vignette,
+.xmas[data-scene='window'] .xmas-vignette {
   background:
     linear-gradient(to bottom, rgba(6, 8, 26, 0.6), rgba(6, 8, 26, 0) 260px),
     radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 8, 0.55) 100%);
 }
 
-.xmas[data-scene='fireplace'] .xmas-controls {
+.xmas[data-scene='fireplace'] .xmas-controls,
+.xmas[data-scene='window'] .xmas-controls {
   align-self: end;
 }
 
@@ -501,7 +506,8 @@ body {
     font-size: 16px;
   }
 
-  .xmas[data-clock='true'][data-scene='fireplace'] .xmas-now {
+  .xmas[data-clock='true'][data-scene='fireplace'] .xmas-now,
+  .xmas[data-clock='true'][data-scene='window'] .xmas-now {
     padding-right: 90px;
   }
 

@@ -6,6 +6,7 @@ import { load as loadStored, required, save } from './ui/dom';
 import { createScene } from './ui/xmas-scene';
 import type { Scene } from './ui/xmas-scene';
 import { createFireplaceScene } from './ui/fireplace-scene';
+import { createWindowScene } from './ui/window-scene';
 import { createCrackle } from './ui/crackle';
 import type { Crackle } from './ui/crackle';
 import {
@@ -62,12 +63,21 @@ const canvas = required<HTMLCanvasElement>('#xmas-scene');
 const scoreScene = createScene(canvas, import.meta.env.BASE_URL);
 const fireplaceScene = createFireplaceScene(canvas);
 fireplaceScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'fireplace'), wakeScene);
+const windowScene = createWindowScene(canvas);
+windowScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'window'), wakeScene);
 let audioCtx: AudioContext | null = null;
 let crackle: Crackle | null = null;
 let crackleOn = parseCrackle(loadStored(CRACKLE_KEY));
 fireplaceScene.onPop = () => crackle?.pop();
 let sceneName: SceneName = parseSceneName(loadStored(SCENE_KEY));
-let scene: Scene = sceneName === 'fireplace' ? fireplaceScene : scoreScene;
+
+function sceneFor(name: SceneName): Scene {
+  if (name === 'fireplace') return fireplaceScene;
+  if (name === 'window') return windowScene;
+  return scoreScene;
+}
+
+let scene: Scene = sceneFor(sceneName);
 root.dataset.scene = sceneName;
 const wake = createWakeLock();
 
@@ -303,10 +313,11 @@ function syncSceneButtons(): void {
 function setScene(next: SceneName): void {
   sceneName = next;
   save(SCENE_KEY, next);
-  scene = next === 'fireplace' ? fireplaceScene : scoreScene;
+  scene = sceneFor(next);
   root.dataset.scene = next;
   syncSceneButtons();
   wakeScene();
+  update();
 }
 
 function openPanel(): void {

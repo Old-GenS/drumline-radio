@@ -101,7 +101,7 @@ Suggested order: the other scenes, one at a time.
 
 ### Ambient scenes
 
-The Fireplace scene is built (`src/ui/fireplace-scene.ts`, Score / Fireplace switch next to the ☰ button, painted hearth in `public/xmas/scenes/`). Next: more scenes, each another `Scene` with its painting in `public/xmas/scenes/`, added to the switch.
+The Fireplace (`src/ui/fireplace-scene.ts`) and the Window (`src/ui/window-scene.ts`) scenes are built (Score / Fireplace / Window switch next to the ☰ button, paintings in `public/xmas/scenes/`). Next: more scenes, each another `Scene` with its painting in `public/xmas/scenes/`, added to the switch.
 
 - **Light to load:** one painted background per scene (made with Krea, as the carol backdrops are),
   with the motion drawn on the canvas over it: flames, embers, snow, candlelight. No video loops:
@@ -113,8 +113,7 @@ The Fireplace scene is built (`src/ui/fireplace-scene.ts`, Score / Fireplace swi
 Scene ideas, the first one first:
 
 1. **Fireplace:** built.
-2. **Frosted window:** looking out from a dark room at a snowy street. Snow falls outside, frost
-   slowly creeps in at the corners of the glass, a candle on the sill flickers.
+2. **Frosted window:** built.
 3. **Snow globe:** the village inside a glass globe. The snow settles over time, and the globe gets
    a gentle shake at the start of each carol.
 4. **Tree close-up:** soft, out-of-focus tree lights that breathe slowly, with brighter twinkles on

@@ -176,10 +176,15 @@ describe('backdrops', () => {
 
   it('builds a scene painting path under the site base', () => {
     expect(scenePath('/drumline-radio/', 'fireplace')).toBe('/drumline-radio/xmas/scenes/fireplace.jpg');
+    expect(scenePath('/drumline-radio/', 'window')).toBe('/drumline-radio/xmas/scenes/window.jpg');
   });
 
   it('has the Fireplace painting in public/xmas/scenes/', () => {
     expect(existsSync(join(__dirname, '../public', scenePath('', 'fireplace')))).toBe(true);
+  });
+
+  it('has the Window painting in public/xmas/scenes/', () => {
+    expect(existsSync(join(__dirname, '../public', scenePath('', 'window')))).toBe(true);
   });
 
   it('places the fireplace fire inside the painting', () => {
@@ -285,8 +290,9 @@ describe('parseOrder', () => {
 });
 
 describe('parseSceneName', () => {
-  it('reads fireplace, and defaults everything else to score', () => {
+  it('reads fireplace and window, and defaults everything else to score', () => {
     expect(parseSceneName('fireplace')).toBe('fireplace');
+    expect(parseSceneName('window')).toBe('window');
     expect(parseSceneName('score')).toBe('score');
     expect(parseSceneName(null)).toBe('score');
     expect(parseSceneName('bogus')).toBe('score');
