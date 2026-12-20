@@ -497,7 +497,7 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
         const tongue = tongues[i];
         const flicker = flickers[i];
         const sway = Math.sin(now * (tongue.speed1 * 0.7) * Math.PI * 2 + tongue.phase2) * 0.08;
-        const flameH = unit * 0.15 * tongue.size * (0.7 + 0.3 * flicker) * size;
+        const flameH = unit * 0.21 * tongue.size * (0.7 + 0.3 * flicker) * size;
         const x = fireLeft + tongue.pos * (fireRight - fireLeft);
         const w = flameH * 0.75;
         const h = flameH * 1.15;
@@ -509,7 +509,7 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
         const tongue = tongues[i];
         const flicker = flickers[i];
         const sway = Math.sin(now * (tongue.speed1 * 0.7) * Math.PI * 2 + tongue.phase2) * 0.08;
-        const flameH = unit * 0.15 * tongue.size * (0.7 + 0.3 * flicker) * size;
+        const flameH = unit * 0.21 * tongue.size * (0.7 + 0.3 * flicker) * size;
         const x = fireLeft + tongue.pos * (fireRight - fireLeft);
         const w = flameH * 0.42;
         const h = flameH * 0.8;

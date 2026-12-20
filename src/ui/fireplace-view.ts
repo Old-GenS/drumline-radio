@@ -27,9 +27,9 @@ export const SWELL_DECAY = 0.45;
 /** Seconds over which the fire's size follows how loud and busy the music is. */
 export const ENERGY_WINDOW = 1.5;
 /** The fire's size at no music, at the carol's average, and at its loudest. */
-export const FIRE_SIZE = { quiet: 0.6, average: 1, loud: 1.3 };
+export const FIRE_SIZE = { quiet: 0.75, average: 1, loud: 1.25 };
 /** The tallest the fire gets with a swell on top, so it stays inside the firebox. */
-export const MAX_FIRE = 1.5;
+export const MAX_FIRE = 1.4;
 
 /** Measures a carol for the fire. */
 export function fireProfile(notes: readonly FireNote[], duration: number): FireProfile {
