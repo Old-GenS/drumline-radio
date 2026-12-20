@@ -243,6 +243,14 @@ export function parseClock(stored: string | null): boolean {
   return stored === 'on';
 }
 
+/** The localStorage key for the fire crackle switch. */
+export const CRACKLE_KEY = 'drumline-radio-xmas-crackle';
+
+/** The stored crackle switch: only 'on' turns it on. */
+export function parseCrackle(stored: string | null): boolean {
+  return stored === 'on';
+}
+
 /** The corner clock's text for a date, in the given locale (or the browser's). */
 export function clockText(date: Date, locale?: string): string {
   return date.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });

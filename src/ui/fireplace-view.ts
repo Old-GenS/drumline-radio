@@ -31,6 +31,24 @@ export const FIRE_SIZE = { quiet: 0.75, average: 1, loud: 1.25 };
 /** The tallest the fire gets with a swell on top, so it stays inside the firebox. */
 export const MAX_FIRE = 1.4;
 
+/** Seconds between log pops. */
+export const POP_DELAY = { min: 7, max: 18 };
+/** The gap to the next log pop, in seconds. */
+export function nextPopDelay(random: () => number): number {
+  return POP_DELAY.min + random() * (POP_DELAY.max - POP_DELAY.min);
+}
+/** The number of sparks a log pop throws. */
+export const POP_SPARKS = 12;
+/** The swell a log pop adds to the fire. */
+export const POP_SWELL = 0.25;
+/** The average number of small crackles per second. */
+export const CRACKLE_RATE = 9;
+/** The gap to the next small crackle, in seconds, from an exponential distribution. */
+export function crackleDelay(random: () => number): number {
+  const delay = -Math.log(1 - random()) / CRACKLE_RATE;
+  return Math.min(1.5, Math.max(0.01, delay));
+}
+
 /** Measures a carol for the fire. */
 export function fireProfile(notes: readonly FireNote[], duration: number): FireProfile {
   const hasDrums = notes.some((note) => note.role === 'drums');

@@ -6,6 +6,8 @@ import { load as loadStored, required, save } from './ui/dom';
 import { createScene } from './ui/xmas-scene';
 import type { Scene } from './ui/xmas-scene';
 import { createFireplaceScene } from './ui/fireplace-scene';
+import { createCrackle } from './ui/crackle';
+import type { Crackle } from './ui/crackle';
 import {
   backdropPath,
   CAROL_GAP_MS,
@@ -14,9 +16,11 @@ import {
   carolMediaInfo,
   CLOCK_KEY,
   clockText,
+  CRACKLE_KEY,
   nextCarol,
   ORDER_KEY,
   parseClock,
+  parseCrackle,
   parseOrder,
   parseSceneName,
   parseSleepChoice,
@@ -58,6 +62,10 @@ const canvas = required<HTMLCanvasElement>('#xmas-scene');
 const scoreScene = createScene(canvas, import.meta.env.BASE_URL);
 const fireplaceScene = createFireplaceScene(canvas);
 fireplaceScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'fireplace'), wakeScene);
+let audioCtx: AudioContext | null = null;
+let crackle: Crackle | null = null;
+let crackleOn = parseCrackle(loadStored(CRACKLE_KEY));
+fireplaceScene.onPop = () => crackle?.pop();
 let sceneName: SceneName = parseSceneName(loadStored(SCENE_KEY));
 let scene: Scene = sceneName === 'fireplace' ? fireplaceScene : scoreScene;
 root.dataset.scene = sceneName;
@@ -151,7 +159,9 @@ function cancelGap(): boolean {
 
 function ensureEngine(): Engine {
   if (engine) return engine;
-  const created = new Engine(new AudioContext());
+  const ctx = new AudioContext();
+  audioCtx = ctx;
+  const created = new Engine(ctx);
   created.onEnded = () => {
     if (stopAfterCarol) {
       step(1);
@@ -274,6 +284,14 @@ function applyClock(on: boolean): void {
   syncClockButtons();
 }
 
+const crackleButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.xmas-crackle-switch [data-crackle]'));
+
+function syncCrackleButtons(): void {
+  for (const button of crackleButtons) {
+    button.setAttribute('aria-checked', String((button.dataset.crackle === 'on') === crackleOn));
+  }
+}
+
 const sceneButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.xmas-scene-option'));
 
 function syncSceneButtons(): void {
@@ -325,6 +343,11 @@ function update(): void {
   playButton.setAttribute('aria-label', playing ? 'Pause' : 'Play');
   wake.set(playing);
   setMediaState(playing);
+  const crackleActive = crackleOn && sceneName === 'fireplace' && playing && !inGap();
+  if (crackleActive && !crackle && audioCtx) {
+    crackle = createCrackle(audioCtx, audioCtx.destination);
+  }
+  crackle?.setActive(crackleActive);
 }
 
 function poke(): void {
@@ -358,6 +381,15 @@ for (const button of clockButtons) {
   });
 }
 applyClock(clockOn);
+for (const button of crackleButtons) {
+  button.addEventListener('click', () => {
+    crackleOn = parseCrackle(button.dataset.crackle ?? null);
+    save(CRACKLE_KEY, crackleOn ? 'on' : 'off');
+    syncCrackleButtons();
+    update();
+  });
+}
+syncCrackleButtons();
 for (const button of sceneButtons) {
   button.addEventListener('click', () => setScene(parseSceneName(button.dataset.scene ?? null)));
 }

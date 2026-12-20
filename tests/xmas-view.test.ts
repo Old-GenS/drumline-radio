@@ -15,11 +15,13 @@ import {
   carolMediaInfo,
   CLOCK_KEY,
   clockText,
+  CRACKLE_KEY,
   FIREPLACE_FIRE,
   IDLE_HIDE_MS,
   MAX_SCENE_RATIO,
   nextCarol,
   parseClock,
+  parseCrackle,
   parseOrder,
   parseSceneName,
   parseSleepChoice,
@@ -398,5 +400,18 @@ describe('clock', () => {
 
   it('uses a drumline-radio- key', () => {
     expect(CLOCK_KEY.startsWith('drumline-radio-')).toBe(true);
+  });
+});
+
+describe('fire crackle switch', () => {
+  it('reads only on as on', () => {
+    expect(parseCrackle('on')).toBe(true);
+    expect(parseCrackle(null)).toBe(false);
+    expect(parseCrackle('off')).toBe(false);
+    expect(parseCrackle('x')).toBe(false);
+  });
+
+  it('uses a drumline-radio- key', () => {
+    expect(CRACKLE_KEY.startsWith('drumline-radio-')).toBe(true);
   });
 });

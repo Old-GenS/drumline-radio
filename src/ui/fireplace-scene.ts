@@ -2,7 +2,16 @@ import { notesBetween } from 'toneweft';
 import type { ScheduledNote, Timeline } from 'toneweft';
 import type { Scene } from './xmas-scene';
 import { FIREPLACE_FIRE, sceneRatio } from './xmas-view';
-import { fireProfile, fireResponse, fireSize, nextEnergy, nextSwell } from './fireplace-view';
+import {
+  fireProfile,
+  fireResponse,
+  fireSize,
+  nextEnergy,
+  nextPopDelay,
+  nextSwell,
+  POP_SPARKS,
+  POP_SWELL,
+} from './fireplace-view';
 import type { FireProfile } from './fireplace-view';
 import type { FireNote } from './fireplace-view';
 
@@ -304,7 +313,7 @@ function paintHearth(ctx: CanvasRenderingContext2D, width: number, height: numbe
   ctx.stroke();
 }
 
-export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
+export function createFireplaceScene(canvas: HTMLCanvasElement): Scene & { onPop: (() => void) | null } {
   const maybeContext = canvas.getContext('2d');
   const flameSprite = makeFlameSprite();
   const outerFlameSprite = makeOuterFlameSprite();
@@ -336,6 +345,7 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
   const sparks: FireSpark[] = [];
   let sparkAccumulator = 0;
   let swell = 0;
+  let popIn = nextPopDelay(Math.random);
   let energy = 0;
   let profiled: Timeline | null = null;
   let profile: FireProfile | null = null;
@@ -372,7 +382,9 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
     });
   }
 
-  return {
+  const scene: Scene & { onPop: (() => void) | null } = {
+    onPop: null,
+
     setBackdrop(url, onReady): void {
       if (url === null) {
         painting = null;
@@ -455,13 +467,6 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
           timeline.duration,
         );
       }
-      const { swell: push, sparks: sparkCount, loudness } = profile
-        ? fireResponse(started, profile)
-        : { swell: 0, sparks: 0, loudness: 0 };
-      swell = nextSwell(swell, push, dt);
-      energy = nextEnergy(energy, loudness, dt, profile?.rate ?? 1);
-      const size = fireSize(energy, swell);
-
       const cx = width / 2;
       const H = height;
       const W = Math.min(width * 0.62, H * 1.1);
@@ -473,6 +478,22 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
       const topY = place ? place.y0 + FIREPLACE_FIRE.top * place.h : H * 0.46;
       const fireCx = place ? place.x0 + FIREPLACE_FIRE.cx * place.w : cx;
       const unit = place ? place.h : H;
+
+      let { swell: push, sparks: sparkCount, loudness } = profile
+        ? fireResponse(started, profile)
+        : { swell: 0, sparks: 0, loudness: 0 };
+      if (playing) {
+        popIn -= dt;
+        if (popIn <= 0) {
+          for (let i = 0; i < POP_SPARKS; i += 1) spawnSpark(fireLeft, fireRight, baseY, unit);
+          push += POP_SWELL;
+          scene.onPop?.();
+          popIn = nextPopDelay(Math.random);
+        }
+      }
+      swell = nextSwell(swell, push, dt);
+      energy = nextEnergy(energy, loudness, dt, profile?.rate ?? 1);
+      const size = fireSize(energy, swell);
 
       sparkAccumulator += dt * 6;
       while (sparkAccumulator >= 1) {
@@ -559,4 +580,5 @@ export function createFireplaceScene(canvas: HTMLCanvasElement): Scene {
       ctx.globalCompositeOperation = 'source-over';
     },
   };
+  return scene;
 }

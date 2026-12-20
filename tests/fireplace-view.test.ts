@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  crackleDelay,
   ENERGY_WINDOW,
   FIRE_SIZE,
   fireProfile,
@@ -10,7 +11,9 @@ import {
   MAX_FIRE,
   MAX_SWELL,
   nextEnergy,
+  nextPopDelay,
   nextSwell,
+  POP_DELAY,
   SWELL_DECAY,
 } from '../src/ui/fireplace-view';
 import type { FireNote } from '../src/ui/fireplace-view';
@@ -90,6 +93,24 @@ describe('nextEnergy and fireSize', () => {
     expect(fireSize(1)).toBe(FIRE_SIZE.average);
     expect(fireSize(5)).toBe(FIRE_SIZE.loud);
     expect(fireSize(2, 10)).toBe(MAX_FIRE);
+  });
+});
+
+describe('log pop and crackle timing', () => {
+  it('keeps the log pop delay within POP_DELAY', () => {
+    for (const roll of [0, 0.5, 0.999]) {
+      const delay = nextPopDelay(() => roll);
+      expect(delay).toBeGreaterThanOrEqual(POP_DELAY.min);
+      expect(delay).toBeLessThanOrEqual(POP_DELAY.max);
+    }
+  });
+
+  it('keeps the crackle delay within [0.01, 1.5]', () => {
+    for (const roll of [0, 0.5, 0.999999]) {
+      const delay = crackleDelay(() => roll);
+      expect(delay).toBeGreaterThanOrEqual(0.01);
+      expect(delay).toBeLessThanOrEqual(1.5);
+    }
   });
 });
 

@@ -109,12 +109,10 @@ The Fireplace scene is built (`src/ui/fireplace-scene.ts`, Score / Fireplace swi
   the installed app. The holiday images are 2.7 MB now.
 - **Keep it smooth:** the same rules as the score scene: sprites made once, no canvas shadows or
   gradients made per frame, and nothing redrawn while paused.
-- **Crackle sound (maybe):** a faint fire crackle made in the browser with no audio file, with its
-  own switch, off by default, since it would sit under every carol.
 
 Scene ideas, the first one first:
 
-1. **Fireplace:** built. Still to do: an occasional log pop.
+1. **Fireplace:** built.
 2. **Frosted window:** looking out from a dark room at a snowy street. Snow falls outside, frost
    slowly creeps in at the corners of the glass, a candle on the sill flickers.
 3. **Snow globe:** the village inside a glass globe. The snow settles over time, and the globe gets
