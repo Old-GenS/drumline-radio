@@ -10,8 +10,7 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
 from `main` on every push. It is the only site: GitHub Pages is turned off, and so is its deploy
 workflow (`.github/workflows/deploy.yml`), which used to run the tests first. Nothing runs the tests
 before a deploy now, so run `npm test` before pushing. At the end of every session, commit and push
-finished work to `main` without waiting to be asked, and never leave the repo dirty: a Stop hook
-(`.claude/hooks/clean-repo.mjs`, Node, so it works on every OS) sends Claude back to commit and push if it is.
+finished work to `main` without waiting to be asked, and never leave the repo dirty.
 `CLAUDE.md` only imports this file.
 
 ## Read before changing
