@@ -9,7 +9,8 @@ Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`
 `npm run build`. The live site is https://radio.ogsapps.cc/, on Cloudflare Pages, which rebuilds
 from `main` on every push. It is the only site: GitHub Pages is turned off, and so is its deploy
 workflow (`.github/workflows/deploy.yml`), which used to run the tests first. Nothing runs the tests
-before a deploy now, so run `npm test` before pushing.
+before a deploy now, so run `npm test` before pushing. At the end of every session, commit and push
+finished work to `main` without waiting to be asked.
 `CLAUDE.md` only imports this file.
 
 ## Read before changing
