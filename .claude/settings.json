@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/clean-repo.sh\"",
+            "command": "node .claude/hooks/clean-repo.mjs",
             "timeout": 30
           }
         ]
