@@ -7,6 +7,7 @@ import { createScene } from './ui/xmas-scene';
 import type { Scene } from './ui/xmas-scene';
 import { createFireplaceScene } from './ui/fireplace-scene';
 import { createWindowScene } from './ui/window-scene';
+import { createGlobeScene } from './ui/globe-scene';
 import { createCrackle } from './ui/crackle';
 import type { Crackle } from './ui/crackle';
 import {
@@ -65,6 +66,8 @@ const fireplaceScene = createFireplaceScene(canvas);
 fireplaceScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'fireplace'), wakeScene);
 const windowScene = createWindowScene(canvas);
 windowScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'window'), wakeScene);
+const globeScene = createGlobeScene(canvas);
+globeScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'globe'), wakeScene);
 let audioCtx: AudioContext | null = null;
 let crackle: Crackle | null = null;
 let crackleOn = parseCrackle(loadStored(CRACKLE_KEY));
@@ -74,6 +77,7 @@ let sceneName: SceneName = parseSceneName(loadStored(SCENE_KEY));
 function sceneFor(name: SceneName): Scene {
   if (name === 'fireplace') return fireplaceScene;
   if (name === 'window') return windowScene;
+  if (name === 'globe') return globeScene;
   return scoreScene;
 }
 
