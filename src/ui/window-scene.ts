@@ -170,7 +170,7 @@ export function createWindowScene(canvas: HTMLCanvasElement): Scene {
       x: snowRand(),
       y: snowRand(),
       size: 4 + depth * 5,
-      speed: 18 + depth * 27,
+      speed: 28 + depth * 40,
       phase: snowRand() * Math.PI * 2,
       depth,
     };
@@ -440,8 +440,8 @@ export function createWindowScene(canvas: HTMLCanvasElement): Scene {
           }
         }
         const sway =
-          Math.sin(visualNow * (1.3 + flake.depth * 1.4) * Math.PI * 2 + flake.phase) *
-          (3 + flake.depth * 8);
+          Math.sin(visualNow * (0.18 + flake.depth * 0.22) * Math.PI * 2 + flake.phase) *
+          (4 + flake.depth * 8);
         const x = spanLeft + flake.x * spanW + sway;
         const y = spanTop + flake.y * spanH;
         ctx.globalAlpha = 0.7 + 0.3 * flake.depth;
