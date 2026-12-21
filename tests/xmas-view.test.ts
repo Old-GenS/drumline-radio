@@ -36,6 +36,7 @@ import {
   sleepMinutes,
   thumbPath,
   titleOrder,
+  TREE_BULBS,
   UP_NEXT_SECONDS,
   upNextText,
   LAYER_BANDS,
@@ -178,6 +179,7 @@ describe('backdrops', () => {
     expect(scenePath('/drumline-radio/', 'fireplace')).toBe('/drumline-radio/xmas/scenes/fireplace.jpg');
     expect(scenePath('/drumline-radio/', 'window')).toBe('/drumline-radio/xmas/scenes/window.jpg');
     expect(scenePath('/drumline-radio/', 'globe')).toBe('/drumline-radio/xmas/scenes/globe.jpg');
+    expect(scenePath('/drumline-radio/', 'tree')).toBe('/drumline-radio/xmas/scenes/tree.jpg');
   });
 
   it('has the Fireplace painting in public/xmas/scenes/', () => {
@@ -190,6 +192,19 @@ describe('backdrops', () => {
 
   it('has the Globe painting in public/xmas/scenes/', () => {
     expect(existsSync(join(__dirname, '../public', scenePath('', 'globe')))).toBe(true);
+  });
+
+  it('has the Tree painting in public/xmas/scenes/', () => {
+    expect(existsSync(join(__dirname, '../public', scenePath('', 'tree')))).toBe(true);
+  });
+
+  it('places every tree bulb inside the painting', () => {
+    for (const bulb of TREE_BULBS) {
+      expect(bulb.x).toBeGreaterThan(0);
+      expect(bulb.x).toBeLessThan(1);
+      expect(bulb.y).toBeGreaterThan(0);
+      expect(bulb.y).toBeLessThan(1);
+    }
   });
 
   it('places the fireplace fire inside the painting', () => {
@@ -295,10 +310,11 @@ describe('parseOrder', () => {
 });
 
 describe('parseSceneName', () => {
-  it('reads fireplace, window and globe, and defaults everything else to score', () => {
+  it('reads fireplace, window, globe and tree, and defaults everything else to score', () => {
     expect(parseSceneName('fireplace')).toBe('fireplace');
     expect(parseSceneName('window')).toBe('window');
     expect(parseSceneName('globe')).toBe('globe');
+    expect(parseSceneName('tree')).toBe('tree');
     expect(parseSceneName('score')).toBe('score');
     expect(parseSceneName(null)).toBe('score');
     expect(parseSceneName('bogus')).toBe('score');

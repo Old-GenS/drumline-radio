@@ -1,27 +1,27 @@
 ## Goal
 
-Add a fourth ambient scene, **Globe**, to the Holiday Radio page (`xmas/`): item 3 ("Snow globe") of the
-"Ambient scenes" list in `docs/ideas.md`. The painting already exists at `public/xmas/scenes/globe.jpg`
-(1376 × 768, made with Krea): an antique glass snow globe with a tiny snowy village and church inside, on a
-carved wooden base with a brass band, on a dark polished table, by candlelight. Draw live over it:
+Add a fifth ambient scene, **Tree**, to the Holiday Radio page (`xmas/`): item 4 ("Tree close-up") of the
+"Ambient scenes" list in `docs/ideas.md`. The painting already exists at `public/xmas/scenes/tree.jpg`
+(1376 × 768, made with Krea): a close-up of Christmas tree branches with old glass baubles, tinsel, a wooden
+ornament, and a string of four unlit old-fashioned clear bulbs, in a dark room. Draw live over it:
 
-1. **Snow inside the globe** that settles over time: at the start of each carol the globe gets a gentle shake,
-   the snow is stirred up, then drifts slowly down through the water and settles on the ground inside the
-   globe, where it stays until the next carol.
-2. **Shake:** a small, quickly fading wobble of the globe and its base at the start of each carol.
-3. **Music link:** accents give the still-falling snow a small swirl.
+1. **The four painted bulbs light up:** each gets a warm glow that breathes slowly.
+2. **Soft out-of-focus tree lights (bokeh):** about 30 large, soft, round lights scattered over the picture,
+   each breathing slowly at its own pace.
+3. **Twinkles on the melody:** each melody note makes one light (a bulb or a bokeh light, picked by the note's
+   pitch) flash brighter for a moment.
 
-The scene is picked from the scene switch, which gets a fourth option, "Globe".
+The scene is picked from the scene switch, which gets a fifth option, "Tree".
 
 Read `AGENTS.md` first and follow its rules. Model the new scene on the Window scene (`src/ui/window-scene.ts`,
 `src/ui/window-view.ts`): same backdrop loading, cover-fit placement, cached background layer, sprite approach,
-music measurement and performance rules.
+note collection and performance rules.
 
 ## Files to touch
 
-- `src/ui/globe-view.ts` (new)
-- `tests/globe-view.test.ts` (new)
-- `src/ui/globe-scene.ts` (new)
+- `src/ui/tree-view.ts` (new)
+- `tests/tree-view.test.ts` (new)
+- `src/ui/tree-scene.ts` (new)
 - `src/ui/xmas-view.ts`
 - `tests/xmas-view.test.ts`
 - `src/xmas.ts`
@@ -35,168 +35,144 @@ music measurement and performance rules.
 
 ### 1. Scene name and painting layout (`src/ui/xmas-view.ts`)
 
-1. Change `SceneName` to `'score' | 'fireplace' | 'window' | 'globe'`.
-2. `parseSceneName(stored)` returns `'fireplace'`, `'window'` or `'globe'` for those strings, otherwise
-   `'score'`.
-3. `scenePath` stays as it is, so `'globe'` maps to `public/xmas/scenes/globe.jpg`.
-4. Next to `WINDOW_LAYOUT`, add and export, as fractions of the painting's width (`cx`, `baseLeft`,
-   `baseRight`) and height (everything else):
+1. Change `SceneName` to `'score' | 'fireplace' | 'window' | 'globe' | 'tree'`.
+2. `parseSceneName(stored)` returns `'fireplace'`, `'window'`, `'globe'` or `'tree'` for those strings,
+   otherwise `'score'`. Write it as a lookup against a `const` list of the ambient names instead of a longer
+   chain of `?:`.
+3. Next to `GLOBE_LAYOUT`, add and export, as fractions of the painting's width (`x`) and height (`y`, `r`):
 
    ```ts
-   /** Where the glass ball, its snowy floor and its base sit in the globe painting (fractions of its width and height). */
-   export const GLOBE_LAYOUT = {
-     cx: 0.5015,
-     cy: 0.4466,
-     radius: 0.3477, // of the painting's height
-     floor: { top: 0.595, bottom: 0.63 },
-     base: { left: 0.305, right: 0.705, top: 0.64, bottom: 0.91 },
-   } as const;
+   /** Where the four painted bulbs sit in the tree painting (fractions of its width and height). */
+   export const TREE_BULBS = [
+     { x: 0.707, y: 0.523 },
+     { x: 0.75, y: 0.749 },
+     { x: 0.614, y: 0.898 },
+     { x: 0.531, y: 0.098 },
+   ] as const;
+   /** The radius of a painted bulb's glass, as a fraction of the painting's height. */
+   export const TREE_BULB_RADIUS = 0.033;
    ```
 
-5. In `tests/xmas-view.test.ts`:
-   - extend the `parseSceneName` test: `'globe'` → `'globe'`;
-   - add `scenePath('/drumline-radio/', 'globe')` → `'/drumline-radio/xmas/scenes/globe.jpg'`;
-   - add the same `existsSync(...)` check the window test uses, for `scenePath('', 'globe')`.
+4. In `tests/xmas-view.test.ts`:
+   - extend the `parseSceneName` test: `'tree'` → `'tree'`, and keep `'globe'`, `'window'`, `'fireplace'`;
+   - add `scenePath('/drumline-radio/', 'tree')` → `'/drumline-radio/xmas/scenes/tree.jpg'`;
+   - add the same `existsSync(...)` check the globe test uses, for `scenePath('', 'tree')`;
+   - check every `TREE_BULBS` entry has `x` and `y` strictly between 0 and 1.
 
-### 2. Pure helpers (`src/ui/globe-view.ts`, new; no DOM, no audio)
+### 2. Pure helpers (`src/ui/tree-view.ts`, new; no DOM, no audio)
 
 Export, each with a short doc comment:
 
-- `GLOBE_FLAKES = 220`.
-- `SHAKE_TIME = 1.4`: seconds the wobble lasts.
-- `SHAKE_ANGLE = 0.011`: the wobble's largest tilt, in radians.
-- `shakeAngle(t: number): number`: the globe's tilt `t` seconds after a shake starts:
-  `0` when `t < 0` or `t >= SHAKE_TIME`, otherwise
-  `SHAKE_ANGLE * Math.sin(t * Math.PI * 2 * 2.2) * (1 - t / SHAKE_TIME) ** 2`.
-- `FALL_SPEED = { min: 0.012, max: 0.03 }`: how fast a flake sinks through the water, in globe radii per
-  second (so the snow takes about a minute to settle).
-- `fallSpeed(random: () => number): number`: `FALL_SPEED.min + random() * (FALL_SPEED.max - FALL_SPEED.min)`.
-- `STIR_SPEED = 0.35`: the largest speed a shake gives a flake, in globe radii per second.
-- `WATER_DRAG = 1.6`: how fast a stirred flake's extra speed dies away (per second, exponential).
-- `drag(speed: number, dt: number): number`: `speed * Math.exp(-WATER_DRAG * Math.max(0, dt))`.
-- `SWIRL = 0.06`: the push an accent gives each falling flake, in globe radii per second.
-- `inGlobe(x: number, y: number, inset: number): boolean`: whether the point `(x, y)`, in globe radii from the
-  globe's centre, lies inside the ball with `inset` radii to spare: `Math.hypot(x, y) <= 1 - inset`.
-- `isNewCarol(prevTimeline: unknown, timeline: unknown, prevPosition: number, position: number): boolean`:
-  true when `timeline !== null` and either `timeline !== prevTimeline`, or `position < 0.5 && prevPosition >=
-  1.5` (the carol was sent back to its start). Use plain `unknown` so the helper stays free of Toneweft types.
+- `BOKEH_LIGHTS = 30`.
+- `BREATH_PERIOD = { min: 4, max: 9 }`: seconds for one slow breath of a light.
+- `breath(time: number, period: number, phase: number): number`: a light's slow breathing,
+  `0.5 + 0.5 * Math.sin((time / period) * Math.PI * 2 + phase)`, in `0..1`.
+- `TWINKLE_DECAY = 0.45`: seconds for a twinkle to fall to about a third (exponential time constant).
+- `TWINKLE_MAX = 1`.
+- `nextTwinkle(twinkle: number, push: number, dt: number): number`:
+  `Math.min(TWINKLE_MAX, Math.max(0, twinkle * Math.exp(-Math.max(0, dt) / TWINKLE_DECAY) + push))`.
+- `twinklePush(velocity: number): number`: how much a melody note of MIDI velocity 1–127 lights its light,
+  `0.45 + 0.55 * Math.min(1, Math.max(0, velocity / 127))`.
+- `MELODY_ROLES = ['lead', 'lead2'] as const`, and `isMelody(role: string): boolean`, true for those roles.
+- `twinkleIndex(pitch: number, count: number): number`: which light a pitch lights,
+  `((Math.round(pitch) * 7) % count + count) % count` (steps of a fifth, so neighbouring notes light lights
+  far apart); returns 0 when `count <= 0`.
 
-### 3. Tests (`tests/globe-view.test.ts`, new)
+### 3. Tests (`tests/tree-view.test.ts`, new)
 
-- `shakeAngle`: `(-1)` is 0, `(0)` is 0, `(SHAKE_TIME)` is 0, `(SHAKE_TIME + 1)` is 0; for `t` in steps of
-  0.05 from 0 to `SHAKE_TIME`, `Math.abs(shakeAngle(t)) <= SHAKE_ANGLE`; some `t` below 0.3 gives
-  `Math.abs(shakeAngle(t)) > SHAKE_ANGLE / 2`.
-- `fallSpeed`: `random` returning 0 gives `FALL_SPEED.min`, 0.999 stays below `FALL_SPEED.max`.
-- `drag`: `drag(1, 0)` is 1; `drag(1, 10)` is below 0.001; `drag(1, -1)` is 1.
-- `inGlobe`: `(0, 0, 0)` true; `(1, 0, 0)` true; `(0.99, 0, 0.05)` false; `(0.7, 0.7, 0)` true; `(0.8, 0.8, 0)`
-  false.
-- `isNewCarol`: `(null, null, 0, 0)` false; `(a, b, 30, 1)` true for two different objects; `(a, a, 30, 31)`
-  false; `(a, a, 60, 0.2)` true; `(a, a, 1, 1.1)` false.
+- `breath`: stays within `0..1` for `time` from 0 to 20 in steps of 0.25 with period 5 and phase 1; `breath(0,
+  4, 0)` is 0.5; `breath(1, 4, 0)` is 1 (within 1e-9).
+- `nextTwinkle`: `(0, 0.5, 0)` is 0.5; `(1, 0, 10)` is below 0.001; `(0.9, 0.9, 0)` is `TWINKLE_MAX`;
+  `(0.5, 0, -1)` is 0.5.
+- `twinklePush`: `(127)` is 1; `(0)` is 0.45; `(64)` lies between.
+- `isMelody`: `'lead'` and `'lead2'` true; `'bass'`, `'pad'`, `'drums'` false.
+- `twinkleIndex`: for `count` 34 and every pitch from 0 to 127, the result is an integer in `0..33`;
+  `twinkleIndex(60, 34)` differs from `twinkleIndex(61, 34)`; `twinkleIndex(60, 0)` is 0.
 
-### 4. The scene (`src/ui/globe-scene.ts`, new)
+### 4. The scene (`src/ui/tree-scene.ts`, new)
 
-Export `createGlobeScene(canvas: HTMLCanvasElement): Scene` (`Scene` from `./xmas-scene`). Follow
+Export `createTreeScene(canvas: HTMLCanvasElement): Scene` (`Scene` from `./xmas-scene`). Follow
 `createWindowScene` for structure: `setBackdrop`, `paintingPlacement` (cover-fit keeping the painting's
-bottom in view), canvas sizing with `sceneRatio`, `dt` capped at 0.1 s, and the doc comment at the top of the
-file.
-
-Geometry, in CSS pixels from the placement `place`: globe centre `gx = place.x0 + GLOBE_LAYOUT.cx * place.w`,
-`gy = place.y0 + GLOBE_LAYOUT.cy * place.h`, radius `gr = GLOBE_LAYOUT.radius * place.h`.
+bottom in view), canvas sizing with `sceneRatio`, `dt` capped at 0.1 s, `visualNow` frozen while paused, and a
+doc comment at the top of the file.
 
 1. **Room layer:** a cached offscreen canvas, rebuilt only when the pixel size changes or the painting loads,
-   holding the painting cover-fitted on a `#0a0605` fill. Until the painting loads, paint a placeholder into
-   it: a dark brown fill, a slightly lighter table band from `GLOBE_LAYOUT.base.bottom` down, a dark wooden
-   base rectangle at `GLOBE_LAYOUT.base`, and a faint pale circle outline (`rgba(220, 235, 255, 0.25)`, 2 px)
-   at the globe.
-2. **Globe layer:** a second cached offscreen canvas, rebuilt with the room layer, holding only the globe
-   and its base cut out of the room layer: clip to the union of the circle (`gx, gy, gr + 2`) and the base
-   rectangle, then draw the room layer into it.
-3. **Settled layer:** a third cached offscreen canvas at the same pixel size, holding the snow that has come
-   to rest. It is cleared on every shake and on every layout rebuild. When a flake settles, draw its sprite
-   into this layer once (at its rest position, `globalAlpha` 0.9), and stop drawing it as a moving flake.
-   Never redraw the whole settled layer per frame; only add to it.
-4. **Flakes:** a fixed pool of `GLOBE_FLAKES` made once. Each holds `x, y` in globe radii from the centre,
-   `vx, vy` (extra stirred speed, globe radii per second), `fall` (from `fallSpeed(Math.random)`), `size`
-   (0.012–0.026 globe radii), `phase`, `restY` (a random value between `GLOBE_LAYOUT.floor.top` and
-   `GLOBE_LAYOUT.floor.bottom`, turned into globe radii: `(restY * place.h - gy) / gr`, computed when drawing
-   so it follows the layout), and `settled: boolean`. The flake sprite is made once: a soft white dot fading
-   to `rgba(230, 240, 255, 0)`, like the Window scene's snow sprite.
-5. **Shake:** keep `shakeAt` (the `performance.now() / 1000` time of the last shake, starting at `-Infinity`).
-   In `draw`, when `isNewCarol(lastTimeline, timeline, lastPosition, position)` is true, shake:
-   `shakeAt = now`, clear the settled layer, and for every flake set `settled = false`, a random position
-   inside the ball (`inGlobe(x, y, 0.08)` and `y` above the flake's rest height, retrying with
-   `Math.random()` until it fits), and a random stirred speed: an angle `θ` in `0..2π` and a speed up to
-   `STIR_SPEED`, `vx = cos θ · s`, `vy = sin θ · s - STIR_SPEED * 0.5` (biased upward). Remember `lastTimeline`
-   and `lastPosition` after the check. The very first draw with a timeline counts as a new carol, so the snow
-   starts stirred up.
-6. **Flake motion,** only while `playing` is true, each frame for each unsettled flake:
-   - accents: from the notes that just started (collected as in `window-scene.ts`, measured with
-     `fireProfile` / `fireResponse` from `./fireplace-view`), when `fireResponse(...).sparks > 0`, add
-     `SWIRL` to `vx` in a random direction (±) and `-SWIRL * 0.5` to `vy`;
-   - `vx = drag(vx, dt)`, `vy = drag(vy, dt)`;
-   - `x += (vx + Math.sin(now * 0.7 + phase) * 0.01) * dt`, `y += (vy + fall) * dt`;
-   - if the flake leaves the ball (`!inGlobe(x, y, size)`), pull it back to the edge along the line to the
-     centre and set `vx`, `vy` to `-0.3` times their values;
-   - if `y >= restY` and `Math.hypot(vx, vy) < 0.05`, the flake settles: set `settled = true`, `y = restY`,
-     and draw it into the settled layer.
-7. **Draw order each frame:**
+   holding the painting cover-fitted on a `#08070a` fill. Until the painting loads, paint a placeholder: a
+   dark green-black fill (`#0c140f`) with a few darker diagonal branch strokes.
+2. **Sprites, made once:**
+   - a bulb glow sprite (128 × 128): a radial gradient, `rgba(255, 236, 190, 1)` at the centre,
+     `rgba(255, 190, 100, 0.55)` at 0.25, `rgba(255, 150, 60, 0)` at 1;
+   - three bokeh sprites (128 × 128), each a soft disc: a radial gradient flat at its colour from 0 to 0.55,
+     then fading to transparent at 1, with a faintly brighter rim at 0.8 (bokeh look). Colours: warm gold
+     `rgba(255, 205, 120, a)`, amber `rgba(255, 160, 80, a)`, and a pale cool white `rgba(220, 230, 255, a)`,
+     with `a` 0.9 at the centre.
+3. **Lights, made once** with a seeded random (`seeded()` as in `window-scene.ts`, seed 2512):
+   - the four bulbs from `TREE_BULBS`, each `{ period, phase, twinkle: 0 }` with `period` in `BREATH_PERIOD`;
+   - `BOKEH_LIGHTS` bokeh lights, each `{ u, v, size, sprite, period, phase, alpha, twinkle: 0 }`: `u` 0–1
+     across the painting's width, `v` 0–1 down its height, `size` 0.05–0.13 of the painting's height (a few
+     bigger, nearer ones: square a random 0–1 and scale), `sprite` 0–2 (gold twice as likely as the others),
+     and `alpha` 0.12–0.3.
+   The light list for twinkles is the bulbs first, then the bokeh lights (`count = 4 + BOKEH_LIGHTS`).
+4. **Melody twinkles,** only while `playing`: from the notes that just started (collected as in
+   `window-scene.ts`, with the track's role), for each note whose role `isMelody`, take its highest pitch
+   (`Math.max(...note.pitches)`; skip notes with no pitches), pick the light `twinkleIndex(pitch, count)` and
+   add `twinklePush(note.velocity)` to that light's push for this frame. Then every light's `twinkle =
+   nextTwinkle(twinkle, push, dt)`. `notesBetween` gives `ScheduledNote`s with `pitches: number[]`.
+   When paused, leave the twinkles as they are.
+5. **Draw order each frame,** all lights with `globalCompositeOperation = 'lighter'`:
    - draw the room layer;
-   - work out the tilt `a = shakeAngle(now - shakeAt)`; when `a !== 0`, draw the globe layer again over the
-     room, rotated by `a` about the base's bottom centre (`place.x0 + GLOBE_LAYOUT.cx * place.w`,
-     `place.y0 + GLOBE_LAYOUT.base.bottom * place.h`);
-   - with the same rotation applied (`a`, about the same point; none when `a` is 0), clip to the ball
-     (`gx, gy, gr`), then draw the settled layer, then every unsettled flake at
-     `(gx + x * gr, gy + y * gr)`, size `size * gr` CSS px, `globalAlpha` 0.85;
+   - the bokeh lights: at `(place.x0 + u * place.w, place.y0 + v * place.h)`, size `size * place.h`, with
+     `globalAlpha = alpha * (0.45 + 0.55 * breath(visualNow, period, phase)) + 0.5 * twinkle`, and the drawn
+     size `* (1 + 0.15 * twinkle)`;
+   - the bulbs: at their painted position, a glow of diameter `TREE_BULB_RADIUS * place.h * (5 + 1.5 *
+     breath)`, `globalAlpha = 0.35 + 0.35 * breath(visualNow, period, phase) + 0.45 * twinkle`; then a small
+     bright core of diameter `TREE_BULB_RADIUS * place.h * 1.3` at `globalAlpha = 0.55 + 0.3 * breath + 0.3 *
+     twinkle` (clamp every `globalAlpha` to `0..1`);
    - reset transform, `globalAlpha` and composite at the end, as `window-scene.ts` does.
-8. When paused nothing moves: skip the motion step and use the time of the last playing frame for the
-   wobble, as `window-scene.ts` does with `visualNow`, so the paused frame is still.
-9. **Performance rules:** no canvas shadows, no gradients made per frame (sprites and cached layers only),
-   nothing allocated per frame beyond the `started` array, and the shake's reposition loop only runs on a
-   shake.
+6. **Performance rules:** no canvas shadows, no gradients made per frame (sprites and the cached layer only),
+   nothing allocated per frame beyond the `started` array, and no `Math.max(...)` spread over large arrays (a
+   note's `pitches` is small, so it is fine there).
 
 ### 5. Wire it in
 
-1. `src/xmas.ts`: import `createGlobeScene` from `./ui/globe-scene`; after the window setup add
-   `const globeScene = createGlobeScene(canvas);` and
-   `globeScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'globe'), wakeScene);`; make `sceneFor` return
-   `globeScene` for `'globe'`. Leave the crackle logic as it is.
-2. `xmas/index.html`: in `.xmas-scene-switch`, after the Window button, add
-   `<button type="button" class="xmas-scene-option" role="radio" data-scene="globe" aria-checked="false">Globe</button>`.
-3. `src/ui/xmas.css`: every rule that has a `.xmas[data-scene='window']` selector gets the same selector for
-   `'globe'` added to it (including the `data-clock` ones and the one inside the media query). Update the
-   comment above the `.xmas-now` rule to name the Globe too. Then check `.xmas-scene-switch` /
-   `.xmas-scene-option` and the controls row: the four scene buttons must still fit, wrapping onto their own
-   line on narrow screens the way the controls row already wraps, never overflowing the screen at 360 px wide.
-   If they would overflow, reduce `.xmas-scene-option`'s horizontal padding and font size inside the existing
-   narrow-screen media query only.
+1. `src/xmas.ts`: import `createTreeScene` from `./ui/tree-scene`; after the globe setup add
+   `const treeScene = createTreeScene(canvas);` and
+   `treeScene.setBackdrop(scenePath(import.meta.env.BASE_URL, 'tree'), wakeScene);`; make `sceneFor` return
+   `treeScene` for `'tree'`. Leave the crackle logic as it is.
+2. `xmas/index.html`: in `.xmas-scene-switch`, after the Globe button, add
+   `<button type="button" class="xmas-scene-option" role="radio" data-scene="tree" aria-checked="false">Tree</button>`.
+3. `src/ui/xmas.css`: every rule that has a `.xmas[data-scene='globe']` selector gets the same selector for
+   `'tree'` added to it (including the `data-clock` ones and the one inside the media query). Update the
+   comment above the `.xmas-now` rule to name the Tree too. Then check the scene switch at 360 px wide: the
+   five buttons must fit, wrapping as the controls row already does, never overflowing. If they would
+   overflow, reduce `.xmas-scene-option`'s horizontal padding and font size inside the existing narrow-screen
+   media query only.
 
 ### 6. Docs
 
-1. `docs/ideas.md`, "Ambient scenes": in the opening paragraph name the Globe (`src/ui/globe-scene.ts`) along
-   with the Fireplace and the Window, and the switch as Score / Fireplace / Window / Globe; change item 3 to
-   `**Snow globe:** built.` Leave items 1, 2 and 4–6 and the rest of the file as they are.
-2. `README.md`, Holiday Radio bullet: change "Score / Fireplace / Window switch" to
-   "Score / Fireplace / Window / Globe switch", and after the Window sentence add one sentence: the Globe scene
-   is an antique snow globe with a little village inside (painted with Krea) that gets a gentle shake at the
-   start of each carol; the snow swirls up, then drifts down and settles over the carol, and the carol's
-   accents stir what is still falling.
-3. `docs/how-it-works.md`, holiday paragraph: change the switch to Score / Fireplace / Window / Globe, and
-   after the Window description add: `createGlobeScene()` in `globe-scene.ts` draws
-   `public/xmas/scenes/globe.jpg` (`GLOBE_LAYOUT` in `xmas-view.ts` gives the ball, its snowy floor and its
-   base) into a cached layer; at the start of each carol (`isNewCarol` in `globe-view.ts`) the globe wobbles
-   (`shakeAngle`, drawn from a cut-out globe layer) and the snow is stirred up, then sinks (`fallSpeed`,
-   slowed by `drag`) and settles into a cached layer that is only added to, so a settled flake costs nothing;
-   accents stir what is still falling (`SWIRL`).
+1. `docs/ideas.md`, "Ambient scenes": in the opening paragraph name the Tree (`src/ui/tree-scene.ts`) with
+   the other built scenes and the switch as Score / Fireplace / Window / Globe / Tree; change item 4 to
+   `**Tree close-up:** built.` Leave items 1–3, 5 and 6 and the rest of the file as they are.
+2. `README.md`, Holiday Radio bullet: change "Score / Fireplace / Window / Globe switch" to
+   "Score / Fireplace / Window / Globe / Tree switch", and after the Globe sentence add one sentence: the Tree
+   scene is a close-up of a Christmas tree's branches (painted with Krea) whose string of old bulbs glows and
+   soft out-of-focus lights breathe slowly, with a light twinkling brighter on each note of the melody.
+3. `docs/how-it-works.md`, holiday paragraph: change the switch to Score / Fireplace / Window / Globe / Tree,
+   and after the Globe description add: `createTreeScene()` in `tree-scene.ts` draws
+   `public/xmas/scenes/tree.jpg` (`TREE_BULBS` in `xmas-view.ts` gives its four painted bulbs) into a cached
+   layer, lights the bulbs and about thirty soft bokeh lights from sprites made once, each breathing at its own
+   pace (`breath` in `tree-view.ts`), and makes each melody note (`isMelody`) flash one light picked by its
+   pitch (`twinkleIndex`, `twinklePush`, `nextTwinkle`).
 
 ## Acceptance
 
 - `npm run typecheck` exits 0.
 - `npm test` exits 0.
 - `npm run build` exits 0.
-- `grep -c 'data-scene="globe"' xmas/index.html` prints `1`.
-- `grep -c "Snow globe:\*\* built" docs/ideas.md` prints `1`.
-- `grep -c "Tree close-up" docs/ideas.md` prints `1`.
-- `git diff --name-only -- src/ui/ui.ts src/main.ts index.html vite.config.ts src/pwa public package.json package-lock.json src/ui/window-scene.ts src/ui/fireplace-scene.ts` prints nothing.
+- `grep -c 'data-scene="tree"' xmas/index.html` prints `1`.
+- `grep -c "Tree close-up:\*\* built" docs/ideas.md` prints `1`.
+- `grep -c "Model train" docs/ideas.md` prints `1`.
+- `git diff --name-only -- src/ui/ui.ts src/main.ts index.html vite.config.ts src/pwa public package.json package-lock.json src/ui/window-scene.ts src/ui/fireplace-scene.ts src/ui/globe-scene.ts` prints nothing.
 
 ## Parallel work
 
@@ -205,18 +181,17 @@ None — do it sequentially.
 ## Constraints
 
 - Do not commit, push, or switch branches.
-- Do not touch files outside **Files to touch**, except `.handoff/report.md`. `public/xmas/scenes/globe.jpg`
+- Do not touch files outside **Files to touch**, except `.handoff/report.md`. `public/xmas/scenes/tree.jpg`
   already exists: don't change, move or re-encode it.
-- Don't change `src/ui/window-scene.ts`, `src/ui/window-view.ts`, `src/ui/fireplace-scene.ts` or
-  `src/ui/fireplace-view.ts`; only import from the view files.
-- `src/ui/globe-view.ts` and `src/ui/xmas-view.ts` stay free of the DOM and audio.
+- Don't change the other scenes' files (`window-*`, `fireplace-*`, `globe-*`, `xmas-scene.ts`).
+- `src/ui/tree-view.ts` and `src/ui/xmas-view.ts` stay free of the DOM and audio.
 - No `localStorage` calls except through the existing `load`/`save` helpers.
 - No new dependencies. Do not run `npm install`. Do not start a dev server.
 
 ## Out of scope
 
-Other scenes (Tree close-up, Northern lights, Model train), any sound for the Globe scene, and any change to
-the radio page or to the shared build, PWA or service-worker code.
+Other scenes (Northern lights, Model train), any sound for the Tree scene, and any change to the radio page
+or to the shared build, PWA or service-worker code.
 
 ## If blocked
 
