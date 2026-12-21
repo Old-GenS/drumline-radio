@@ -4,6 +4,7 @@ import {
   FALL_SPEED,
   fallSpeed,
   inGlobe,
+  isMidShake,
   isNewCarol,
   SHAKE_ANGLE,
   SHAKE_TIME,
@@ -61,5 +62,18 @@ describe('isNewCarol', () => {
     expect(isNewCarol(a, a, 30, 31)).toBe(false);
     expect(isNewCarol(a, a, 60, 0.2)).toBe(true);
     expect(isNewCarol(a, a, 1, 1.1)).toBe(false);
+  });
+});
+
+describe('isMidShake', () => {
+  it('fires once when playing crosses the middle of the carol', () => {
+    expect(isMidShake(59.9, 60.05, 120)).toBe(true);
+    expect(isMidShake(60, 60.1, 120)).toBe(false);
+    expect(isMidShake(59, 59.5, 120)).toBe(false);
+  });
+
+  it('ignores seeks and carols with no length', () => {
+    expect(isMidShake(10, 70, 120)).toBe(false);
+    expect(isMidShake(0, 0.1, 0)).toBe(false);
   });
 });

@@ -9,7 +9,9 @@ import {
   fallSpeed,
   GLOBE_FLAKES,
   inGlobe,
+  isMidShake,
   isNewCarol,
+  MID_SHAKE,
   shakeAngle,
   STIR_SPEED,
   SWIRL,
@@ -88,6 +90,7 @@ export function createGlobeScene(canvas: HTMLCanvasElement): Scene {
   let lastPosition = 0;
   let lastPlayingNow = performance.now() / 1000;
   let shakeAt = -Infinity;
+  let shakeStrength = 1;
   let painting: HTMLImageElement | null = null;
   let paintingVersion = 0;
   let wanted: string | null = null;
@@ -287,8 +290,14 @@ export function createGlobeScene(canvas: HTMLCanvasElement): Scene {
         }
       }
 
-      if (isNewCarol(lastTimeline, timeline, lastPosition, position)) {
+      // A shake at the start of each carol, and a gentler one partway through, stir up all the snow.
+      const newCarol = isNewCarol(lastTimeline, timeline, lastPosition, position);
+      const midShake =
+        !newCarol && playing && timeline !== null && isMidShake(lastPosition, position, timeline.duration);
+      if (newCarol || midShake) {
+        const strength = newCarol ? 1 : MID_SHAKE;
         shakeAt = now;
+        shakeStrength = strength;
         clearSettled();
         for (const flake of flakes) {
           flake.settled = false;
@@ -302,9 +311,9 @@ export function createGlobeScene(canvas: HTMLCanvasElement): Scene {
           flake.x = x;
           flake.y = y;
           const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * STIR_SPEED;
+          const speed = Math.random() * STIR_SPEED * strength;
           flake.vx = Math.cos(angle) * speed;
-          flake.vy = Math.sin(angle) * speed - STIR_SPEED * 0.5;
+          flake.vy = Math.sin(angle) * speed - STIR_SPEED * 0.5 * strength;
         }
       }
       lastTimeline = timeline;
@@ -347,15 +356,13 @@ export function createGlobeScene(canvas: HTMLCanvasElement): Scene {
             }
             flake.vx *= -0.3;
             flake.vy *= -0.3;
+            // In the lower half the glass curves inward, so a flake against it slides down toward the middle.
+            if (flake.y > 0) flake.x -= Math.sign(flake.x) * flake.fall * 1.5 * dt;
           }
-          // Near the sides the glass curves in above the rest height, so a flake rests on the glass there.
-          const edge = 1 - flake.size;
-          const glassY = Math.abs(flake.x) < edge ? Math.sqrt(edge * edge - flake.x * flake.x) - 0.01 : 0;
-          const landY = Math.min(restY, glassY);
-          if (flake.y >= landY && Math.hypot(flake.vx, flake.vy) < 0.05) {
+          if (flake.y >= restY && Math.hypot(flake.vx, flake.vy) < 0.05) {
             flake.settled = true;
-            flake.y = landY;
-            settleFlake(flake.x, landY, flake.size, ratio, gx, gy, gr);
+            flake.y = restY;
+            settleFlake(flake.x, restY, flake.size, ratio, gx, gy, gr);
           }
         }
       }
@@ -366,7 +373,7 @@ export function createGlobeScene(canvas: HTMLCanvasElement): Scene {
       ctx.drawImage(roomLayer, 0, 0);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      const tilt = shakeAngle(visualNow - shakeAt);
+      const tilt = shakeAngle(visualNow - shakeAt) * shakeStrength;
       const pivotX = place.x0 + GLOBE_LAYOUT.cx * place.w;
       const pivotY = place.y0 + GLOBE_LAYOUT.base.bottom * place.h;
 

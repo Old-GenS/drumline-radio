@@ -55,3 +55,19 @@ export function isNewCarol(
 ): boolean {
   return timeline !== null && (timeline !== prevTimeline || (position < 0.5 && prevPosition >= 1.5));
 }
+
+/** Where in a carol the globe gets its second, gentler shake, as a share of the carol's length. */
+export const MID_SHAKE_AT = 0.5;
+
+/** How strong the gentle shake is next to the one at the start of a carol (wobble and stir alike). */
+export const MID_SHAKE = 0.6;
+
+/**
+ * Whether playing from `prevPosition` to `position` seconds crossed the gentle shake partway through a
+ * carol of `duration` seconds. A jump of a second or more is a seek, not playing, so it doesn't count.
+ */
+export function isMidShake(prevPosition: number, position: number, duration: number): boolean {
+  if (duration <= 0) return false;
+  const at = duration * MID_SHAKE_AT;
+  return prevPosition < at && position >= at && position - prevPosition < 1;
+}
