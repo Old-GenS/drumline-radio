@@ -190,6 +190,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "synthwave": 5,
     "techno": 2
   },
+  "glass-cannon": {
+    "altrock": -2.5,
+    "ambient": -1,
+    "chiptune": 3,
+    "cinematic": -2.5,
+    "lofi": 0,
+    "orchestral": -2,
+    "studio": -0.5,
+    "synthwave": -0.5,
+    "techno": 0.5
+  },
   "god-rest-ye": {
     "altrock": 1,
     "ambient": 4.5,
@@ -550,6 +561,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "lofi": 1.5,
     "orchestral": -1.5,
     "studio": 0.5,
+    "synthwave": 3,
+    "techno": 3
+  },
+  "salt-road": {
+    "altrock": 1,
+    "ambient": 1.5,
+    "chiptune": 4,
+    "cinematic": 1,
+    "lofi": 2,
+    "orchestral": -0.5,
+    "studio": 1,
     "synthwave": 3,
     "techno": 3
   },
