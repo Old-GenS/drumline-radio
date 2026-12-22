@@ -24,6 +24,7 @@ import {
   stepStation,
   stylesIn,
   isMobileDevice,
+  hasModifier,
 } from './view';
 import type { CategoryFilter, StyleFilter } from './view';
 import { createMarquee } from './marquee';
@@ -675,6 +676,8 @@ export function startUi(): void {
       return;
     }
     if (document.activeElement instanceof HTMLSelectElement) return;
+    // Leave Ctrl, Cmd and Alt presses (copy, print, back) to the browser.
+    if (hasModifier(event)) return;
     if (settings.infoOpen || songCard.isOpen) return;
     if (document.activeElement === seekEl || document.activeElement === settings.volumeEl) return;
     if (event.key === 'm' || event.key === 'M') {

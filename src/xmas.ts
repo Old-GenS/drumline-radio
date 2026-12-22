@@ -37,13 +37,15 @@ import {
   shouldHideControls,
   shuffled,
   sleepLabel,
+  sleepDue,
   sleepMinutes,
   thumbPath,
   titleOrder,
   upNextText,
 } from './ui/xmas-view';
 import type { PlayOrder, SceneName, SleepChoice } from './ui/xmas-view';
-import { formatTime, isMobileDevice } from './ui/view';
+import { formatTime, hasModifier, isMobileDevice } from './ui/view';
+import { registerServiceWorker } from './pwa/register';
 import { createWakeLock } from './ui/wake';
 
 // The holiday player: every carol, shuffled, round after round, over the festive scene.
@@ -185,7 +187,9 @@ function ensureEngine(): Engine {
   audioCtx = ctx;
   const created = new Engine(ctx);
   created.onEnded = () => {
-    if (stopAfterCarol) {
+    // The deadline is checked here as well as in frame(): a background tab gets no animation frames,
+    // and a desktop browser plays on there.
+    if (stopAfterCarol || sleepDue(sleepDeadline, Date.now())) {
       step(1);
       stopAfterCarol = false;
       sleepDeadline = null;
@@ -363,6 +367,8 @@ function togglePlay(): void {
 function update(): void {
   const playing = (engine?.playing ?? false) || inGap();
   root.dataset.playing = String(playing);
+  // register.ts reads this to hold an update reload until the music stops or the page is hidden.
+  document.documentElement.dataset.playing = String(playing);
   playButton.setAttribute('aria-label', playing ? 'Pause' : 'Play');
   wake.set(playing);
   setMediaState(playing);
@@ -483,6 +489,8 @@ window.addEventListener('keydown', (event) => {
     closePanel();
     return;
   }
+  // Leave Ctrl, Cmd and Alt presses (find, copy, back) to the browser.
+  if (hasModifier(event)) return;
   // A focused button already answers Space and Enter itself.
   const onButton = event.target instanceof HTMLButtonElement;
   if (event.key === ' ' && !onButton) {
@@ -586,18 +594,19 @@ function frame(): void {
       seekEl.setAttribute('aria-valuetext', `${now} of ${formatTime(duration)}`);
     }
   }
+  if (sleepDue(sleepDeadline, Date.now())) {
+    stopAfterCarol = true;
+    sleepDeadline = null;
+  }
   const remaining = playing && !inGap() ? duration - position : Number.POSITIVE_INFINITY;
-  const nextIndex = nextCarol(order, at, mode);
+  // No "Up next" when the sleep timer stops the radio after this carol.
+  const nextIndex = stopAfterCarol ? null : nextCarol(order, at, mode);
   const nextTitle = nextIndex === null ? null : LIBRARY[nextIndex].song.meta.title;
   const upNext = upNextText(remaining, nextTitle);
   const upNextHidden = upNext === null;
   if (upNextEl.hidden !== upNextHidden) upNextEl.hidden = upNextHidden;
   const upNextContent = upNext ?? '';
   if (upNextEl.textContent !== upNextContent) upNextEl.textContent = upNextContent;
-  if (sleepDeadline !== null && Date.now() >= sleepDeadline) {
-    stopAfterCarol = true;
-    sleepDeadline = null;
-  }
   const msLeft = sleepDeadline === null ? 0 : sleepDeadline - Date.now();
   const sleepText = sleepLabel(sleepChoice, msLeft);
   if (sleepLeftEl.textContent !== sleepText) sleepLeftEl.textContent = sleepText;
@@ -613,3 +622,4 @@ function frame(): void {
 showSong();
 update();
 requestAnimationFrame(frame);
+registerServiceWorker();

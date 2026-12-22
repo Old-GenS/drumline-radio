@@ -340,6 +340,21 @@ export function isMobileDevice(nav: DeviceInfo): boolean {
   return /Macintosh/.test(nav.userAgent) && (nav.maxTouchPoints ?? 0) > 1;
 }
 
+/** The modifier keys a keydown can carry. */
+export interface KeyModifiers {
+  ctrlKey: boolean;
+  metaKey: boolean;
+  altKey: boolean;
+}
+
+/**
+ * True when Ctrl, Cmd or Alt is held. Single-key shortcuts skip those presses, so the browser's own
+ * shortcuts (Ctrl+F find, Cmd+C copy, Alt+Left back) don't also trigger the player's. Shift still counts.
+ */
+export function hasModifier(event: KeyModifiers): boolean {
+  return event.ctrlKey || event.metaKey || event.altKey;
+}
+
 /** Whether the radio shows its Holiday Radio link: from December 1 to January 6, in local time. */
 export function inHolidaySeason(date: Date): boolean {
   const month = date.getMonth();
