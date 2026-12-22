@@ -32,6 +32,7 @@ import {
   seekPosition,
   shouldHideControls,
   shuffled,
+  sleepDue,
   sleepLabel,
   sleepMinutes,
   thumbPath,
@@ -456,5 +457,14 @@ describe('fire crackle switch', () => {
 
   it('uses a drumline-radio- key', () => {
     expect(CRACKLE_KEY.startsWith('drumline-radio-')).toBe(true);
+  });
+});
+
+describe('sleepDue', () => {
+  it('is due once the deadline has passed, never without one', () => {
+    expect(sleepDue(null, 5000)).toBe(false);
+    expect(sleepDue(6000, 5000)).toBe(false);
+    expect(sleepDue(5000, 5000)).toBe(true);
+    expect(sleepDue(5000, 9000)).toBe(true);
   });
 });

@@ -228,6 +228,11 @@ export function sleepMinutes(choice: SleepChoice): number | null {
   return null;
 }
 
+/** Whether a timed sleep has run out at `now` (milliseconds); never for no deadline. */
+export function sleepDue(deadline: number | null, now: number): boolean {
+  return deadline !== null && now >= deadline;
+}
+
 /** The sleep timer's status line. */
 export function sleepLabel(choice: SleepChoice, msLeft: number): string {
   if (choice === 'off') return '';

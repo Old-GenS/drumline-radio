@@ -3,6 +3,7 @@ import fixture from './fixtures/features.song?raw';
 import { parseSong } from 'toneweft';
 import type { Category, Song, StyleId } from 'toneweft';
 import {
+  hasModifier,
   isMobileDevice,
   flashStep,
   FLASH_FADE,
@@ -347,5 +348,17 @@ describe('isMobileDevice', () => {
     expect(isMobileDevice({ userAgent: MAC, maxTouchPoints: 0 })).toBe(false);
     expect(isMobileDevice({ userAgent: WINDOWS_EDGE, maxTouchPoints: 0, userAgentData: { mobile: false } })).toBe(false);
     expect(isMobileDevice({ userAgent: WINDOWS_FIREFOX })).toBe(false);
+  });
+});
+
+describe('hasModifier', () => {
+  const keys = { ctrlKey: false, metaKey: false, altKey: false };
+  it('is false for a plain key, Shift included', () => {
+    expect(hasModifier(keys)).toBe(false);
+  });
+  it('is true with Ctrl, Cmd or Alt held', () => {
+    expect(hasModifier({ ...keys, ctrlKey: true })).toBe(true);
+    expect(hasModifier({ ...keys, metaKey: true })).toBe(true);
+    expect(hasModifier({ ...keys, altKey: true })).toBe(true);
   });
 });
