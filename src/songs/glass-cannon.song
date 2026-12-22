@@ -31,6 +31,7 @@
 # ok @90 lead A5: the ninth leans on the root it falls to
 # ok @98 lead A5: the ninth leans on the root it falls to
 # ok @103 lead A5: the ninth leans on the root it falls to
+# balance-ok bass: the chip kit's noise kick has almost no low end, so the triangle bass carries it
 title: Glass Cannon
 composer: Claude & SZ
 about: A boss fight in seven-eight: you hit hard and have one hit point left. The hero's theme trades blows with a snarling unison riff, drops to a heartbeat when it looks lost, then comes back a half step higher, because so does the boss.
@@ -148,18 +149,18 @@ track pad role=pad vol=1
 | R | R | R | R |
 | R | R | R | R |
 # 41-56: hope
-| v=80 [D4 A4]/2~ [D4 A4]/4. | v=80 [D4 A4]/2~ [D4 A4]/4. | v=80 [E4 A4]/2~ [E4 A4]/4. | v=80 [E4 A4]/2~ [E4 A4]/4. |
-| v=80 [E4 B4]/2~ [E4 B4]/4. | v=80 [E4 B4]/2~ [E4 B4]/4. | v=80 [C#4 F#4]/2~ [C#4 F#4]/4. | v=80 [C#4 F#4]/2~ [C#4 F#4]/4. |
-| v=80 [D4 A4]/2~ [D4 A4]/4. | v=80 [D4 A4]/2~ [D4 A4]/4. | v=80 [E4 A4]/2~ [E4 A4]/4. | v=80 [E4 A4]/2~ [E4 A4]/4. |
-| v=80 [D4 G4]/2~ [D4 G4]/4. | v=80 [D4 G4]/2~ [D4 G4]/4. | v=80 [C#4 G#4]/2~ [C#4 G#4]/4. | v=80 [C#4 G#4]/2~ [C#4 G#4]/4. |
+| v=100 [D4 A4]/2~ [D4 A4]/4. | v=94 [D4 A4]/2~ [D4 A4]/4. | v=100 [E4 A4]/2~ [E4 A4]/4. | v=94 [E4 A4]/2~ [E4 A4]/4. |
+| v=100 [E4 B4]/2~ [E4 B4]/4. | v=94 [E4 B4]/2~ [E4 B4]/4. | v=100 [C#4 F#4]/2~ [C#4 F#4]/4. | v=94 [C#4 F#4]/2~ [C#4 F#4]/4. |
+| v=100 [D4 A4]/2~ [D4 A4]/4. | v=94 [D4 A4]/2~ [D4 A4]/4. | v=100 [E4 A4]/2~ [E4 A4]/4. | v=94 [E4 A4]/2~ [E4 A4]/4. |
+| v=100 [D4 G4]/2~ [D4 G4]/4. | v=94 [D4 G4]/2~ [D4 G4]/4. | v=100 [C#4 G#4]/2~ [C#4 G#4]/4. | v=94 [C#4 G#4]/2~ [C#4 G#4]/4. |
 # 57-64: boss again
 | R | R | R | R |
 | R | R | R | R |
 # 65-80: one hit point
 | R | R | R | R |
 | R | R | R | R |
-| v=80 [F#4 B4]/2~ [F#4 B4]/4. | v=80 [F#4 B4]/2~ [F#4 B4]/4. | v=80 [D4 G4]/2~ [D4 G4]/4. | v=80 [D4 G4]/2~ [D4 G4]/4. |
-| v=80 [C#4 G#4]/2~ [C#4 G#4]/4. | v=80 [C#4 G#4]/2~ [C#4 G#4]/4. | v=80 [C#4 G#4]/2~ [C#4 G#4]/4. | v=80 [C#4 G#4]/2~ [C#4 G#4]/4. |
+| v=100 [F#4 B4]/2~ [F#4 B4]/4. | v=94 [F#4 B4]/2~ [F#4 B4]/4. | v=100 [D4 G4]/2~ [D4 G4]/4. | v=94 [D4 G4]/2~ [D4 G4]/4. |
+| v=100 [C#4 G#4]/2~ [C#4 G#4]/4. | v=94 [C#4 G#4]/2~ [C#4 G#4]/4. | v=100 [C#4 G#4]/2~ [C#4 G#4]/4. | v=94 [C#4 G#4]/2~ [C#4 G#4]/4. |
 # 81-88: build
 | R | R | R | R |
 | R | R | R | R |
@@ -169,10 +170,10 @@ track pad role=pad vol=1
 | R | R | R | R |
 | R | R | R | R |
 # 105-120: hope, second form
-| v=80 [Eb4 Bb4]/2~ [Eb4 Bb4]/4. | v=80 [Eb4 Bb4]/2~ [Eb4 Bb4]/4. | v=80 [F4 Bb4]/2~ [F4 Bb4]/4. | v=80 [F4 Bb4]/2~ [F4 Bb4]/4. |
-| v=80 [F4 C5]/2~ [F4 C5]/4. | v=80 [F4 C5]/2~ [F4 C5]/4. | v=80 [D4 G4]/2~ [D4 G4]/4. | v=80 [D4 G4]/2~ [D4 G4]/4. |
-| v=80 [Eb4 Bb4]/2~ [Eb4 Bb4]/4. | v=80 [Eb4 Bb4]/2~ [Eb4 Bb4]/4. | v=80 [F4 Bb4]/2~ [F4 Bb4]/4. | v=80 [F4 Bb4]/2~ [F4 Bb4]/4. |
-| v=80 [Eb4 Ab4]/2~ [Eb4 Ab4]/4. | v=80 [Eb4 Ab4]/2~ [Eb4 Ab4]/4. | v=80 [D4 A4]/2~ [D4 A4]/4. | v=80 [D4 A4]/2~ [D4 A4]/4. |
+| v=100 [Eb4 Bb4]/2~ [Eb4 Bb4]/4. | v=94 [Eb4 Bb4]/2~ [Eb4 Bb4]/4. | v=100 [F4 Bb4]/2~ [F4 Bb4]/4. | v=94 [F4 Bb4]/2~ [F4 Bb4]/4. |
+| v=100 [F4 C5]/2~ [F4 C5]/4. | v=94 [F4 C5]/2~ [F4 C5]/4. | v=100 [D4 G4]/2~ [D4 G4]/4. | v=94 [D4 G4]/2~ [D4 G4]/4. |
+| v=100 [Eb4 Bb4]/2~ [Eb4 Bb4]/4. | v=94 [Eb4 Bb4]/2~ [Eb4 Bb4]/4. | v=100 [F4 Bb4]/2~ [F4 Bb4]/4. | v=94 [F4 Bb4]/2~ [F4 Bb4]/4. |
+| v=100 [Eb4 Ab4]/2~ [Eb4 Ab4]/4. | v=94 [Eb4 Ab4]/2~ [Eb4 Ab4]/4. | v=100 [D4 A4]/2~ [D4 A4]/4. | v=94 [D4 A4]/2~ [D4 A4]/4. |
 # 121-128: it falls over
 | R | R | R | R |
 | R | R | R | R |
@@ -254,7 +255,7 @@ track arp role=arp vol=1 pan=0.3
 | R | R |
 | R | R |
 
-track bass role=bass vol=0.24
+track bass role=bass vol=0.2
 # 1-8: intro
 | F#1/8':102 F#2/8':88 F#1/8':97 F#2/8':88 F#1/8:97 F#1/8:88 C#2/8:88 | F#1/8':102 F#2/8':88 F#1/8':97 F#2/8':88 F#1/8:97 F#1/8:88 C#2/8:88 | F#1/8':102 F#2/8':88 F#1/8':97 F#2/8':88 F#1/8:97 F#1/8:88 C#2/8:88 | F#1/8':102 F#2/8':88 F#1/8':97 F#2/8':88 F#2/8:97 C#2/8:88 F#1/8:88 |
 | F#1/8':102 F#2/8':88 F#1/8':97 F#2/8':88 F#1/8:97 F#1/8:88 C#2/8:88 | F#1/8':102 F#2/8':88 F#1/8':97 F#2/8':88 F#1/8:97 F#1/8:88 C#2/8:88 | G1/8':102 G2/8':88 G1/8':97 G2/8':88 G1/8:97 G1/8:88 D2/8:88 | C#2/8':102 C#3/8':88 C#2/8':97 C#3/8':88 C#3/8:97 G#2/8:88 C#2/8:88 |

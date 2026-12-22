@@ -94,7 +94,7 @@ const under = (bars, symbols) => bars.map((bar, i) => (bar === R ? R : bar.repla
   return noteName(chordTones(parseChord(symbols.split(' ')[i]), 48, midi - 3).pop());
 })));
 const PAD = { D: '[D4 A4]', A: '[E4 A4]', E: '[E4 B4]', 'F#m': '[C#4 F#4]', G: '[D4 G4]', 'C#': '[C#4 G#4]', Bm: '[F#4 B4]' };
-const pad = (symbols) => eachBar(symbols, (s) => `${PAD[s]}/2~ ${PAD[s]}/4.`).map((bar) => `v=80 ${bar}`);
+const pad = (symbols) => eachBar(symbols, (s) => `${PAD[s]}/2~ ${PAD[s]}/4.`).map((bar, i) => `v=${i % 2 ? 94 : 100} ${bar}`);
 
 // --- drums, on a sixteenth grid: 2 + 2 + 3 -----------------------------------------------------------
 const beat = (rows) => drumGrid(rows, 240, (d) => d * 13);
@@ -153,6 +153,7 @@ const text = `# Glass Cannon, by Claude and SZ. An original boss-fight theme for
 ${formLines.join('\n')}
 ${chordLines.join('\n')}
 ${OK}
+# balance-ok bass: the chip kit's noise kick has almost no low end, so the triangle bass carries it
 title: Glass Cannon
 composer: Claude & SZ
 about: A boss fight in seven-eight: you hit hard and have one hit point left. The hero's theme trades blows with a snarling unison riff, drops to a heartbeat when it looks lost, then comes back a half step higher, because so does the boss.
@@ -176,7 +177,7 @@ ${block('pad')}
 track arp role=arp vol=1 pan=0.3
 ${block('arp', { perRow: 2 })}
 
-track bass role=bass vol=0.24
+track bass role=bass vol=0.2
 ${block('bass')}
 
 track drums role=drums vol=1

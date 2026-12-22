@@ -91,7 +91,8 @@ song starts from a blank musical slate. Its exports, by group:
 - layout: `sectionBuilder` (with `label`, `exact`, `barTicks` — the length every stored non-rest
   bar must be, which throws with the bar's number when wrong — and a section's own `barTicks`,
   `map` and `block`, plus the `sections` list and `startOf`, a section's first bar by the start of
-  its name) and `formHeader`.
+  its name) and `formHeader` (whose `chordsOf` gives a named section's chords).
+- grids: `gridBar` (a bar of `note*units` tokens) and `drumGrid` (a bar of drums, one character per step).
 - drums: `rampHits` (a roll of one drum whose velocity swells or dies away).
 - files: `outDir`, `saveSong`.
 
@@ -327,6 +328,17 @@ without its fifth, faded to 0.3, the level bar 1 swells up from, so a repeat has
 ```bash
 node tools/arranger/night-window.mjs tmp/nw
 ```
+
+Salt Road has its own script (`arranger/salt-road.mjs`): a desert-blues song in B minor in 12/8,
+94 bars. The singing guitar, the riff, the group's answers and the solo are written by hand on an
+eighth-note grid; the script lays the riff, strum and bass over each section's chords and shapes
+the velocities and the late feel.
+
+Glass Cannon has its own script (`arranger/glass-cannon.mjs`): a Chiptune boss fight in 7/8, 128
+bars, F# minor to G minor. The tunes, the unison boss riff and the drum grids are written by hand;
+the arpeggios, the bass and the harmony line under the tune are read off the chords.
+
+Both write their bars with `gridBar` and `drumGrid` from `lib.mjs`.
 
 ### Always room to change
 
