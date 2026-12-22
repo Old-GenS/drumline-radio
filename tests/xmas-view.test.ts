@@ -36,6 +36,7 @@ import {
   sleepMinutes,
   thumbPath,
   titleOrder,
+  CABIN_LAYOUT,
   TREE_BULBS,
   UP_NEXT_SECONDS,
   upNextText,
@@ -198,6 +199,19 @@ describe('backdrops', () => {
     expect(existsSync(join(__dirname, '../public', scenePath('', 'tree')))).toBe(true);
   });
 
+  it('has the Cabin painting in public/xmas/scenes/', () => {
+    expect(existsSync(join(__dirname, '../public', scenePath('', 'cabin')))).toBe(true);
+  });
+
+  it('places the cabin, its chimney and its skyline inside the painting', () => {
+    const { chimney, windows, focus, skyline } = CABIN_LAYOUT;
+    const spots = [chimney.x, chimney.y, focus, ...windows.flatMap((w) => [w.x, w.y]), ...skyline];
+    for (const spot of spots) {
+      expect(spot).toBeGreaterThan(0);
+      expect(spot).toBeLessThan(1);
+    }
+  });
+
   it('places every tree bulb inside the painting', () => {
     for (const bulb of TREE_BULBS) {
       expect(bulb.x).toBeGreaterThan(0);
@@ -310,11 +324,12 @@ describe('parseOrder', () => {
 });
 
 describe('parseSceneName', () => {
-  it('reads fireplace, window, globe and tree, and defaults everything else to score', () => {
+  it('reads the name of every ambient scene, and defaults everything else to score', () => {
     expect(parseSceneName('fireplace')).toBe('fireplace');
     expect(parseSceneName('window')).toBe('window');
     expect(parseSceneName('globe')).toBe('globe');
     expect(parseSceneName('tree')).toBe('tree');
+    expect(parseSceneName('cabin')).toBe('cabin');
     expect(parseSceneName('score')).toBe('score');
     expect(parseSceneName(null)).toBe('score');
     expect(parseSceneName('bogus')).toBe('score');
