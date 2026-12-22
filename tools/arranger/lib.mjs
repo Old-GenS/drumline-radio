@@ -256,7 +256,9 @@ export function formHeader(form) {
     const end = starts[index] + section.bars.split(' ').length - 1;
     return `# ${starts[index]}-${end}: ${section.name}`;
   });
-  return { chords, starts, chordRange, at, chordLines, formLines };
+  // The chords of the section with this name, as its bars string.
+  const chordsOf = (name) => form.find((section) => section.name === name).bars;
+  return { chords, starts, chordRange, at, chordsOf, chordLines, formLines };
 }
 
 // The generator's output folder: the first argument, or `fallback` (the app's songs folder).
@@ -365,4 +367,42 @@ export function heldBar(text, fn, barTicks = 3840, shift = 0) {
 // velocity starting at `from` and moving by `step` each hit: a roll that swells or dies away.
 export function rampHits(name, count, duration, from, step) {
   return Array.from({ length: count }, (_, i) => `${name}/${duration}:${from + i * step}`).join(' ');
+}
+
+// A bar written on a grid, as song text: each token is a note, a bracket chord or `r`, then
+// `*<units>` when it is not one unit long (halves allowed), then any of `'` (staccato), `~` (tie)
+// or `^` (bend). `unit` is the grid's step in ticks. `touch({ at, units, name })` gives a note's
+// { vel, off }, from the song; a tie or bend's next note takes neither.
+export function gridBar(text, unit, touch = () => ({})) {
+  let at = 0;
+  let joined = false;
+  return (text.match(/\[[^\]]*\]\S*|\S+/g) ?? []).map((token) => {
+    const m = /^(\[[^\]]*\]|[A-G][#b]?\d|r)(?:\*([\d.]+))?(')?([~^]*)$/.exec(token);
+    if (!m) throw new Error(`bad grid token ${token} in ${text}`);
+    const [, name, length, staccato = '', join = ''] = m;
+    const units = Number(length ?? 1);
+    const start = at;
+    at += units;
+    const dur = durationText(units * unit);
+    if (name === 'r') return `r${dur}`;
+    const { vel, off } = joined ? {} : touch({ at: start, units, name });
+    joined = join !== '';
+    return `${name}${dur}${staccato}${offsetText(off)}${vel ? `:${vel}` : ''}${join}`;
+  }).join(' ');
+}
+
+// A bar of drums on a grid, as song text: `rows` maps a drum name to one character per step, `.`
+// for silence or a digit for a level, which `velocity(digit)` turns into a velocity. Hits on one
+// step become a chord at the loudest one's velocity; `off(step)` gives a step's tick offset.
+export function drumGrid(rows, unit, velocity, off = () => 0) {
+  const names = Object.keys(rows);
+  const steps = rows[names[0]].length;
+  for (const n of names) if (rows[n].length !== steps) throw new Error(`${n} has ${rows[n].length} steps, not ${steps}`);
+  return times(steps, (i) => {
+    const hits = names.filter((n) => rows[n][i] !== '.');
+    if (hits.length === 0) return `r${durationText(unit)}`;
+    const level = Math.max(...hits.map((n) => Number(rows[n][i])));
+    const name = hits.length === 1 ? hits[0] : `[${hits.join(' ')}]`;
+    return `${name}${durationText(unit)}${offsetText(off(i))}:${velocity(level)}`;
+  }).join(' ');
 }
