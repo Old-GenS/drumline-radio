@@ -257,7 +257,7 @@ export function clockText(date: Date, locale?: string): string {
 }
 
 /** Which picture plays behind the carols. */
-export type SceneName = 'score' | 'fireplace' | 'window' | 'globe' | 'tree';
+export type SceneName = 'score' | 'fireplace' | 'window' | 'globe' | 'tree' | 'cabin';
 
 /** The painted background of an ambient scene, served from public/xmas/scenes/. */
 export function scenePath(base: string, name: SceneName): string {
@@ -300,10 +300,40 @@ export const TREE_BULBS = [
 /** The radius of a painted bulb's glass, as a fraction of the painting's height. */
 export const TREE_BULB_RADIUS = 0.033;
 
+/**
+ * Where things sit in the cabin painting (fractions of its width and height): the chimney's top, the
+ * windows and how far each glows, the point kept nearest the middle on a narrow screen, and the edge
+ * of the land against the sky, evenly spaced from the left edge to the right.
+ */
+export const CABIN_LAYOUT = {
+  chimney: { x: 0.644, y: 0.597 },
+  windows: [
+    { x: 0.516, y: 0.76, glow: 0.17 },
+    { x: 0.57, y: 0.76, glow: 0.17 },
+    { x: 0.64, y: 0.753, glow: 0.14 },
+  ],
+  focus: 0.57,
+  skyline: [
+    0.637, 0.635, 0.637, 0.637, 0.637, 0.638, 0.638, 0.637, 0.637, 0.637, 0.635, 0.634, 0.634, 0.635,
+    0.638, 0.641, 0.641, 0.642, 0.645, 0.645, 0.641, 0.642, 0.646, 0.642, 0.642, 0.639, 0.638, 0.643,
+    0.641, 0.641, 0.639, 0.637, 0.638, 0.637, 0.635, 0.634, 0.633, 0.632, 0.629, 0.626, 0.625, 0.624,
+    0.624, 0.622, 0.622, 0.62, 0.618, 0.617, 0.616, 0.615, 0.617, 0.617, 0.616, 0.618, 0.62, 0.62,
+    0.62, 0.62, 0.62, 0.618, 0.62, 0.62, 0.621, 0.621, 0.621, 0.622, 0.626, 0.628, 0.629, 0.572,
+    0.54, 0.535, 0.544, 0.493, 0.477, 0.488, 0.51, 0.507, 0.542, 0.548, 0.561, 0.582, 0.566, 0.557,
+    0.583, 0.527, 0.521, 0.522, 0.491, 0.447, 0.487, 0.484, 0.526, 0.527, 0.533, 0.555, 0.628, 0.598,
+    0.568, 0.583, 0.622, 0.626, 0.639, 0.638, 0.637, 0.635, 0.634, 0.632, 0.599, 0.594, 0.592, 0.592,
+    0.592, 0.594, 0.6, 0.63, 0.592, 0.582, 0.552, 0.585, 0.585, 0.591, 0.586, 0.539, 0.514, 0.491,
+    0.52, 0.565, 0.565, 0.569, 0.658, 0.659, 0.661, 0.661, 0.642, 0.609, 0.613, 0.647, 0.671, 0.667,
+    0.665, 0.665, 0.667, 0.665, 0.667, 0.669, 0.668, 0.668, 0.669, 0.646, 0.671, 0.668, 0.671, 0.669,
+    0.659, 0.652, 0.659, 0.66, 0.668, 0.668, 0.668, 0.668, 0.665, 0.664, 0.664, 0.667, 0.667, 0.667,
+    0.667, 0.667, 0.665, 0.667, 0.667,
+  ],
+} as const;
+
 /** Where the chosen scene is remembered on this device. */
 export const SCENE_KEY = 'drumline-radio-xmas-scene';
 
-const AMBIENT_SCENES: readonly SceneName[] = ['fireplace', 'window', 'globe', 'tree'];
+const AMBIENT_SCENES: readonly SceneName[] = ['fireplace', 'window', 'globe', 'tree', 'cabin'];
 
 /** The stored scene, or the score scene when nothing (or something unknown) is stored. */
 export function parseSceneName(stored: string | null): SceneName {

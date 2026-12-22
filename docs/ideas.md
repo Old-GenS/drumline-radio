@@ -101,7 +101,7 @@ Suggested order: the other scenes, one at a time.
 
 ### Ambient scenes
 
-The Fireplace (`src/ui/fireplace-scene.ts`), the Window (`src/ui/window-scene.ts`), the Globe (`src/ui/globe-scene.ts`) and the Tree (`src/ui/tree-scene.ts`) scenes are built (Score / Fireplace / Window / Globe / Tree switch next to the ☰ button, paintings in `public/xmas/scenes/`). Next: more scenes, each another `Scene` with its painting in `public/xmas/scenes/`, added to the switch.
+The Fireplace (`src/ui/fireplace-scene.ts`), the Window (`src/ui/window-scene.ts`), the Globe (`src/ui/globe-scene.ts`), the Tree (`src/ui/tree-scene.ts`) and the Cabin (`src/ui/cabin-scene.ts`) scenes are built (Score / Fireplace / Window / Globe / Tree / Cabin switch next to the ☰ button, paintings in `public/xmas/scenes/`). Next: more scenes, each another `Scene` with its painting in `public/xmas/scenes/`, added to the switch.
 
 - **Light to load:** one painted background per scene (made with Krea, as the carol backdrops are),
   with the motion drawn on the canvas over it: flames, embers, snow, candlelight. No video loops:
@@ -116,7 +116,7 @@ Scene ideas, the first one first:
 2. **Frosted window:** built.
 3. **Snow globe:** built.
 4. **Tree close-up:** built.
-5. **Cabin under the northern lights:** reuses the aurora the score scene already draws for the pad.
+5. **Cabin under the northern lights:** built.
 6. **Model train round the tree:** a small train circles the base of the tree, with steam puffs on
    the beat. Charming, but the most work.
 
