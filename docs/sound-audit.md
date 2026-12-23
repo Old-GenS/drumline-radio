@@ -124,7 +124,7 @@ keep their bass under the lead; Afterglow and Midnight Arcade balance with no fl
 
 ### 8. Strings: optional bow noise (built)
 
-The strings already used formants and delayed vibrato. A very quiet `breath` band around 3–5 kHz
+The strings already used formants and delayed vibrato. A very quiet `breath` band around 3â€“5 kHz
 could add bow rosin, but it risks hiss and the existing 3 kHz formant already supplies the bow edge.
 
 **Built:** `strings` has a quiet `breath` band at 5 kHz (level 0.12, q 1.2). It moved the patch from

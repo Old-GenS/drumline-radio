@@ -164,7 +164,7 @@ pass before committing.
 
 To pick starting volumes, look up the patches in `node_modules/toneweft/docs/patch-levels.md`: every bank
 patch's playing loudness at `vol=1`, the same in every style. Patches span about 30 LU there
-(the pizzicato reads 11 LU under the grand piano, the dark pad 5 LU under it), so set a quiet
+(the pizzicato reads 12 LU under the grand piano, the dark pad 8 LU under it), so set a quiet
 patch's `vol` (or its velocities) from the table before the first balance render instead of
 finding out from it.
 
@@ -203,7 +203,7 @@ finding out from it.
    says why it is right. It starts and stops its own server, so there is nothing to clean up. The
    lead should be on top: in Velvet Freeway's bars 33-40 it plays at −29 LU with the stabs at −41
    (11.5 LU under, well inside the 19 for chords), the pad at −33, the arp at −35, and the drums at
-   −27. Nothing should sit buried under the rest while it plays. Keep the bass under the kick:
+   −28. Nothing should sit buried under the rest while it plays. Keep the bass under the kick:
    Porch Light's and Riverfront's first versions had the bass nearly as loud as the drums, which
    sounds boomy and hides the chords. The bass and drums columns show the level below 150 Hz in
    brackets; the bass's low level should sit a few dB under the drums' low level. Wayfarer's Rest's

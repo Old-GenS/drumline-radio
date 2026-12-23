@@ -10,7 +10,7 @@ Patches, styles and voices are changed in the Toneweft repo and published, then 
 ## Scheduling
 
 The audio clock is the master clock. `node_modules/toneweft/src/audio/engine.ts` turns the parsed score into a timeline of
-seconds (`buildTimeline` in `node_modules/toneweft/src/music/timing.ts`), then every 25 ms it looks 0.5 s ahead and schedules
+seconds (`buildTimeline` in `node_modules/toneweft/src/music/timing.ts`), then every 25 ms (a tick from an AudioWorklet clock, or a timer until that loads) it looks 0.5 s ahead and schedules
 the notes that start in that window on the `AudioContext` clock. The long window rides out the timer
 delays browsers add to windows that aren't focused (Safari on macOS). If a tick still comes late, a
 missed note that is at most 0.3 s late plays at once (too little to hear); notes missed by more,
@@ -20,7 +20,7 @@ but not yet started and books them again with the new style's patches, so a swit
 loading another song stops every live voice, so the next `play()` starts a fresh schedule from the
 current position. A stopped voice fades out over 30 ms (drums too, through a per-hit gain), a voice
 booked but not yet started never sounds, and the old song's channels stay connected for 200 ms so
-those fades finish. Each fresh schedule starts 50 ms ahead of the clock, so its first notes are
+those fades finish. Each fresh schedule starts 0.3 s ahead of the clock, so its first notes are
 booked in the future and keep their attack instead of starting late with a click.
 
 Each track gets its own channel: volume and pan from the song file, plus reverb and delay sends.
