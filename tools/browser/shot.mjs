@@ -1,7 +1,8 @@
 // Screenshot: loads the player, optionally presses play and picks a style, and saves a PNG.
 // Handy for README images.
 //   node tools/browser/shot.mjs [url] [width] [height] [out.png] [style]
-import { DEFAULT_URL, openEdge, sleep } from './cdp.mjs';
+import { openEdge, sleep } from 'toneweft/tools/browser';
+import { DEFAULT_URL } from './url.mjs';
 
 const [url = DEFAULT_URL, w = '1280', h = '800', out = 'tmp/shot.png', style = ''] = process.argv.slice(2);
 const page = await openEdge();

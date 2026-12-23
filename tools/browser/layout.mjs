@@ -2,7 +2,8 @@
 // scrolling and clipped controls, and saves a screenshot of each.
 //   node tools/browser/layout.mjs [url] [outDir]
 import { join } from 'node:path';
-import { DEFAULT_URL, openEdge, sleep } from './cdp.mjs';
+import { openEdge, sleep } from 'toneweft/tools/browser';
+import { DEFAULT_URL } from './url.mjs';
 
 const [url = DEFAULT_URL, out = 'tmp/layout'] = process.argv.slice(2);
 const SIZES = [

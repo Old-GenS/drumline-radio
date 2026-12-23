@@ -8,7 +8,7 @@
 //   npm run compose:check -- tmp/draft.song
 import { spawnSync } from 'node:child_process';
 import { existsSync, watch } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 
 const args = process.argv.slice(2);
 const quick = args.includes('--quick');
@@ -25,9 +25,9 @@ const script = resolve('tools/arranger', `${name}.mjs`);
 const hasScript = existsSync(script);
 const shell = process.platform === 'win32';
 
-function run(label, cmd, cmdArgs, env = {}) {
+function run(label, cmd, cmdArgs) {
   console.log(`\n== ${label}`);
-  const r = spawnSync(cmd, cmdArgs, { stdio: 'inherit', shell, env: { ...process.env, ...env } });
+  const r = spawnSync(cmd, cmdArgs, { stdio: 'inherit', shell });
   return r.status === 0;
 }
 
@@ -39,9 +39,9 @@ function check() {
     console.error(`no song at ${path}`);
     return false;
   }
-  ok = run('check:songs', 'npm', ['run', '-s', 'check:songs'], { SONG: path }) && ok;
-  ok = run('report:song', 'npm', ['run', '-s', 'report:song'], { SONG: path }) && ok;
-  if (!quick) ok = run('balance', 'node', [join('tools', 'browser', 'balance.mjs'), path]) && ok;
+  ok = run('check:songs', 'npm', ['run', '-s', 'check:songs', '--', path]) && ok;
+  ok = run('report:song', 'npm', ['run', '-s', 'report:song', '--', path]) && ok;
+  if (!quick) ok = run('balance', 'npm', ['run', '-s', 'balance', '--', path]) && ok;
   console.log(ok ? '\ncompose:check done' : '\ncompose:check: a step failed (see above)');
   return ok;
 }

@@ -4,6 +4,7 @@
 //   node tools/analysis/reference.mjs beat.mid
 //   node tools/analysis/reference.mjs beat.mid --time 4/4 --grid 120 --json out.json
 import { writeFileSync } from 'node:fs';
+import { drumForMidi } from 'toneweft';
 import { readMidi, quantise, splitVoices, nm } from '../midi/midi2song.mjs';
 
 const args = process.argv.slice(2);
@@ -19,8 +20,8 @@ const opt = (name, dflt) => {
 const grid = Number(opt('grid', 120));
 const [tn, td] = String(opt('time', '4/4')).split('/').map(Number);
 const barTicks = (tn * 3840) / td;
-const PERCUSSION = new Set([35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 57, 59]);
-const DRUM_NAMES = { 36: 'kick', 37: 'rim', 38: 'snare', 39: 'clap', 41: 'tom', 42: 'hat', 43: 'tom', 44: 'hat', 45: 'tom', 46: 'openhat', 47: 'tom', 48: 'tom', 49: 'crash', 50: 'tom', 51: 'ride', 52: 'crash', 53: 'ride', 57: 'crash', 59: 'ride' };
+// The report's names for Toneweft's drums; the three toms are one row.
+const DRUM_NAMES = { k: 'kick', rim: 'rim', s: 'snare', cl: 'clap', tl: 'tom', tm: 'tom', th: 'tom', h: 'hat', oh: 'openhat', cr: 'crash', rd: 'ride', cb: 'cowbell' };
 
 const { tracks, meta } = readMidi(file);
 if (!tracks.length) {
@@ -82,7 +83,7 @@ report.velocityTiers = {
 // --- per track + per voice ----------------------------------------------------------------------
 for (const tr of tracks) {
   const pitches = tr.notes.map((n) => n.pitch);
-  const percShare = pitches.filter((p) => PERCUSSION.has(p)).length / pitches.length;
+  const percShare = pitches.filter((p) => drumForMidi(p) !== null).length / pitches.length;
   const isPerc = percShare >= 0.6 && tr.notes.length >= 8;
   const q = quantise(tr.notes, grid);
   const voices = splitVoices(q.events);
@@ -115,7 +116,7 @@ for (const tr of tracks) {
   if (isPerc) {
     const perDrum = new Map();
     for (const n of tr.notes) {
-      const name = DRUM_NAMES[n.pitch];
+      const name = DRUM_NAMES[drumForMidi(n.pitch)];
       if (!name) continue;
       const beats = ((n.start % barTicks) + barTicks) % barTicks / (barTicks / tn);
       if (!perDrum.has(name)) perDrum.set(name, new Set());

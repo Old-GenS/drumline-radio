@@ -8,7 +8,7 @@ Before filling it in, list the originals that are already in the style, so the b
 away from them:
 
 ```bash
-SIBLINGS=<style> npm run check:songs
+npm run check:songs -- --siblings <style>
 ```
 
 It lists the style's songs with their key, tempo, bars, length, kit, bass, lead instrument and
@@ -30,7 +30,7 @@ Brief:
 - <Genre and feel in one line, with one or two reference artists, e.g. "melodic Detroit-style
   deep techno, not acid">.
 - <Lead instrument and lineup, chosen to differ from the existing songs in this style: run
-  SIBLINGS=<style> npm run check:songs and name what they use>.
+  npm run check:songs -- --siblings <style> and name what they use>.
 - <Tempo> BPM, in <key>, about <length>.
 - <Existing songs in this style> already exist. Make this one sound clearly different from
   them: <what to avoid, e.g. "less squelch, more chords and space">.
@@ -61,7 +61,7 @@ Rules:
   tools/arranger/lib.mjs: a plumbing helper your script needs that another script already has
   moves there, never a musical choice. If you add a test for this song, it must check only this
   song's own notes, form, and header.
-- Set starting volumes from docs/patch-levels.md (each bank patch's loudness at vol 1, the same
+- Set starting volumes from node_modules/toneweft/docs/patch-levels.md (each bank patch's loudness at vol 1, the same
   in every style), and use npm run compose:check -- <song> (add --quick to skip the balance
   render, --watch to rerun on save) while iterating.
 - Run npm test and npm run check:songs; both must pass. Aim for 0 clashes; explain any that
@@ -91,7 +91,7 @@ Style notes (Orchestral):
   comment: the lineup (each track, its role and its instrument), the motif (its notes and
   rhythm), and the form as bar ranges with what enters, leaves and develops in each. Then
   write the music to that plan.
-- Lineup: SIBLINGS=orchestral npm run check:songs shows that most Orchestral songs lead with
+- Lineup: npm run check:songs -- --siblings orchestral shows that most Orchestral songs lead with
   Strings over FM brass, concert harp, string pad, low strings, glockenspiel and timpani. Lead
   with something else, and take at least one other main part from outside that set, with inst=
   or inst=bank: (for example grand-piano, cello, string-section, string-bass, choir-aah,
@@ -108,7 +108,7 @@ Style notes (Orchestral):
 - Texture: let parts rest. The pad and the bass should not play in every bar; a section with
   only two or three parts makes the full sections land. Give each section its own texture.
 - Report back: the melody line from npm run report:song (steps and leaps), the song's row from
-  SIBLINGS=orchestral npm run check:songs (lead and parts), and in which sections the pad and
+  npm run check:songs -- --siblings orchestral (lead and parts), and in which sections the pad and
   bass rest.
 ```
 
@@ -124,7 +124,7 @@ Style notes (Cinematic):
   comment: the cue's story in one sentence (what happens from start to end), the lineup (each
   track, its role and its instrument), the main theme's motif (its notes and rhythm), and the
   form as bar ranges with what builds or breaks in each. Then write the music to that plan.
-- Lineup: SIBLINGS=cinematic npm run check:songs shows the Cinematic originals lead with the
+- Lineup: npm run check:songs -- --siblings cinematic shows the Cinematic originals lead with the
   overdriven lead guitar over grand piano, solo cello and string section. Lead with something
   else, and take at least one other main part from outside that set, with inst= or inst=bank:
   (for example fm-brass, choir-aah, synth-pad, music-box, nylon-guitar, fm-bells, pizzicato,
@@ -144,7 +144,7 @@ Style notes (Cinematic):
 - Shape: give it a real arc, with quiet sections where most parts rest so the big moments land,
   and a clear climax. The pad and the bass should not play in every bar.
 - Report back: the melody line from npm run report:song (steps and leaps), the song's row from
-  SIBLINGS=cinematic npm run check:songs (lead and parts), the climax bars, and where the pad
+  npm run check:songs -- --siblings cinematic (lead and parts), the climax bars, and where the pad
   and bass rest.
 ```
 

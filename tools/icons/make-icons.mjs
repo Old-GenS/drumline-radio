@@ -3,7 +3,7 @@
 // rerun.
 //   node tools/icons/make-icons.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { openEdge } from '../browser/cdp.mjs';
+import { openEdge } from 'toneweft/tools/browser';
 
 const BG_INNER = '#3a0d63';
 const BG_OUTER = '#12002b';

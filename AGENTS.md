@@ -31,6 +31,9 @@ finished work to `main` without waiting to be asked, and never leave the repo di
   Don't copy engine code back into this repo: change Toneweft (`/home/sz/code/toneweft`), publish a
   new version, then set that version here with `npm install --save-exact toneweft@<version>`. An instrument, patch, style or song-format change
   is a Toneweft change.
+- Before writing any function about notes, chords, durations, instruments, loudness, rendering or
+  checking songs, look for it in Toneweft (`node_modules/toneweft/README.md`). If it is missing and
+  another app could use it, add it there. `npm test` runs `toneweft copies`, which fails on pasted code.
 - This repo holds the app: `src/music/library.ts` (loads the songs), `src/ui/` (page, dial,
   score, meters, CSS), `src/pwa/`, and the songs in `src/songs/`.
   [docs/how-it-works.md](docs/how-it-works.md) is the short overview.

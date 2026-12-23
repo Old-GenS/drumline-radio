@@ -5,6 +5,10 @@
 // new song starts from a blank musical slate and songs never start to sound alike through this file.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import {
+  durationText as writeDuration, DURATIONS, midiName, NOTE_NAMES, parseChordSymbol, parsePitch,
+  splitDuration as splitTicks,
+} from 'toneweft';
 
 // A rest bar.
 export const R = 'R';
@@ -42,6 +46,8 @@ export function writeBlock(bars, marks = [], { perRow = 4, first = null, collaps
   return lines.join('\n');
 }
 
+const TICKS_OF = new Map([...DURATIONS].map(([ticks, text]) => [text, ticks]));
+
 // The length in ticks of one bar string. 'R' and null count as a whole bar; velocity markings do
 // not add length.
 export function barLength(bar, wholeBar = 3840) {
@@ -50,39 +56,24 @@ export function barLength(bar, wholeBar = 3840) {
   const tokens = bar.match(/\[[^\]]*\][^\s]*|[^\s]+/g) ?? [];
   for (const token of tokens) {
     if (/^v=\d+$/.test(token)) continue;
-    const m = token.match(/\/(\d+)(\.\.|\.|t)?/);
+    const m = token.match(/\/\d+(?:\.\.|\.|t)?/);
     if (!m) throw new Error(`no duration in token ${token}`);
-    const n = Number(m[1]);
-    const base = TICKS[n];
-    if (base === undefined) throw new Error(`unknown duration /${n} in token ${token}`);
-    const mul = m[2] === '..' ? 1.75 : m[2] === '.' ? 1.5 : m[2] === 't' ? 2 / 3 : 1;
-    sum += Math.round(base * mul);
+    const ticks = TICKS_OF.get(m[0]);
+    if (ticks === undefined) throw new Error(`unknown duration ${m[0]} in token ${token}`);
+    sum += ticks;
   }
   return sum;
 }
 
-// The durations a length can be written as song-file text, longest first.
-export const DURATIONS = [
-  [3840, '/1'], [2880, '/2.'], [1920, '/2'], [1680, '/4..'], [1440, '/4.'], [960, '/4'],
-  [720, '/8.'], [480, '/8'], [240, '/16'], [120, '/32'],
-];
-
 // The text of the single duration with exactly this many ticks.
-export function durationText(ticks) {
-  const found = DURATIONS.find(([t]) => t === ticks);
-  if (!found) throw new Error('no duration for ' + ticks);
-  return found[1];
-}
+export const durationText = (ticks) => writeDuration(ticks);
+
+// The lengths `splitDuration` uses unless told otherwise: no triplets, and dots only down to /8.
+const PLAIN = [3840, 2880, 1920, 1680, 1440, 960, 720, 480, 240, 120];
 
 // A length as the shortest list of duration texts that add up to it, largest size first.
-// `sizes` is which of the durations may be used, in ticks.
-export function splitDuration(ticks, sizes = DURATIONS.map(([t]) => t)) {
-  const out = [];
-  let rest = ticks;
-  for (const size of sizes) while (rest >= size) { out.push(durationText(size)); rest -= size; }
-  if (rest) throw new Error(`cannot write ${rest} ticks`);
-  return out;
-}
+// `sizes` is which durations may be used, in ticks.
+export const splitDuration = (ticks, sizes = PLAIN) => splitTicks(ticks, sizes);
 
 // A span as repeated notes: `fn` gets the index and the unit's duration text.
 export function fillUnits(ticks, unit, fn) {
@@ -90,41 +81,25 @@ export function fillUnits(ticks, unit, fn) {
 }
 
 // Note spellings, chosen per song: sharps, flats, or the mixed spellings most of them use.
-export const SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-export const FLATS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
-export const MIXED = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+export const { sharps: SHARPS, flats: FLATS, mixed: MIXED } = NOTE_NAMES;
 
 // A MIDI number as a note name with an octave, spelled from `names`.
-export function noteName(midi, names = SHARPS) {
-  return `${names[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
-}
+export const noteName = (midi, names = SHARPS) => midiName(midi, names);
 
-// The MIDI number of a note name like C4, C#4, Db4 or C-1.
+// The MIDI number of a note name like C4, C#4 or Db4.
 export function noteMidi(name) {
-  const m = /^([A-G])(#|b)?(-?\d)$/.exec(name);
-  if (!m) throw new Error(`bad note ${name}`);
-  const letter = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
-  const accidental = m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0;
-  return (Number(m[3]) + 1) * 12 + letter + accidental;
+  const midi = parsePitch(name);
+  if (midi === null) throw new Error(`bad note ${name}`);
+  return midi;
 }
 
-// A pitch class by name, sharps and flats as alternate spellings.
-export const PITCH_CLASS = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5,
-  'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
-
-// The intervals above the root that each chord quality adds, in semitones.
-export const CHORD_QUALITY = { '': [0, 4, 7], m: [0, 3, 7], '7': [0, 4, 7, 10],
-  m7: [0, 3, 7, 10], maj7: [0, 4, 7, 11], dim: [0, 3, 6] };
-
-// A chord symbol as { pc (root pitch class), iv (intervals), bass (slash bass pitch class) }.
+// A chord symbol as { pc (root pitch class), iv (intervals), bass (slash bass pitch class) }, moved
+// by `shift` semitones.
 export function parseChord(symbol, shift = 0) {
-  const m = /^([A-G](?:#|b)?)(maj7|m7|m|7|dim)?(?:\/([A-G](?:#|b)?))?$/.exec(symbol);
-  if (!m) throw new Error(`bad chord ${symbol}`);
-  const mod12 = (x) => ((x % 12) + 12) % 12;
-  const pc = mod12(PITCH_CLASS[m[1]] + shift);
-  const iv = CHORD_QUALITY[m[2] ?? ''];
-  const bass = m[3] ? mod12(PITCH_CLASS[m[3]] + shift) : pc;
-  return { pc, iv, bass };
+  const chord = parseChordSymbol(symbol);
+  if (!chord) throw new Error(`bad chord ${symbol}`);
+  const moved = (pc) => (((pc + shift) % 12) + 12) % 12;
+  return { pc: moved(chord.root), iv: chord.intervals, bass: moved(chord.bass) };
 }
 
 // Pitches as a bracket chord text, spelled by `name`.
@@ -351,8 +326,10 @@ export function chordBeats(text, barTicks = 3840, beatTicks = 960, shift = 0) {
 export function voiceLeader(start, lo, hi, name = noteName) {
   let prev = start;
   return (chord) => {
-    const pcs = chordPitchClasses(chord);
-    prev = closestVoicing(chord, prev, { lo, hi, must: [pcs[1], ...pcs.slice(3)] });
+    // Major or minor third, then the sixth or seventh; a suspended chord holds its 2nd or 4th.
+    const third = chord.iv.find((i) => i === 3 || i === 4) ?? chord.iv[1];
+    const must = [third, ...chord.iv.filter((i) => i > 8)].map((i) => (chord.pc + i) % 12);
+    prev = closestVoicing(chord, prev, { lo, hi, must });
     return chordText(prev, name);
   };
 }
