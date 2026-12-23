@@ -8,11 +8,19 @@ Drumline Studio (`stansz/drumline-studio`).
 Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`,
 `npm run build`. The live site is https://radio.ogsapps.cc/, on Cloudflare Pages, which rebuilds
 from `main` on every push. It is the only site: GitHub Pages is turned off, and so is its deploy
-workflow (`.github/workflows/deploy.yml`). `.github/workflows/ci.yml` runs the tests, the type check
-and the build on every pull request and every push to `main`, but Cloudflare deploys without waiting
-for it, so run `npm test` before pushing to `main` and don't merge a pull request while CI is red. At the end of every session, commit and push
-finished work to `main` without waiting to be asked, and never leave the repo dirty.
-`CLAUDE.md` only imports this file.
+workflow (`.github/workflows/deploy.yml`). `CLAUDE.md` only imports this file.
+
+## Getting work onto `main`
+
+GitHub refuses direct pushes to `main`. At the end of every session, without waiting to be asked,
+and never leaving the repo dirty:
+
+1. Run `npm test`, commit on a branch, push it, and open a pull request.
+2. Wait for the `test` check (`.github/workflows/ci.yml`: the tests, the type check and the build).
+   If it fails, fix the cause.
+3. If the pull request is behind `main`, update its branch and wait for the check again.
+4. Merge it with a merge commit once the check passes. The merge goes live, and GitHub deletes the
+   branch.
 
 ## Read before changing
 
