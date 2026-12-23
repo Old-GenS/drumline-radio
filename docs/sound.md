@@ -348,7 +348,7 @@ body is one or two broad bands (low `q`, as in `oboe`). `choir-ooh` keeps the th
 adds a broad 1.8 kHz band, so the dark vowel still carries under a mix. Start from a bright source (saws, a
 square, a pulse), since a band-pass only takes away. Narrow bands remove most of the energy, so
 formant patches need a higher `gain` than plain ones and should be level-matched with
-`tools/browser/levels.mjs`. It sounds like a synth choir, not real singers. Keep bands wide for a high
+`npm run levels`. It sounds like a synth choir, not real singers. Keep bands wide for a high
 part: a narrow band passes only the one harmonic that falls inside it, so above about C5 the
 `VOWELS` bands leave one or two harmonics and the part sounds like a flute. `vox-lead` uses wide
 (low `q`), soprano-placed bands for that reason; the narrow `VOWELS` suit pads and lower parts. `garage-vox` is
@@ -395,7 +395,7 @@ Clicking one plays a short phrase in its family's register through a style's eff
 chain. Its data comes from `src/ui/audition.ts`, so a new bank patch shows up there by itself.
 
 Before a style swaps a new patch in for an old one, level-match them with
-`node tools/browser/levels.mjs old-id:60,new-id:60` (see `tools/README.md`) and set the new patch's
+`npm run levels -- old-id:60,new-id:60` (see `tools/README.md`) and set the new patch's
 `gain` so its RMS is within about 1 dB, so the songs that use the style keep their mix. Compare the
 energy split it prints too, not just the RMS: a patch can match another by RMS and still be buried if
 more of its energy sits under 300 Hz than the one it replaces. The string pad and tape pad re-voices

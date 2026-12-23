@@ -19,6 +19,8 @@
     "compose:check": "node tools/check/compose.mjs",
     "report:song": "vitest run --config tools/analysis/vitest.config.mjs",
     "balance": "node tools/browser/balance.mjs",
+    "levels": "node node_modules/toneweft/tools/browser/levels.mjs",
+    "timbre": "node node_modules/toneweft/tools/browser/timbre.mjs",
     "song-levels": "toneweft song-levels src/songs --table src/song-levels.ts",
     "analyze:midi": "node tools/analysis/reference.mjs"
   },

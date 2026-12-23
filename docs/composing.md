@@ -127,7 +127,7 @@ choirs (`choir-aah`, `choir-ooh`), a wordless vocal lead (`vox-lead`), `oboe`, `
 A new instrument goes into the bank under a new unique id (see
 [sound.md](sound.md#adding-a-patch-or-a-style)). The bank is in Toneweft, so add it there and measure
 it with Toneweft's `npm run timbre` before a song depends on it; a song here can use it once a Toneweft
-version with it is published and installed here. `timbre.mjs` (below) measures the patches of the
+version with it is published and installed here. `npm run timbre` here (below) measures the patches of the
 installed version.
 
 - **The flute problem.** A held, smooth tone with few harmonics and slow wobble, in a lead's
@@ -136,10 +136,10 @@ installed version.
   (now a formant muted trumpet) and a first version of `radio-lead` for this. Fixes that work: a
   plucked envelope (a hard attack that decays), real buzz from drive or a pulse wave, no vibrato, or
   a lower octave (Last Stop's upright bass).
-- **Measure a lead before using it.** With `npm run dev` running:
+- **Measure a lead before using it:**
 
   ```bash
-  node tools/browser/timbre.mjs lofi soft-lead,radio-lead,dusty-sample
+  npm run timbre -- lofi soft-lead,radio-lead,dusty-sample
   ```
 
   It prints how many harmonics sit within 30 dB of the loudest. One to three, with a centroid near

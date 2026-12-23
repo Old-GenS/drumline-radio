@@ -552,8 +552,8 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   within about 1 dB; for a plucked or struck patch that rings out, split the difference with the
   peak. It also prints the energy split (low under 300 Hz, high above 3 kHz, and the mid between):
   a patch can match by RMS and still be masked if more of its energy sits under 300 Hz than the one
-  it replaces, so compare that too. Like timbre, it needs `npm run dev`:
-  `node tools/browser/levels.mjs woodwind:67,oboe:67` (bank ids, each with a MIDI note).
+  it replaces, so compare that too. It runs Toneweft's tool and needs no server:
+  `npm run levels -- woodwind:67,oboe:67` (bank ids, each with a MIDI note).
 - **song-levels:** Toneweft's `toneweft song-levels` command (`npm run song-levels` runs it on
   `src/songs` with `--table src/song-levels.ts`; see `node_modules/toneweft/docs/song-levels.md`).
   It renders every song in every style through the real engine and master, measures its integrated
@@ -568,9 +568,9 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   `song-levels` branch with a link to open a PR. It runs only when started by hand and never touches
   `main` or the live site.
 - **timbre:** renders one note per patch offline and counts its strong harmonics, to catch a lead
-  that will sound like a flute (one to three harmonics is a near-sine). It needs `npm run dev`
-  instead of the preview server, because it imports the engine through `tools/browser/toneweft.ts`:
-  `node tools/browser/timbre.mjs lofi soft-flute,radio-lead` (style, patches, optional MIDI note).
+  that will sound like a flute (one to three harmonics is a near-sine). It runs Toneweft's tool on the
+  installed version and needs no server: `npm run timbre -- lofi soft-flute,radio-lead` (style, patches,
+  optional MIDI note).
 
 `browser/cdp.mjs` is the shared helper. It launches headless Edge, or on Linux and macOS the first
 Chromium or Chrome it finds (set `EDGE_PATH` to pick another), and talks to it over the DevTools
