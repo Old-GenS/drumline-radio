@@ -4,7 +4,8 @@
 //   node tools/browser/loudness.mjs [url] [secondsPerWindow] [style] [titleFilter]
 // Pass a style (e.g. lofi) to remix every song into it first ('' keeps each song's own style).
 // Pass a title filter (case-insensitive regex, e.g. 'underpass|night shift') to check only those songs.
-import { DEFAULT_URL, openEdge, sleep } from './cdp.mjs';
+import { openEdge, sleep } from 'toneweft/tools/browser';
+import { DEFAULT_URL } from './url.mjs';
 
 const [urlArg = '', secondsArg = '3', style = '', filterArg = ''] = process.argv.slice(2);
 const url = urlArg || DEFAULT_URL;

@@ -10,18 +10,21 @@
   "scripts": {
     "dev": "vite",
     "preview": "vite preview",
-    "test": "vitest run && node tools/check/generators.mjs",
+    "test": "vitest run && node tools/check/generators.mjs && toneweft copies src tools",
     "test:sandbox": "node node_modules/vitest/vitest.mjs run --config vitest.sandbox.config.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "build": "npm run typecheck && vite build",
-    "check:songs": "vitest run --config tools/check/vitest.config.mjs",
+    "check:songs": "node tools/song.mjs check",
     "check:generators": "node tools/check/generators.mjs",
     "compose:check": "node tools/check/compose.mjs",
-    "report:song": "vitest run --config tools/analysis/vitest.config.mjs",
-    "balance": "node tools/browser/balance.mjs",
+    "report:song": "node tools/song.mjs report",
+    "balance": "node tools/song.mjs balance",
     "song-levels": "toneweft song-levels src/songs --table src/song-levels.ts",
-    "patch-levels": "node tools/browser/patch-levels.mjs",
-    "analyze:midi": "node tools/analysis/reference.mjs"
+    "patch-levels": "toneweft patch-levels",
+    "analyze:midi": "node tools/analysis/reference.mjs",
+    "levels": "toneweft levels",
+    "timbre": "toneweft timbre",
+    "check:copies": "toneweft copies src tools"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
@@ -30,6 +33,6 @@
     "vitest": "5.0.5"
   },
   "dependencies": {
-    "toneweft": "0.8.3"
+    "toneweft": "0.10.0"
   }
 }

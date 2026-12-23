@@ -19,7 +19,7 @@ To ask another model for a song, fill in the template in [song-prompt.md](song-p
   Shortwave first came out with Third Rail's key, tempo, 64-bar form, boom-bap drums and nearly the
   same hook chords, and had to be reworked. Two songs in one style should not be twins. A style's
   role defaults give every song in it the same sound, so a new song picks at least its lead and one
-  other main part from outside what its style-mates use: run `SIBLINGS=<style> npm run check:songs`
+  other main part from outside what its style-mates use: run `npm run check:songs -- --siblings <style>`
   to see each song's kit, bass, lead and parts, then choose with `inst=` or `inst=bank:`.
 - **A singable melody is mostly stepwise,** with a leap saved for emphasis (a phrase's high point,
   or its turn). Melodies built from chord tones alone come out leap-heavy and sound alike; let
@@ -127,7 +127,7 @@ choirs (`choir-aah`, `choir-ooh`), a wordless vocal lead (`vox-lead`), `oboe`, `
 A new instrument goes into the bank under a new unique id (see
 [sound.md](sound.md#adding-a-patch-or-a-style)). The bank is in Toneweft, so add it there and measure
 it with Toneweft's `npm run timbre` before a song depends on it; a song here can use it once a Toneweft
-version with it is published and installed here. `timbre.mjs` (below) measures the patches of the
+version with it is published and installed here. `npm run timbre` (below) measures the patches of the
 installed version.
 
 - **The flute problem.** A held, smooth tone with few harmonics and slow wobble, in a lead's
@@ -136,10 +136,10 @@ installed version.
   (now a formant muted trumpet) and a first version of `radio-lead` for this. Fixes that work: a
   plucked envelope (a hard attack that decays), real buzz from drive or a pulse wave, no vibrato, or
   a lower octave (Last Stop's upright bass).
-- **Measure a lead before using it.** With `npm run dev` running:
+- **Measure a lead before using it:**
 
   ```bash
-  node tools/browser/timbre.mjs lofi soft-lead,radio-lead,dusty-sample
+  npm run timbre -- lofi soft-lead,radio-lead,dusty-sample
   ```
 
   It prints how many harmonics sit within 30 dB of the loudest. One to three, with a centroid near
@@ -162,7 +162,7 @@ on that song alone. `--quick` skips the balance render, the slow step, and `--wa
 each time the script (or a hand-written song) is saved. The steps below are still the list to
 pass before committing.
 
-To pick starting volumes, look up the patches in [patch-levels.md](patch-levels.md): every bank
+To pick starting volumes, look up the patches in `node_modules/toneweft/docs/patch-levels.md`: every bank
 patch's playing loudness at `vol=1`, the same in every style. Patches span about 30 LU there
 (the pizzicato reads 11 LU under the grand piano, the dark pad 5 LU under it), so set a quiet
 patch's `vol` (or its velocities) from the table before the first balance render instead of
@@ -170,14 +170,14 @@ finding out from it.
 
 1. `npm test` passes. Never change notes just to make a test pass. For a song built by a script,
    that includes `tests/drift.test.ts`, which fails when the `.song` file doesn't match its script.
-2. `CHECK_DETAIL=1 npm run check:songs` lists every half-step clash between a pitched part (leads,
+2. `npm run check:songs -- <song> --detail` lists every half-step clash between a pitched part (leads,
    counter-lines, arpeggios, chords) and the pad or bass. Fix each one, or explain it in the song:
    `# ok @<bar> <track> <note>: <reason>` on its own line marks a deliberate clash or off-chord note
    as explained, so it no longer counts against the song (a short passing note or a deliberate
    suspension is fine; the commit is no longer the only place to say why). One line explains every
    clash and off-chord note of that pitch on that track in that bar, so a held note that clashes with
    both the pad and the bass needs one line. A song with ten clashes is not ready.
-3. Before committing a new song, run `SIBLINGS=<style> npm run check:songs` and make sure it isn't
+3. Before committing a new song, run `npm run check:songs -- --siblings <style>` and make sure it isn't
    a twin of another song in its style (same key, tempo, kit and bass).
 4. Check the balance with `npm run balance -- <song>` (see [tools/README.md](../tools/README.md)).
    It renders the whole song offline in under a minute and prints each track's **playing loudness**

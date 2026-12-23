@@ -2,10 +2,11 @@
 // the holiday player (xmas/) still load and play with the network switched off.
 //   node tools/browser/offline.mjs [url]
 // Works on a local `vite preview` or the live site.
-import { DEFAULT_URL, openEdge, sleep } from './cdp.mjs';
+import { openEdge, sleep } from 'toneweft/tools/browser';
+import { DEFAULT_URL } from './url.mjs';
 
 const [url = DEFAULT_URL] = process.argv.slice(2);
-const page = await openEdge();
+const page = await openEdge({ proxy: !/localhost|127\.0\.0\.1/.test(url) });
 await page.viewport(412, 760, 2);
 await page.goto(url, 2500);
 

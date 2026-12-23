@@ -10,9 +10,9 @@
 // that routes notes itself, for example a piano's melody away from its accompaniment.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { midiName, NOTE_NAMES, splitDuration } from 'toneweft';
 
-const SHARP = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
-export const nm = (n) => `${SHARP[n % 12]}${Math.floor(n / 12) - 1}`;
+export const nm = (n) => midiName(n, NOTE_NAMES.mixed);
 
 /** Reads a standard MIDI file: each note track's notes as { start, end, pitch, vel } in ticks of 960 a quarter. */
 export function readMidi(file) {
@@ -84,23 +84,6 @@ export function splitVoices(events) {
   return voices.map((v) => v.events);
 }
 
-const DURS = [[3840, '/1'], [2880, '/2.'], [1920, '/2'], [1440, '/4.'], [960, '/4'], [720, '/8.'], [480, '/8'], [360, '/16.'], [320, '/8t'], [240, '/16'], [180, '/32.'], [160, '/16t'], [120, '/32'], [80, '/32t'], [60, '/64'], [40, '/64t']];
-// Fewest notes that add up to t (greedy fails on mixes like 360 + 320).
-const memo = new Map();
-const split = (t) => {
-  if (t === 0) return [];
-  if (memo.has(t)) return memo.get(t);
-  let best = null;
-  for (const [d, s] of DURS) {
-    if (d > t) continue;
-    const rest = split(t - d);
-    if (rest && (!best || rest.length + 1 < best.length)) best = [s, ...rest];
-  }
-  memo.set(t, best);
-  return best;
-};
-const pieces = (t) => { const out = split(t); if (!out) throw new Error(`cannot write ${t}`); return out; };
-
 /**
  * Writes one voice (events that never overlap) as bars. With a pickup, bar 0 is the pickup.
  * `count` is the number of bars to write after it.
@@ -115,13 +98,13 @@ export function writeBars(events, { bar, pickup = 0, count }) {
     for (const ev of events) {
       if (ev.end <= s0 || ev.start >= s1) continue;
       const a = Math.max(ev.start, s0); const b = Math.min(ev.end, s1);
-      if (a > pos) for (const d of pieces(a - pos)) toks.push(`r${d}`);
+      if (a > pos) for (const d of splitDuration(a - pos)) toks.push(`r${d}`);
       const name = ev.pitches.length > 1 ? `[${[...ev.pitches].sort((x, y) => x - y).map(nm).join(' ')}]` : nm(ev.pitches[0]);
-      const ps = pieces(b - a);
+      const ps = splitDuration(b - a);
       ps.forEach((d, k) => { const last = k === ps.length - 1; const tie = !last || b < ev.end; toks.push(`${name}${d}${tie ? '~' : ''}`); });
       pos = b;
     }
-    if (pos < s1) for (const d of pieces(s1 - pos)) toks.push(`r${d}`);
+    if (pos < s1) for (const d of splitDuration(s1 - pos)) toks.push(`r${d}`);
     bars.push(toks.every((t) => t.startsWith('r')) ? 'R' : toks.join(' '));
   }
   return bars;

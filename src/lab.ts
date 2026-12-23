@@ -1,9 +1,9 @@
 // The instrument page (instruments.html): every bank instrument as a card that plays a short phrase.
 import './ui/style.css';
 import './ui/lab.css';
-import { Engine, parseSong, STYLE_DEFS, STYLES } from 'toneweft';
-import type { StyleId } from 'toneweft';
-import { auditions, auditionSongText, defaultStyle, type Audition, type Family } from './ui/audition';
+import { Engine, instrumentCatalog, parseSong, STYLE_DEFS, STYLES } from 'toneweft';
+import type { CatalogEntry, Family, StyleId } from 'toneweft';
+import { auditionSongText, defaultStyle } from './ui/audition';
 import { required } from './ui/dom';
 
 const FAMILY_NAMES: Record<Family, string> = {
@@ -26,7 +26,7 @@ let playingCard: HTMLButtonElement | null = null;
 styleSelect.append(new Option('Auto: a style that uses it', AUTO));
 for (const id of STYLES) styleSelect.append(new Option(STYLE_DEFS[id].name, id));
 
-function styleFor(audition: Audition): StyleId {
+function styleFor(audition: CatalogEntry): StyleId {
   return styleSelect.value === AUTO ? defaultStyle(audition) : (styleSelect.value as StyleId);
 }
 
@@ -38,7 +38,7 @@ function setPlaying(card: HTMLButtonElement | null): void {
   card?.setAttribute('aria-pressed', 'true');
 }
 
-function play(audition: Audition, card: HTMLButtonElement): void {
+function play(audition: CatalogEntry, card: HTMLButtonElement): void {
   if (playingCard === card) {
     engine?.pause();
     setPlaying(null);
@@ -60,7 +60,7 @@ function play(audition: Audition, card: HTMLButtonElement): void {
   setPlaying(card);
 }
 
-function card(audition: Audition): HTMLButtonElement {
+function card(audition: CatalogEntry): HTMLButtonElement {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'lab-card';
@@ -98,7 +98,7 @@ function card(audition: Audition): HTMLButtonElement {
   return button;
 }
 
-const all = auditions();
+const all = instrumentCatalog();
 for (const family of Object.keys(FAMILY_NAMES) as Family[]) {
   const section = document.createElement('section');
   section.className = 'lab-family';

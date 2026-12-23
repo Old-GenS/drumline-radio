@@ -233,7 +233,8 @@ npm run balance -- <song>
 npm run song-levels -- --write   # measure every song in every style; write each one's loudness trim
                                  # (full runs: Actions > Song levels > Run workflow, opens a branch to PR)
 npm run compose:check -- <song> [--quick] [--watch]
-npm run patch-levels -- [--write] [style]
+npm run patch-levels -- [style]
+npm run check:copies             # fails if code was pasted from Toneweft (npm test runs it too)
 ```
 
 Dev tools (the song arranger and browser checks) are described in [tools/README.md](tools/README.md).

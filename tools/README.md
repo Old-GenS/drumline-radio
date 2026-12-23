@@ -83,10 +83,10 @@ chords, voicings, grooves and every other musical choice stay in each song's own
 song starts from a blank musical slate. Its exports, by group:
 
 - text: `writeBlock` (which takes `perRow`, `first` for a pickup line, and `collapseRests`, so a
-  marked section of only rests is written as one `R*n` line), `barLength`, `TICKS`, `DURATIONS`,
+  marked section of only rests is written as one `R*n` line), `barLength`, `TICKS`,
   `durationText`, `splitDuration`, `fillUnits`, `noteName` with `SHARPS`/`FLATS`/`MIXED`,
   `noteMidi`, `chordText`, `transpose`, `offsetText`, `noteText`, `clampVelocity`.
-- chords: `PITCH_CLASS`, `CHORD_QUALITY`, `parseChord`, `chordSpans`, `eachChord`, `chordRuns` (a bar's chords with repeats merged), `chordPitchClasses`, `chordTones` (a chord's notes in a range), `nearestPitch`, `closestVoicing` (the voicing that moves least), `voiceLeader` (a part that keeps voice-leading from chord to chord), `chordBeats` (the chord under each beat), `heldBar` (a bar of held chords); `transposeBars` moves a list of bars, leaving rests.
+- chords: `parseChord`, `chordSpans`, `eachChord`, `chordRuns` (a bar's chords with repeats merged), `chordPitchClasses`, `chordTones` (a chord's notes in a range), `nearestPitch`, `closestVoicing` (the voicing that moves least), `voiceLeader` (a part that keeps voice-leading from chord to chord), `chordBeats` (the chord under each beat), `heldBar` (a bar of held chords); `transposeBars` moves a list of bars, leaving rests.
 - bars: `R`, `times`, `repeatBar`, `repeatBars`, `cycle`, `entryVelocity`, `valueAt`, `barMarks`.
 - layout: `sectionBuilder` (with `label`, `exact`, `barTicks` — the length every stored non-rest
   bar must be, which throws with the bar's number when wrong — and a section's own `barTicks`,
@@ -355,53 +355,18 @@ grooves, and textures to suit the song's genre and mood. From there:
 
 Listening wins over the script: if it sounds wrong, change it.
 
-## Song check
+## Song check, report and balance
 
 ```bash
-npm run check:songs
+npm run check:songs                               # every song: length, clashes, off-chord notes
+npm run check:songs -- wayfarers-rest --detail    # one song, listing every clash
+npm run check:songs -- --siblings techno          # what each song in a style uses
+npm run report:song -- third-rail                 # density, register, velocity, repetition, melody
+npm run balance -- wayfarers-rest                 # each track's playing loudness by section
 ```
 
-It parses every song in `src/songs/`, or in `CHECK_DIR` if set, and fails on any parse error. Set
-`SONG` to a song's name or path (for example `SONG=wayfarers-rest npm run check:songs`) to check
-only that song. A bar-length parse error lists each token in that bar with the ticks it got. It
-also lists each song's length and any long note in a pitched part (every track except the pad, bass,
-and drums) a semitone away from the pad or bass under them. That count is a report, not a failure:
-passing notes and a maj7 against its root are fine, but a new spike is worth a listen. Each clash
-line names its track, and the summary breaks the count down by track. Set `CHECK_DETAIL=1` to list
-every clash with its time, the track, note, and its length, and the pad or bass note under it. A
-deliberate clash or off-chord note can be explained in the song with a `# ok @<bar> <track> <note>:
-<reason>` comment line on its own line: every note whose bar, track id and pitch match one counts as
-explained (one line covers a held note that clashes with both the pad and the bass), printed as
-`(+N explained)` on the song's line instead of as a problem, and listed with its `ok: <reason>` in
-detail. With `CHECK_DETAIL=1`, an `# ok` line that matches nothing is listed as
-`unused ok @<bar> <track> <note>`. Explained and unused lines never fail the check. Songs
-that declare their progression in `# chords:` comment lines (one symbol per bar, cycling;
-`# chords @N:` changes from bar N, `-` is no chord) also get an off-chord count: long notes that
-start on a beat with a pitch outside the bar's chord. The supported qualities are major, `m`,
-`dim`, `aug`, `sus2`, `sus4`/`sus`, `7`, `maj7`, `m7`, `m7b5`, `dim7`, `6`, `m6`, `add9`, `madd9`,
-`9`, `m9`, and `maj9`, with an optional `/` bass note. That count is a report too. `SIBLINGS=techno
-npm run check:songs` lists each song in a style with its key, tempo, bars, length, kit, bass, its
-lead instrument and every part it uses (`lead:` and the deduplicated `parts:` patch names), so a new
-song can be kept from taking the same lineup.
-
-## Song report
-
-```bash
-SONG=src/songs/third-rail.song npm run report:song
-SONG=out/draft.song VERBOSE=1 npm run report:song
-```
-
-It prints, per track, the note count, events per bar, the share of bars it plays in, its register,
-mean velocity and spread, and how many bars are unique (a low number means a loop). For the lead it
-adds the interval mix — repeats, steps, leaps — and how often the line rests. An 8-bar energy map
-shows where the song opens up and where it thins out. The flags at the end are heuristics (busy,
-flat velocity, never rests, high register), not failures; they point at something to listen for.
-Flat velocity means a velocity sd under 2, one level throughout: pads, basses and counters in
-mixes accepted by ear sit at sd 2-5, so gentle variation is not flagged. The lead is split into
-phrases wherever it rests a whole bar, and the report flags it when 60% or more of its phrases
-(at least four) share one rhythm, or half share one contour (the same intervals in order): a
-lead that sounds like one phrase on repeat even when every other check passes. A repeated hook
-in a pop song is often meant; in a sparse ambient lead it usually is not.
+These run the `toneweft` command on the songs here; `song.mjs` only finds a song by name. What each
+prints and how to read it is in `node_modules/toneweft/tools/README.md`.
 
 ## Reference MIDI
 
@@ -490,68 +455,6 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   case-insensitive regex; `""` keeps the default URL and each song's own style) and a reference song,
   as in the second command.
 - **shot:** takes a screenshot, for example for the README.
-- **late:** seeks and changes stations while playing and checks that every note is booked ahead of
-  time (`late` 0, `min` above 0). A note booked for the past starts without its attack and clicks:
-  `node tools/browser/late.mjs`.
-- **stall:** blocks the main thread for 1.5 s while a song plays and counts sounds booked in the past
-  afterwards. Only notes up to 0.3 s late may play late; the rest of the gap is skipped, so there is
-  no burst: `node tools/browser/stall.mjs`.
-- **balance:** the standard balance check. `npm run balance -- wayfarers-rest` (a song name or
-  path, then optionally a style, or `all` for every style in one run, and the bars per section,
-  default 8) starts its own Vite server on a
-  free port, renders the whole song offline in headless Edge or Chromium/Chrome through the real engine with each
-  track tapped separately, and prints every track's **playing loudness** per section: BS.1770-4
-  gated loudness over the K-weighted signal (the BS.1770 filters behind LUFS, a gentle high-pass
-  that discounts deep bass and a +4 dB shelf above about 1.7 kHz, then 400 ms blocks starting every
-  100 ms with the −70 LUFS absolute gate and the 10 LU relative gate), so the silence between notes
-  cannot bury a sparse part. Each cell is `<playing loudness>/<K-weighted peak>` (and the plain RMS
-  level below 150 Hz in brackets for bass and drums); `—` means the track's playing loudness there
-  is at or below −70. The lead of a section is the loudest present lead-role track by playing
-  loudness, and every pad, chords, arp, counter and lead2 part with notes in the section is
-  compared with it both ways: buried more than `UNDER[role]` LU under it while playing (counter
-  7, lead2 12, pad 18, chords 19, arp 25: one LU above the largest gap each role shows in an
-  accepted mix, since a bright arp cuts through far under the lead while a counter-line in the
-  lead's range is masked much sooner), or too loud more than `OVER` LU over it (4). Both were
-  tuned with `BALANCE_GAPS=1` over the nine reference songs whose mixes were accepted after
-  balancing (starlight-drive, sunliner, velvet-freeway, signal-fire, dusk-over-dunmere,
-  the-black-coach, the-gilded-hour, night-shift, save-point). It also flags a bass more than 3 LU
-  louder than the lead while both play (playing loudness, so a held bass under a sparse lead is
-  not judged against the lead's silences) and a bass low end more than 1 dB louder than the
-  kick's, then stops the server and browser.
-  A supporting part is checked in every section where it has notes, even when it is too quiet to
-  count as playing.
-  A deliberate exception belongs in the song: `# balance-ok @<from>-<to> <track>: <reason>` (or
-  `@<bar>` for one bar, or no `@` for the whole song) prints that flag under
-  `Explained (balance-ok):` with its reason instead of under `Flags:`, does not count against
-  `BALANCE_STRICT`, and gets no volume suggestion.
-  With `BALANCE_GAPS=1` it prints one `gap <role> <track> bars <a>-<b> under <LU>` line per
-  supporting track per section where the supporting rule ran, which is how the numbers above were
-  tuned.
-  It skips the bass-over-lead check when the lead is effectively silent in a section, so a resting
-  intro or bridge does not produce a false "bass over lead" flag.
-  Under the flags it suggests a `vol=` for each flagged track that clears its worst flag with 2 dB
-  to spare (in a remix it suggests `vol.<style>=`, which changes the track in that style only). When a
-  track's flags are confined to fewer than half the sections it plays in, it names those bars and
-  says to change its velocities there instead of its volume. About 45 seconds for a 4-minute song; no seeking, so held notes are measured too.
-  Set `BALANCE_STRICT=1` to make any flag exit nonzero.
-  Each render has a deadline (`BALANCE_TIMEOUT`, in seconds, default 180): if the browser hangs or
-  fails, it is stopped and the render starts again in a fresh one, up to `BALANCE_TRIES` times in all
-  (default 3), so a hung browser costs minutes instead of stalling the check.
-- **tracks:** plays one song live from a point (0–1 of the way through) and prints each track's level,
-  to find a part that is buried or too loud: `node tools/browser/tracks.mjs "Underpass" 0.4
-  lead,harmony,hook,sequencer,ostinato,brass,bass,drums` (track names in the song file's order).
-  Each line also shows the track's level below 150 Hz; the bass's low level should sit under the
-  drums' low level (the kick). It also prints each track's peak: for a sparse part (a stab every
-  few beats) RMS reads low because most of the 4 s window is silence, so compare peaks there. A note
-  that started before the seek point isn't heard, so seek to just before a long held note to
-  measure it. Add a style id at the end to remix the song into it first.
-- **levels:** renders the same four-note phrase on each bank patch offline and prints its RMS and
-  peak, to level-match a new patch to the one it replaces before a style swaps it in. Match RMS
-  within about 1 dB; for a plucked or struck patch that rings out, split the difference with the
-  peak. It also prints the energy split (low under 300 Hz, high above 3 kHz, and the mid between):
-  a patch can match by RMS and still be masked if more of its energy sits under 300 Hz than the one
-  it replaces, so compare that too. Like timbre, it needs `npm run dev`:
-  `node tools/browser/levels.mjs woodwind:67,oboe:67` (bank ids, each with a MIDI note).
 - **song-levels:** Toneweft's `toneweft song-levels` command (`npm run song-levels` runs it on
   `src/songs` with `--table src/song-levels.ts`; see `node_modules/toneweft/docs/song-levels.md`).
   It renders every song in every style through the real engine and master, measures its integrated
@@ -565,22 +468,13 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   style per job in parallel, merges the tables with `--merge <dir>`, and pushes the result to the
   `song-levels` branch with a link to open a PR. It runs only when started by hand and never touches
   `main` or the live site.
-- **patch-levels:** renders every bank patch through the balance check and prints a table of each
-  one's playing loudness at `vol=1`, playing its family's audition phrase from the instrument page.
-  The balance check measures a track before the style's effects, so one measurement (in Studio, or
-  the style named) holds in every style. `--write` saves the table to `docs/patch-levels.md`, which
-  composers read to set starting volumes; run it again when a patch's gain or the audition phrases
-  change. It renders the 75 patches in four songs through the balance check, a few minutes in all.
-- **timbre:** renders one note per patch offline and counts its strong harmonics, to catch a lead
-  that will sound like a flute (one to three harmonics is a near-sine). It needs `npm run dev`
-  instead of the preview server, because it imports the engine through `tools/browser/toneweft.ts`:
-  `node tools/browser/timbre.mjs lofi soft-flute,radio-lead` (style, patches, optional MIDI note).
 
-`browser/cdp.mjs` is the shared helper. It launches headless Edge, or on Linux and macOS the first
-Chromium or Chrome it finds (set `EDGE_PATH` to pick another), and talks to it over the DevTools
-protocol with the built-in WebSocket of Node 22 or later. Scripts that use
-its default page (the preview server on port 4173) can be pointed at another server with
-`RADIO_URL`, for example `RADIO_URL=http://localhost:5173/drumline-radio/`.
+`npm run levels`, `npm run timbre` and `npm run patch-levels` compare instruments; they, the balance
+check, the late-note and stall checks and the browser helper (`toneweft/tools/browser`) are Toneweft's.
+The helper launches headless Edge, or on Linux and macOS the first Chromium or Chrome it finds (set
+`EDGE_PATH` to pick another). Scripts that use the default page (the preview server on port 4173) can
+be pointed at another server with `RADIO_URL`, for example
+`RADIO_URL=http://localhost:5173/drumline-radio/`.
 
 ## Icons
 
