@@ -20,7 +20,6 @@
     "report:song": "vitest run --config tools/analysis/vitest.config.mjs",
     "balance": "node tools/browser/balance.mjs",
     "song-levels": "toneweft song-levels src/songs --table src/song-levels.ts",
-    "patch-levels": "node tools/browser/patch-levels.mjs",
     "analyze:midi": "node tools/analysis/reference.mjs"
   },
   "devDependencies": {

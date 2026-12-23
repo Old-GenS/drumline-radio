@@ -8,7 +8,7 @@ Dev scripts for making songs and checking the app. None of this ships in the sit
 | `midi/` | Converts a score's MIDI file into song bars (`midi2song.mjs`) |
 | `check/` | Parses every song and reports note clashes; reports plumbing the generators copy |
 | `analysis/` | Reports one song's density, register, dynamics and energy; reads a reference MIDI's groove |
-| `browser/` | Checks the running app in headless Edge (or Chromium/Chrome on Linux): layout, loudness, per-track levels, patch levels, patch timbre, late notes, offline, screenshots |
+| `browser/` | Checks the running app in headless Edge (or Chromium/Chrome on Linux): layout, loudness, per-track levels, patch timbre, late notes, offline, screenshots |
 | `icons/` | Draws the app icon and renders its PNG sizes |
 
 ## Arranger
@@ -496,7 +496,8 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
 - **stall:** blocks the main thread for 1.5 s while a song plays and counts sounds booked in the past
   afterwards. Only notes up to 0.3 s late may play late; the rest of the gap is skipped, so there is
   no burst: `node tools/browser/stall.mjs`.
-- **balance:** the standard balance check. `npm run balance -- wayfarers-rest` (a song name or
+- **balance:** the standard balance check, which lives in Toneweft; `tools/browser/balance.mjs` only finds
+  the song by name and runs it. `npm run balance -- wayfarers-rest` (a song name or
   path, then optionally a style, or `all` for every style in one run, and the bars per section,
   default 8) starts its own Vite server on a
   free port, renders the whole song offline in headless Edge or Chromium/Chrome through the real engine with each
@@ -566,12 +567,6 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   style per job in parallel, merges the tables with `--merge <dir>`, and pushes the result to the
   `song-levels` branch with a link to open a PR. It runs only when started by hand and never touches
   `main` or the live site.
-- **patch-levels:** renders every bank patch through the balance check and prints a table of each
-  one's playing loudness at `vol=1`, playing its family's audition phrase from the instrument page.
-  The balance check measures a track before the style's effects, so one measurement (in Studio, or
-  the style named) holds in every style. `--write` saves the table to `docs/patch-levels.md`, which
-  composers read to set starting volumes; run it again when a patch's gain or the audition phrases
-  change. It renders the 80 patches in six songs through the balance check, a few minutes in all.
 - **timbre:** renders one note per patch offline and counts its strong harmonics, to catch a lead
   that will sound like a flute (one to three harmonics is a near-sine). It needs `npm run dev`
   instead of the preview server, because it imports the engine through `tools/browser/toneweft.ts`:
