@@ -45,6 +45,7 @@ import {
 } from './ui/xmas-view';
 import type { PlayOrder, SceneName, SleepChoice } from './ui/xmas-view';
 import { formatTime, hasModifier, isMobileDevice } from './ui/view';
+import { onSpaceKey } from './ui/space-key';
 import { registerServiceWorker } from './pwa/register';
 import { createWakeLock } from './ui/wake';
 
@@ -484,6 +485,10 @@ seekEl.addEventListener('keydown', (event) => {
   engine.seek(Math.min(Math.max(target, 0), engine.duration));
 });
 
+onSpaceKey(() => {
+  poke();
+  togglePlay();
+});
 window.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !panel.hidden) {
     closePanel();
@@ -491,12 +496,7 @@ window.addEventListener('keydown', (event) => {
   }
   // Leave Ctrl, Cmd and Alt presses (find, copy, back) to the browser.
   if (hasModifier(event)) return;
-  // A focused button already answers Space and Enter itself.
-  const onButton = event.target instanceof HTMLButtonElement;
-  if (event.key === ' ' && !onButton) {
-    event.preventDefault();
-    togglePlay();
-  } else if (event.key === 'ArrowRight') step(1);
+  if (event.key === 'ArrowRight') step(1);
   else if (event.key === 'ArrowLeft') step(-1);
   else if (event.key === 'f') required<HTMLButtonElement>('#xmas-full').click();
 });

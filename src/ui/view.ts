@@ -355,6 +355,18 @@ export function hasModifier(event: KeyModifiers): boolean {
   return event.ctrlKey || event.metaKey || event.altKey;
 }
 
+/** What has focus when Space is pressed: a text field or dropdown, a button, or anything else. */
+export type SpaceTarget = 'field' | 'button' | 'page';
+
+/**
+ * Whether Space plays and pauses instead of doing the focused element's own job. A button keeps
+ * Space only when it was reached with the keyboard, not when it was just clicked.
+ */
+export function spacePlays(target: SpaceTarget, byKeyboard: boolean): boolean {
+  if (target === 'field') return false;
+  return target === 'page' || !byKeyboard;
+}
+
 /** Whether the radio shows its Holiday Radio link: from December 1 to January 6, in local time. */
 export function inHolidaySeason(date: Date): boolean {
   const month = date.getMonth();

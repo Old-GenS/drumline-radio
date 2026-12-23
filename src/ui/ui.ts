@@ -27,6 +27,7 @@ import {
   hasModifier,
 } from './view';
 import type { CategoryFilter, StyleFilter } from './view';
+import { onSpaceKey } from './space-key';
 import { createMarquee } from './marquee';
 import { nextInPlaylist, prevInPlaylist } from './playlist';
 import type { ShareLink } from './share';
@@ -667,6 +668,7 @@ export function startUi(): void {
     updatePlayButton();
   });
 
+  onSpaceKey(togglePlay, () => saver.visible || settings.infoOpen || songCard.isOpen);
   document.addEventListener('keydown', (event) => {
     // A key while the screensaver is up only dismisses it, without also pressing a focused button.
     if (saver.visible) {
@@ -679,7 +681,9 @@ export function startUi(): void {
     // Leave Ctrl, Cmd and Alt presses (copy, print, back) to the browser.
     if (hasModifier(event)) return;
     if (settings.infoOpen || songCard.isOpen) return;
-    if (document.activeElement === seekEl || document.activeElement === settings.volumeEl) return;
+    // The arrow keys move a focused slider; the other shortcuts still work.
+    const onSlider = document.activeElement === seekEl || document.activeElement === settings.volumeEl;
+    if (onSlider && event.key.startsWith('Arrow')) return;
     if (event.key === 'm' || event.key === 'M') {
       settings.toggleMute();
       return;
@@ -708,13 +712,6 @@ export function startUi(): void {
     }
     if (event.key === 'g' || event.key === 'G') {
       cycleStyle();
-      return;
-    }
-    if (event.key === ' ' || event.code === 'Space') {
-      // Space on a focused button or field does its usual job; elsewhere it plays and pauses.
-      if (event.target instanceof HTMLElement && event.target.closest('button, input, textarea, [contenteditable="true"]')) return;
-      event.preventDefault();
-      togglePlay();
       return;
     }
     if (event.key === 'ArrowLeft') {
