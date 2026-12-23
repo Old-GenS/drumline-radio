@@ -10,7 +10,7 @@ Patches, styles and voices are changed in the Toneweft repo and published, then 
 ## Scheduling
 
 The audio clock is the master clock. `node_modules/toneweft/src/audio/engine.ts` turns the parsed score into a timeline of
-seconds (`buildTimeline` in `node_modules/toneweft/src/music/timing.ts`), then every 25 ms it looks 0.5 s ahead and schedules
+seconds (`buildTimeline` in `node_modules/toneweft/src/music/timing.ts`), then every 25 ms (a tick from an AudioWorklet clock, or a timer until that loads) it looks 0.5 s ahead and schedules
 the notes that start in that window on the `AudioContext` clock. The long window rides out the timer
 delays browsers add to windows that aren't focused (Safari on macOS). If a tick still comes late, a
 missed note that is at most 0.3 s late plays at once (too little to hear); notes missed by more,
@@ -20,7 +20,7 @@ but not yet started and books them again with the new style's patches, so a swit
 loading another song stops every live voice, so the next `play()` starts a fresh schedule from the
 current position. A stopped voice fades out over 30 ms (drums too, through a per-hit gain), a voice
 booked but not yet started never sounds, and the old song's channels stay connected for 200 ms so
-those fades finish. Each fresh schedule starts 50 ms ahead of the clock, so its first notes are
+those fades finish. Each fresh schedule starts 0.3 s ahead of the clock, so its first notes are
 booked in the future and keep their attack instead of starting late with a click.
 
 Each track gets its own channel: volume and pan from the song file, plus reverb and delay sends.
@@ -348,7 +348,7 @@ body is one or two broad bands (low `q`, as in `oboe`). `choir-ooh` keeps the th
 adds a broad 1.8 kHz band, so the dark vowel still carries under a mix. Start from a bright source (saws, a
 square, a pulse), since a band-pass only takes away. Narrow bands remove most of the energy, so
 formant patches need a higher `gain` than plain ones and should be level-matched with
-`tools/browser/levels.mjs`. It sounds like a synth choir, not real singers. Keep bands wide for a high
+`npm run levels`. It sounds like a synth choir, not real singers. Keep bands wide for a high
 part: a narrow band passes only the one harmonic that falls inside it, so above about C5 the
 `VOWELS` bands leave one or two harmonics and the part sounds like a flute. `vox-lead` uses wide
 (low `q`), soprano-placed bands for that reason; the narrow `VOWELS` suit pads and lower parts. `garage-vox` is
@@ -395,7 +395,7 @@ Clicking one plays a short phrase in its family's register through a style's eff
 chain. Its data comes from `src/ui/audition.ts`, so a new bank patch shows up there by itself.
 
 Before a style swaps a new patch in for an old one, level-match them with
-`node tools/browser/levels.mjs old-id:60,new-id:60` (see `tools/README.md`) and set the new patch's
+`npm run levels -- old-id:60,new-id:60` (see `tools/README.md`) and set the new patch's
 `gain` so its RMS is within about 1 dB, so the songs that use the style keep their mix. Compare the
 energy split it prints too, not just the RMS: a patch can match another by RMS and still be buried if
 more of its energy sits under 300 Hz than the one it replaces. The string pad and tape pad re-voices

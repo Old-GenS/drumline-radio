@@ -6,7 +6,7 @@ description of current behaviour; nothing here has been built unless it says so.
 in [instruments.ts](https://github.com/Old-GenS/toneweft/blob/main/src/audio/instruments.ts), and the patch format is explained in
 [sound.md](sound.md).
 
-Measured on 2026-11-10 with `tools/browser/timbre.mjs` and `tools/browser/levels.mjs`. `timbre.mjs`
+Measured on 2026-11-10 with `npm run timbre` and `npm run levels`. `timbre.mjs`
 samples half a second after the attack, so it describes the settled tone rather than a pluck's
 transient. `levels.mjs` prints the energy below 300 Hz and above 3 kHz; its bands overlap on very low
 notes, so use the split for relative comparison, not as exact percentages.
@@ -124,7 +124,7 @@ keep their bass under the lead; Afterglow and Midnight Arcade balance with no fl
 
 ### 8. Strings: optional bow noise (built)
 
-The strings already used formants and delayed vibrato. A very quiet `breath` band around 3–5 kHz
+The strings already used formants and delayed vibrato. A very quiet `breath` band around 3â€“5 kHz
 could add bow rosin, but it risks hiss and the existing 3 kHz formant already supplies the bow edge.
 
 **Built:** `strings` has a quiet `breath` band at 5 kHz (level 0.12, q 1.2). It moved the patch from
@@ -146,7 +146,7 @@ the old sound, as the bank has done for other added fields. For every change:
 
 - Run `npm test` and `npm run check:songs`.
 - Run `npm run balance -- <song>` for each affected song, and `all` for a style-wide change.
-- Level-match with `node tools/browser/levels.mjs old-id:60,new-id:60`: keep RMS within about 1 dB
+- Level-match with `npm run levels -- old-id:60,new-id:60`: keep RMS within about 1 dB
   and compare the low/mid/high split, not just the RMS.
 - Re-run `timbre.mjs` on the changed patch. Remember that its half-second window describes the
   settled tone, not a pluck's attack.

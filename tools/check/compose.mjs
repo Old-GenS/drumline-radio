@@ -40,7 +40,7 @@ function check() {
     return false;
   }
   ok = run('check:songs', 'npm', ['run', '-s', 'check:songs'], { SONG: path }) && ok;
-  ok = run('report:song', 'npm', ['run', '-s', 'report:song'], { SONG: path }) && ok;
+  ok = run('report:song', 'npm', ['run', '-s', 'report:song', '--', path]) && ok;
   if (!quick) ok = run('balance', 'node', [join('tools', 'browser', 'balance.mjs'), path]) && ok;
   console.log(ok ? '\ncompose:check done' : '\ncompose:check: a step failed (see above)');
   return ok;

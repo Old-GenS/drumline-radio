@@ -8,7 +8,7 @@ Dev scripts for making songs and checking the app. None of this ships in the sit
 | `midi/` | Converts a score's MIDI file into song bars (`midi2song.mjs`) |
 | `check/` | Parses every song and reports note clashes; reports plumbing the generators copy |
 | `analysis/` | Reports one song's density, register, dynamics and energy; reads a reference MIDI's groove |
-| `browser/` | Checks the running app in headless Edge (or Chromium/Chrome on Linux): layout, loudness, per-track levels, patch levels, patch timbre, late notes, offline, screenshots |
+| `browser/` | Checks the running app in headless Edge (or Chromium/Chrome on Linux): layout, loudness, per-track levels, patch timbre, late notes, offline, screenshots |
 | `icons/` | Draws the app icon and renders its PNG sizes |
 
 ## Arranger
@@ -387,10 +387,11 @@ song can be kept from taking the same lineup.
 ## Song report
 
 ```bash
-SONG=src/songs/third-rail.song npm run report:song
-SONG=out/draft.song VERBOSE=1 npm run report:song
+npm run report:song -- src/songs/third-rail.song
+npm run report:song -- out/draft.song --verbose
 ```
 
+This is Toneweft's `toneweft report`.
 It prints, per track, the note count, events per bar, the share of bars it plays in, its register,
 mean velocity and spread, and how many bars are unique (a low number means a loop). For the lead it
 adds the interval mix — repeats, steps, leaps — and how often the line rests. An 8-bar energy map
@@ -467,7 +468,7 @@ node tools/browser/offline.mjs
 ```
 
 The offline check runs `offline.mjs` against https://radio.ogsapps.cc/ (or a local preview), with
-Chrome via `EDGE_PATH`. `EDGE_FLAGS` adds browser flags for any check (for example `--no-sandbox`).
+Chrome via `EDGE_PATH`. As root it adds `--no-sandbox` by itself.
 
 ```bash
 node tools/browser/loudness.mjs http://localhost:4173/drumline-radio/ 3 lofi
@@ -490,18 +491,16 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   case-insensitive regex; `""` keeps the default URL and each song's own style) and a reference song,
   as in the second command.
 - **shot:** takes a screenshot, for example for the README.
-- **late:** seeks and changes stations while playing and checks that every note is booked ahead of
-  time (`late` 0, `min` above 0). A note booked for the past starts without its attack and clicks:
-  `node tools/browser/late.mjs`.
-- **stall:** blocks the main thread for 1.5 s while a song plays and counts sounds booked in the past
-  afterwards. Only notes up to 0.3 s late may play late; the rest of the gap is skipped, so there is
-  no burst: `node tools/browser/stall.mjs`.
-- **balance:** the standard balance check. `npm run balance -- wayfarers-rest` (a song name or
+- **note timing** (notes booked late, or after a stall) is the engine's job, so its checks live only in
+  Toneweft: `npm run check:late` and `npm run check:stall` in that repo.
+- **balance:** the standard balance check, which lives in Toneweft; `tools/browser/balance.mjs` only finds
+  the song by name and runs it. `npm run balance -- wayfarers-rest` (a song name or
   path, then optionally a style, or `all` for every style in one run, and the bars per section,
   default 8) starts its own Vite server on a
   free port, renders the whole song offline in headless Edge or Chromium/Chrome through the real engine with each
   track tapped separately, and prints every track's **playing loudness** per section: BS.1770-4
-  gated loudness over the K-weighted signal (the BS.1770 filters behind LUFS, a gentle high-pass
+  gated loudness over the K-weighted signal (the BS.1770 filters behind LUFS, from
+  Toneweft's `k-weighting.mjs`: a gentle high-pass
   that discounts deep bass and a +4 dB shelf above about 1.7 kHz, then 400 ms blocks starting every
   100 ms with the −70 LUFS absolute gate and the 10 LU relative gate), so the silence between notes
   cannot bury a sparse part. Each cell is `<playing loudness>/<K-weighted peak>` (and the plain RMS
@@ -550,13 +549,13 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   within about 1 dB; for a plucked or struck patch that rings out, split the difference with the
   peak. It also prints the energy split (low under 300 Hz, high above 3 kHz, and the mid between):
   a patch can match by RMS and still be masked if more of its energy sits under 300 Hz than the one
-  it replaces, so compare that too. Like timbre, it needs `npm run dev`:
-  `node tools/browser/levels.mjs woodwind:67,oboe:67` (bank ids, each with a MIDI note).
+  it replaces, so compare that too. It runs Toneweft's tool and needs no server:
+  `npm run levels -- woodwind:67,oboe:67` (bank ids, each with a MIDI note).
 - **song-levels:** Toneweft's `toneweft song-levels` command (`npm run song-levels` runs it on
   `src/songs` with `--table src/song-levels.ts`; see `node_modules/toneweft/docs/song-levels.md`).
   It renders every song in every style through the real engine and master, measures its integrated
   loudness (BS.1770, K-weighted and gated) with the song's current trim applied, and moves the trim
-  toward -14 LUFS: `npm run song-levels -- --write` (all 64 songs × 9 styles, about an hour),
+  toward -14 LUFS: `npm run song-levels -- --write` (all 71 songs × 9 styles, over an hour),
   `-- --songs <id> --write` for one song, `-- --write --resume` to finish a stopped run. It saves
   after every song and gives a hung render a fresh browser. The app applies the table with
   `engine.setTrim()`; `tests/song-levels.test.ts` fails when a song is missing. For a full run, use
@@ -565,18 +564,12 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   style per job in parallel, merges the tables with `--merge <dir>`, and pushes the result to the
   `song-levels` branch with a link to open a PR. It runs only when started by hand and never touches
   `main` or the live site.
-- **patch-levels:** renders every bank patch through the balance check and prints a table of each
-  one's playing loudness at `vol=1`, playing its family's audition phrase from the instrument page.
-  The balance check measures a track before the style's effects, so one measurement (in Studio, or
-  the style named) holds in every style. `--write` saves the table to `docs/patch-levels.md`, which
-  composers read to set starting volumes; run it again when a patch's gain or the audition phrases
-  change. It renders the 75 patches in four songs through the balance check, a few minutes in all.
 - **timbre:** renders one note per patch offline and counts its strong harmonics, to catch a lead
-  that will sound like a flute (one to three harmonics is a near-sine). It needs `npm run dev`
-  instead of the preview server, because it imports the engine through `tools/browser/toneweft.ts`:
-  `node tools/browser/timbre.mjs lofi soft-flute,radio-lead` (style, patches, optional MIDI note).
+  that will sound like a flute (one to three harmonics is a near-sine). It runs Toneweft's tool on the
+  installed version and needs no server: `npm run timbre -- lofi soft-flute,radio-lead` (style, patches,
+  optional MIDI note).
 
-`browser/cdp.mjs` is the shared helper. It launches headless Edge, or on Linux and macOS the first
+`browser/cdp.mjs` passes on Toneweft's shared helper and adds the radio's default address. The helper launches headless Edge, or on Linux and macOS the first
 Chromium or Chrome it finds (set `EDGE_PATH` to pick another), and talks to it over the DevTools
 protocol with the built-in WebSocket of Node 22 or later. Scripts that use
 its default page (the preview server on port 4173) can be pointed at another server with
