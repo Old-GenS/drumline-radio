@@ -5,5 +5,7 @@ export default defineConfig({
   test: {
     include: ['tools/check/**/*.check.ts'],
     silent: false,
+    // Toneweft's analyzeSong() ships as TypeScript, so Vitest has to transform it.
+    server: { deps: { inline: [/node_modules\/toneweft\//] } },
   },
 });
