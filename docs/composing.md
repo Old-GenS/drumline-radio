@@ -162,7 +162,7 @@ on that song alone. `--quick` skips the balance render, the slow step, and `--wa
 each time the script (or a hand-written song) is saved. The steps below are still the list to
 pass before committing.
 
-To pick starting volumes, look up the patches in [patch-levels.md](patch-levels.md): every bank
+To pick starting volumes, look up the patches in [Toneweft's patch-levels.md](https://github.com/Old-GenS/toneweft/blob/main/docs/patch-levels.md): every bank
 patch's playing loudness at `vol=1`, the same in every style. Patches span about 30 LU there
 (the pizzicato reads 12 LU under the grand piano, the dark pad 8 LU under it), so set a quiet
 patch's `vol` (or its velocities) from the table before the first balance render instead of

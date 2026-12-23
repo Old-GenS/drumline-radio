@@ -17,7 +17,7 @@
     "check:songs": "vitest run --config tools/check/vitest.config.mjs",
     "check:generators": "node tools/check/generators.mjs",
     "compose:check": "node tools/check/compose.mjs",
-    "report:song": "vitest run --config tools/analysis/vitest.config.mjs",
+    "report:song": "toneweft report",
     "balance": "node tools/browser/balance.mjs",
     "levels": "node node_modules/toneweft/tools/browser/levels.mjs",
     "timbre": "node node_modules/toneweft/tools/browser/timbre.mjs",

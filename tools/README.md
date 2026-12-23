@@ -387,17 +387,18 @@ song can be kept from taking the same lineup.
 ## Song report
 
 ```bash
-SONG=src/songs/third-rail.song npm run report:song
-SONG=out/draft.song VERBOSE=1 npm run report:song
+npm run report:song -- src/songs/third-rail.song
+npm run report:song -- out/draft.song --verbose
 ```
 
+This is Toneweft's `toneweft report`.
 It prints, per track, the note count, events per bar, the share of bars it plays in, its register,
 mean velocity and spread, and how many bars are unique (a low number means a loop). For the lead it
 adds the interval mix — repeats, steps, leaps — and how often the line rests. An 8-bar energy map
 shows where the song opens up and where it thins out. The flags at the end are heuristics (busy,
 flat velocity, never rests, high register), not failures; they point at something to listen for.
-Flat velocity means a velocity sd under 2, one level throughout: pads, basses and counters in
-mixes accepted by ear sit at sd 2-5, so gentle variation is not flagged. The lead is split into
+From Toneweft 0.9.2, flat velocity means a velocity sd under 2, one level throughout: pads, basses and counters in
+mixes accepted by ear sit at sd 2-5, so gentle variation is not flagged. Also from 0.9.2, the lead is split into
 phrases wherever it rests a whole bar, and the report flags it when 60% or more of its phrases
 (at least four) share one rhythm, or half share one contour (the same intervals in order): a
 lead that sounds like one phrase on repeat even when every other check passes. A repeated hook
