@@ -23,30 +23,6 @@ finished work to `main` without waiting to be asked, and never leave the repo di
 - Ideas discussed but not built yet: [docs/ideas.md](docs/ideas.md)
 - Sound, styles, or patches, including building a new patch with FM or a plucked string: [docs/sound.md](docs/sound.md)
 
-## When someone just wants an audio file
-
-If the person asks for a song as an MP3 or WAV, not for a new station on the radio, deliver files and
-leave the library alone:
-
-1. Read [docs/song-format.md](docs/song-format.md) and the musical advice in
-   [docs/composing.md](docs/composing.md), then write the song as `tmp/<song>.song` (`tmp/` is
-   ignored by git). For a song already in the library, skip to step 3 with its file in `src/songs/`.
-2. Check it: `npx toneweft check tmp/<song>.song`, then `npx toneweft balance tmp/<song>.song`.
-   Fix parse errors and any part the balance check flags as buried or too loud.
-3. Render it: `npx toneweft render tmp/<song>.song --out tmp/<song>.mp3` (or `.wav`; add
-   `--style <id>` for another style). It needs a Chromium-family browser, and `ffmpeg` for MP3;
-   without `ffmpeg` it saves a WAV and says so. A full song can take minutes, so run it in the
-   background or with a long timeout.
-4. Give the person the audio **and** the `.song` file. The `.song` is the source: change it and
-   render again when they want something different.
-
-Skip the library steps: no generator script, README entry, song levels, commit or push. The rule
-against copyrighted songs still applies. If they then want the song on the radio, follow
-[docs/composing.md](docs/composing.md) from "Pick how to build it".
-
-If you can't run commands or a browser, say that you can't make the audio file, and give them the
-`.song` text instead.
-
 ## Rules
 
 - The engine (parser, timing, voices, instrument bank, styles, offline render) is the
