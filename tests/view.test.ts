@@ -3,6 +3,7 @@ import fixture from './fixtures/features.song?raw';
 import { parseSong } from 'toneweft';
 import type { Category, Song, StyleId } from 'toneweft';
 import {
+  spacePlays,
   hasModifier,
   isMobileDevice,
   flashStep,
@@ -360,5 +361,20 @@ describe('hasModifier', () => {
     expect(hasModifier({ ...keys, ctrlKey: true })).toBe(true);
     expect(hasModifier({ ...keys, metaKey: true })).toBe(true);
     expect(hasModifier({ ...keys, altKey: true })).toBe(true);
+  });
+});
+
+describe('spacePlays', () => {
+  it('plays after a click, whatever button was clicked', () => {
+    expect(spacePlays('button', false)).toBe(true);
+    expect(spacePlays('page', false)).toBe(true);
+  });
+  it('leaves a button reached with the keyboard its Space', () => {
+    expect(spacePlays('button', true)).toBe(false);
+    expect(spacePlays('page', true)).toBe(true);
+  });
+  it('never takes Space from a field', () => {
+    expect(spacePlays('field', false)).toBe(false);
+    expect(spacePlays('field', true)).toBe(false);
   });
 });
