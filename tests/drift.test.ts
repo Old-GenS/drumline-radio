@@ -59,6 +59,7 @@ const SCRIPT = [
   'tools/arranger/night-window.mjs',
   'tools/arranger/salt-road.mjs',
   'tools/arranger/glass-cannon.mjs',
+  'tools/arranger/firelight-on-christmas-eve.mjs',
 ];
 
 describe('the song generators', () => {

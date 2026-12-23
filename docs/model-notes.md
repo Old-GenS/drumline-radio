@@ -33,6 +33,7 @@ than guessing.
 | Lantern Ward | Orchestral | Tencent HY 4 (with Claude) | — | — | — |
 | Shortwave | Lo-fi | GLM (with Claude) | — | — | — |
 | Third Rail | Lo-fi | DeepSeek | — | — | — |
+| Firelight on Christmas Eve | Ambient | Mistral 5 Flash | — | — | Passing notes revised before the first balance render; then no flags |
 | Night Window | Ambient | Ergo 1.0 | — | — | Piano phrases given their own rhythms (11 of 12 shared one), oboe answers varied, C# added to the Dmaj9 turn, loop fade no longer dips to silence |
 | Reading Room | Ambient | Qwen 4-Max | $1.425 / $4.275 | $0.92 | Velocities lifted about 7 dB: the whole piece played 6-10 dB under the other Ambient songs |
 
@@ -40,6 +41,36 @@ Claude's own originals (Night Shift, Save Point, Underpass, Ivory and Ash, Last
 Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by MiMo v2.6 Pro).
 
 ## Entries
+
+### Firelight on Christmas Eve — Mistral 5 Flash (2026-12-23)
+
+- **Brief:** an original Christmas-style song for background play in a living room: long, gentle,
+  loopable, major-key and beatless-feeling, with no drums and no borrowed carol melody. The chosen
+  form was 54 BPM in Eb major, 144 bars of 3/4 (exactly 8:00), piano and flute trading two themes
+  over soft Rhodes waltz chords, an open washed pad and a quiet sub. A wordless choir lifts the
+  middle and eleven tubular-bell strokes mark turns. The last eight bars mirror the opening harmony
+  and texture; the pad fades only to 0.55, its starting level, rather than to silence.
+- **How it was built:** its own deterministic script, `tools/arranger/firelight-on-christmas-eve.mjs`,
+  from `tools/arranger/lib.mjs`, added to `tests/drift.test.ts`. A song-specific test pins the
+  eight-minute form, absence of a game-style `loop:` header and drum kit, and the opening/closing
+  eight-bar chord match. README, tools documentation and this entry were added in the same change.
+- **Followed well:** the generated score reports 8:00, 0 clashes and 0 off-chord notes; the melody
+  report reads 51% steps and no flags, with peak load 97 oscillators. The full offline balance render
+  printed no flags on its first run. The radio's existing Repeat control supplies the loop, so the
+  main dial can still advance instead of being trapped by a `loop:` header.
+- **Revised before the first balance render:** the first draft had 21 short passing notes outside the
+  declared chords. Their neighbours were rewritten as chord tones in the generator, not patched into
+  the generated file; the result kept 51% stepwise motion and reached 0 off-chord. The section label
+  was also corrected to say that only the opening half of the snow breakdown lacks a melody.
+- **Repo review note:** the first baseline run failed all 51 drift tests because `node_modules` held
+  Toneweft 0.8.3 while the manifest and lockfile pinned 0.10.0. Reinstalling from the existing
+  lockfile restored the expected APIs; no engine or shared-helper source change was needed. The
+  clean baseline then passed all 298 tests, and npm's incidental lockfile metadata churn was reverted.
+- **Credit:** `PI_MODEL` read `mistralai/mistral-5-flash`, written as Mistral 5 Flash (family Mistral,
+  version 5 Flash), so the app shows `Mistral & SZ`.
+- **Still for a listen:** the living-room mix and the repeated seam. The notation and offline checks
+  cannot decide whether the result feels sufficiently festive or whether the slow waltz becomes too
+  sparse over eight minutes.
 
 ### Night Window — Ergo 1.0 (2026-12-03)
 

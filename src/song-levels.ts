@@ -168,6 +168,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "synthwave": 9.5,
     "techno": 10.5
   },
+  "firelight-on-christmas-eve": {
+    "altrock": 5,
+    "ambient": 6,
+    "chiptune": 13.5,
+    "cinematic": 8,
+    "lofi": 8,
+    "orchestral": 10,
+    "studio": 7.5,
+    "synthwave": 6,
+    "techno": 8
+  },
   "first-flight": {
     "altrock": 2.5,
     "ambient": 0,
