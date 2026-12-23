@@ -8,8 +8,9 @@ Drumline Studio (`stansz/drumline-studio`).
 Commands: `npm run dev`, `npm test`, `npm run test:sandbox`, `npm run typecheck`,
 `npm run build`. The live site is https://radio.ogsapps.cc/, on Cloudflare Pages, which rebuilds
 from `main` on every push. It is the only site: GitHub Pages is turned off, and so is its deploy
-workflow (`.github/workflows/deploy.yml`), which used to run the tests first. Nothing runs the tests
-before a deploy now, so run `npm test` before pushing. At the end of every session, commit and push
+workflow (`.github/workflows/deploy.yml`). `.github/workflows/ci.yml` runs the tests, the type check
+and the build on every pull request and every push to `main`, but Cloudflare deploys without waiting
+for it, so run `npm test` before pushing to `main` and don't merge a pull request while CI is red. At the end of every session, commit and push
 finished work to `main` without waiting to be asked, and never leave the repo dirty.
 `CLAUDE.md` only imports this file.
 
