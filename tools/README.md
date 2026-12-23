@@ -491,12 +491,8 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   case-insensitive regex; `""` keeps the default URL and each song's own style) and a reference song,
   as in the second command.
 - **shot:** takes a screenshot, for example for the README.
-- **late:** seeks and changes stations while playing and checks that every note is booked ahead of
-  time (`late` 0, `min` above 0). A note booked for the past starts without its attack and clicks:
-  `node tools/browser/late.mjs`.
-- **stall:** blocks the main thread for 1.5 s while a song plays and counts sounds booked in the past
-  afterwards. Only notes up to 0.3 s late may play late; the rest of the gap is skipped, so there is
-  no burst: `node tools/browser/stall.mjs`.
+- **note timing** (notes booked late, or after a stall) is the engine's job, so its checks live only in
+  Toneweft: `npm run check:late` and `npm run check:stall` in that repo.
 - **balance:** the standard balance check, which lives in Toneweft; `tools/browser/balance.mjs` only finds
   the song by name and runs it. `npm run balance -- wayfarers-rest` (a song name or
   path, then optionally a style, or `all` for every style in one run, and the bars per section,
