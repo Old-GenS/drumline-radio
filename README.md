@@ -40,6 +40,11 @@ engine and is now its own package. The instrument bank, its plucked-string guita
 patch or a style are described in [docs/sound.md](docs/sound.md). To ask another AI model for a new
 song, fill in the prompt template in [docs/song-prompt.md](docs/song-prompt.md).
 
+To get a song as an audio file from the command line, run
+`npx toneweft render src/songs/<song>.song --out tmp/<song>.mp3`. An AI assistant asked for an audio
+file instead of a new station follows "When someone just wants an audio file" in
+[AGENTS.md](AGENTS.md).
+
 ## Songs
 
 Christmas carols, arranged by Claude and SZ, and ten more by DeepSeek Flash with Claude and SZ:
