@@ -33,28 +33,28 @@ louder here than a plucked or struck patch at the same peak, as they do in a mix
 | vox-chop | leads | -32 | studio |
 | pulse-lead | leads | -34 | chiptune, studio |
 | crunch-guitar | keys | -26 | altrock, studio |
-| grand-piano | keys | -27 | cinematic, ambient, studio |
 | clean-electric | keys | -27 | altrock, studio |
 | xylophone | keys | -27 | studio |
+| grand-piano | keys | -28 | cinematic, ambient, studio |
 | fm-bells | keys | -28 | orchestral, ambient, studio |
 | fm-rhodes | keys | -29 | lofi, ambient, studio |
 | acoustic-guitar | keys | -30 | altrock, studio |
 | marimba | keys | -30 | studio |
 | plugged-acoustic | keys | -31 | altrock, studio |
 | vibraphone | keys | -31 | studio |
-| nylon-guitar | keys | -31 | studio |
 | celesta | keys | -32 | studio |
+| nylon-guitar | keys | -32 | studio |
 | shimmer-guitar | keys | -33 | altrock, studio |
 | music-box | keys | -33 | ambient, studio |
 | glockenspiel | keys | -33 | orchestral, studio |
 | fm-pluck | keys | -34 | techno, studio |
 | fm-pluck-bright | keys | -34 | studio |
-| power-chords | keys | -34 | altrock, studio |
 | clean-guitar | keys | -35 | altrock, studio |
-| concert-harp | keys | -35 | orchestral, studio |
+| power-chords | keys | -35 | altrock, studio |
+| concert-harp | keys | -36 | orchestral, studio |
 | poly-stab | keys | -38 | synthwave, studio |
 | square-stab | keys | -38 | techno, studio |
-| muted-pluck | keys | -39 | lofi, studio |
+| muted-pluck | keys | -40 | lofi, studio |
 | pizzicato | keys | -40 | orchestral, studio |
 | pluck | keys | -41 | synthwave, studio |
 | stab | keys | -42 | techno, studio |
@@ -66,31 +66,32 @@ louder here than a plucked or struck patch at the same peak, as they do in a mix
 | guitar-wall | pads | -31 | altrock, studio |
 | choir-aah | pads | -32 | studio |
 | warm-pad | pads | -33 | synthwave, studio |
-| cello | pads | -33 | cinematic, studio |
-| dark-pad | pads | -35 | techno, studio |
+| cello | pads | -34 | cinematic, studio |
 | string-pad | pads | -36 | orchestral, studio |
+| dark-pad | pads | -36 | techno, studio |
 | strings | pads | -38 | orchestral, studio |
 | tape-pad | pads | -38 | lofi, studio |
-| ambient-pad | pads | -38 | ambient, studio |
 | synth-pad | pads | -38 | cinematic, ambient, studio |
 | string-section | pads | -39 | cinematic, studio |
+| ambient-pad | pads | -39 | ambient, studio |
 | square-pad | pads | -44 | chiptune, studio |
-| pick-bass | basses | -17 | altrock, studio |
-| triangle-bass | basses | -19 | chiptune, studio |
-| ambient-sub | basses | -20 | ambient, studio |
-| techno-sub | basses | -20 | techno, studio |
-| round-bass | basses | -20 | lofi, studio |
-| sub-bass | basses | -21 | synthwave, studio |
-| warm-bass | basses | -22 | cinematic, studio |
-| dx-bass | basses | -25 | studio |
-| string-bass | basses | -25 | lofi, studio |
-| synth-bass | basses | -28 | synthwave, studio |
-| low-strings | basses | -28 | orchestral, studio |
-| orchestra-kit | kits | -24 | orchestral, studio |
-| rock-kit | kits | -24 | altrock, studio |
-| gated-kit | kits | -25 | synthwave, studio |
-| studio-kit | kits | -25 | cinematic, studio |
-| 909-kit | kits | -26 | techno, studio |
-| dusty-kit | kits | -27 | lofi, ambient, studio |
-| chip-kit | kits | -28 | chiptune, studio |
-| electro-kit | kits | -28 | studio |
+| triangle-bass | basses | -21 | chiptune, studio |
+| techno-sub | basses | -22 | techno, studio |
+| round-bass | basses | -22 | lofi, studio |
+| pick-bass | basses | -22 | altrock, studio |
+| ambient-sub | basses | -23 | ambient, studio |
+| sub-bass | basses | -23 | synthwave, studio |
+| warm-bass | basses | -24 | cinematic, studio |
+| dx-bass | basses | -28 | studio |
+| string-bass | basses | -28 | lofi, studio |
+| low-strings | basses | -29 | orchestral, studio |
+| synth-bass | basses | -31 | synthwave, studio |
+| gated-kit | kits | -26 | synthwave, studio |
+| orchestra-kit | kits | -26 | orchestral, studio |
+| 808-kit | kits | -26 | studio |
+| studio-kit | kits | -26 | cinematic, studio |
+| rock-kit | kits | -26 | altrock, studio |
+| 909-kit | kits | -27 | techno, studio |
+| chip-kit | kits | -29 | chiptune, studio |
+| dusty-kit | kits | -29 | lofi, ambient, studio |
+| electro-kit | kits | -30 | studio |

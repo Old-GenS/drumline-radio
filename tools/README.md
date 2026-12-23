@@ -501,7 +501,8 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   default 8) starts its own Vite server on a
   free port, renders the whole song offline in headless Edge or Chromium/Chrome through the real engine with each
   track tapped separately, and prints every track's **playing loudness** per section: BS.1770-4
-  gated loudness over the K-weighted signal (the BS.1770 filters behind LUFS, a gentle high-pass
+  gated loudness over the K-weighted signal (the BS.1770 filters behind LUFS, from
+  Toneweft's `k-weighting.mjs`: a gentle high-pass
   that discounts deep bass and a +4 dB shelf above about 1.7 kHz, then 400 ms blocks starting every
   100 ms with the −70 LUFS absolute gate and the 10 LU relative gate), so the silence between notes
   cannot bury a sparse part. Each cell is `<playing loudness>/<K-weighted peak>` (and the plain RMS
@@ -556,7 +557,7 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   `src/songs` with `--table src/song-levels.ts`; see `node_modules/toneweft/docs/song-levels.md`).
   It renders every song in every style through the real engine and master, measures its integrated
   loudness (BS.1770, K-weighted and gated) with the song's current trim applied, and moves the trim
-  toward -14 LUFS: `npm run song-levels -- --write` (all 64 songs × 9 styles, about an hour),
+  toward -14 LUFS: `npm run song-levels -- --write` (all 71 songs × 9 styles, over an hour),
   `-- --songs <id> --write` for one song, `-- --write --resume` to finish a stopped run. It saves
   after every song and gives a hung render a fresh browser. The app applies the table with
   `engine.setTrim()`; `tests/song-levels.test.ts` fails when a song is missing. For a full run, use
@@ -570,7 +571,7 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   The balance check measures a track before the style's effects, so one measurement (in Studio, or
   the style named) holds in every style. `--write` saves the table to `docs/patch-levels.md`, which
   composers read to set starting volumes; run it again when a patch's gain or the audition phrases
-  change. It renders the 75 patches in four songs through the balance check, a few minutes in all.
+  change. It renders the 80 patches in six songs through the balance check, a few minutes in all.
 - **timbre:** renders one note per patch offline and counts its strong harmonics, to catch a lead
   that will sound like a flute (one to three harmonics is a near-sine). It needs `npm run dev`
   instead of the preview server, because it imports the engine through `tools/browser/toneweft.ts`:
