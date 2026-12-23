@@ -61,8 +61,7 @@ Rules:
   tools/arranger/lib.mjs: a plumbing helper your script needs that another script already has
   moves there, never a musical choice. If you add a test for this song, it must check only this
   song's own notes, form, and header.
-- Set starting volumes from Toneweft's patch levels, https://github.com/Old-GenS/toneweft/blob/main/docs/patch-levels.md
-  (each bank patch's loudness at vol 1, the same
+- Set starting volumes from docs/patch-levels.md (each bank patch's loudness at vol 1, the same
   in every style), and use npm run compose:check -- <song> (add --quick to skip the balance
   render, --watch to rerun on save) while iterating.
 - Run npm test and npm run check:songs; both must pass. Aim for 0 clashes; explain any that

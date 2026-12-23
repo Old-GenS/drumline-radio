@@ -17,11 +17,10 @@
     "check:songs": "vitest run --config tools/check/vitest.config.mjs",
     "check:generators": "node tools/check/generators.mjs",
     "compose:check": "node tools/check/compose.mjs",
-    "report:song": "toneweft report",
+    "report:song": "vitest run --config tools/analysis/vitest.config.mjs",
     "balance": "node tools/browser/balance.mjs",
-    "levels": "node node_modules/toneweft/tools/browser/levels.mjs",
-    "timbre": "node node_modules/toneweft/tools/browser/timbre.mjs",
     "song-levels": "toneweft song-levels src/songs --table src/song-levels.ts",
+    "patch-levels": "node tools/browser/patch-levels.mjs",
     "analyze:midi": "node tools/analysis/reference.mjs"
   },
   "devDependencies": {
@@ -31,6 +30,6 @@
     "vitest": "5.0.5"
   },
   "dependencies": {
-    "toneweft": "0.9.2"
+    "toneweft": "0.8.3"
   }
 }
