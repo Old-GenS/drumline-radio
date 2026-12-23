@@ -329,6 +329,17 @@ without its fifth, faded to 0.3, the level bar 1 swells up from, so a repeat has
 node tools/arranger/night-window.mjs tmp/nw
 ```
 
+Firelight on Christmas Eve has its own script (`arranger/firelight-on-christmas-eve.mjs`): an 8:00
+original Christmas-style ambient waltz at 54 BPM in Eb major, 144 bars of 3/4. Piano and flute trade
+two stepwise themes over two-bar chords, soft Rhodes waltz chords, an open washed pad and a quiet
+sub; a wordless choir lifts the middle and eleven tubular-bell strokes mark the turns. There are no
+drums. The last eight bars mirror the opening harmony and texture, and the pad fades only to its
+starting level, so Repeat has no silent dip.
+
+```bash
+node tools/arranger/firelight-on-christmas-eve.mjs tmp/xmas
+```
+
 Salt Road has its own script (`arranger/salt-road.mjs`): a desert-blues song in B minor in 12/8,
 94 bars. The singing guitar, the riff, the group's answers and the solo are written by hand on an
 eighth-note grid; the script lays the riff, strum and bass over each section's chords and shapes
