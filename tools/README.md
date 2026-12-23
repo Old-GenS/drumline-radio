@@ -467,7 +467,7 @@ node tools/browser/offline.mjs
 ```
 
 The offline check runs `offline.mjs` against https://radio.ogsapps.cc/ (or a local preview), with
-Chrome via `EDGE_PATH`. `EDGE_FLAGS` adds browser flags for any check (for example `--no-sandbox`).
+Chrome via `EDGE_PATH`. As root it adds `--no-sandbox` by itself.
 
 ```bash
 node tools/browser/loudness.mjs http://localhost:4173/drumline-radio/ 3 lofi
@@ -572,7 +572,7 @@ node tools/browser/shot.mjs http://localhost:4173/drumline-radio/ 412 760 tmp/ph
   installed version and needs no server: `npm run timbre -- lofi soft-flute,radio-lead` (style, patches,
   optional MIDI note).
 
-`browser/cdp.mjs` is the shared helper. It launches headless Edge, or on Linux and macOS the first
+`browser/cdp.mjs` passes on Toneweft's shared helper and adds the radio's default address. The helper launches headless Edge, or on Linux and macOS the first
 Chromium or Chrome it finds (set `EDGE_PATH` to pick another), and talks to it over the DevTools
 protocol with the built-in WebSocket of Node 22 or later. Scripts that use
 its default page (the preview server on port 4173) can be pointed at another server with
