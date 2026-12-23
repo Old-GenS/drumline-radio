@@ -1,6 +1,6 @@
 # Runs the tests, the type check and the build on every pull request and on every push to main.
-# Cloudflare Pages deploys main on its own and doesn't wait for this, so a red result on a pull
-# request means don't merge it yet.
+# The rules on main need the `test` job to pass before a pull request can merge, so renaming the job
+# means updating them. Cloudflare Pages deploys main as soon as it changes.
 name: CI
 
 on:

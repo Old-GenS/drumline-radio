@@ -187,7 +187,7 @@ track lead role=lead
 | Check a generator script | `npm run check:generators` |
 | Check a song's mix | `npm run balance -- <song>` |
 | Change the engine | change Toneweft and publish it, then `npm install --save-exact toneweft@<version>` |
-| Publish | run `npm test`, then push to `main`; Cloudflare Pages rebuilds the live site. Then run `node tools/browser/offline.mjs https://radio.ogsapps.cc/` |
+| Publish | run `npm test`, open a pull request and merge it once its `test` check passes; Cloudflare Pages rebuilds the live site. Then run `node tools/browser/offline.mjs https://radio.ogsapps.cc/` |
 
 Every deploy changes the cache version. An open copy checks for a newer build each time it opens or
 comes back, and reloads into it as soon as it has installed, at once if nothing is playing and
