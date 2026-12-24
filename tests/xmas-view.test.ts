@@ -23,10 +23,12 @@ import {
   parseClock,
   parseCrackle,
   parseOrder,
-  parseSceneName,
+  pairedScene,
+  parseSceneChoice,
   parseSleepChoice,
   reorder,
   SCENE_KEY,
+  sceneForCarol,
   scenePath,
   sceneRatio,
   seekPosition,
@@ -324,16 +326,13 @@ describe('parseOrder', () => {
   });
 });
 
-describe('parseSceneName', () => {
-  it('reads the name of every ambient scene, and defaults everything else to score', () => {
-    expect(parseSceneName('fireplace')).toBe('fireplace');
-    expect(parseSceneName('window')).toBe('window');
-    expect(parseSceneName('globe')).toBe('globe');
-    expect(parseSceneName('tree')).toBe('tree');
-    expect(parseSceneName('cabin')).toBe('cabin');
-    expect(parseSceneName('score')).toBe('score');
-    expect(parseSceneName(null)).toBe('score');
-    expect(parseSceneName('bogus')).toBe('score');
+describe('parseSceneChoice', () => {
+  it('reads every scene, and defaults everything else to auto', () => {
+    for (const name of ['score', 'fireplace', 'window', 'globe', 'tree', 'cabin', 'auto']) {
+      expect(parseSceneChoice(name)).toBe(name);
+    }
+    expect(parseSceneChoice(null)).toBe('auto');
+    expect(parseSceneChoice('bogus')).toBe('auto');
   });
 
   it('stores the choice under a drumline-radio- key', () => {
@@ -466,5 +465,28 @@ describe('sleepDue', () => {
     expect(sleepDue(6000, 5000)).toBe(false);
     expect(sleepDue(5000, 5000)).toBe(true);
     expect(sleepDue(5000, 9000)).toBe(true);
+  });
+});
+
+describe('sceneForCarol', () => {
+  const songs = import.meta.glob<string>('../src/songs/*.song', { query: '?raw', import: 'default', eager: true });
+  const carols = Object.entries(songs)
+    .filter(([, text]) => /^category: carols$/m.test(text))
+    .map(([path]) => path.replace(/^.*\/(.+)\.song$/, '$1'));
+
+  it('has a scene picked for every carol', () => {
+    expect(carols.length).toBeGreaterThan(0);
+    expect(carols.filter((id) => pairedScene(id) === null)).toEqual([]);
+  });
+  it('gives each carol its own scene on auto', () => {
+    expect(sceneForCarol('auto', 'silent-night')).toBe('cabin');
+    expect(sceneForCarol('auto', 'jingle-bells')).toBe('globe');
+  });
+  it('keeps a chosen scene for every carol', () => {
+    expect(sceneForCarol('fireplace', 'silent-night')).toBe('fireplace');
+    expect(sceneForCarol('score', 'silent-night')).toBe('score');
+  });
+  it('shows an unpaired carol over its own painting', () => {
+    expect(sceneForCarol('auto', 'a-new-carol')).toBe('score');
   });
 });
