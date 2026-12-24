@@ -37,15 +37,15 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "techno": 8
   },
   "auld-lang-syne": {
-    "altrock": 1.5,
+    "altrock": 2,
     "ambient": 3.5,
-    "chiptune": 5,
+    "chiptune": 5.5,
     "cinematic": 2,
     "lofi": 4,
-    "orchestral": 6,
+    "orchestral": 6.5,
     "studio": 6,
-    "synthwave": 5,
-    "techno": 5.5
+    "synthwave": 5.5,
+    "techno": 6.5
   },
   "away-in-a-manger": {
     "altrock": 5,
