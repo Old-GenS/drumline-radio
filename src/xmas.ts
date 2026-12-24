@@ -26,10 +26,11 @@ import {
   parseClock,
   parseCrackle,
   parseOrder,
-  parseSceneName,
+  parseSceneChoice,
   parseSleepChoice,
   reorder,
   SCENE_KEY,
+  sceneForCarol,
   scenePath,
   SEEK_PAGE,
   SEEK_STEP,
@@ -43,7 +44,7 @@ import {
   titleOrder,
   upNextText,
 } from './ui/xmas-view';
-import type { PlayOrder, SceneName, SleepChoice } from './ui/xmas-view';
+import type { PlayOrder, SceneChoice, SceneName, SleepChoice } from './ui/xmas-view';
 import { formatTime, hasModifier, isMobileDevice } from './ui/view';
 import { onSpaceKey } from './ui/space-key';
 import { registerServiceWorker } from './pwa/register';
@@ -81,7 +82,9 @@ let audioCtx: AudioContext | null = null;
 let crackle: Crackle | null = null;
 let crackleOn = parseCrackle(loadStored(CRACKLE_KEY));
 fireplaceScene.onPop = () => crackle?.pop();
-let sceneName: SceneName = parseSceneName(loadStored(SCENE_KEY));
+let sceneChoice: SceneChoice = parseSceneChoice(loadStored(SCENE_KEY));
+// The scene on screen; showSong() sets it for the first carol.
+let sceneName: SceneName = 'score';
 
 function sceneFor(name: SceneName): Scene {
   if (name === 'fireplace') return fireplaceScene;
@@ -134,6 +137,10 @@ function showSong(): void {
   eyebrowEl.textContent = `Carol ${at + 1} of ${order.length}`;
   document.title = `${meta.title} · Holiday Radio`;
   const backdrop = backdropPath(import.meta.env.BASE_URL, current.id);
+  showScene(sceneForCarol(sceneChoice, current.id));
+  // Out of sight the score scene still holds the last carol's painting; drop it, so that it isn't
+  // what the next one fades in over.
+  if (sceneName !== 'score') scoreScene.setBackdrop(null);
   scoreScene.setBackdrop(backdrop, wakeScene);
   setMediaInfo(meta.title, meta.composer, meta.year, backdrop);
   // Before the first play there is no engine yet, so the length comes from the song itself.
@@ -323,17 +330,53 @@ const sceneButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.x
 
 function syncSceneButtons(): void {
   for (const button of sceneButtons) {
-    button.setAttribute('aria-checked', String(button.dataset.scene === sceneName));
+    button.setAttribute('aria-checked', String(button.dataset.scene === sceneChoice));
   }
 }
 
-function setScene(next: SceneName): void {
+const SCENE_FADE_MS = 1800;
+let sceneDrawn = false;
+let fading: HTMLCanvasElement | null = null;
+
+/** Holds the last frame over the canvas and fades it out, so the next scene shows through softly. */
+function fadeOldScene(): void {
+  if (!sceneDrawn) return;
+  const still = document.createElement('canvas');
+  still.width = canvas.width;
+  still.height = canvas.height;
+  still.className = 'xmas-scene xmas-scene-still';
+  still.setAttribute('aria-hidden', 'true');
+  const ctx = still.getContext('2d');
+  if (!ctx) return;
+  ctx.drawImage(canvas, 0, 0);
+  if (fading) {
+    // Changed again mid-fade: start from what is on screen now.
+    ctx.globalAlpha = Number(getComputedStyle(fading).opacity);
+    ctx.drawImage(fading, 0, 0, still.width, still.height);
+    fading.remove();
+  }
+  fading = still;
+  canvas.after(still);
+  still.animate([{ opacity: 1 }, { opacity: 0 }], { duration: SCENE_FADE_MS, easing: 'ease-in-out', fill: 'forwards' })
+    .onfinish = () => {
+      still.remove();
+      if (fading === still) fading = null;
+    };
+}
+
+function showScene(next: SceneName): void {
+  if (next !== sceneName) fadeOldScene();
   sceneName = next;
-  save(SCENE_KEY, next);
   scene = sceneFor(next);
   root.dataset.scene = next;
-  syncSceneButtons();
   wakeScene();
+}
+
+function setSceneChoice(next: SceneChoice): void {
+  sceneChoice = next;
+  save(SCENE_KEY, next);
+  syncSceneButtons();
+  showScene(sceneForCarol(next, entry().id));
   update();
 }
 
@@ -421,7 +464,7 @@ for (const button of crackleButtons) {
 }
 syncCrackleButtons();
 for (const button of sceneButtons) {
-  button.addEventListener('click', () => setScene(parseSceneName(button.dataset.scene ?? null)));
+  button.addEventListener('click', () => setSceneChoice(parseSceneChoice(button.dataset.scene ?? null)));
 }
 syncSceneButtons();
 required<HTMLButtonElement>('#xmas-next').addEventListener('click', () => step(1));
@@ -582,6 +625,7 @@ function frame(): void {
   }
   if (playing || dragTarget !== null || now < sceneAwakeUntil) {
     scene.draw(active?.timeline ?? null, position, playing && dragTarget === null);
+    sceneDrawn = true;
   }
   const duration = active?.duration ?? 0;
   if (duration > 0) {

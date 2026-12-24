@@ -338,11 +338,47 @@ export const CABIN_LAYOUT = {
 /** Where the chosen scene is remembered on this device. */
 export const SCENE_KEY = 'drumline-radio-xmas-scene';
 
-const AMBIENT_SCENES: readonly SceneName[] = ['fireplace', 'window', 'globe', 'tree', 'cabin'];
+/** What the scene switch is set to: one scene for every carol, or `auto`, each carol's own. */
+export type SceneChoice = SceneName | 'auto';
 
-/** The stored scene, or the score scene when nothing (or something unknown) is stored. */
-export function parseSceneName(stored: string | null): SceneName {
-  return AMBIENT_SCENES.find((name) => name === stored) ?? 'score';
+const SCENES: readonly SceneName[] = ['score', 'fireplace', 'window', 'globe', 'tree', 'cabin'];
+
+/** The stored choice, or `auto` when nothing (or something unknown) is stored. */
+export function parseSceneChoice(stored: string | null): SceneChoice {
+  return SCENES.find((name) => name === stored) ?? 'auto';
+}
+
+/** The scene that suits each carol, by song id. The score scene shows the carol's own painting. */
+const CAROL_SCENES: Readonly<Record<string, SceneName>> = {
+  'deck-the-halls': 'fireplace',
+  'we-wish-you': 'fireplace',
+  'the-holly-and-the-ivy': 'fireplace',
+  'god-rest-ye': 'fireplace',
+  'o-little-town-of-bethlehem': 'window',
+  'in-the-bleak-midwinter': 'window',
+  'good-king-wenceslas': 'window',
+  'jingle-bells': 'globe',
+  'carol-of-the-bells': 'globe',
+  'joy-to-the-world': 'globe',
+  'o-christmas-tree': 'tree',
+  'away-in-a-manger': 'tree',
+  'o-come-all-ye-faithful': 'tree',
+  'silent-night': 'cabin',
+  'o-holy-night': 'cabin',
+  'the-first-noel': 'cabin',
+  'hark-the-herald': 'score',
+  'angels-we-have-heard-on-high': 'score',
+  'o-come-o-come-emmanuel': 'score',
+};
+
+/** The carol's own scene, or null for a carol nobody has paired yet. */
+export function pairedScene(id: string): SceneName | null {
+  return Object.hasOwn(CAROL_SCENES, id) ? CAROL_SCENES[id] : null;
+}
+
+/** The scene to show for a carol. An unpaired carol gets the score scene, which has its painting. */
+export function sceneForCarol(choice: SceneChoice, id: string): SceneName {
+  return choice === 'auto' ? pairedScene(id) ?? 'score' : choice;
 }
 
 /** The indices sorted by their titles (`titles[index]`), A to Z, ignoring case. */
