@@ -7,6 +7,7 @@
 # ok @26 cello F4: the tune's light passing eighth between two Gs
 # ok @30 choir F4: the tune's light passing eighth between two Gs
 # ok @34 choir F4: the tune's light passing eighth between two Gs
+# balance-ok @37-43 clock: midnight strikes over everything else
 title: Auld Lang Syne
 composer: Traditional (Scottish)
 arranger: Claude & SZ
@@ -39,8 +40,8 @@ track piano role=lead inst=grand-piano vol=0.8
 | R | r/2 E5/4:65 G5/4:65 | R | r/4 F5/4:61 Bb5/2:64 |
 | R | r/2 E5/4:65 G5/4:65 | R | r/4 A5/4:61 C6/2:64 |
 # Midnight: twelve strokes (bars 37-42)
-| r/4 F4/4:68 Bb4/2:71 | r/4 F4/4:71 D5/2:74 | r/4 G4/4:73 Bb4/2:76 | r/4 Bb4/4:67 D5/2:70 |
-| r/4 A4/4:68 C5/4:68 D5/4:68 | F#5/1:79 |
+| R | R | r/4 G4/4:57 Bb4/2:60 | r/4 Bb4/4:51 D5/2:54 |
+| r/4 A4/4:52 C5/4:52 D5/4:52 | F#5/1:63 |
 # Verse 3: a new year, brass and fiddles (bars 43-50)
 | R | R | R | R |
 | R | R | R | R |
@@ -178,7 +179,7 @@ track fiddles role=lead2 inst=strings vol=0.8 pan=0.25
 | R | R | R | R |
 | R |
 
-track clock role=lead2 inst=fm-bells vol=0.7
+track clock role=lead2 inst=fm-bells vol=1
 # Intro: the piano remembers the last line (bars 1-4)
 | R | R | R | R |
 # Verse 1: piano alone (bars 5-12)
@@ -194,10 +195,10 @@ track clock role=lead2 inst=fm-bells vol=0.7
 | R | R | R | R |
 | R | R | R | R |
 # Midnight: twelve strokes (bars 37-42)
-| D4/2:84 D4/2:82 | D4/2:87 D4/2:85 | D4/2:90 D4/2:88 | D4/2:93 D4/2:91 |
-| D4/2:96 D4/2:94 | D4/2:99 D4/2:97 |
+| [D3 D4]/2:106 [D3 D4]/2:104 | [D3 D4]/2:109 [D3 D4]/2:107 | [D3 D4]/2:112 [D3 D4]/2:110 | [D3 D4]/2:115 [D3 D4]/2:113 |
+| [D3 D4]/2:118 [D3 D4]/2:116 | [D3 D4]/2:121 [D3 D4]/2:119 |
 # Verse 3: a new year, brass and fiddles (bars 43-50)
-| G4/1:92 | R | R | R |
+| [G3 G4]/1:104 | R | R | R |
 | R | R | R | R |
 # Chorus 3: everybody (bars 51-58)
 | R | R | R | R |
@@ -206,7 +207,7 @@ track clock role=lead2 inst=fm-bells vol=0.7
 | R | R | R | R |
 | R | R | R | R |
 # Close: the piano, alone again (bars 67-71)
-| R | R | R | G4/1:84 |
+| R | R | R | G4/1:62 |
 | R |
 
 track glock role=lead2 inst=glockenspiel vol=0.8 pan=0.3
@@ -287,7 +288,7 @@ track pad role=pad inst=string-pad vol=0.6
 | v=58 [F3 A3 C4]/1 | [E3 Bb3 C4]/1 | [F3 A3 C4]/2. [Eb3 A3 C4]/4 | [F3 Bb3 D4]/1 |
 | [F3 A3 C4]/1 | [E3 Bb3 C4]/1 | [F3 Bb3 D4]/2. [E3 Bb3 C4]/4 | [F3 A3 C4]/1 |
 # Midnight: twelve strokes (bars 37-42)
-| v=60 [F3 Bb3 D4]/1 | [F3 Bb3 D4]/1 | [G3 Bb3 D4]/1 | [G3 Bb3 D4]/1 |
+| v=66 [F3 Bb3 D4]/1 | [F3 Bb3 D4]/1 | [G3 Bb3 D4]/1 | [G3 Bb3 D4]/1 |
 | [F#3 C4 D4]/1 | [F#3 C4 D4]/1 |
 # Verse 3: a new year, brass and fiddles (bars 43-50)
 | v=60 [G3 B3 D4]/1 | [F#3 C4 D4]/1 | [G3 B3 D4]/2. [F3 B3 D4]/4 | [G3 C4 E4]/1 |

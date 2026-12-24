@@ -112,9 +112,10 @@ section('Chorus 2: a choir', 8, {
   drums: times(8, (i) => SOFT[i % 2]),
 });
 section('Midnight: twelve strokes', 6, {
-  clock: times(6, (i) => `D4/2:${84 + i * 3} D4/2:${82 + i * 3}`),
-  pad: pad(MIDNIGHT_CH, 60),
-  piano: play(['r*2 F4*2 Bb4*4', 'r*2 F4*2 D5*4', 'r*2 G4*2 Bb4*4', 'r*2 Bb4*2 D5*4', 'r*2 A4*2 C5*2 D5*2', 'F#5*8'], 70),
+  // A big clock: the stroke sounds in two octaves, and the first four ring almost alone.
+  clock: times(6, (i) => `[D3 D4]/2:${106 + i * 3} [D3 D4]/2:${104 + i * 3}`),
+  pad: pad(MIDNIGHT_CH, 66),
+  piano: play([R, R, 'r*2 G4*2 Bb4*4', 'r*2 Bb4*2 D5*4', 'r*2 A4*2 C5*2 D5*2', 'F#5*8'], 54),
   bass: ['Bb', 'Bb', 'Gm', 'Gm', 'D7', 'D7'].map((c, i) => `${nm([46, 46, 43, 43, 38, 38][i])}/1:${62 + i * 4}`),
   drums: [R, R, R, `r/2 ${rampHits('s', 8, 16, 30, 2)}`, rampHits('s', 16, 16, 46, 2), rampHits('s', 16, 16, 78, 2)],
   brass: [...Array(5).fill(R), ...play(['r*4 r*2 C4*2'], 92, G)],
@@ -126,7 +127,7 @@ section('Verse 3: a new year, brass and fiddles', 8, {
   pad: pad(VERSE_CH, 60, G),
   bass: bass(VERSE_CH, 84, G),
   drums: kit(REEL, 8),
-  clock: ['G4/1:92', ...Array(7).fill(R)],
+  clock: ['[G3 G4]/1:104', ...Array(7).fill(R)],
   crash: ['cr/1:96', ...Array(7).fill(R)],
 });
 section('Chorus 3: everybody', 8, {
@@ -155,7 +156,7 @@ section('Close: the piano, alone again', 5, {
   piano: play([CHORUS[5], CHORUS[6], 'F4*8', 'F5*8~', 'F5*8'], 74, G, 14),
   left: [...leftHand(['C7', 'Bb Bb Bb C7', 'F'], 52, G), '[G2 D3 B3]/1:52~', '[G2 D3 B3]/1'],
   pad: [R, R, ...pad(['F', 'F', 'F'], 58, G)],
-  clock: [R, R, R, 'G4/1:84', R],
+  clock: [R, R, R, 'G4/1:62', R],
 });
 
 const total = tracks.piano.length;
@@ -168,6 +169,7 @@ const text = `# Auld Lang Syne, arranged by Claude and SZ for the Studio style. 
 # tools/arranger/auld-lang-syne.mjs: piano, cello and choir in F, a clock striking twelve, then brass,
 # fiddles and bells in G, and the piano alone to close.
 ${OK}
+# balance-ok @${midnight}-${party} clock: midnight strikes over everything else
 title: Auld Lang Syne
 composer: Traditional (Scottish)
 arranger: Claude & SZ
@@ -199,7 +201,7 @@ ${block('brass')}
 track fiddles role=lead2 inst=strings vol=0.8 pan=0.25
 ${block('fiddles')}
 
-track clock role=lead2 inst=fm-bells vol=0.7
+track clock role=lead2 inst=fm-bells vol=1
 ${block('clock')}
 
 track glock role=lead2 inst=glockenspiel vol=0.8 pan=0.3
