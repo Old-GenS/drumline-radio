@@ -1,0 +1,262 @@
+# What Child Is This?, arranged by Claude and SZ for the Ambient style. Built by
+# tools/arranger/what-child-is-this.mjs: a nylon guitar, then a cello and a choir, an oboe interlude,
+# and a last verse for all of them that closes in D major.
+# ok @24 cello D3: the pickup into the next line, before the chord moves
+# ok @41 oboe Bb4: a passing eighth between A and C
+# ok @48 guitar D5: the pickup into the next line, before the chord moves
+title: What Child Is This?
+composer: Traditional (English)
+arranger: Claude & SZ
+about: William Chatterton Dix, an insurance manager in Glasgow, wrote the words around 1865 while recovering from a serious illness. They were soon paired with Greensleeves, an English ballad already about 300 years old.
+year: traditional
+source: public-domain
+category: carols
+key: D minor
+style: ambient
+tempo: 84
+time: 6/8
+
+@bars 67-72 tempo=84..54
+
+track guitar role=lead inst=bank:nylon-guitar vol=0.8 pan=-0.05
+# Intro: the harp (bars 1-4)
+| R | R | R | r/4. r/4 D5/8:78 |
+# Verse 1: the guitar, as a lute song (bars 5-20)
+| F5/4+8:92 G5/8:84 A5/8.:89 Bb5/16:84 A5/8:84 | G5/4+8:96 E5/8:88 C5/8.:93 D5/16:88 E5/8:88 | F5/4+8:100 D5/8:92 D5/8.:97 C#5/16:92 D5/8:92 | E5/4.+8:97 A4/4:91 D5/8:86 |
+| F5/4+8:92 G5/8:84 A5/8.:89 Bb5/16:84 A5/8:84 | G5/4+8:96 E5/8:88 C5/8.:93 D5/16:88 E5/8:88 | F5/8.+8:100 E5/16:92 D5/8:92 C#5/8.:97 B4/16:92 C#5/8:92 | D5/4.+8:97 D5/4.:94 |
+| C6/4.+8:95 C6/8.:89 B5/16:84 A5/8:84 | G5/4+8:96 E5/8:88 C5/8.:93 D5/16:88 E5/8:88 | F5/4+8:100 D5/8:92 D5/8.:97 C#5/16:92 D5/8:92 | E5/4+8:94 C#5/8:86 A4/4.:94 |
+| C6/4.+8:95 C6/8.:89 Bb5/16:84 A5/8:84 | G5/4+8:96 E5/8:88 C5/8.:93 D5/16:88 E5/8:88 | F5/8.+8:100 E5/16:92 D5/8:92 C#5/8.:97 B4/16:92 C#5/8:92 | D5/4.+8:97 D5/4:91 r/8 |
+# Verse 2: the cello, the choir in the refrain (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the oboe answers (bars 37-44)
+| R | R | R | R |
+| R | R | R | r/4. r/4 D5/8:78 |
+# Verse 3: guitar, choir and cello (bars 45-60)
+| F5/4+6:100 G5/8:92 A5/8.:97 Bb5/16:92 A5/8:92 | G5/4+6:104 E5/8:96 C5/8.:101 D5/16:96 E5/8:96 | F5/4+6:108 D5/8:100 D5/8.:105 C#5/16:100 D5/8:100 | E5/4.+6:105 A4/4:99 D5/8:94 |
+| F5/4+6:100 G5/8:92 A5/8.:97 Bb5/16:92 A5/8:92 | G5/4+6:104 E5/8:96 C5/8.:101 D5/16:96 E5/8:96 | F5/8.+6:108 E5/16:100 D5/8:100 C#5/8.:105 B4/16:100 C#5/8:100 | D5/4.+6:105 D5/4.:102 |
+| C6/4.+6:103 C6/8.:97 B5/16:92 A5/8:92 | G5/4+6:104 E5/8:96 C5/8.:101 D5/16:96 E5/8:96 | F5/4+6:108 D5/8:100 D5/8.:105 C#5/16:100 D5/8:100 | E5/4+6:102 C#5/8:94 A4/4.:102 |
+| C6/4.+6:103 C6/8.:97 Bb5/16:92 A5/8:92 | G5/4+6:104 E5/8:96 C5/8.:101 D5/16:96 E5/8:96 | F5/8.+6:108 E5/16:100 D5/8:100 C#5/8.:105 B4/16:100 C#5/8:100 | D5/4.+6:105 D5/4:99 r/8 |
+# The refrain once more: music box (bars 61-68)
+| R | R | R | R |
+| R | R | R | R |
+# Close: D major (bars 69-72)
+| R | R | R | R |
+
+track cello role=counter inst=bank:cello vol=0.7 pan=-0.2
+# Intro: the harp (bars 1-4)
+| R | R | R | R |
+# Verse 1: the guitar, as a lute song (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| A3/2.:71 | G3/2.:75 | F3/4.:79 D3/4.:76 | C#3/2.:73 |
+| A3/4.:71 C4/4.:68 | G3/2.:75 | F3/4.:79 E3/4.:76 | D3/4.:73 r/4 D3/8:62 |
+# Verse 2: the cello, the choir in the refrain (bars 21-36)
+| F3/4+10:90 G3/8:82 A3/8.:87 Bb3/16:82 A3/8:82 | G3/4+10:94 E3/8:86 C3/8.:91 D3/16:86 E3/8:86 | F3/4+10:98 D3/8:90 D3/8.:95 C#3/16:90 D3/8:90 | E3/4.+10:95 A2/4:89 D3/8:84 |
+| F3/4+10:90 G3/8:82 A3/8.:87 Bb3/16:82 A3/8:82 | G3/4+10:94 E3/8:86 C3/8.:91 D3/16:86 E3/8:86 | F3/8.+10:98 E3/16:90 D3/8:90 C#3/8.:95 B2/16:90 C#3/8:90 | D3/4.+10:95 D3/4.:92 |
+| C4/4.+10:93 C4/8.:87 B3/16:82 A3/8:82 | G3/4+10:94 E3/8:86 C3/8.:91 D3/16:86 E3/8:86 | F3/4+10:98 D3/8:90 D3/8.:95 C#3/16:90 D3/8:90 | E3/4+10:92 C#3/8:84 A2/4.:92 |
+| C4/4.+10:93 C4/8.:87 Bb3/16:82 A3/8:82 | G3/4+10:94 E3/8:86 C3/8.:91 D3/16:86 E3/8:86 | F3/8.+10:98 E3/16:90 D3/8:90 C#3/8.:95 B2/16:90 C#3/8:90 | D3/4.+10:95 D3/4:89 r/8 |
+# Interlude: the oboe answers (bars 37-44)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: guitar, choir and cello (bars 45-60)
+| F3/4.+6:87 A3/4.:84 | G3/2.+6:91 | F3/4.+6:95 D3/4.:92 | E3/2.+6:89 |
+| F3/4.+6:87 A3/4.:84 | G3/4.+6:91 E3/4.:88 | D3/4.+6:95 E3/4.:92 | F3/2.+6:89 |
+| A3/2.+6:87 | G3/2.+6:91 | F3/4.+6:95 D3/4.:92 | C#3/2.+6:89 |
+| A3/4.+6:87 C4/4.:84 | G3/2.+6:91 | F3/4.+6:95 E3/4.:92 | D3/2.+6:89 |
+# The refrain once more: music box (bars 61-68)
+| R | R | R | R |
+| A3/4.:67 C4/4.:64 | G3/2.:71 | F3/4.:75 E3/4.:72 | D3/2.:69 |
+# Close: D major (bars 69-72)
+| R | R | R | R |
+
+track oboe role=lead2 inst=bank:oboe vol=0.45 pan=0.2
+# Intro: the harp (bars 1-4)
+| R | R | R | R |
+# Verse 1: the guitar, as a lute song (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello, the choir in the refrain (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the oboe answers (bars 37-44)
+| A4/4.+8:87 C5/4.:84 | G4/4+8:88 A4/8:80 G4/4:85 E4/8:80 | F4/4+8:92 G4/8:84 D4/4.:92 | E4/4.+8:89 C#4/4.:86 |
+| A4/4+8:84 Bb4/8:76 C5/4:81 D5/8:76 | C5/4.+8:91 G4/4.:88 | F4/4+8:92 D4/8:84 E4/4.:92 | D4/4.+8:89 r/4. |
+# Verse 3: guitar, choir and cello (bars 45-60)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| A4/2.:71 | G4/2.:75 | F4/4.:79 E4/4.:76 | D4/2.:73 |
+# The refrain once more: music box (bars 61-68)
+| R | R | R | R |
+| R | R | R | R |
+# Close: D major (bars 69-72)
+| R | R | R | R |
+
+track choir role=counter inst=choir-ooh vol=0.6 pan=0.1
+# Intro: the harp (bars 1-4)
+| R | R | R | R |
+# Verse 1: the guitar, as a lute song (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello, the choir in the refrain (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| C5/4.:89 C5/8.:83 B4/16:78 A4/8:78 | G4/4:90 E4/8:82 C4/8.:87 D4/16:82 E4/8:82 | F4/4:94 D4/8:86 D4/8.:91 C#4/16:86 D4/8:86 | E4/4:88 C#4/8:80 A3/4.:88 |
+| C5/4.:89 C5/8.:83 Bb4/16:78 A4/8:78 | G4/4:90 E4/8:82 C4/8.:87 D4/16:82 E4/8:82 | F4/8.:94 E4/16:86 D4/8:86 C#4/8.:91 B3/16:86 C#4/8:86 | D4/4.:91 D4/4:85 r/8 |
+# Interlude: the oboe answers (bars 37-44)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: guitar, choir and cello (bars 45-60)
+| [F4 A4]/2.:75 | [E4 G4]/2.:79 | [F4 A4]/4.:83 [D4 F4]/4.:80 | [C#4 E4]/2.:77 |
+| [F4 A4]/2.:75 | [E4 G4]/2.:79 | [D4 F4]/4.:83 [C#4 E4]/4.:80 | [D4 F4]/2.:77 |
+| C5/4.:97 C5/8.:91 B4/16:86 A4/8:86 | G4/4:98 E4/8:90 C4/8.:95 D4/16:90 E4/8:90 | F4/4:102 D4/8:94 D4/8.:99 C#4/16:94 D4/8:94 | E4/4:96 C#4/8:88 A3/4.:96 |
+| C5/4.:97 C5/8.:91 Bb4/16:86 A4/8:86 | G4/4:98 E4/8:90 C4/8.:95 D4/16:90 E4/8:90 | F4/8.:102 E4/16:94 D4/8:94 C#4/8.:99 B3/16:94 C#4/8:94 | D4/4.:99 D4/4:93 r/8 |
+# The refrain once more: music box (bars 61-68)
+| R | R | R | R |
+| R | R | R | R |
+# Close: D major (bars 69-72)
+| [D4 G4]/2.:71 | [C#4 E4]/2.:75 | [D4 F#4]/2.:79~ | [D4 F#4]/2. |
+
+track musicbox role=lead inst=music-box vol=0.8 pan=0.15
+# Intro: the harp (bars 1-4)
+| R | R | R | R |
+# Verse 1: the guitar, as a lute song (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello, the choir in the refrain (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the oboe answers (bars 37-44)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: guitar, choir and cello (bars 45-60)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# The refrain once more: music box (bars 61-68)
+| C6/4.:83 C6/8.:77 B5/16:72 A5/8:72 | G5/4:84 E5/8:76 C5/8.:81 D5/16:76 E5/8:76 | F5/4:88 D5/8:80 D5/8.:85 C#5/16:80 D5/8:80 | E5/4:82 C#5/8:74 A4/4.:82 |
+| C6/4.:83 C6/8.:77 Bb5/16:72 A5/8:72 | G5/4:84 E5/8:76 C5/8.:81 D5/16:76 E5/8:76 | F5/8.:88 E5/16:80 D5/8:80 C#5/8.:85 B4/16:80 C#5/8:80 | D5/4.:85 D5/4:79 r/8 |
+# Close: D major (bars 69-72)
+| R | R | R | R |
+
+track picking role=chords inst=bank:nylon-guitar vol=0.6 pan=0.2
+# Intro: the harp (bars 1-4)
+| R | R | R | R |
+# Verse 1: the guitar, as a lute song (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello, the choir in the refrain (bars 21-36)
+| D4/8:71 A4/8:61 D5/8:61 F3/8:71 C4/8:61 F4/8:61 | C4/8:75 G4/8:65 C5/8:65 E5/8:70 C5/8:65 G4/8:65 | D4/8:79 A4/8:69 D5/8:69 Bb3/8:79 F4/8:69 Bb4/8:69 | A3/8:73 E4/8:63 A4/8:63 C#5/8:68 A4/8:63 E4/8:63 |
+| D4/8:71 A4/8:61 D5/8:61 F3/8:71 C4/8:61 F4/8:61 | C4/8:75 G4/8:65 C5/8:65 E5/8:70 C5/8:65 G4/8:65 | D4/8:79 A4/8:69 D5/8:69 A3/8:79 E4/8:69 A4/8:69 | D4/8:73 A4/8:63 D5/8:63 F5/8:68 D5/8:63 A4/8:63 |
+| F3/8:71 C4/8:61 F4/8:61 A4/8:66 F4/8:61 C4/8:61 | C4/8:75 G4/8:65 C5/8:65 E5/8:70 C5/8:65 G4/8:65 | D4/8:79 A4/8:69 D5/8:69 Bb3/8:79 F4/8:69 Bb4/8:69 | A3/8:73 E4/8:63 A4/8:63 C#5/8:68 A4/8:63 E4/8:63 |
+| F3/8:71 C4/8:61 F4/8:61 A4/8:66 F4/8:61 C4/8:61 | C4/8:75 G4/8:65 C5/8:65 E5/8:70 C5/8:65 G4/8:65 | D4/8:79 A4/8:69 D5/8:69 A3/8:79 E4/8:69 A4/8:69 | D4/8:73 A4/8:63 D5/8:63 F5/8:68 D5/8:63 A4/8:63 |
+# Interlude: the oboe answers (bars 37-44)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: guitar, choir and cello (bars 45-60)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# The refrain once more: music box (bars 61-68)
+| F3/8:59 C4/8:49 F4/8:49 A4/8:54 F4/8:49 C4/8:49 | C4/8:63 G4/8:53 C5/8:53 E5/8:58 C5/8:53 G4/8:53 | D4/8:67 A4/8:57 D5/8:57 Bb3/8:67 F4/8:57 Bb4/8:57 | A3/8:61 E4/8:51 A4/8:51 C#5/8:56 A4/8:51 E4/8:51 |
+| F3/8:59 C4/8:49 F4/8:49 A4/8:54 F4/8:49 C4/8:49 | C4/8:63 G4/8:53 C5/8:53 E5/8:58 C5/8:53 G4/8:53 | D4/8:67 A4/8:57 D5/8:57 A3/8:67 E4/8:57 A4/8:57 | D4/8:61 A4/8:51 D5/8:51 F5/8:56 D5/8:51 A4/8:51 |
+# Close: D major (bars 69-72)
+| R | R | R | R |
+
+track harp role=arp inst=bank:concert-harp vol=0.7 pan=-0.3
+# Intro: the harp (bars 1-4)
+| D3/8:63 A3/8:53 D4/8:53 F4/8:58 D4/8:53 A3/8:53 | C3/8:67 G3/8:57 C4/8:57 E4/8:62 C4/8:57 G3/8:57 | Bb2/8:71 F3/8:61 Bb3/8:61 D4/8:66 Bb3/8:61 F3/8:61 | A2/8:65 E3/8:55 A3/8:55 C#4/8:60 A3/8:55 E3/8:55 |
+# Verse 1: the guitar, as a lute song (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| F3/8:55 C4/8:45 F4/8:45 A4/8:50 F4/8:45 C4/8:45 | C3/8:59 G3/8:49 C4/8:49 E4/8:54 C4/8:49 G3/8:49 | D3/8:63 A3/8:53 D4/8:53 Bb2/8:63 F3/8:53 Bb3/8:53 | A2/8:57 E3/8:47 A3/8:47 C#4/8:52 A3/8:47 E3/8:47 |
+| F3/8:55 C4/8:45 F4/8:45 A4/8:50 F4/8:45 C4/8:45 | C3/8:59 G3/8:49 C4/8:49 E4/8:54 C4/8:49 G3/8:49 | D3/8:63 A3/8:53 D4/8:53 A2/8:63 E3/8:53 A3/8:53 | D3/8:57 A3/8:47 D4/8:47 F4/8:52 D4/8:47 A3/8:47 |
+# Verse 2: the cello, the choir in the refrain (bars 21-36)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Interlude: the oboe answers (bars 37-44)
+| F3/8:61 C4/8:51 F4/8:51 A4/8:56 F4/8:51 C4/8:51 | C3/8:65 G3/8:55 C4/8:55 E4/8:60 C4/8:55 G3/8:55 | D3/8:69 A3/8:59 D4/8:59 Bb2/8:69 F3/8:59 Bb3/8:59 | A2/8:63 E3/8:53 A3/8:53 C#4/8:58 A3/8:53 E3/8:53 |
+| F3/8:61 C4/8:51 F4/8:51 A4/8:56 F4/8:51 C4/8:51 | C3/8:65 G3/8:55 C4/8:55 E4/8:60 C4/8:55 G3/8:55 | D3/8:69 A3/8:59 D4/8:59 A2/8:69 E3/8:59 A3/8:59 | D3/8:63 A3/8:53 D4/8:53 F4/8:58 D4/8:53 A3/8:53 |
+# Verse 3: guitar, choir and cello (bars 45-60)
+| D3/8:63 A3/8:53 D4/8:53 F3/8:63 C4/8:53 F4/8:53 | C3/8:67 G3/8:57 C4/8:57 E4/8:62 C4/8:57 G3/8:57 | D3/8:71 A3/8:61 D4/8:61 Bb2/8:71 F3/8:61 Bb3/8:61 | A2/8:65 E3/8:55 A3/8:55 C#4/8:60 A3/8:55 E3/8:55 |
+| D3/8:63 A3/8:53 D4/8:53 F3/8:63 C4/8:53 F4/8:53 | C3/8:67 G3/8:57 C4/8:57 E4/8:62 C4/8:57 G3/8:57 | D3/8:71 A3/8:61 D4/8:61 A2/8:71 E3/8:61 A3/8:61 | D3/8:65 A3/8:55 D4/8:55 F4/8:60 D4/8:55 A3/8:55 |
+| F3/8:63 C4/8:53 F4/8:53 A4/8:58 F4/8:53 C4/8:53 | C3/8:67 G3/8:57 C4/8:57 E4/8:62 C4/8:57 G3/8:57 | D3/8:71 A3/8:61 D4/8:61 Bb2/8:71 F3/8:61 Bb3/8:61 | A2/8:65 E3/8:55 A3/8:55 C#4/8:60 A3/8:55 E3/8:55 |
+| F3/8:63 C4/8:53 F4/8:53 A4/8:58 F4/8:53 C4/8:53 | C3/8:67 G3/8:57 C4/8:57 E4/8:62 C4/8:57 G3/8:57 | D3/8:71 A3/8:61 D4/8:61 A2/8:71 E3/8:61 A3/8:61 | D3/8:65 A3/8:55 D4/8:55 F4/8:60 D4/8:55 A3/8:55 |
+# The refrain once more: music box (bars 61-68)
+| R | R | R | R |
+| R | R | R | R |
+# Close: D major (bars 69-72)
+| G3/8:57 D4/8:47 G4/8:47 Bb4/8:52 G4/8:47 D4/8:47 | A2/8:61 E3/8:51 A3/8:51 C#4/8:56 A3/8:51 E3/8:51 | D3/8:65 A3/8:55 D4/8:55 F#4/8:60 D4/8:55 A3/8:55 | v=56 D3/8 A3/8 D4/8 F#4/8 A4/8 D5/8 |
+
+track pad role=pad inst=ambient-pad vol=0.7
+# Intro: the harp (bars 1-4)
+| R | R | R | R |
+# Verse 1: the guitar, as a lute song (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| v=54 [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [D3 F3 Bb3]/4. | [C#3 E3 A3]/2. |
+| [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [C#3 E3 A3]/4. | [D3 F3 A3]/2. |
+# Verse 2: the cello, the choir in the refrain (bars 21-36)
+| v=58 [D3 F3 A3]/4. [C3 F3 A3]/4. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [D3 F3 Bb3]/4. | [C#3 E3 A3]/2. |
+| [D3 F3 A3]/4. [C3 F3 A3]/4. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [C#3 E3 A3]/4. | [D3 F3 A3]/2. |
+| [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [D3 F3 Bb3]/4. | [C#3 E3 A3]/2. |
+| [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [C#3 E3 A3]/4. | [D3 F3 A3]/2. |
+# Interlude: the oboe answers (bars 37-44)
+| v=54 [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [D3 F3 Bb3]/4. | [C#3 E3 A3]/2. |
+| [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [C#3 E3 A3]/4. | [D3 F3 A3]/2. |
+# Verse 3: guitar, choir and cello (bars 45-60)
+| v=62 [D3 F3 A3]/4. [C3 F3 A3]/4. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [D3 F3 Bb3]/4. | [C#3 E3 A3]/2. |
+| [D3 F3 A3]/4. [C3 F3 A3]/4. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [C#3 E3 A3]/4. | [D3 F3 A3]/2. |
+| [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [D3 F3 Bb3]/4. | [C#3 E3 A3]/2. |
+| [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [C#3 E3 A3]/4. | [D3 F3 A3]/2. |
+# The refrain once more: music box (bars 61-68)
+| v=50 [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [D3 F3 Bb3]/4. | [C#3 E3 A3]/2. |
+| [C3 F3 A3]/2. | [C3 E3 G3]/2. | [D3 F3 A3]/4. [C#3 E3 A3]/4. | [D3 F3 A3]/2. |
+# Close: D major (bars 69-72)
+| v=50 [D3 G3 Bb3]/2. | [C#3 E3 A3]/2. | [D3 F#3 A3]/2. | [D3 F#3 A3]/2. |
+
+track bass role=bass inst=ambient-sub vol=0.2
+# Intro: the harp (bars 1-4)
+| R | R | R | R |
+# Verse 1: the guitar, as a lute song (bars 5-20)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello, the choir in the refrain (bars 21-36)
+| v=62 D2/4. F2/4. | C2/2. | D2/4. Bb1/4. | A2/2. |
+| D2/4. F2/4. | C2/2. | D2/4. A2/4. | D2/2. |
+| F2/2. | C2/2. | D2/4. Bb1/4. | A2/2. |
+| F2/2. | C2/2. | D2/4. A2/4. | D2/2. |
+# Interlude: the oboe answers (bars 37-44)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: guitar, choir and cello (bars 45-60)
+| v=68 D2/4. F2/4. | C2/2. | D2/4. Bb1/4. | A2/2. |
+| D2/4. F2/4. | C2/2. | D2/4. A2/4. | D2/2. |
+| F2/2. | C2/2. | D2/4. Bb1/4. | A2/2. |
+| F2/2. | C2/2. | D2/4. A2/4. | D2/2. |
+# The refrain once more: music box (bars 61-68)
+| R | R | R | R |
+| R | R | R | R |
+# Close: D major (bars 69-72)
+| v=58 G2/2. | A2/2. | D2/2. | D2/2. |

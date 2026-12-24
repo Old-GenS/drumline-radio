@@ -92,7 +92,7 @@ song starts from a blank musical slate. Its exports, by group:
   bar must be, which throws with the bar's number when wrong — and a section's own `barTicks`,
   `map` and `block`, plus the `sections` list and `startOf`, a section's first bar by the start of
   its name) and `formHeader` (whose `chordsOf` gives a named section's chords).
-- grids: `gridBar` (a bar of `note*units` tokens) and `drumGrid` (a bar of drums, one character per step).
+- grids: `gridBar` (a bar of `note*units` tokens), `gridBars` (a list of them, so a phrase can be shaped across bars) and `drumGrid` (a bar of drums, one character per step).
 - drums: `rampHits` (a roll of one drum whose velocity swells or dies away).
 - files: `outDir`, `saveSong`.
 
@@ -192,6 +192,8 @@ They share the chord plumbing in `lib.mjs` (`chordRuns`, `chordTones`, `nearestP
 `closestVoicing`) and write their own parts.
 
 `the-first-noel.mjs` is an Orchestral The First Noel with oboe, strings and brass taking the verses, harp, low strings and timpani. `o-holy-night.mjs` is a Cinematic 6/8 O Holy Night with rolling grand piano, cello, strings, choir, synth pad and warm bass, turning to E-flat. `o-come-o-come-emmanuel.mjs` is an Ambient E-minor O Come, O Come, Emmanuel with flute, choir, FM bells, grand piano, ambient pad and sub. `o-little-town-of-bethlehem.mjs` is a Lo-fi O Little Town of Bethlehem with muted trumpet, flute, tine keys, muted pluck, tape pad, upright bass and brushes. `away-in-a-manger.mjs` is a Studio Away in a Manger with celesta, flute, cello, nylon guitar, warm pad and bass, ending in A major. `carol-of-the-bells.mjs` is an Alt rock Carol of the Bells with one clean guitar carrying Leontovych's whole soprano line, over a wordless choir's oohs and aahs, a bass and rock drums.
+
+`what-child-is-this.mjs` is an Ambient What Child Is This? for nylon guitar, cello, choir and oboe, closing in D major. `ding-dong-merrily.mjs` is a Studio Ding Dong Merrily on High as the Renaissance dance it was, with eight bells ringing plain hunt in the middle (the script works the rows out by the ringers' rule). `i-saw-three-ships.mjs` is an Alt rock folk shanty whose three voices enter one at a time, with a jig strain of its own. `auld-lang-syne.mjs` is a Studio Auld Lang Syne in which a clock strikes twelve between a quiet F major and a bright G major. They write their bars with `gridBars` from `lib.mjs`.
 
 ```bash
 node tools/midi/midi2song.mjs score.mid --time 3/8 --pickup 480 --grid 40 --json bars.json

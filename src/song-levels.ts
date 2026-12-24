@@ -36,6 +36,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "synthwave": 7,
     "techno": 8
   },
+  "auld-lang-syne": {
+    "altrock": 2,
+    "ambient": 3.5,
+    "chiptune": 5.5,
+    "cinematic": 2,
+    "lofi": 4,
+    "orchestral": 6.5,
+    "studio": 6,
+    "synthwave": 5.5,
+    "techno": 6.5
+  },
   "away-in-a-manger": {
     "altrock": 5,
     "ambient": 6,
@@ -123,6 +134,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "studio": 7,
     "synthwave": 5.5,
     "techno": 8
+  },
+  "ding-dong-merrily": {
+    "altrock": 1.5,
+    "ambient": 3,
+    "chiptune": 6.5,
+    "cinematic": 1.5,
+    "lofi": 4,
+    "orchestral": 6.5,
+    "studio": 5,
+    "synthwave": 5.5,
+    "techno": 5
   },
   "dusk-over-dunmere": {
     "altrock": 1,
@@ -266,6 +288,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "studio": 4,
     "synthwave": 5.5,
     "techno": 6
+  },
+  "i-saw-three-ships": {
+    "altrock": 1.5,
+    "ambient": 1,
+    "chiptune": 3.5,
+    "cinematic": 1,
+    "lofi": 1,
+    "orchestral": 1,
+    "studio": 1.5,
+    "synthwave": 2,
+    "techno": 3
   },
   "in-the-bleak-midwinter": {
     "altrock": 7.5,
@@ -794,6 +827,17 @@ export const SONG_TRIMS: Record<string, Partial<Record<StyleId, number>>> = {
     "studio": 8.5,
     "synthwave": 9,
     "techno": 8.5
+  },
+  "what-child-is-this": {
+    "altrock": 8,
+    "ambient": 7.5,
+    "chiptune": 8.5,
+    "cinematic": 8,
+    "lofi": 8,
+    "orchestral": 7.5,
+    "studio": 8.5,
+    "synthwave": 8,
+    "techno": 9
   },
   "when-the-saints": {
     "altrock": -1,
