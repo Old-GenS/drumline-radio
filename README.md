@@ -50,12 +50,15 @@ file instead of a new station follows "When someone just wants an audio file" in
 Christmas carols, arranged by Claude and SZ, and ten more by DeepSeek Flash with Claude and SZ:
 
 - **Angels We Have Heard on High** (traditional French). Cinematic.
+- **Auld Lang Syne** (traditional Scottish, words from Robert Burns, 1788). Studio.
 - **Away in a Manger** (William J. Kirkpatrick, 1895). Studio.
 - **Carol of the Bells** (Mykola Leontovych, 1916). Alt rock.
 - **Deck the Halls** (traditional Welsh). Orchestral.
+- **Ding Dong Merrily on High** (tune from *Orchésographie*, 1589). Studio.
 - **God Rest Ye Merry Gentlemen** (traditional English). Orchestral.
 - **Good King Wenceslas** (melody from *Piae Cantiones*, 1582). Studio.
 - **Hark! The Herald Angels Sing** (Felix Mendelssohn, 1840). Orchestral.
+- **I Saw Three Ships** (traditional English). Alt rock.
 - **In the Bleak Midwinter** (Gustav Holst, 1906). Ambient.
 - **Jingle Bells** (James Lord Pierpont, 1857). Studio.
 - **Joy to the World** (arranged by Lowell Mason, 1839). Orchestral.
@@ -68,6 +71,7 @@ Christmas carols, arranged by Claude and SZ, and ten more by DeepSeek Flash with
 - **The First Noel** (traditional English). Orchestral.
 - **The Holly and the Ivy** (traditional English). Lo-fi.
 - **We Wish You a Merry Christmas** (traditional English). Studio.
+- **What Child Is This?** (the traditional English tune Greensleeves). Ambient.
 
 Other public-domain melodies, arranged by Claude and SZ:
 

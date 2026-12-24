@@ -30,4 +30,8 @@ export const ABOUT = {
   'o-little-town-of-bethlehem': "Phillips Brooks wrote the words in 1868 after visiting Bethlehem. This is the English folk tune Forest Green, which Ralph Vaughan Williams collected in Surrey and paired with the words in 1906.",
   'away-in-a-manger': "The words first appeared in an American collection in 1885. This tune, Cradle Song, is by William J. Kirkpatrick (1895) and is the one sung in Britain; in the United States the words are usually sung to James R. Murray's tune.",
   'carol-of-the-bells': "Mykola Leontovych wrote Shchedryk in 1916 from a Ukrainian New Year's chant in which a swallow promises a family a good year. Its four-note figure never stops. This arrangement uses only Leontovych's tune.",
+  'what-child-is-this': "William Chatterton Dix, an insurance manager in Glasgow, wrote the words around 1865 while recovering from a serious illness. They were soon paired with Greensleeves, an English ballad already about 300 years old.",
+  'ding-dong-merrily': "It began as a dance, the Branle de l'Official, in a French dancing manual of 1589. George Ratcliffe Woodward, who loved church bells, gave it Christmas words in the early 1900s. The bells in the middle ring plain hunt, a real English bell-ringing pattern.",
+  'i-saw-three-ships': "An English carol known since the 1600s. Nobody is sure why there are three ships, or how they sailed to Bethlehem, which has no harbour. One guess is that they are the camels of the three wise men, the ships of the desert.",
+  'auld-lang-syne': "Robert Burns sent the words to the Scots Musical Museum in 1788, saying he had taken them down from an old man's singing. The title means roughly \"old long since\", times gone by. Here a clock strikes twelve before the new year comes in.",
 };

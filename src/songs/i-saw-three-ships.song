@@ -1,0 +1,412 @@
+# I Saw Three Ships, arranged by Claude and SZ for the Alt rock style. Built by
+# tools/arranger/i-saw-three-ships.mjs: a folk-rock shanty whose three voices enter one at a time, with a
+# jig strain of its own in E minor, a stomp, and a fuzz guitar a step up.
+title: I Saw Three Ships
+composer: Traditional (English)
+arranger: Claude & SZ
+about: An English carol known since the 1600s. Nobody is sure why there are three ships, or how they sailed to Bethlehem, which has no harbour. One guess is that they are the camels of the three wise men, the ships of the desert.
+year: traditional
+source: public-domain
+category: carols
+key: G major to A major
+style: altrock
+tempo: 150
+time: 6/8
+
+@bars 109-111 tempo=150..100
+
+track one role=lead inst=clean-electric vol=0.65 pan=-0.15
+# Intro: the strum, then the boots (bars 1-8)
+| R | R | R | R |
+| R | R | R | r/4. r/4 D5/8:90 |
+# Verse 1: the first ship, a guitar (bars 9-16)
+| G5/4+8:102 G5/8:93 A5/4+8:98 B5/8:94 | D6/4+8:105 B5/8:96 A5/4+8:101 C6/8:97 | B5/4+8:102 G5/8:93 G5/4+8:98 B5/8:94 | A5/4+8:102 F#5/8:93 D5/4+8:98 D5/8:94 |
+| G5/4+8:102 G5/8:93 A5/4+8:98 B5/8:94 | D6/4+8:105 B5/8:96 A5/4+8:101 C6/8:97 | B5/4+8:102 G5/8:93 G5/8+8:98 A5/8:86 B5/8:94 | A5/4.+8:105 G5/4.+8:101 |
+# Verse 2: the second ship, a flute (bars 17-24)
+| D5/4+8:76 D5/8:67 F#5/4+8:72 G5/8:68 | B5/4+8:79 G5/8:70 F#5/4+8:75 A5/8:71 | G5/4+8:76 D5/8:67 D5/4+8:72 G5/8:68 | F#5/4+8:76 D5/8:67 A4/4.+8:75 |
+| D5/4+8:76 D5/8:67 F#5/4+8:72 G5/8:68 | B5/4+8:79 G5/8:70 F#5/4+8:75 A5/8:71 | G5/4+8:76 D5/8:67 E5/8+8:72 F#5/8:60 G5/8:68 | F#5/4.+8:79 D5/4.+8:75 |
+# Verse 3: the third ship, and all three together (bars 25-32)
+| G5/4+8:108 G5/8:99 A5/4+8:104 B5/8:100 | D6/4+8:111 B5/8:102 A5/4+8:107 C6/8:103 | B5/4+8:108 G5/8:99 G5/4+8:104 B5/8:100 | A5/4+8:108 F#5/8:99 D5/4+8:104 D5/8:100 |
+| G5/4+8:108 G5/8:99 A5/4+8:104 B5/8:100 | D6/4+8:111 B5/8:102 A5/4+8:107 C6/8:103 | B5/4+8:108 G5/8:99 G5/8+8:104 A5/8:92 B5/8:100 | A5/4.+8:111 G5/4.+8:107 |
+# The jig (bars 33-48)
+| E6/4+6:108 B5/8:99 G5/4+6:104 B5/8:100 | A5/8+6:111 B5/8:95 A5/8:102 F#5/4+6:107 D5/8:103 | E5/8+6:108 F#5/8:92 G5/8:99 C6/4+6:104 B5/8:100 | A5/8+6:108 G5/8:92 F#5/8:99 D5/4.+6:107 |
+| E6/4+6:108 B5/8:99 G5/4+6:104 B5/8:100 | D6/4+6:111 A5/8:102 F#5/4+6:107 A5/8:103 | G5/8+6:108 A5/8:92 B5/8:99 C6/8+6:104 B5/8:92 A5/8:100 | B5/4+6:108 G5/8:99 E5/4.+6:107 |
+| E6/4+6:108 B5/8:99 G5/4+6:104 B5/8:100 | A5/8+6:111 B5/8:95 A5/8:102 F#5/4+6:107 D5/8:103 | E5/8+6:108 F#5/8:92 G5/8:99 C6/4+6:104 B5/8:100 | A5/8+6:108 G5/8:92 F#5/8:99 D5/4.+6:107 |
+| E6/4+6:108 B5/8:99 G5/4+6:104 B5/8:100 | D6/4+6:111 A5/8:102 F#5/4+6:107 A5/8:103 | G5/8+6:108 A5/8:92 B5/8:99 C6/4+6:104 E6/8:100 | D6/4+6:108 A5/8:99 F#5/4+6:104 D5/8:100 |
+# Verse 4: the flute, in calm water (bars 49-56)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 5: calm water, the guitar joins (bars 57-64)
+| G5/4+10:92 G5/8:83 A5/4+10:88 B5/8:84 | D6/4+10:95 B5/8:86 A5/4+10:91 C6/8:87 | B5/4+10:92 G5/8:83 G5/4+10:88 B5/8:84 | A5/4+10:92 F#5/8:83 D5/4+10:88 D5/8:84 |
+| G5/4+10:92 G5/8:83 A5/4+10:88 B5/8:84 | D6/4+10:95 B5/8:86 A5/4+10:91 C6/8:87 | B5/4+10:92 G5/8:83 G5/8+10:88 A5/8:76 B5/8:84 | A5/4.+10:95 G5/4.+10:91 |
+# The stomp: boots, claps and one low guitar (bars 65-72)
+| G4/4+8:106 G4/8:97 A4/4+8:102 B4/8:98 | D5/4+8:109 B4/8:100 A4/4+8:105 C5/8:101 | B4/4+8:106 G4/8:97 G4/4+8:102 B4/8:98 | A4/4+8:106 F#4/8:97 D4/4+8:102 D4/8:98 |
+| G4/4+8:106 G4/8:97 A4/4+8:102 B4/8:98 | D5/4+8:109 B4/8:100 A4/4+8:105 C5/8:101 | B4/4+8:106 G4/8:97 G4/8+8:102 A4/8:90 B4/8:98 | A4/4.+8:109 G4/4.+8:105 |
+# The jig again (bars 73-88)
+| R | R | R | R |
+| R | R | R | R |
+| E6/4+6:112 B5/8:103 G5/4+6:108 B5/8:104 | A5/8+6:115 B5/8:99 A5/8:106 F#5/4+6:111 D5/8:107 | E5/8+6:112 F#5/8:96 G5/8:103 C6/4+6:108 B5/8:104 | A5/8+6:112 G5/8:96 F#5/8:103 D5/4.+6:111 |
+| E6/4+6:112 B5/8:103 G5/4+6:108 B5/8:104 | D6/4+6:115 A5/8:106 F#5/4+6:111 A5/8:107 | G5/8+6:112 A5/8:96 B5/8:103 C6/4+6:108 E6/8:104 | D6/4+6:112 A5/8:103 F#5/4+6:108 D5/8:104 |
+# The turn to A (bars 89-90)
+| R | R |
+# Verse 6: the fuzz guitar, up a step (bars 91-98)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 7: everybody (bars 99-106)
+| E5/4:86 E5/8:77 G#5/4:82 A5/8:78 | C#6/4:89 A5/8:80 G#5/4:85 B5/8:81 | A5/4:86 E5/8:77 E5/4:82 A5/8:78 | G#5/4:86 E5/8:77 B4/4.:85 |
+| E5/4:86 E5/8:77 G#5/4:82 A5/8:78 | C#6/4:89 A5/8:80 G#5/4:85 B5/8:81 | A5/4:86 E5/8:77 F#5/8:82 G#5/8:70 A5/8:78 | G#5/4.:89 E5/4.:85 |
+# Tag: on Christmas Day in the morning (bars 107-111)
+| A5/4:100 E5/8:91 F#5/8:96 G#5/8:84 A5/8:92 | G#5/4.:106 E5/4.:102 | A5/4:100 E5/8:91 F#5/8:96 G#5/8:84 A5/8:92 | G#5/4.:103 E5/4.:99 |
+| E5/2.:103 |
+
+track two role=lead inst=bank:concert-flute vol=1 pan=0.2
+# Intro: the strum, then the boots (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: the first ship, a guitar (bars 9-16)
+| R | R | R | R |
+| R | R | R | r/4. r/4 D4/8:82 |
+# Verse 2: the second ship, a flute (bars 17-24)
+| G5/4:102 G5/8:93 A5/4:98 B5/8:94 | D6/4:105 B5/8:96 A5/4:101 C6/8:97 | B5/4:102 G5/8:93 G5/4:98 B5/8:94 | A5/4:102 F#5/8:93 D5/4:98 D5/8:94 |
+| G5/4:102 G5/8:93 A5/4:98 B5/8:94 | D6/4:105 B5/8:96 A5/4:101 C6/8:97 | B5/4:102 G5/8:93 G5/8:98 A5/8:86 B5/8:94 | A5/4.:105 G5/4.:101 |
+# Verse 3: the third ship, and all three together (bars 25-32)
+| D5/4:94 D5/8:85 F#5/4:90 G5/8:86 | B5/4:97 G5/8:88 F#5/4:93 A5/8:89 | G5/4:94 D5/8:85 D5/4:90 G5/8:86 | F#5/4:94 D5/8:85 A4/4.:93 |
+| D5/4:94 D5/8:85 F#5/4:90 G5/8:86 | B5/4:97 G5/8:88 F#5/4:93 A5/8:89 | G5/4:94 D5/8:85 E5/8:90 F#5/8:78 G5/8:86 | F#5/4.:97 D5/4.:93 |
+# The jig (bars 33-48)
+| R | R | R | R |
+| R | R | R | R |
+| E6/4:96 B5/8:87 G5/4:92 B5/8:88 | A5/8:99 B5/8:83 A5/8:90 F#5/4:95 D5/8:91 | E5/8:96 F#5/8:80 G5/8:87 C6/4:92 B5/8:88 | A5/8:96 G5/8:80 F#5/8:87 D5/4.:95 |
+| E6/4:96 B5/8:87 G5/4:92 B5/8:88 | D6/4:99 A5/8:90 F#5/4:95 A5/8:91 | G5/8:96 A5/8:80 B5/8:87 C6/4:92 E6/8:88 | D6/4:96 A5/8:87 F#5/4:92 D5/8:88 |
+# Verse 4: the flute, in calm water (bars 49-56)
+| G4/4:92 G4/8:83 A4/4:88 B4/8:84 | D5/4:95 B4/8:86 A4/4:91 C5/8:87 | B4/4:92 G4/8:83 G4/4:88 B4/8:84 | A4/4:92 F#4/8:83 D4/4:88 D4/8:84 |
+| G4/4:92 G4/8:83 A4/4:88 B4/8:84 | D5/4:95 B4/8:86 A4/4:91 C5/8:87 | B4/4:92 G4/8:83 G4/8:88 A4/8:76 B4/8:84 | A4/4.:95 G4/4.:91 |
+# Verse 5: calm water, the guitar joins (bars 57-64)
+| D5/4:82 D5/8:73 F#5/4:78 G5/8:74 | B5/4:85 G5/8:76 F#5/4:81 A5/8:77 | G5/4:82 D5/8:73 D5/4:78 G5/8:74 | F#5/4:82 D5/8:73 A4/4.:81 |
+| D5/4:82 D5/8:73 F#5/4:78 G5/8:74 | B5/4:85 G5/8:76 F#5/4:81 A5/8:77 | G5/4:82 D5/8:73 E5/8:78 F#5/8:66 G5/8:74 | F#5/4.:85 D5/4.:81 |
+# The stomp: boots, claps and one low guitar (bars 65-72)
+| R | R | R | R |
+| R | R | R | R |
+# The jig again (bars 73-88)
+| E6/4:104 B5/8:95 G5/4:100 B5/8:96 | A5/8:107 B5/8:91 A5/8:98 F#5/4:103 D5/8:99 | E5/8:104 F#5/8:88 G5/8:95 C6/4:100 B5/8:96 | A5/8:104 G5/8:88 F#5/8:95 D5/4.:103 |
+| E6/4:104 B5/8:95 G5/4:100 B5/8:96 | D6/4:107 A5/8:98 F#5/4:103 A5/8:99 | G5/8:104 A5/8:88 B5/8:95 C6/8:100 B5/8:88 A5/8:96 | B5/4:104 G5/8:95 E5/4.:103 |
+| E6/4:104 B5/8:95 G5/4:100 B5/8:96 | A5/8:107 B5/8:91 A5/8:98 F#5/4:103 D5/8:99 | E5/8:104 F#5/8:88 G5/8:95 C6/4:100 B5/8:96 | A5/8:104 G5/8:88 F#5/8:95 D5/4.:103 |
+| E6/4:104 B5/8:95 G5/4:100 B5/8:96 | D6/4:107 A5/8:98 F#5/4:103 A5/8:99 | G5/8:104 A5/8:88 B5/8:95 C6/4:100 E6/8:96 | D6/4:104 A5/8:95 F#5/4:100 D5/8:96 |
+# The turn to A (bars 89-90)
+| R | R |
+# Verse 6: the fuzz guitar, up a step (bars 91-98)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 7: everybody (bars 99-106)
+| A5/4:106 A5/8:97 B5/4:102 C#6/8:98 | E6/4:109 C#6/8:100 B5/4:105 D6/8:101 | C#6/4:106 A5/8:97 A5/4:102 C#6/8:98 | B5/4:106 G#5/8:97 E5/4:102 E5/8:98 |
+| A5/4:106 A5/8:97 B5/4:102 C#6/8:98 | E6/4:109 C#6/8:100 B5/4:105 D6/8:101 | C#6/4:106 A5/8:97 A5/8:102 B5/8:90 C#6/8:98 | B5/4.:109 A5/4.:105 |
+# Tag: on Christmas Day in the morning (bars 107-111)
+| R | R | C#6/4:102 A5/8:93 A5/8:98 B5/8:86 C#6/8:94 | B5/4.:105 A5/4.:101~ |
+| A5/2. |
+
+track three role=counter inst=shimmer-guitar vol=0.9 pan=-0.3
+# Intro: the strum, then the boots (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: the first ship, a guitar (bars 9-16)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the second ship, a flute (bars 17-24)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: the third ship, and all three together (bars 25-32)
+| G3/4.:113 D4/4.:109 | G3/4.:116 D4/4.:112 | B3/4.:113 G3/4.:109 | D4/4.:113 A3/4.:109 |
+| G3/4.:113 D4/4.:109 | G3/4.:116 D4/4.:112 | B3/4.:113 E4/4.:109 | D4/4.:113 B3/4.:109 |
+# The jig (bars 33-48)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 4: the flute, in calm water (bars 49-56)
+| G3/4.:95 D4/4.:91 | G3/4.:98 D4/4.:94 | B3/4.:95 G3/4.:91 | D4/4.:95 A3/4.:91 |
+| G3/4.:95 D4/4.:91 | G3/4.:98 D4/4.:94 | B3/4.:95 E4/4.:91 | D4/4.:95 B3/4.:91 |
+# Verse 5: calm water, the guitar joins (bars 57-64)
+| R | R | R | R |
+| R | R | R | R |
+# The stomp: boots, claps and one low guitar (bars 65-72)
+| R | R | R | R |
+| R | R | R | R |
+# The jig again (bars 73-88)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# The turn to A (bars 89-90)
+| R | R |
+# Verse 6: the fuzz guitar, up a step (bars 91-98)
+| A3/4.:101 E4/4.:97 | A3/4.:104 E4/4.:100 | C#4/4.:101 A3/4.:97 | E4/4.:101 B3/4.:97 |
+| A3/4.:101 E4/4.:97 | A3/4.:104 E4/4.:100 | C#4/4.:101 F#4/4.:97 | E4/4.:101 C#4/4.:97 |
+# Verse 7: everybody (bars 99-106)
+| A3/4.:105 E4/4.:101 | A3/4.:108 E4/4.:104 | C#4/4.:105 A3/4.:101 | E4/4.:105 B3/4.:101 |
+| A3/4.:105 E4/4.:101 | A3/4.:108 E4/4.:104 | C#4/4.:105 F#4/4.:101 | E4/4.:105 C#4/4.:101 |
+# Tag: on Christmas Day in the morning (bars 107-111)
+| C#4/4.:103 F#4/4.:99 | E4/4.:106 C#4/4.:102 | C#4/4.:103 F#4/4.:99 | E4/4.:103 C#4/4.:99 |
+| A3/2.:103 |
+
+track fuzz role=lead inst=fuzz-lead vol=0.5
+# Intro: the strum, then the boots (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: the first ship, a guitar (bars 9-16)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the second ship, a flute (bars 17-24)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: the third ship, and all three together (bars 25-32)
+| R | R | R | R |
+| R | R | R | R |
+# The jig (bars 33-48)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 4: the flute, in calm water (bars 49-56)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 5: calm water, the guitar joins (bars 57-64)
+| R | R | R | R |
+| R | R | R | R |
+# The stomp: boots, claps and one low guitar (bars 65-72)
+| R | R | R | R |
+| R | R | R | R |
+# The jig again (bars 73-88)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# The turn to A (bars 89-90)
+| R | r/4. r/4 E5/8:98 |
+# Verse 6: the fuzz guitar, up a step (bars 91-98)
+| A5/4:108 A5/8:99 B5/4:104 C#6/8:100 | E6/4:111 C#6/8:102 B5/4:107 D6/8:103 | C#6/4:108 A5/8:99 A5/4:104 C#6/8:100 | B5/4:108 G#5/8:99 E5/4:104 E5/8:100 |
+| A5/4:108 A5/8:99 B5/4:104 C#6/8:100 | E6/4:111 C#6/8:102 B5/4:107 D6/8:103 | C#6/4:108 A5/8:99 A5/8:104 B5/8:92 C#6/8:100 | B5/4.:111 A5/4.:107 |
+# Verse 7: everybody (bars 99-106)
+| A5/4:112 A5/8:103 B5/4:108 C#6/8:104 | E6/4:115 C#6/8:106 B5/4:111 D6/8:107 | C#6/4:112 A5/8:103 A5/4:108 C#6/8:104 | B5/4:112 G#5/8:103 E5/4:108 E5/8:104 |
+| A5/4:112 A5/8:103 B5/4:108 C#6/8:104 | E6/4:115 C#6/8:106 B5/4:111 D6/8:107 | C#6/4:112 A5/8:103 A5/8:108 B5/8:96 C#6/8:104 | B5/4.:115 A5/4.:111 |
+# Tag: on Christmas Day in the morning (bars 107-111)
+| C#6/4:110 A5/8:101 A5/8:106 B5/8:94 C#6/8:102 | B5/4.:116 A5/4.:112 | C#6/4:110 A5/8:101 A5/8:106 B5/8:94 C#6/8:102 | B5/4.:113 A5/4.:109~ |
+| A5/2. |
+
+track strum role=chords inst=acoustic-guitar vol=0.55 pan=0.3
+# Intro: the strum, then the boots (bars 1-8)
+| [G3 B3 D4 G4]/4:80 [G3 B3 D4 G4]/8':62 [G3 B3 D4 G4]/4:74 [G3 B3 D4 G4]/8':62 | [G3 B3 D4 G4]/4:80 [G3 B3 D4 G4]/8':62 [G3 B3 D4 G4]/4:74 [G3 B3 D4 G4]/8':62 | [C4 E4 G4 C5]/4:80 [C4 E4 G4 C5]/8':62 [C4 E4 G4 C5]/4:74 [C4 E4 G4 C5]/8':62 | [D4 F#4 A4 D5]/4:80 [D4 F#4 A4 D5]/8':62 [D4 F#4 A4 D5]/4:74 [D4 F#4 A4 D5]/8':62 |
+| [G3 B3 D4 G4]/4:80 [G3 B3 D4 G4]/8':62 [G3 B3 D4 G4]/4:74 [G3 B3 D4 G4]/8':62 | [G3 B3 D4 G4]/4:80 [G3 B3 D4 G4]/8':62 [G3 B3 D4 G4]/4:74 [G3 B3 D4 G4]/8':62 | [C4 E4 G4 C5]/4:80 [C4 E4 G4 C5]/8':62 [C4 E4 G4 C5]/4:74 [C4 E4 G4 C5]/8':62 | [D4 F#4 A4 D5]/4:80 [D4 F#4 A4 D5]/8':62 [D4 F#4 A4 D5]/4:74 [D4 F#4 A4 D5]/8':62 |
+# Verse 1: the first ship, a guitar (bars 9-16)
+| [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':58 [G3 B3 D4 G4]/4:70 [G3 B3 D4 G4]/8':58 | [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':58 [D4 F#4 A4 D5]/4:76 [D4 F#4 A4 D5]/8':58 | [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':58 [G3 B3 D4 G4]/4:70 [G3 B3 D4 G4]/8':58 | [D4 F#4 A4 D5]/4:76 [D4 F#4 A4 D5]/8':58 [D4 F#4 A4 D5]/4:70 [D4 F#4 A4 D5]/8':58 |
+| [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':58 [G3 B3 D4 G4]/4:70 [G3 B3 D4 G4]/8':58 | [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':58 [D4 F#4 A4 D5]/4:76 [D4 F#4 A4 D5]/8':58 | [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':58 [E3 G3 B3 E4]/4:76 [E3 G3 B3 E4]/8':58 | [D4 F#4 A4 D5]/4:76 [D4 F#4 A4 D5]/8':58 [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':58 |
+# Verse 2: the second ship, a flute (bars 17-24)
+| [G3 B3 D4 G4]/4:78 [G3 B3 D4 G4]/8':60 [G3 B3 D4 G4]/4:72 [G3 B3 D4 G4]/8':60 | [G3 B3 D4 G4]/4:78 [G3 B3 D4 G4]/8':60 [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':60 | [G3 B3 D4 G4]/4:78 [G3 B3 D4 G4]/8':60 [G3 B3 D4 G4]/4:72 [G3 B3 D4 G4]/8':60 | [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':60 [D4 F#4 A4 D5]/4:72 [D4 F#4 A4 D5]/8':60 |
+| [G3 B3 D4 G4]/4:78 [G3 B3 D4 G4]/8':60 [G3 B3 D4 G4]/4:72 [G3 B3 D4 G4]/8':60 | [G3 B3 D4 G4]/4:78 [G3 B3 D4 G4]/8':60 [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':60 | [G3 B3 D4 G4]/4:78 [G3 B3 D4 G4]/8':60 [E3 G3 B3 E4]/4:78 [E3 G3 B3 E4]/8':60 | [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':60 [G3 B3 D4 G4]/4:78 [G3 B3 D4 G4]/8':60 |
+# Verse 3: the third ship, and all three together (bars 25-32)
+| [G3 B3 D4 G4]/4:82 [G3 B3 D4 G4]/8':64 [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':64 | [G3 B3 D4 G4]/4:82 [G3 B3 D4 G4]/8':64 [D4 F#4 A4 D5]/4:82 [D4 F#4 A4 D5]/8':64 | [G3 B3 D4 G4]/4:82 [G3 B3 D4 G4]/8':64 [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':64 | [D4 F#4 A4 D5]/4:82 [D4 F#4 A4 D5]/8':64 [D4 F#4 A4 D5]/4:76 [D4 F#4 A4 D5]/8':64 |
+| [G3 B3 D4 G4]/4:82 [G3 B3 D4 G4]/8':64 [G3 B3 D4 G4]/4:76 [G3 B3 D4 G4]/8':64 | [G3 B3 D4 G4]/4:82 [G3 B3 D4 G4]/8':64 [D4 F#4 A4 D5]/4:82 [D4 F#4 A4 D5]/8':64 | [G3 B3 D4 G4]/4:82 [G3 B3 D4 G4]/8':64 [E3 G3 B3 E4]/4:82 [E3 G3 B3 E4]/8':64 | [D4 F#4 A4 D5]/4:82 [D4 F#4 A4 D5]/8':64 [G3 B3 D4 G4]/4:82 [G3 B3 D4 G4]/8':64 |
+# The jig (bars 33-48)
+| [E3 G3 B3 E4]/4:84 [E3 G3 B3 E4]/8':66 [E3 G3 B3 E4]/4:78 [E3 G3 B3 E4]/8':66 | [D4 F#4 A4 D5]/4:84 [D4 F#4 A4 D5]/8':66 [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':66 | [C4 E4 G4 C5]/4:84 [C4 E4 G4 C5]/8':66 [C4 E4 G4 C5]/4:78 [C4 E4 G4 C5]/8':66 | [D4 F#4 A4 D5]/4:84 [D4 F#4 A4 D5]/8':66 [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':66 |
+| [E3 G3 B3 E4]/4:84 [E3 G3 B3 E4]/8':66 [E3 G3 B3 E4]/4:78 [E3 G3 B3 E4]/8':66 | [D4 F#4 A4 D5]/4:84 [D4 F#4 A4 D5]/8':66 [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':66 | [C4 E4 G4 C5]/4:84 [C4 E4 G4 C5]/8':66 [D4 F#4 A4 D5]/4:84 [D4 F#4 A4 D5]/8':66 | [E3 G3 B3 E4]/4:84 [E3 G3 B3 E4]/8':66 [E3 G3 B3 E4]/4:78 [E3 G3 B3 E4]/8':66 |
+| [E3 G3 B3 E4]/4:84 [E3 G3 B3 E4]/8':66 [E3 G3 B3 E4]/4:78 [E3 G3 B3 E4]/8':66 | [D4 F#4 A4 D5]/4:84 [D4 F#4 A4 D5]/8':66 [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':66 | [C4 E4 G4 C5]/4:84 [C4 E4 G4 C5]/8':66 [C4 E4 G4 C5]/4:78 [C4 E4 G4 C5]/8':66 | [D4 F#4 A4 D5]/4:84 [D4 F#4 A4 D5]/8':66 [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':66 |
+| [E3 G3 B3 E4]/4:84 [E3 G3 B3 E4]/8':66 [E3 G3 B3 E4]/4:78 [E3 G3 B3 E4]/8':66 | [D4 F#4 A4 D5]/4:84 [D4 F#4 A4 D5]/8':66 [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':66 | [C4 E4 G4 C5]/4:84 [C4 E4 G4 C5]/8':66 [C4 E4 G4 C5]/4:78 [C4 E4 G4 C5]/8':66 | [D4 F#4 A4 D5]/4:84 [D4 F#4 A4 D5]/8':66 [D4 F#4 A4 D5]/4:78 [D4 F#4 A4 D5]/8':66 |
+# Verse 4: the flute, in calm water (bars 49-56)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 5: calm water, the guitar joins (bars 57-64)
+| R | R | R | R |
+| R | R | R | R |
+# The stomp: boots, claps and one low guitar (bars 65-72)
+| R | R | R | R |
+| R | R | R | R |
+# The jig again (bars 73-88)
+| [E3 G3 B3 E4]/4:86 [E3 G3 B3 E4]/8':68 [E3 G3 B3 E4]/4:80 [E3 G3 B3 E4]/8':68 | [D4 F#4 A4 D5]/4:86 [D4 F#4 A4 D5]/8':68 [D4 F#4 A4 D5]/4:80 [D4 F#4 A4 D5]/8':68 | [C4 E4 G4 C5]/4:86 [C4 E4 G4 C5]/8':68 [C4 E4 G4 C5]/4:80 [C4 E4 G4 C5]/8':68 | [D4 F#4 A4 D5]/4:86 [D4 F#4 A4 D5]/8':68 [D4 F#4 A4 D5]/4:80 [D4 F#4 A4 D5]/8':68 |
+| [E3 G3 B3 E4]/4:86 [E3 G3 B3 E4]/8':68 [E3 G3 B3 E4]/4:80 [E3 G3 B3 E4]/8':68 | [D4 F#4 A4 D5]/4:86 [D4 F#4 A4 D5]/8':68 [D4 F#4 A4 D5]/4:80 [D4 F#4 A4 D5]/8':68 | [C4 E4 G4 C5]/4:86 [C4 E4 G4 C5]/8':68 [D4 F#4 A4 D5]/4:86 [D4 F#4 A4 D5]/8':68 | [E3 G3 B3 E4]/4:86 [E3 G3 B3 E4]/8':68 [E3 G3 B3 E4]/4:80 [E3 G3 B3 E4]/8':68 |
+| [E3 G3 B3 E4]/4:86 [E3 G3 B3 E4]/8':68 [E3 G3 B3 E4]/4:80 [E3 G3 B3 E4]/8':68 | [D4 F#4 A4 D5]/4:86 [D4 F#4 A4 D5]/8':68 [D4 F#4 A4 D5]/4:80 [D4 F#4 A4 D5]/8':68 | [C4 E4 G4 C5]/4:86 [C4 E4 G4 C5]/8':68 [C4 E4 G4 C5]/4:80 [C4 E4 G4 C5]/8':68 | [D4 F#4 A4 D5]/4:86 [D4 F#4 A4 D5]/8':68 [D4 F#4 A4 D5]/4:80 [D4 F#4 A4 D5]/8':68 |
+| [E3 G3 B3 E4]/4:86 [E3 G3 B3 E4]/8':68 [E3 G3 B3 E4]/4:80 [E3 G3 B3 E4]/8':68 | [D4 F#4 A4 D5]/4:86 [D4 F#4 A4 D5]/8':68 [D4 F#4 A4 D5]/4:80 [D4 F#4 A4 D5]/8':68 | [C4 E4 G4 C5]/4:86 [C4 E4 G4 C5]/8':68 [C4 E4 G4 C5]/4:80 [C4 E4 G4 C5]/8':68 | [D4 F#4 A4 D5]/4:86 [D4 F#4 A4 D5]/8':68 [D4 F#4 A4 D5]/4:80 [D4 F#4 A4 D5]/8':68 |
+# The turn to A (bars 89-90)
+| [E3 G#3 B3 E4]/4:90 [E3 G#3 B3 E4]/8':72 [E3 G#3 B3 E4]/4:84 [E3 G#3 B3 E4]/8':72 | [E3 G#3 B3 D4]/4:90 [E3 G#3 B3 D4]/8':72 [E3 G#3 B3 D4]/4:84 [E3 G#3 B3 D4]/8':72 |
+# Verse 6: the fuzz guitar, up a step (bars 91-98)
+| [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 [A3 C#4 E4 A4]/4:84 [A3 C#4 E4 A4]/8':72 | [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 [E3 G#3 B3 E4]/4:90 [E3 G#3 B3 E4]/8':72 | [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 [A3 C#4 E4 A4]/4:84 [A3 C#4 E4 A4]/8':72 | [E3 G#3 B3 E4]/4:90 [E3 G#3 B3 E4]/8':72 [E3 G#3 B3 E4]/4:84 [E3 G#3 B3 E4]/8':72 |
+| [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 [A3 C#4 E4 A4]/4:84 [A3 C#4 E4 A4]/8':72 | [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 [E3 G#3 B3 E4]/4:90 [E3 G#3 B3 E4]/8':72 | [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 [F#3 A3 C#4 F#4]/4:90 [F#3 A3 C#4 F#4]/8':72 | [E3 G#3 B3 E4]/4:90 [E3 G#3 B3 E4]/8':72 [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 |
+# Verse 7: everybody (bars 99-106)
+| [A3 C#4 E4 A4]/4:92 [A3 C#4 E4 A4]/8':74 [A3 C#4 E4 A4]/4:86 [A3 C#4 E4 A4]/8':74 | [A3 C#4 E4 A4]/4:92 [A3 C#4 E4 A4]/8':74 [E3 G#3 B3 E4]/4:92 [E3 G#3 B3 E4]/8':74 | [A3 C#4 E4 A4]/4:92 [A3 C#4 E4 A4]/8':74 [A3 C#4 E4 A4]/4:86 [A3 C#4 E4 A4]/8':74 | [E3 G#3 B3 E4]/4:92 [E3 G#3 B3 E4]/8':74 [E3 G#3 B3 E4]/4:86 [E3 G#3 B3 E4]/8':74 |
+| [A3 C#4 E4 A4]/4:92 [A3 C#4 E4 A4]/8':74 [A3 C#4 E4 A4]/4:86 [A3 C#4 E4 A4]/8':74 | [A3 C#4 E4 A4]/4:92 [A3 C#4 E4 A4]/8':74 [E3 G#3 B3 E4]/4:92 [E3 G#3 B3 E4]/8':74 | [A3 C#4 E4 A4]/4:92 [A3 C#4 E4 A4]/8':74 [F#3 A3 C#4 F#4]/4:92 [F#3 A3 C#4 F#4]/8':74 | [E3 G#3 B3 E4]/4:92 [E3 G#3 B3 E4]/8':74 [A3 C#4 E4 A4]/4:92 [A3 C#4 E4 A4]/8':74 |
+# Tag: on Christmas Day in the morning (bars 107-111)
+| [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 [F#3 A3 C#4 F#4]/4:90 [F#3 A3 C#4 F#4]/8':72 | [E3 G#3 B3 E4]/4:90 [E3 G#3 B3 E4]/8':72 [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 | [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 [F#3 A3 C#4 F#4]/4:90 [F#3 A3 C#4 F#4]/8':72 | [E3 G#3 B3 E4]/4:90 [E3 G#3 B3 E4]/8':72 [A3 C#4 E4 A4]/4:90 [A3 C#4 E4 A4]/8':72 |
+| [A4 C#5 E5 A5]/2.:88 |
+
+track picking role=arp inst=clean-guitar vol=0.8 pan=-0.25
+# Intro: the strum, then the boots (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: the first ship, a guitar (bars 9-16)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the second ship, a flute (bars 17-24)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: the third ship, and all three together (bars 25-32)
+| R | R | R | R |
+| R | R | R | R |
+# The jig (bars 33-48)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# Verse 4: the flute, in calm water (bars 49-56)
+| G3/8:76 D4/8:66 G4/8:66 B4/8:76 G4/8:66 D4/8:66 | G3/8:76 D4/8:66 G4/8:66 A3/8:76 F#4/8:66 A4/8:66 | G3/8:76 D4/8:66 G4/8:66 B4/8:76 G4/8:66 D4/8:66 | A3/8:76 F#4/8:66 A4/8:66 D5/8:76 A4/8:66 F#4/8:66 |
+| G3/8:76 D4/8:66 G4/8:66 B4/8:76 G4/8:66 D4/8:66 | G3/8:76 D4/8:66 G4/8:66 A3/8:76 F#4/8:66 A4/8:66 | G3/8:76 D4/8:66 G4/8:66 G3/8:76 E4/8:66 G4/8:66 | A3/8:76 F#4/8:66 A4/8:66 G3/8:76 D4/8:66 G4/8:66 |
+# Verse 5: calm water, the guitar joins (bars 57-64)
+| G3/8:76 D4/8:66 G4/8:66 B4/8:76 G4/8:66 D4/8:66 | G3/8:76 D4/8:66 G4/8:66 A3/8:76 F#4/8:66 A4/8:66 | G3/8:76 D4/8:66 G4/8:66 B4/8:76 G4/8:66 D4/8:66 | A3/8:76 F#4/8:66 A4/8:66 D5/8:76 A4/8:66 F#4/8:66 |
+| G3/8:76 D4/8:66 G4/8:66 B4/8:76 G4/8:66 D4/8:66 | G3/8:76 D4/8:66 G4/8:66 A3/8:76 F#4/8:66 A4/8:66 | G3/8:76 D4/8:66 G4/8:66 G3/8:76 E4/8:66 G4/8:66 | A3/8:76 F#4/8:66 A4/8:66 G3/8:76 D4/8:66 G4/8:66 |
+# The stomp: boots, claps and one low guitar (bars 65-72)
+| R | R | R | R |
+| R | R | R | R |
+# The jig again (bars 73-88)
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+| R | R | R | R |
+# The turn to A (bars 89-90)
+| R | R |
+# Verse 6: the fuzz guitar, up a step (bars 91-98)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 7: everybody (bars 99-106)
+| R | R | R | R |
+| R | R | R | R |
+# Tag: on Christmas Day in the morning (bars 107-111)
+| R | R | R | R |
+| R |
+
+track bass role=bass inst=pick-bass vol=0.22
+# Intro: the strum, then the boots (bars 1-8)
+| R | R | R | R |
+| G2/4:87 G2/8:74 D3/4:82 G2/8:78 | G2/4:87 G2/8:74 D3/4:82 G2/8:78 | C2/4:87 C2/8:74 G2/4:82 C2/8:78 | D2/4:87 D2/8:74 A2/4:82 D2/8:78 |
+# Verse 1: the first ship, a guitar (bars 9-16)
+| G2/4:87 G2/8:74 D3/4:82 G2/8:78 | G2/4:87 G2/8:74 D2/4:82 D2/8:78 | G2/4:87 G2/8:74 D3/4:82 G2/8:78 | D2/4:87 D2/8:74 A2/4:82 D2/8:78 |
+| G2/4:87 G2/8:74 D3/4:82 G2/8:78 | G2/4:87 G2/8:74 D2/4:82 D2/8:78 | G2/4:87 G2/8:74 E2/4:82 E2/8:78 | D2/4:87 D2/8:74 G2/4:82 G2/8:78 |
+# Verse 2: the second ship, a flute (bars 17-24)
+| G2/4:89 G2/8:76 D3/4:84 G2/8:80 | G2/4:89 G2/8:76 D2/4:84 D2/8:80 | G2/4:89 G2/8:76 D3/4:84 G2/8:80 | D2/4:89 D2/8:76 A2/4:84 D2/8:80 |
+| G2/4:89 G2/8:76 D3/4:84 G2/8:80 | G2/4:89 G2/8:76 D2/4:84 D2/8:80 | G2/4:89 G2/8:76 E2/4:84 E2/8:80 | D2/4:89 D2/8:76 G2/4:84 G2/8:80 |
+# Verse 3: the third ship, and all three together (bars 25-32)
+| G2/4:93 G2/8:80 D3/4:88 G2/8:84 | G2/4:93 G2/8:80 D2/4:88 D2/8:84 | G2/4:93 G2/8:80 D3/4:88 G2/8:84 | D2/4:93 D2/8:80 A2/4:88 D2/8:84 |
+| G2/4:93 G2/8:80 D3/4:88 G2/8:84 | G2/4:93 G2/8:80 D2/4:88 D2/8:84 | G2/4:93 G2/8:80 E2/4:88 E2/8:84 | D2/4:93 D2/8:80 G2/4:88 G2/8:84 |
+# The jig (bars 33-48)
+| E2/4:95 E2/8:82 B2/4:90 E2/8:86 | D2/4:95 D2/8:82 A2/4:90 D2/8:86 | C2/4:95 C2/8:82 G2/4:90 C2/8:86 | D2/4:95 D2/8:82 A2/4:90 D2/8:86 |
+| E2/4:95 E2/8:82 B2/4:90 E2/8:86 | D2/4:95 D2/8:82 A2/4:90 D2/8:86 | C2/4:95 C2/8:82 D2/4:90 D2/8:86 | E2/4:95 E2/8:82 B2/4:90 E2/8:86 |
+| E2/4:95 E2/8:82 B2/4:90 E2/8:86 | D2/4:95 D2/8:82 A2/4:90 D2/8:86 | C2/4:95 C2/8:82 G2/4:90 C2/8:86 | D2/4:95 D2/8:82 A2/4:90 D2/8:86 |
+| E2/4:95 E2/8:82 B2/4:90 E2/8:86 | D2/4:95 D2/8:82 A2/4:90 D2/8:86 | C2/4:95 C2/8:82 G2/4:90 C2/8:86 | D2/4:95 D2/8:82 A2/4:90 D2/8:86 |
+# Verse 4: the flute, in calm water (bars 49-56)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 5: calm water, the guitar joins (bars 57-64)
+| G2/4:79 G2/8:66 D3/4:74 G2/8:70 | G2/4:79 G2/8:66 D2/4:74 D2/8:70 | G2/4:79 G2/8:66 D3/4:74 G2/8:70 | D2/4:79 D2/8:66 A2/4:74 D2/8:70 |
+| G2/4:79 G2/8:66 D3/4:74 G2/8:70 | G2/4:79 G2/8:66 D2/4:74 D2/8:70 | G2/4:79 G2/8:66 E2/4:74 E2/8:70 | D2/4:79 D2/8:66 G2/4:74 G2/8:70 |
+# The stomp: boots, claps and one low guitar (bars 65-72)
+| R | R | R | R |
+| R | R | R | R |
+# The jig again (bars 73-88)
+| E2/4:97 E2/8:84 B2/4:92 E2/8:88 | D2/4:97 D2/8:84 A2/4:92 D2/8:88 | C2/4:97 C2/8:84 G2/4:92 C2/8:88 | D2/4:97 D2/8:84 A2/4:92 D2/8:88 |
+| E2/4:97 E2/8:84 B2/4:92 E2/8:88 | D2/4:97 D2/8:84 A2/4:92 D2/8:88 | C2/4:97 C2/8:84 D2/4:92 D2/8:88 | E2/4:97 E2/8:84 B2/4:92 E2/8:88 |
+| E2/4:97 E2/8:84 B2/4:92 E2/8:88 | D2/4:97 D2/8:84 A2/4:92 D2/8:88 | C2/4:97 C2/8:84 G2/4:92 C2/8:88 | D2/4:97 D2/8:84 A2/4:92 D2/8:88 |
+| E2/4:97 E2/8:84 B2/4:92 E2/8:88 | D2/4:97 D2/8:84 A2/4:92 D2/8:88 | C2/4:97 C2/8:84 G2/4:92 C2/8:88 | D2/4:97 D2/8:84 A2/4:92 D2/8:88 |
+# The turn to A (bars 89-90)
+| E2/4:99 E2/8:86 B2/4:94 E2/8:90 | E2/4:99 E2/8:86 B2/4:94 E2/8:90 |
+# Verse 6: the fuzz guitar, up a step (bars 91-98)
+| A1/4:99 A1/8:86 E2/4:94 A1/8:90 | A1/4:99 A1/8:86 E2/4:94 E2/8:90 | A1/4:99 A1/8:86 E2/4:94 A1/8:90 | E2/4:99 E2/8:86 B2/4:94 E2/8:90 |
+| A1/4:99 A1/8:86 E2/4:94 A1/8:90 | A1/4:99 A1/8:86 E2/4:94 E2/8:90 | A1/4:99 A1/8:86 F#2/4:94 F#2/8:90 | E2/4:99 E2/8:86 A1/4:94 A1/8:90 |
+# Verse 7: everybody (bars 99-106)
+| A1/4:101 A1/8:88 E2/4:96 A1/8:92 | A1/4:101 A1/8:88 E2/4:96 E2/8:92 | A1/4:101 A1/8:88 E2/4:96 A1/8:92 | E2/4:101 E2/8:88 B2/4:96 E2/8:92 |
+| A1/4:101 A1/8:88 E2/4:96 A1/8:92 | A1/4:101 A1/8:88 E2/4:96 E2/8:92 | A1/4:101 A1/8:88 F#2/4:96 F#2/8:92 | E2/4:101 E2/8:88 A1/4:96 A1/8:92 |
+# Tag: on Christmas Day in the morning (bars 107-111)
+| A1/4:99 A1/8:86 F#2/4:94 F#2/8:90 | E2/4:99 E2/8:86 A1/4:94 A1/8:90 | A1/4:99 A1/8:86 F#2/4:94 F#2/8:90 | E2/4:99 E2/8:86 A1/4:94 A1/8:90 |
+| A1/2.:92 |
+
+track drums role=drums inst=rock-kit vol=0.7
+# Intro: the strum, then the boots (bars 1-8)
+| R | R | R | R |
+| k/8:117 r/8 r/8 [k cl]/8:104 r/8 r/8 | k/8:117 r/8 r/8 [k cl]/8:104 r/8 cl/8:78 | k/8:117 r/8 r/8 [k cl]/8:104 r/8 r/8 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# Verse 1: the first ship, a guitar (bars 9-16)
+| [k h]/8:104 r/8 h/8:52 h/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 [k h]/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 h/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 [k h]/8:78 r/8 h/8:52 |
+| [k h]/8:104 r/8 h/8:52 h/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 [k h]/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 h/8:78 r/8 h/8:52 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# Verse 2: the second ship, a flute (bars 17-24)
+| [k h]/8:104 r/8 h/8:52 h/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 [k h]/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 h/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 [k h]/8:78 r/8 h/8:52 |
+| [k h]/8:104 r/8 h/8:52 h/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 [k h]/8:78 r/8 h/8:52 | [k h]/8:104 r/8 h/8:52 h/8:78 r/8 h/8:52 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# Verse 3: the third ship, and all three together (bars 25-32)
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 |
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# The jig (bars 33-48)
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 |
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 |
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 |
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# Verse 4: the flute, in calm water (bars 49-56)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 5: calm water, the guitar joins (bars 57-64)
+| R | R | R | R |
+| R | R | k/8:78 r/8 r/8 k/8:78 r/8 r/8 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# The stomp: boots, claps and one low guitar (bars 65-72)
+| k/8:117 r/8 r/8 [k cl]/8:104 r/8 r/8 | k/8:117 r/8 r/8 [k cl]/8:104 r/8 cl/8:78 | k/8:117 r/8 r/8 [k cl]/8:104 r/8 r/8 | k/8:117 r/8 r/8 [k cl]/8:104 r/8 cl/8:78 |
+| k/8:117 r/8 r/8 [k cl]/8:104 r/8 r/8 | k/8:117 r/8 r/8 [k cl]/8:104 r/8 cl/8:78 | k/8:117 r/8 r/8 [k cl]/8:104 r/8 r/8 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# The jig again (bars 73-88)
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 |
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 |
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 |
+| [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | [k h]/8:117 r/8 [k h]/8:78 [s h]/8:104 r/8 h/8:65 | [k h]/8:117 r/8 h/8:52 [k s]/8:104 r/8 [k h]/8:78 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# The turn to A (bars 89-90)
+| k/8:117 r/8 r/8 [k s]/8:117 r/8 r/8 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# Verse 6: the fuzz guitar, up a step (bars 91-98)
+| [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | [k oh]/8:117 r/8 k/8:91 [s oh]/8:117 r/8 k/8:78 | [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | [k oh]/8:117 r/8 k/8:91 [s oh]/8:117 r/8 k/8:78 |
+| [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | [k oh]/8:117 r/8 k/8:91 [s oh]/8:117 r/8 k/8:78 | [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# Verse 7: everybody (bars 99-106)
+| [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | [k oh]/8:117 r/8 k/8:91 [s oh]/8:117 r/8 k/8:78 | [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | [k oh]/8:117 r/8 k/8:91 [s oh]/8:117 r/8 k/8:78 |
+| [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | [k oh]/8:117 r/8 k/8:91 [s oh]/8:117 r/8 k/8:78 | [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+# Tag: on Christmas Day in the morning (bars 107-111)
+| [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | [k oh]/8:117 r/8 k/8:91 [s oh]/8:117 r/8 k/8:78 | [k oh]/8:117 r/8 r/8 [k s oh]/8:117 r/8 k/8:91 | k/8:117 th/8:78 tm/8:91 s/8:78 s/8:91 s/8:104 |
+| k/2.:112 |
+
+track crash role=drums inst=rock-kit vol=0.4
+# Intro: the strum, then the boots (bars 1-8)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 1: the first ship, a guitar (bars 9-16)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the second ship, a flute (bars 17-24)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 3: the third ship, and all three together (bars 25-32)
+| cr/2.:92 | R | R | R |
+| R | R | R | R |
+# The jig (bars 33-48)
+| cr/2.:92 | R | R | R |
+| R | R | R | R |
+| cr/2.:92 | R | R | R |
+| R | R | R | R |
+# Verse 4: the flute, in calm water (bars 49-56)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 5: calm water, the guitar joins (bars 57-64)
+| R | R | R | R |
+| R | R | R | R |
+# The stomp: boots, claps and one low guitar (bars 65-72)
+| R | R | R | R |
+| R | R | R | R |
+# The jig again (bars 73-88)
+| cr/2.:92 | R | R | R |
+| R | R | R | R |
+| cr/2.:92 | R | R | R |
+| R | R | R | R |
+# The turn to A (bars 89-90)
+| R | R |
+# Verse 6: the fuzz guitar, up a step (bars 91-98)
+| cr/2.:92 | R | R | R |
+| R | R | R | R |
+# Verse 7: everybody (bars 99-106)
+| cr/2.:92 | R | R | R |
+| R | R | R | R |
+# Tag: on Christmas Day in the morning (bars 107-111)
+| R | R | R | R |
+| cr/2.:92 |

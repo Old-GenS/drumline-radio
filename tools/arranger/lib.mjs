@@ -383,3 +383,14 @@ export function drumGrid(rows, unit, velocity, off = () => 0) {
     return `${name}${durationText(unit)}${offsetText(off(i))}:${velocity(level)}`;
   }).join(' ');
 }
+
+// Bars written on a grid (see gridBar), rests left as they are. `touchFor(i)` gives bar i's touch, so
+// a song can shape a phrase across its bars. A note tied or bent over a bar line takes no touch.
+export function gridBars(bars, unit, touchFor) {
+  return bars.map((bar, i) => {
+    if (bar === R) return R;
+    const touch = touchFor(i);
+    const heldOver = i > 0 && /[~^]$/.test(bars[i - 1]);
+    return gridBar(bar, unit, (note) => (heldOver && note.at === 0 ? {} : touch(note)));
+  });
+}

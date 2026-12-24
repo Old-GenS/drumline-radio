@@ -11,6 +11,39 @@
   ],
   "reference": "pre-rebuild recipe (git 2477e33)"
  },
+ "auld-lang-syne": {
+  "phrases": [
+   {
+    "notes": "F F F A G F G A F F A C D D C A A F G F G A F D D C F",
+    "tracks": [
+     "piano",
+     "cello"
+    ]
+   },
+   {
+    "notes": "C A A F G F G D C A A C D D C A A F G F G A F D D C F",
+    "tracks": [
+     "piano",
+     "choir"
+    ]
+   },
+   {
+    "notes": "G G G B A G A B G G B D E E D B B G A G A B G E E D G",
+    "tracks": [
+     "brass"
+    ]
+   },
+   {
+    "notes": "D B B G A G A E D B B D E E D B B G A G A B G E E D G",
+    "tracks": [
+     "brass",
+     "choir",
+     "fiddles"
+    ]
+   }
+  ],
+  "reference": "Wikipedia score"
+ },
  "away-in-a-manger": {
   "phrases": [
    {
@@ -47,6 +80,24 @@
   ],
   "reference": "pre-rebuild recipe (git 2477e33)"
  },
+ "ding-dong-merrily": {
+  "phrases": [
+   {
+    "notes": "A A B A G# F# E E F# A A G# A A A A B A G# F# E E F# A A G# A A E D C# D E C# D C# B C# D B C# B A B C# A B A G# A B G# A G# F# G# A F# G# F# E E F# A A G# A A",
+    "tracks": [
+     "flute",
+     "celesta"
+    ]
+   },
+   {
+    "notes": "B B C# B A# G# F# F# G# B B A# B B B B C# B A# G# F# F# G# B B A# B B F# E D# E F# D# E D# C# D# E C# D# C# B C# D# B C# B A# B C# A# B A# G# A# B G# A# G# F# F# G# B B A# B B",
+    "tracks": [
+     "brass"
+    ]
+   }
+  ],
+  "reference": "Charles Wood setting, Wikipedia score"
+ },
  "god-rest-ye": {
   "phrases": [
    {
@@ -82,6 +133,24 @@
    }
   ],
   "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "i-saw-three-ships": {
+  "phrases": [
+   {
+    "notes": "G G A B D B A C B G G B A F# D D G G A B D B A C B G G A B A G",
+    "tracks": [
+     "one",
+     "two"
+    ]
+   },
+   {
+    "notes": "A A B C# E C# B D C# A A C# B G# E E A A B C# E C# B D C# A A B C# B A",
+    "tracks": [
+     "fuzz"
+    ]
+   }
+  ],
+  "reference": "Wikipedia score, checked against a second ABC transcription"
  },
  "in-the-bleak-midwinter": {
   "phrases": [
@@ -242,5 +311,17 @@
    }
   ],
   "reference": "pre-rebuild recipe (git 2477e33)"
+ },
+ "what-child-is-this": {
+  "phrases": [
+   {
+    "notes": "F G A Bb A G E C D E F D D C# D E A D F G A Bb A G E C D E F E D C# B C# D C C B A G E C D E F D D C# D E C# A C C Bb A G E C D E F E D C# B C# D",
+    "tracks": [
+     "guitar",
+     "cello"
+    ]
+   }
+  ],
+  "reference": "Mutopia Project hymn setting (greensleeves.ly)"
  }
 }

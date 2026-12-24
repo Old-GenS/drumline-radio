@@ -1,0 +1,396 @@
+# Auld Lang Syne, arranged by Claude and SZ for the Studio style. Built by
+# tools/arranger/auld-lang-syne.mjs: piano, cello and choir in F, a clock striking twelve, then brass,
+# fiddles and bells in G, and the piano alone to close.
+# ok @14 piano F4: the tune's light passing eighth between two Gs
+# ok @18 piano F4: the tune's light passing eighth between two Gs
+# ok @22 cello F4: the tune's light passing eighth between two Gs
+# ok @26 cello F4: the tune's light passing eighth between two Gs
+# ok @30 choir F4: the tune's light passing eighth between two Gs
+# ok @34 choir F4: the tune's light passing eighth between two Gs
+title: Auld Lang Syne
+composer: Traditional (Scottish)
+arranger: Claude & SZ
+about: Robert Burns sent the words to the Scots Musical Museum in 1788, saying he had taken them down from an old man's singing. The title means roughly "old long since", times gone by. Here a clock strikes twelve before the new year comes in.
+year: traditional
+source: public-domain
+category: carols
+key: F major to G major
+style: studio
+tempo: 88
+time: 4/4
+
+@bars 37-42 tempo=84..100
+@bar 43 tempo=116
+@bars 66-71 tempo=92..62
+
+track piano role=lead inst=grand-piano vol=0.8
+# Intro: the piano remembers the last line (bars 1-4)
+| G4/4.+10:78 F4/8:62 G4/4:70 A4/4:70 | F4/4.+10:81 D4/8:65 D4/4:73 C4/4:73 | F4/1+10:83 | r/2 r/4 C4/4:69 |
+# Verse 1: piano alone (bars 5-12)
+| F4/4.+12:88 F4/8:72 F4/4:80 A4/4:80 | G4/4.+12:91 F4/8:75 G4/4:83 A4/4:83 | F4/4.+12:93 F4/8:77 A4/4:85 C5/4:85 | D5/2.+12:87 D5/4:79 |
+| C5/4.+12:88 A4/8:72 A4/4:80 F4/4:80 | G4/4.+12:91 F4/8:75 G4/4:83 A4/4:83 | F4/4.+12:93 D4/8:77 D4/4:85 C4/4:85 | F4/2.+12:87 D5/4:79 |
+# Chorus 1: the cello under it (bars 13-20)
+| C5/4.+10:92 A4/8:76 A4/4:84 F4/4:84 | G4/4.+10:95 F4/8:79 G4/4:87 D5/4:87 | C5/4.+10:97 A4/8:81 A4/4:89 C5/4:89 | D5/2.+10:91 D5/4:83 |
+| C5/4.+10:92 A4/8:76 A4/4:84 F4/4:84 | G4/4.+10:95 F4/8:79 G4/4:87 A4/4:87 | F4/4.+10:97 D4/8:81 D4/4:89 C4/4:89 | F4/2.+10:91 r/4 |
+# Verse 2: the cello sings (bars 21-28)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 2: a choir (bars 29-36)
+| R | r/2 E5/4:65 G5/4:65 | R | r/4 F5/4:61 Bb5/2:64 |
+| R | r/2 E5/4:65 G5/4:65 | R | r/4 A5/4:61 C6/2:64 |
+# Midnight: twelve strokes (bars 37-42)
+| r/4 F4/4:68 Bb4/2:71 | r/4 F4/4:71 D5/2:74 | r/4 G4/4:73 Bb4/2:76 | r/4 Bb4/4:67 D5/2:70 |
+| r/4 A4/4:68 C5/4:68 D5/4:68 | F#5/1:79 |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 3: everybody (bars 51-58)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| R | R | R | R |
+| R | R | R | R |
+# Close: the piano, alone again (bars 67-71)
+| A4/4.+14:80 G4/8:64 A4/4:72 B4/4:72 | G4/4.+14:83 E4/8:67 E4/4:75 D4/4:75 | G4/1+14:85 | G5/1+14:79~ |
+| G5/1 |
+
+track cello role=counter inst=cello vol=0.8 pan=-0.2
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| A3/2:80 C4/2:75 | Bb3/1:83 | A3/2:85 C4/2:80 | Bb3/2:79 D4/2:74 |
+| C4/2:80 A3/2:75 | Bb3/2:83 E3/2:78 | D3/2.:85 E3/4:77 | F3/2.:79 C4/4:71 |
+# Verse 2: the cello sings (bars 21-28)
+| F4/4.+10:96 F4/8:80 F4/4:88 A4/4:88 | G4/4.+10:99 F4/8:83 G4/4:91 A4/4:91 | F4/4.+10:101 F4/8:85 A4/4:93 C5/4:93 | D5/2.+10:95 D5/4:87 |
+| C5/4.+10:96 A4/8:80 A4/4:88 F4/4:88 | G4/4.+10:99 F4/8:83 G4/4:91 A4/4:91 | F4/4.+10:101 D4/8:85 D4/4:93 C4/4:93 | F4/2.+10:95 r/4 |
+# Chorus 2: a choir (bars 29-36)
+| A3/2:86 C4/2:81 | Bb3/1:89 | A3/2:91 C4/2:86 | Bb3/2:85 D4/2:80 |
+| C4/2:86 A3/2:81 | Bb3/2:89 E3/2:84 | D3/2.:91 E3/4:83 | F3/1:85 |
+# Midnight: twelve strokes (bars 37-42)
+| R | R | R | R |
+| R | R |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 3: everybody (bars 51-58)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| B3/2:92 D4/2:87 | C4/1:95 | B3/2:97 D4/2:92 | C4/2:91 E4/2:86 |
+| D4/2:92 B3/2:87 | C4/2:95 F#3/2:90 | E3/2.:97 F#3/4:89 | G3/1:91 |
+# Close: the piano, alone again (bars 67-71)
+| R | R | R | R |
+| R |
+
+track choir role=lead inst=choir-aah vol=0.8 pan=0.1
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello sings (bars 21-28)
+| R | R | R | R |
+| R | R | R | r/2 r/4 D5/4:78 |
+# Chorus 2: a choir (bars 29-36)
+| C5/4.:98 A4/8:82 A4/4:90 F4/4:90 | G4/4.:101 F4/8:85 G4/4:93 D5/4:93 | C5/4.:103 A4/8:87 A4/4:95 C5/4:95 | D5/2.:97 D5/4:89 |
+| C5/4.:98 A4/8:82 A4/4:90 F4/4:90 | G4/4.:101 F4/8:85 G4/4:93 A4/4:93 | F4/4.:103 D4/8:87 D4/4:95 C4/4:95 | F4/2.:97 r/4 |
+# Midnight: twelve strokes (bars 37-42)
+| R | R | R | R |
+| R | R |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 3: everybody (bars 51-58)
+| D5/4.:100 B4/8:84 B4/4:92 G4/4:92 | A4/4.:103 G4/8:87 A4/4:95 E5/4:95 | D5/4.:105 B4/8:89 B4/4:97 D5/4:97 | E5/2.:99 E5/4:91 |
+| D5/4.:100 B4/8:84 B4/4:92 G4/4:92 | A4/4.:103 G4/8:87 A4/4:95 B4/4:95 | G4/4.:105 E4/8:89 E4/4:97 D4/4:97 | G4/2.:99 E5/4:91 |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| D5/4.:104 B4/8:88 B4/4:96 G4/4:96 | A4/4.:107 G4/8:91 A4/4:99 E5/4:99 | D5/4.:109 B4/8:93 B4/4:101 D5/4:101 | E5/2.:103 E5/4:95 |
+| D5/4.:104 B4/8:88 B4/4:96 G4/4:96 | A4/4.:107 G4/8:91 A4/4:99 B4/4:99 | G4/4.:109 E4/8:93 E4/4:101 D4/4:101 | G4/2.:103 r/4 |
+# Close: the piano, alone again (bars 67-71)
+| R | R | R | R |
+| R |
+
+track brass role=lead inst=fm-brass vol=0.75
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello sings (bars 21-28)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 2: a choir (bars 29-36)
+| R | R | R | R |
+| R | R | R | R |
+# Midnight: twelve strokes (bars 37-42)
+| R | R | R | R |
+| R | r/2 r/4 D4/4:90 |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| G4/4.:104 G4/8:88 G4/4:96 B4/4:96 | A4/4.:107 G4/8:91 A4/4:99 B4/4:99 | G4/4.:109 G4/8:93 B4/4:101 D5/4:101 | E5/2.:103 E5/4:95 |
+| D5/4.:104 B4/8:88 B4/4:96 G4/4:96 | A4/4.:107 G4/8:91 A4/4:99 B4/4:99 | G4/4.:109 E4/8:93 E4/4:101 D4/4:101 | G4/2.:103 E5/4:95 |
+# Chorus 3: everybody (bars 51-58)
+| D5/4.:108 B4/8:92 B4/4:100 G4/4:100 | A4/4.:111 G4/8:95 A4/4:103 E5/4:103 | D5/4.:113 B4/8:97 B4/4:105 D5/4:105 | E5/2.:107 E5/4:99 |
+| D5/4.:108 B4/8:92 B4/4:100 G4/4:100 | A4/4.:111 G4/8:95 A4/4:103 B4/4:103 | G4/4.:113 E4/8:97 E4/4:105 D4/4:105 | G4/2.:107 E5/4:99 |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| D5/4.:110 B4/8:94 B4/4:102 G4/4:102 | A4/4.:113 G4/8:97 A4/4:105 E5/4:105 | D5/4.:115 B4/8:99 B4/4:107 D5/4:107 | E5/2.:109 E5/4:101 |
+| D5/4.:110 B4/8:94 B4/4:102 G4/4:102 | A4/4.:113 G4/8:97 A4/4:105 B4/4:105 | G4/4.:115 E4/8:99 E4/4:107 D4/4:107 | G4/2.:109 r/4 |
+# Close: the piano, alone again (bars 67-71)
+| R | R | R | R |
+| R |
+
+track fiddles role=lead2 inst=strings vol=0.8 pan=0.25
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello sings (bars 21-28)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 2: a choir (bars 29-36)
+| R | R | R | R |
+| R | R | R | R |
+# Midnight: twelve strokes (bars 37-42)
+| R | R | R | R |
+| R | R |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| B4/2:90 D5/2:85 | C5/1:93 | B4/2:95 D5/2:90 | C5/2:89 E5/2:84 |
+| D5/2:90 B4/2:85 | C5/2:93 F#4/2:88 | E4/2.:95 F#4/4:87 | G4/1:89 |
+# Chorus 3: everybody (bars 51-58)
+| B4/2:94 D5/2:89 | C5/1:97 | B4/2:99 D5/2:94 | C5/2:93 E5/2:88 |
+| D5/2:94 B4/2:89 | C5/2:97 F#4/2:92 | E4/2.:99 F#4/4:91 | G4/1:93 |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| D6/4.:98 B5/8:82 B5/4:90 G5/4:90 | A5/4.:101 G5/8:85 A5/4:93 E6/4:93 | D6/4.:103 B5/8:87 B5/4:95 D6/4:95 | E6/2.:97 E6/4:89 |
+| D6/4.:98 B5/8:82 B5/4:90 G5/4:90 | A5/4.:101 G5/8:85 A5/4:93 B5/4:93 | G5/4.:103 E5/8:87 E5/4:95 D5/4:95 | G5/2.:97 r/4 |
+# Close: the piano, alone again (bars 67-71)
+| R | R | R | R |
+| R |
+
+track clock role=lead2 inst=fm-bells vol=0.7
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello sings (bars 21-28)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 2: a choir (bars 29-36)
+| R | R | R | R |
+| R | R | R | R |
+# Midnight: twelve strokes (bars 37-42)
+| D4/2:84 D4/2:82 | D4/2:87 D4/2:85 | D4/2:90 D4/2:88 | D4/2:93 D4/2:91 |
+| D4/2:96 D4/2:94 | D4/2:99 D4/2:97 |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| G4/1:92 | R | R | R |
+| R | R | R | R |
+# Chorus 3: everybody (bars 51-58)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| R | R | R | R |
+| R | R | R | R |
+# Close: the piano, alone again (bars 67-71)
+| R | R | R | G4/1:84 |
+| R |
+
+track glock role=lead2 inst=glockenspiel vol=0.8 pan=0.3
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello sings (bars 21-28)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 2: a choir (bars 29-36)
+| R | R | R | R |
+| R | R | R | R |
+# Midnight: twelve strokes (bars 37-42)
+| R | R | R | R |
+| R | R |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 3: everybody (bars 51-58)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| D5/4.:82 B4/8:66 B4/4:74 G4/4:74 | A4/4.:85 G4/8:69 A4/4:77 E5/4:77 | D5/4.:87 B4/8:71 B4/4:79 D5/4:79 | E5/2.:81 E5/4:73 |
+| D5/4.:82 B4/8:66 B4/4:74 G4/4:74 | A4/4.:85 G4/8:69 A4/4:77 B4/4:77 | G4/4.:87 E4/8:71 E4/4:79 D4/4:79 | G4/2.:81 r/4 |
+# Close: the piano, alone again (bars 67-71)
+| R | R | R | R |
+| R |
+
+track left role=chords inst=grand-piano vol=0.55 pan=-0.1
+# Intro: the piano remembers the last line (bars 1-4)
+| C3/8:60 Bb3/8:48 C4/8:52 Bb3/8:48 G3/8:52 Bb3/8:48 C4/8:52 Bb3/8:48 | Bb2/8:63 Bb3/8:51 D4/8:55 Bb3/8:51 F3/8:55 Bb3/8:51 C4/8:55 Bb3/8:51 | F2/8:65 F3/8:53 A3/8:57 F3/8:53 C3/8:57 F3/8:53 A3/8:57 F3/8:53 | F2/8:59 F3/8:47 A3/8:51 F3/8:47 C3/8:51 F3/8:47 A3/8:51 F3/8:47 |
+# Verse 1: piano alone (bars 5-12)
+| F2/8:62 F3/8:50 A3/8:54 F3/8:50 C3/8:54 F3/8:50 A3/8:54 F3/8:50 | C3/8:65 Bb3/8:53 C4/8:57 Bb3/8:53 G3/8:57 Bb3/8:53 C4/8:57 Bb3/8:53 | F2/8:67 F3/8:55 A3/8:59 F3/8:55 C3/8:59 F3/8:55 F3/8:59 Eb3/8:55 | Bb2/8:61 Bb3/8:49 D4/8:53 Bb3/8:49 F3/8:53 Bb3/8:49 D4/8:53 Bb3/8:49 |
+| F2/8:62 F3/8:50 A3/8:54 F3/8:50 C3/8:54 F3/8:50 A3/8:54 F3/8:50 | C3/8:65 Bb3/8:53 C4/8:57 Bb3/8:53 G3/8:57 Bb3/8:53 C4/8:57 Bb3/8:53 | Bb2/8:67 Bb3/8:55 D4/8:59 Bb3/8:55 F3/8:59 Bb3/8:55 C4/8:59 Bb3/8:55 | F2/8:61 F3/8:49 A3/8:53 F3/8:49 C3/8:53 F3/8:49 A3/8:53 F3/8:49 |
+# Chorus 1: the cello under it (bars 13-20)
+| F2/8:64 F3/8:52 A3/8:56 F3/8:52 C3/8:56 F3/8:52 A3/8:56 F3/8:52 | C3/8:67 Bb3/8:55 C4/8:59 Bb3/8:55 G3/8:59 Bb3/8:55 C4/8:59 Bb3/8:55 | F2/8:69 F3/8:57 A3/8:61 F3/8:57 C3/8:61 F3/8:57 F3/8:61 Eb3/8:57 | Bb2/8:63 Bb3/8:51 D4/8:55 Bb3/8:51 F3/8:55 Bb3/8:51 D4/8:55 Bb3/8:51 |
+| F2/8:64 F3/8:52 A3/8:56 F3/8:52 C3/8:56 F3/8:52 A3/8:56 F3/8:52 | C3/8:67 Bb3/8:55 C4/8:59 Bb3/8:55 G3/8:59 Bb3/8:55 C4/8:59 Bb3/8:55 | Bb2/8:69 Bb3/8:57 D4/8:61 Bb3/8:57 F3/8:61 Bb3/8:57 C4/8:61 Bb3/8:57 | F2/8:63 F3/8:51 A3/8:55 F3/8:51 C3/8:55 F3/8:51 A3/8:55 F3/8:51 |
+# Verse 2: the cello sings (bars 21-28)
+| F2/8:64 F3/8:52 A3/8:56 F3/8:52 C3/8:56 F3/8:52 A3/8:56 F3/8:52 | C3/8:67 Bb3/8:55 C4/8:59 Bb3/8:55 G3/8:59 Bb3/8:55 C4/8:59 Bb3/8:55 | F2/8:69 F3/8:57 A3/8:61 F3/8:57 C3/8:61 F3/8:57 F3/8:61 Eb3/8:57 | Bb2/8:63 Bb3/8:51 D4/8:55 Bb3/8:51 F3/8:55 Bb3/8:51 D4/8:55 Bb3/8:51 |
+| F2/8:64 F3/8:52 A3/8:56 F3/8:52 C3/8:56 F3/8:52 A3/8:56 F3/8:52 | C3/8:67 Bb3/8:55 C4/8:59 Bb3/8:55 G3/8:59 Bb3/8:55 C4/8:59 Bb3/8:55 | Bb2/8:69 Bb3/8:57 D4/8:61 Bb3/8:57 F3/8:61 Bb3/8:57 C4/8:61 Bb3/8:57 | F2/8:63 F3/8:51 A3/8:55 F3/8:51 C3/8:55 F3/8:51 A3/8:55 F3/8:51 |
+# Chorus 2: a choir (bars 29-36)
+| F2/8:66 F3/8:54 A3/8:58 F3/8:54 C3/8:58 F3/8:54 A3/8:58 F3/8:54 | C3/8:69 Bb3/8:57 C4/8:61 Bb3/8:57 G3/8:61 Bb3/8:57 C4/8:61 Bb3/8:57 | F2/8:71 F3/8:59 A3/8:63 F3/8:59 C3/8:63 F3/8:59 F3/8:63 Eb3/8:59 | Bb2/8:65 Bb3/8:53 D4/8:57 Bb3/8:53 F3/8:57 Bb3/8:53 D4/8:57 Bb3/8:53 |
+| F2/8:66 F3/8:54 A3/8:58 F3/8:54 C3/8:58 F3/8:54 A3/8:58 F3/8:54 | C3/8:69 Bb3/8:57 C4/8:61 Bb3/8:57 G3/8:61 Bb3/8:57 C4/8:61 Bb3/8:57 | Bb2/8:71 Bb3/8:59 D4/8:63 Bb3/8:59 F3/8:63 Bb3/8:59 C4/8:63 Bb3/8:59 | F2/8:65 F3/8:53 A3/8:57 F3/8:53 C3/8:57 F3/8:53 A3/8:57 F3/8:53 |
+# Midnight: twelve strokes (bars 37-42)
+| R | R | R | R |
+| R | R |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| G2/8:76 [G3 B3 D4]/8:64 D2/8:70 [G3 B3 D4]/8:64 G2/8:76 [G3 B3 D4]/8:64 D2/8:70 [G3 B3 D4]/8:64 | D2/8:76 [A3 C4 D4]/8:64 A2/8:70 [A3 C4 D4]/8:64 D2/8:76 [A3 C4 D4]/8:64 A2/8:70 [A3 C4 D4]/8:64 | G2/8:76 [G3 B3 D4]/8:64 D2/8:70 [G3 B3 D4]/8:64 G2/8:76 [G3 B3 D4]/8:64 D2/8:70 [G3 B3 D4]/8:64 | C3/8:76 [G3 C4 E4]/8:64 G2/8:70 [G3 C4 E4]/8:64 C3/8:76 [G3 C4 E4]/8:64 G2/8:70 [G3 C4 E4]/8:64 |
+| G2/8:76 [G3 B3 D4]/8:64 D2/8:70 [G3 B3 D4]/8:64 G2/8:76 [G3 B3 D4]/8:64 D2/8:70 [G3 B3 D4]/8:64 | D2/8:76 [A3 C4 D4]/8:64 A2/8:70 [A3 C4 D4]/8:64 D2/8:76 [A3 C4 D4]/8:64 A2/8:70 [A3 C4 D4]/8:64 | C3/8:76 [G3 C4 E4]/8:64 G2/8:70 [G3 C4 E4]/8:64 C3/8:76 [G3 C4 E4]/8:64 A2/8:70 [A3 C4 D4]/8:64 | G2/8:76 [G3 B3 D4]/8:64 D2/8:70 [G3 B3 D4]/8:64 G2/8:76 [G3 B3 D4]/8:64 D2/8:70 [G3 B3 D4]/8:64 |
+# Chorus 3: everybody (bars 51-58)
+| G2/8:80 [G3 B3 D4]/8:68 D2/8:74 [G3 B3 D4]/8:68 G2/8:80 [G3 B3 D4]/8:68 D2/8:74 [G3 B3 D4]/8:68 | D2/8:80 [A3 C4 D4]/8:68 A2/8:74 [A3 C4 D4]/8:68 D2/8:80 [A3 C4 D4]/8:68 A2/8:74 [A3 C4 D4]/8:68 | G2/8:80 [G3 B3 D4]/8:68 D2/8:74 [G3 B3 D4]/8:68 G2/8:80 [G3 B3 D4]/8:68 D2/8:74 [G3 B3 D4]/8:68 | C3/8:80 [G3 C4 E4]/8:68 G2/8:74 [G3 C4 E4]/8:68 C3/8:80 [G3 C4 E4]/8:68 G2/8:74 [G3 C4 E4]/8:68 |
+| G2/8:80 [G3 B3 D4]/8:68 D2/8:74 [G3 B3 D4]/8:68 G2/8:80 [G3 B3 D4]/8:68 D2/8:74 [G3 B3 D4]/8:68 | D2/8:80 [A3 C4 D4]/8:68 A2/8:74 [A3 C4 D4]/8:68 D2/8:80 [A3 C4 D4]/8:68 A2/8:74 [A3 C4 D4]/8:68 | C3/8:80 [G3 C4 E4]/8:68 G2/8:74 [G3 C4 E4]/8:68 C3/8:80 [G3 C4 E4]/8:68 A2/8:74 [A3 C4 D4]/8:68 | G2/8:80 [G3 B3 D4]/8:68 D2/8:74 [G3 B3 D4]/8:68 G2/8:80 [G3 B3 D4]/8:68 D2/8:74 [G3 B3 D4]/8:68 |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| G2/8:82 [G3 B3 D4]/8:70 D2/8:76 [G3 B3 D4]/8:70 G2/8:82 [G3 B3 D4]/8:70 D2/8:76 [G3 B3 D4]/8:70 | D2/8:82 [A3 C4 D4]/8:70 A2/8:76 [A3 C4 D4]/8:70 D2/8:82 [A3 C4 D4]/8:70 A2/8:76 [A3 C4 D4]/8:70 | G2/8:82 [G3 B3 D4]/8:70 D2/8:76 [G3 B3 D4]/8:70 G2/8:82 [G3 B3 D4]/8:70 D2/8:76 [G3 B3 D4]/8:70 | C3/8:82 [G3 C4 E4]/8:70 G2/8:76 [G3 C4 E4]/8:70 C3/8:82 [G3 C4 E4]/8:70 G2/8:76 [G3 C4 E4]/8:70 |
+| G2/8:82 [G3 B3 D4]/8:70 D2/8:76 [G3 B3 D4]/8:70 G2/8:82 [G3 B3 D4]/8:70 D2/8:76 [G3 B3 D4]/8:70 | D2/8:82 [A3 C4 D4]/8:70 A2/8:76 [A3 C4 D4]/8:70 D2/8:82 [A3 C4 D4]/8:70 A2/8:76 [A3 C4 D4]/8:70 | C3/8:82 [G3 C4 E4]/8:70 G2/8:76 [G3 C4 E4]/8:70 C3/8:82 [G3 C4 E4]/8:70 A2/8:76 [A3 C4 D4]/8:70 | G2/8:82 [G3 B3 D4]/8:70 D2/8:76 [G3 B3 D4]/8:70 G2/8:82 [G3 B3 D4]/8:70 D2/8:76 [G3 B3 D4]/8:70 |
+# Close: the piano, alone again (bars 67-71)
+| D2/8:58 C3/8:46 D3/8:50 C3/8:46 A2/8:50 C3/8:46 D3/8:50 C3/8:46 | C3/8:61 C4/8:49 E4/8:53 C4/8:49 G3/8:53 C4/8:49 D3/8:53 C3/8:49 | G2/8:63 G3/8:51 B3/8:55 G3/8:51 D3/8:55 G3/8:51 B3/8:55 G3/8:51 | [G2 D3 B3]/1:52~ |
+| [G2 D3 B3]/1 |
+
+track pad role=pad inst=string-pad vol=0.6
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| v=60 [F3 A3 C4]/1 | [E3 Bb3 C4]/1 | [F3 A3 C4]/2. [Eb3 A3 C4]/4 | [F3 Bb3 D4]/1 |
+| [F3 A3 C4]/1 | [E3 Bb3 C4]/1 | [F3 Bb3 D4]/2. [E3 Bb3 C4]/4 | [F3 A3 C4]/1 |
+# Verse 2: the cello sings (bars 21-28)
+| v=54 [F3 A3 C4]/1 | [E3 Bb3 C4]/1 | [F3 A3 C4]/2. [Eb3 A3 C4]/4 | [F3 Bb3 D4]/1 |
+| [F3 A3 C4]/1 | [E3 Bb3 C4]/1 | [F3 Bb3 D4]/2. [E3 Bb3 C4]/4 | [F3 A3 C4]/1 |
+# Chorus 2: a choir (bars 29-36)
+| v=58 [F3 A3 C4]/1 | [E3 Bb3 C4]/1 | [F3 A3 C4]/2. [Eb3 A3 C4]/4 | [F3 Bb3 D4]/1 |
+| [F3 A3 C4]/1 | [E3 Bb3 C4]/1 | [F3 Bb3 D4]/2. [E3 Bb3 C4]/4 | [F3 A3 C4]/1 |
+# Midnight: twelve strokes (bars 37-42)
+| v=60 [F3 Bb3 D4]/1 | [F3 Bb3 D4]/1 | [G3 Bb3 D4]/1 | [G3 Bb3 D4]/1 |
+| [F#3 C4 D4]/1 | [F#3 C4 D4]/1 |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| v=60 [G3 B3 D4]/1 | [F#3 C4 D4]/1 | [G3 B3 D4]/2. [F3 B3 D4]/4 | [G3 C4 E4]/1 |
+| [G3 B3 D4]/1 | [F#3 C4 D4]/1 | [G3 C4 E4]/2. [F#3 C4 D4]/4 | [G3 B3 D4]/1 |
+# Chorus 3: everybody (bars 51-58)
+| v=62 [G3 B3 D4]/1 | [F#3 C4 D4]/1 | [G3 B3 D4]/2. [F3 B3 D4]/4 | [G3 C4 E4]/1 |
+| [G3 B3 D4]/1 | [F#3 C4 D4]/1 | [G3 C4 E4]/2. [F#3 C4 D4]/4 | [G3 B3 D4]/1 |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| v=76 [G3 B3 D4]/1 | [F#3 C4 D4]/1 | [G3 B3 D4]/2. [F3 B3 D4]/4 | [G3 C4 E4]/1 |
+| [G3 B3 D4]/1 | [F#3 C4 D4]/1 | [G3 C4 E4]/2. [F#3 C4 D4]/4 | [G3 B3 D4]/1 |
+# Close: the piano, alone again (bars 67-71)
+| R | R | v=58 [G3 B3 D4]/1 | [G3 B3 D4]/1 |
+| [G3 B3 D4]/1 |
+
+track bass role=bass inst=string-bass vol=0.45
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello sings (bars 21-28)
+| F2/2:66 C3/2:60 | C3/2:66 G2/2:60 | F2/2:66 C3/2:60 | Bb2/2:66 F2/2:60 |
+| F2/2:66 C3/2:60 | C3/2:66 G2/2:60 | Bb2/2:66 F2/2:60 | F2/2:66 C3/2:60 |
+# Chorus 2: a choir (bars 29-36)
+| F2/2:72 C3/2:66 | C3/2:72 G2/2:66 | F2/2:72 C3/2:66 | Bb2/2:72 F2/2:66 |
+| F2/2:72 C3/2:66 | C3/2:72 G2/2:66 | Bb2/2:72 F2/2:66 | F2/2:72 C3/2:66 |
+# Midnight: twelve strokes (bars 37-42)
+| Bb2/1:62 | Bb2/1:66 | G2/1:70 | G2/1:74 |
+| D2/1:78 | D2/1:82 |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| G2/2:84 D2/2:78 | D2/2:84 A2/2:78 | G2/2:84 D2/2:78 | C3/2:84 G2/2:78 |
+| G2/2:84 D2/2:78 | D2/2:84 A2/2:78 | C3/2:84 G2/2:78 | G2/2:84 D2/2:78 |
+# Chorus 3: everybody (bars 51-58)
+| G2/2:88 D2/2:82 | D2/2:88 A2/2:82 | G2/2:88 D2/2:82 | C3/2:88 G2/2:82 |
+| G2/2:88 D2/2:82 | D2/2:88 A2/2:82 | C3/2:88 G2/2:82 | G2/2:88 D2/2:82 |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| G2/2:90 D2/2:84 | D2/2:90 A2/2:84 | G2/2:90 D2/2:84 | C3/2:90 G2/2:84 |
+| G2/2:90 D2/2:84 | D2/2:90 A2/2:84 | C3/2:90 G2/2:84 | G2/2:90 D2/2:84 |
+# Close: the piano, alone again (bars 67-71)
+| R | R | R | R |
+| R |
+
+track drums role=drums inst=studio-kit vol=0.65
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello sings (bars 21-28)
+| k/8:72 r/8 h/8:36 r/8 rim/8:48 r/8 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 k/8:48 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 r/8 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 k/8:48 h/8:36 r/8 |
+| k/8:72 r/8 h/8:36 r/8 rim/8:48 r/8 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 k/8:48 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 r/8 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 k/8:48 h/8:36 r/8 |
+# Chorus 2: a choir (bars 29-36)
+| k/8:72 r/8 h/8:36 r/8 rim/8:48 r/8 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 k/8:48 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 r/8 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 k/8:48 h/8:36 r/8 |
+| k/8:72 r/8 h/8:36 r/8 rim/8:48 r/8 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 k/8:48 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 r/8 h/8:36 r/8 | k/8:72 r/8 h/8:36 r/8 rim/8:48 k/8:48 h/8:36 r/8 |
+# Midnight: twelve strokes (bars 37-42)
+| R | R | R | r/2 s/16:30 s/16:32 s/16:34 s/16:36 s/16:38 s/16:40 s/16:42 s/16:44 |
+| s/16:46 s/16:48 s/16:50 s/16:52 s/16:54 s/16:56 s/16:58 s/16:60 s/16:62 s/16:64 s/16:66 s/16:68 s/16:70 s/16:72 s/16:74 s/16:76 | s/16:78 s/16:80 s/16:82 s/16:84 s/16:86 s/16:88 s/16:90 s/16:92 s/16:94 s/16:96 s/16:98 s/16:100 s/16:102 s/16:104 s/16:106 s/16:108 |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | [k h]/8:96 h/8:60 s/8:84 [k h]/8:60 [k h]/8:84 h/8:60 s/8:84 s/8:60 | [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | [k h]/8:96 h/8:60 s/8:84 [k h]/8:60 [k h]/8:84 h/8:60 s/8:84 s/8:60 |
+| [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | [k h]/8:96 h/8:60 s/8:84 [k h]/8:60 [k h]/8:84 h/8:60 s/8:84 s/8:60 | [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | k/8:96 r/8 s/8:72 s/8:84 [k s]/8:96 s/8:84 s/8:96 s/8:96 |
+# Chorus 3: everybody (bars 51-58)
+| [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | [k h]/8:96 h/8:60 s/8:84 [k h]/8:60 [k h]/8:84 h/8:60 s/8:84 s/8:60 | [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | [k h]/8:96 h/8:60 s/8:84 [k h]/8:60 [k h]/8:84 h/8:60 s/8:84 s/8:60 |
+| [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | [k h]/8:96 h/8:60 s/8:84 [k h]/8:60 [k h]/8:84 h/8:60 s/8:84 s/8:60 | [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | k/8:96 r/8 s/8:72 s/8:84 [k s]/8:96 s/8:84 s/8:96 s/8:96 |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | [k h]/8:96 h/8:60 s/8:84 [k h]/8:60 [k h]/8:84 h/8:60 s/8:84 s/8:60 | [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | [k h]/8:96 h/8:60 s/8:84 [k h]/8:60 [k h]/8:84 h/8:60 s/8:84 s/8:60 |
+| [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | [k h]/8:96 h/8:60 s/8:84 [k h]/8:60 [k h]/8:84 h/8:60 s/8:84 s/8:60 | [k h]/8:96 h/8:60 s/8:84 h/8:60 [k h]/8:84 h/8:60 s/8:84 h/8:60 | k/4:96 r/2. |
+# Close: the piano, alone again (bars 67-71)
+| R | R | R | R |
+| R |
+
+track crash role=drums inst=studio-kit vol=0.4
+# Intro: the piano remembers the last line (bars 1-4)
+| R | R | R | R |
+# Verse 1: piano alone (bars 5-12)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 1: the cello under it (bars 13-20)
+| R | R | R | R |
+| R | R | R | R |
+# Verse 2: the cello sings (bars 21-28)
+| R | R | R | R |
+| R | R | R | R |
+# Chorus 2: a choir (bars 29-36)
+| R | R | R | R |
+| R | R | R | R |
+# Midnight: twelve strokes (bars 37-42)
+| R | R | R | R |
+| R | R |
+# Verse 3: a new year, brass and fiddles (bars 43-50)
+| cr/1:96 | R | R | R |
+| R | R | R | R |
+# Chorus 3: everybody (bars 51-58)
+| cr/1:92 | R | R | R |
+| R | R | R | R |
+# Chorus 4: once more round, bells on top (bars 59-66)
+| cr/1:96 | R | R | R |
+| R | R | R | R |
+# Close: the piano, alone again (bars 67-71)
+| R | R | R | R |
+| R |
