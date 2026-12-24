@@ -476,6 +476,30 @@ required<HTMLButtonElement>('#xmas-full').addEventListener('click', () => {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   else root.requestFullscreen?.().catch(() => {});
 });
+// Leaving for the radio from full screen: come out of full screen first, and go once the window has
+// stopped changing size. On Android the radio could otherwise be laid out at the full-screen height,
+// with its bottom edge behind the returning navigation bar.
+const FULLSCREEN_SETTLE_MS = 200;
+const backLink = required<HTMLAnchorElement>('.xmas-back');
+let leaving = false;
+backLink.addEventListener('click', (event) => {
+  if (!document.fullscreenElement && !leaving) return;
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (leaving) return;
+  leaving = true;
+  let timer = 0;
+  const settle = (): void => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      window.removeEventListener('resize', settle);
+      leaving = false;
+      location.assign(backLink.href);
+    }, FULLSCREEN_SETTLE_MS);
+  };
+  window.addEventListener('resize', settle);
+  document.exitFullscreen().catch(() => {}).finally(settle);
+});
 for (const type of ['pointermove', 'pointerdown', 'keydown', 'touchstart']) {
   window.addEventListener(type, poke, { passive: true });
 }
