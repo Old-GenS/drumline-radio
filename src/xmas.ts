@@ -628,6 +628,10 @@ onMediaAction('previoustrack', () => required<HTMLButtonElement>('#xmas-prev').c
 // after any change (so a new backdrop can fade in and the snow can settle). Once paused and idle
 // the last frame is held instead of being redrawn: no half-speed snow, no canvas work at all.
 const SCENE_SETTLE_MS = 2800;
+// On a phone or tablet the canvas draws at 30 fps instead of 60: the CPU there is shared with the
+// audio thread, and half the canvas work leaves the synthesis room to keep up. A drag keeps 60.
+const SCENE_FRAME_MS = pauseWhenHidden ? 33 : 0;
+let lastSceneDraw = 0;
 let lastDrawnPosition = Number.NaN;
 let lastDrawnPlaying = false;
 let sceneAwakeUntil = 0;
@@ -648,8 +652,11 @@ function frame(): void {
     sceneAwakeUntil = now + SCENE_SETTLE_MS;
   }
   if (playing || dragTarget !== null || now < sceneAwakeUntil) {
-    scene.draw(active?.timeline ?? null, position, playing && dragTarget === null);
-    sceneDrawn = true;
+    if (SCENE_FRAME_MS === 0 || dragTarget !== null || now - lastSceneDraw >= SCENE_FRAME_MS) {
+      lastSceneDraw = now;
+      scene.draw(active?.timeline ?? null, position, playing && dragTarget === null);
+      sceneDrawn = true;
+    }
   }
   const duration = active?.duration ?? 0;
   if (duration > 0) {
