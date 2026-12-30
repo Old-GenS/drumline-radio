@@ -145,7 +145,7 @@ Shared patches affect every song. Prefer new bank patches or opt-in fields whose
 the old sound, as the bank has done for other added fields. For every change:
 
 - Run `npm test` and `npm run check:songs`.
-- Run `npm run balance -- <song>` for each affected song, and `all` for a style-wide change.
+- Run `npm run check:songs -- <song>` for each affected song, with `--style all` for a style-wide change.
 - Level-match with `npm run levels -- old-id:60,new-id:60`: keep RMS within about 1 dB
   and compare the low/mid/high split, not just the RMS.
 - Re-run `timbre` on the changed patch. Remember that its half-second window describes the

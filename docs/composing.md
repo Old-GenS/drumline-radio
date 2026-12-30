@@ -10,7 +10,7 @@ To ask another model for a song, fill in the template in [song-prompt.md](song-p
 - **Listen to (read) the songs in the same style first,** and make the new one different on paper:
   key, tempo, form, drum feel, the lead instrument and the lineup, the build-up shape (the order in
   which parts enter and the sections grow), and the melody's motion (the share of steps and leaps
-  that `npm run report:song` prints). Print the originals' basics with:
+  that `npm run check:songs -- <song> --detail` prints). Print the originals' basics with:
 
   ```bash
   grep -l "^category: originals" src/songs/*.song | xargs grep -E "^(style|key|tempo):"
@@ -157,15 +157,14 @@ installed version.
 
 While composing, `npm run compose:check -- <song>` runs the song's checks in one go: it rebuilds
 the song from `tools/arranger/<song>.mjs` when there is one (into the song's own folder, so a
-draft in `tmp/` stays there), then runs the song checker, the song report and the balance check
-on that song alone. `--quick` skips the balance render, the slow step, and `--watch` runs again
+draft in `tmp/` stays there), then runs the full check on that song. `--watch` runs it again
 each time the script (or a hand-written song) is saved. The steps below are still the list to
 pass before committing.
 
 To pick starting volumes, look up the patches in `node_modules/toneweft/docs/patch-levels.md`: every bank
 patch's playing loudness at `vol=1`, the same in every style. Patches span about 30 LU there
 (the pizzicato reads 12 LU under the grand piano, the dark pad 8 LU under it), so set a quiet
-patch's `vol` (or its velocities) from the table before the first balance render instead of
+patch's `vol` (or its velocities) from the table before the first check instead of
 finding out from it.
 
 1. `npm test` passes. Never change notes just to make a test pass. For a song built by a script,
@@ -179,13 +178,12 @@ finding out from it.
    both the pad and the bass needs one line. A song with ten clashes is not ready.
 3. Before committing a new song, run `npm run check:songs -- --siblings <style>` and make sure it isn't
    a twin of another song in its style (same key, tempo, kit and bass).
-4. Check the balance with `npm run balance -- <song>` (see [tools/README.md](../tools/README.md)).
+4. Check the levels with `npm run check:songs -- <song>` (see [tools/README.md](../tools/README.md)).
    It renders the whole song offline in under a minute and prints each track's **playing loudness**
    in each 8-bar section: BS.1770-4 gated loudness over the K-weighted signal (400 ms blocks every
    100 ms, absolute and relative gates), so the silence between notes cannot drag a sparse part
-   down. The first number in a cell answers how loud that part sounds while it plays; the second is
-   its K-weighted peak, and the bracket behind the bass and drums cells is the plain RMS level
-   below 150 Hz. The lead of a section is the loudest present lead-role track, and every pad,
+   down. The number in a cell answers how loud that part sounds while it plays, and the bracket behind the bass and drums cells is the plain RMS level
+   below 150 Hz. The lead of a section is the loudest lead-role track that plays in it, and every pad,
    chords, arp, counter and lead2 part with notes in the section is compared with it **both ways**:
    more than a role's limit under the lead while playing is buried (counter 7 LU, lead2 12, pad
    18, chords 19, arp 25), and more than 4 LU over it is too loud. The limits differ because the
@@ -194,11 +192,11 @@ finding out from it.
    LU under its brass, was heard as too quiet). It also flags a bass more than 3 LU louder
    than the lead while both play (by playing loudness too, so a held bass is not judged against
    the silence between a sparse lead's notes) and a bass whose low end is more than 1 dB louder
-   than the kick's, and it suggests
-   a `vol=` for each flagged track; set it and run again. Fix every flag, or explain a deliberate
+   than the kick's, and it gives
+   the `vol=` to set for each; set it and run again. Fix everything it lists, or explain a deliberate
    one in the song itself with `# balance-ok @<from>-<to> <track>: <reason>` (`@<bar>` for one bar,
-   no `@` for the whole song): that flag is then printed under `Explained (balance-ok):` with its
-   reason instead of under `Flags:` and asks for no change. Use it for a part the brief wants soft,
+   no `@` for the whole song): it is then printed under `Explained in the song` with its
+   reason and asks for no change. Use it for a part the brief wants soft,
    for instance a touch of colour under the lead, so the check still reports the gap and the song
    says why it is right. It starts and stops its own server, so there is nothing to clean up. The
    lead should be on top: in Velvet Freeway's bars 33-40 it plays at −29 LU with the stabs at −41
@@ -208,8 +206,8 @@ finding out from it.
    sounds boomy and hides the chords. The bass and drums columns show the level below 150 Hz in
    brackets; the bass's low level should sit a few dB under the drums' low level. Wayfarer's Rest's
    first version had its arp, the part that drives the song, 23 dB under the lead, and its bass
-   louder than the lead. When it says a track is flagged only in some bars, change the velocities
-   there instead of the track's `vol=`.
+   louder than the lead. When only some bars are wrong it gives a factor for their velocities
+   instead of a `vol=`.
 5. For a song built by a script, `npm run check:generators` lists any plumbing it copies instead
    of importing from `lib.mjs`. Fix each one, or for a musical helper that matches another song's
    on purpose, add it to the check's `ALIKE` list and say why. It is a report and never fails, but

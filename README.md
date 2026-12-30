@@ -237,12 +237,12 @@ npm run dev
 npm test
 npm run typecheck
 npm run build
-npm run check:songs
+npm run check:songs              # every song, a line each
+npm run check:songs -- <song>    # one song in full, with what to fix
 npm run check:generators
-npm run balance -- <song>
 npm run song-levels -- --write   # measure every song in every style; write each one's loudness trim
                                  # (full runs: Actions > Song levels > Run workflow, opens a branch to PR)
-npm run compose:check -- <song> [--quick] [--watch]
+npm run compose:check -- <song> [--watch]
 npm run patch-levels -- [style]
 npm run check:copies             # fails if code was pasted from Toneweft (npm test runs it too)
 ```

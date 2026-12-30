@@ -40,8 +40,7 @@ leave the library alone:
 1. Read [docs/song-format.md](docs/song-format.md) and the musical advice in
    [docs/composing.md](docs/composing.md), then write the song as `tmp/<song>.song` (`tmp/` is
    ignored by git). For a song already in the library, skip to step 3 with its file in `src/songs/`.
-2. Check it: `npx toneweft check tmp/<song>.song`, then `npx toneweft balance tmp/<song>.song`.
-   Fix parse errors and any part the balance check flags as buried or too loud.
+2. Check it: `npx toneweft check tmp/<song>.song`. Fix what it lists, and run it again.
 3. Render it: `npx toneweft render tmp/<song>.song --out tmp/<song>.mp3` (or `.wav`; add
    `--style <id>` for another style). It needs a Chromium-family browser, and `ffmpeg` for MP3;
    without `ffmpeg` it saves a WAV and says so. A full song can take minutes, so run it in the
@@ -77,8 +76,8 @@ If you can't run commands or a browser, say that you can't make the audio file, 
   runs both.
 - Every song in `src/songs/` must parse with no errors; `tests/library.test.ts` checks this.
 - Dev scripts live in `tools/` (see `tools/README.md`): the arranger that builds the arranged
-  songs, `npm run check:songs`, `npm run balance -- <song>` (the per-section balance check), and
-  headless-Edge checks. When a generated song changes, change its
+  songs, `npm run check:songs` (add `-- <song>` to check one in full: clashes, levels and what to
+  fix), and headless-Edge checks. When a generated song changes, change its
   recipe in `tools/arranger/songs.mjs` or its own script in `tools/arranger/` too, so a rebuild
   keeps the change; `tests/drift.test.ts`
   fails when a generated song in `src/songs/` doesn't match its generator. Browser checks run Edge
@@ -137,7 +136,7 @@ If you can't run commands or a browser, say that you can't make the audio file, 
   Start a new long tool from one that already does this (Toneweft's `song-levels`, in
   `node_modules/toneweft/tools/browser/song-levels.mjs`), not from scratch: a job that
   keeps its results until the end loses them all when it is stopped.
-- `npm run balance` flags any supporting part buried under or louder than the lead by playing
+- `npm run check:songs -- <song>` flags any supporting part buried under or louder than the lead by playing
   loudness; a deliberate one is explained with a `# balance-ok @<from>-<to> <track>: <reason>` line.
 - Don't put `share` (or other social-button words) in element ids or classes: content blockers such
   as uBlock Origin hide them, which hid the Share buttons in Firefox.

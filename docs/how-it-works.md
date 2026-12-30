@@ -149,8 +149,7 @@ because judging it is creative. The user listening is the last check for every s
 | `npm run check:songs` | gate for parse errors, report for the rest | Half-step clashes and off-chord notes (a song can explain a deliberate one with `# ok`); `-- --siblings <style>` lists a style's songs with key, tempo, kit, bass, lead and parts |
 | `npm run check:generators` | report | Plumbing a script copied instead of importing from `lib.mjs` |
 | `npm run check:copies` | gate | Code pasted from Toneweft instead of imported |
-| `npm run balance -- <song>` | report | Each track's gated playing loudness and peak per section, and flags for a supporting part buried under or louder than the lead |
-| `npm run report:song -- <song>` | report | Density, register, velocity spread, and how much the melody moves by step or by leap |
+| `npm run check:songs -- <song>` | report | One song in full: energy and each track's playing loudness per section, and a list of what to fix with the edit to try. `--detail` adds density, register, and how much the lead moves by step or by leap |
 
 ## Writing a song (one-minute version)
 
@@ -185,7 +184,7 @@ track lead role=lead
 | Check everything | `npm test` and `npm run typecheck` |
 | Check the songs | `npm run check:songs` |
 | Check a generator script | `npm run check:generators` |
-| Check a song's mix | `npm run balance -- <song>` |
+| Check one song in full | `npm run check:songs -- <song>` |
 | Change the engine | change Toneweft and publish it, then `npm install --save-exact toneweft@<version>` |
 | Publish | run `npm test`, open a pull request and merge it once its `test` check passes; Cloudflare Pages rebuilds the live site. Then run `node tools/browser/offline.mjs https://radio.ogsapps.cc/` |
 
