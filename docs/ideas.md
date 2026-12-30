@@ -37,7 +37,7 @@ scratch, turning the app into a small DAW.
 
 What it can build on: song files already set each track's instrument and volume (`inst=` and
 `vol=` on the track line), the bank lists every instrument, the engine has a channel per track,
-and `npm run balance` measures the levels a mixer would show.
+and `npm run check:songs -- <song>` measures the levels a mixer would show.
 
 Open questions:
 
@@ -64,9 +64,9 @@ exports any song in any style for a normal DJ setup; a DJ mode inside the app wo
 
 The first three are small; the two decks are a real project.
 
-## Fix the mixes `npm run balance` flags
+## Fix the mixes the level check flags
 
-A run of `npm run balance` over all 56 songs (November 2026) passed 21 and flagged 35. Listen to
+A run of the level check (now part of `npm run check:songs -- <song>`) over all 56 songs (November 2026) passed 21 and flagged 35. Listen to
 each flagged song before changing it: a flag is either a real mix problem (fix the track's
 `vol=`, in its generator too if the song is generated) or a deliberate choice (explain it with a
 `# balance-ok` line), and a few may be a track named for the wrong role.

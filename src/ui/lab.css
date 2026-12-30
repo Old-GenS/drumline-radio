@@ -57,6 +57,7 @@
   min-width: 0;
 }
 
+.lab-intro a,
 .lab-back {
   color: var(--accent-2);
 }

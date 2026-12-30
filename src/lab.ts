@@ -1,9 +1,13 @@
-// The instrument page (instruments.html): every bank instrument as a card that plays a short phrase.
+// The instrument page (instruments.html): every bank instrument as a card that plays a short phrase, and
+// Toneweft's ready-made sound effects as cards that play the sound.
 import './ui/style.css';
 import './ui/lab.css';
 import { Engine, instrumentCatalog, parseSong, STYLE_DEFS, STYLES } from 'toneweft';
 import type { CatalogEntry, Family, StyleId } from 'toneweft';
-import { auditionSongText, defaultStyle } from './ui/audition';
+import { GameAudio } from 'toneweft/game';
+import everydaySounds from 'toneweft/library/sounds/everyday.sfx?raw';
+import starterSounds from 'toneweft/starter.sfx?raw';
+import { auditionSongText, defaultStyle, soundGroups } from './ui/audition';
 import { required } from './ui/dom';
 
 const FAMILY_NAMES: Record<Family, string> = {
@@ -98,18 +102,52 @@ function card(audition: CatalogEntry): HTMLButtonElement {
   return button;
 }
 
-const all = instrumentCatalog();
-for (const family of Object.keys(FAMILY_NAMES) as Family[]) {
+// Both files hold different names, so they play as one bank. It is rendered at the first tap on a sound.
+const sounds = new GameAudio({ sfx: URL.createObjectURL(new Blob([`${starterSounds}\n${everydaySounds}`])), sfxGain: 1 });
+
+function soundCard(name: string, group: string): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'lab-card';
+  button.dataset.sound = name;
+  button.dataset.search = `${name} ${group} sound effect`.toLowerCase();
+  const title = document.createElement('span');
+  title.className = 'lab-name';
+  title.textContent = name.replaceAll('-', ' ');
+  const id = document.createElement('code');
+  id.className = 'lab-id';
+  id.textContent = `sfx ${name}`;
+  button.append(title, id);
+  button.addEventListener('click', () => {
+    engine?.pause();
+    setPlaying(null);
+    void sounds.init();
+    sounds.sfx(name);
+  });
+  return button;
+}
+
+function addSection(title: string, cards: HTMLButtonElement[]): HTMLElement {
   const section = document.createElement('section');
   section.className = 'lab-family';
   const heading = document.createElement('h2');
-  heading.textContent = FAMILY_NAMES[family];
+  heading.textContent = title;
   const grid = document.createElement('div');
   grid.className = 'lab-grid';
-  for (const audition of all.filter((item) => item.family === family)) grid.append(card(audition));
+  grid.append(...cards);
   section.append(heading, grid);
   familiesEl.append(section);
+  return section;
 }
+
+const all = instrumentCatalog();
+for (const family of Object.keys(FAMILY_NAMES) as Family[]) {
+  addSection(FAMILY_NAMES[family], all.filter((item) => item.family === family).map(card));
+}
+[...soundGroups(everydaySounds), ...soundGroups(starterSounds)].forEach(({ title, names }, i) => {
+  const section = addSection(`Sounds: ${title}`, names.map((name) => soundCard(name, title)));
+  if (i === 0) section.id = 'sounds';
+});
 
 filterInput.addEventListener('input', () => {
   const query = filterInput.value.trim().toLowerCase();

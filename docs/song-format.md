@@ -17,13 +17,11 @@ covers a held note that clashes with both the pad and the bass; the rest of the 
 `npm run check:songs` prints explained counts separately and lists an `# ok` line that matches nothing
 as unused. See [composing.md](composing.md#before-committing) for when to use one.
 
-Another comment explains a balance flag to `npm run balance -- <song>`: a line
+Another comment explains a level that `npm run check:songs -- <song>` lists: a line
 `# balance-ok @<from>-<to> <track>: <reason>` covers the bars from `<from>` to `<to>` of that track,
 `# balance-ok @<bar> <track>: <reason>` covers just that one bar, and `# balance-ok <track>:
-<reason>` (no `@`) covers the whole song. `<track>` is a track id, compared exactly. Any flag for
-that track in a section whose bars overlap the line's range — buried under the lead, too loud over
-it, or one of the bass rules — is printed under `Explained (balance-ok):` with the reason instead of
-under `Flags:`, does not count against `BALANCE_STRICT`, and asks for no volume change. Use it for
+<reason>` (no `@`) covers the whole song. `<track>` is a track id, compared exactly. The check then
+prints it under `Explained in the song` with the reason, not in the list of things to fix. Use it for
 a deliberate mix choice the check cannot hear, such as a part the brief wants soft:
 `# balance-ok @33-40 stabs: a touch of colour under the lead`. See
 [composing.md](composing.md#before-committing) for when to use one.
@@ -97,7 +95,7 @@ track mel role=lead inst=saw-lead vol=0.7 pan=-0.25
 - `vol` is optional, from 0 to 1, default 0.8.
 - `vol.<style>` is optional, from 0 to 4, for example `vol.altrock=0.2`: the track's volume when
   the song plays in that style, in place of `vol`. Use it when a remix makes a part too loud or too
-  quiet; `npm run balance -- <song> <style>` suggests the number. Above 1 boosts a quiet part,
+  quiet; `npm run check:songs -- <song> --style <style>` suggests the number. Above 1 boosts a quiet part,
   such as an instrument swapped in with `inst.<style>`.
 - `vol@N=X` and `vol@N-M=A..B` are optional volume automation, each level from 0 to 1. They multiply
   the track's volume in the current style (`vol` or `vol.<style>`), so a remix keeps its balance.

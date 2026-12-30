@@ -1,5 +1,5 @@
 // The instrument page's choices on top of Toneweft's instrument catalogue: which style to hear an
-// instrument in, and the short song that plays it. Pure: no DOM, no audio.
+// instrument in, and the short song that plays it; and the groups of a sound-effect file. Pure: no DOM, no audio.
 
 import { AUDITION_PHRASES } from 'toneweft';
 import type { CatalogEntry, StyleId } from 'toneweft';
@@ -30,4 +30,15 @@ export function auditionSongText(audition: CatalogEntry, style: StyleId): string
     phrase.bars,
     '',
   ].join('\n');
+}
+
+/** The sounds of a `.sfx` file under its comment headings, such as `# Bells and dings`. */
+export function soundGroups(text: string): { title: string; names: string[] }[] {
+  const groups: { title: string; names: string[] }[] = [];
+  for (const line of text.split('\n')) {
+    const name = /^sfx (\S+)/.exec(line)?.[1];
+    if (name) groups[groups.length - 1]?.names.push(name);
+    else if (line.startsWith('# ')) groups.push({ title: line.slice(2), names: [] });
+  }
+  return groups.filter((group) => group.names.length > 0);
 }

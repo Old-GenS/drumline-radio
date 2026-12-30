@@ -1,21 +1,19 @@
 // Compose check: every check for one song in one command, for a quick loop while composing.
 // It rebuilds the song from its own script when tools/arranger/<name>.mjs exists, then runs the
-// song checker (clashes, off-chord), the song report (stats and flags) and the balance check,
-// all narrowed to that song. --quick skips the balance render (the slow step); --watch runs
+// full song check (clashes, energy, levels and what to fix). --watch runs
 // again whenever the song or its script changes.
 //   npm run compose:check -- night-window
-//   npm run compose:check -- night-window --quick --watch
+//   npm run compose:check -- night-window --watch
 //   npm run compose:check -- tmp/draft.song
 import { spawnSync } from 'node:child_process';
 import { existsSync, watch } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 
 const args = process.argv.slice(2);
-const quick = args.includes('--quick');
 const watching = args.includes('--watch');
 const arg = args.find((a) => !a.startsWith('--'));
 if (!arg) {
-  console.log('usage: npm run compose:check -- <song name or path> [--quick] [--watch]');
+  console.log('usage: npm run compose:check -- <song name or path> [--watch]');
   process.exit(1);
 }
 
@@ -40,8 +38,6 @@ function check() {
     return false;
   }
   ok = run('check:songs', 'npm', ['run', '-s', 'check:songs', '--', path]) && ok;
-  ok = run('report:song', 'npm', ['run', '-s', 'report:song', '--', path]) && ok;
-  if (!quick) ok = run('balance', 'npm', ['run', '-s', 'balance', '--', path]) && ok;
   console.log(ok ? '\ncompose:check done' : '\ncompose:check: a step failed (see above)');
   return ok;
 }

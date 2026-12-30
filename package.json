@@ -17,8 +17,6 @@
     "check:songs": "node tools/song.mjs check",
     "check:generators": "node tools/check/generators.mjs",
     "compose:check": "node tools/check/compose.mjs",
-    "report:song": "node tools/song.mjs report",
-    "balance": "node tools/song.mjs balance",
     "song-levels": "toneweft song-levels src/songs --table src/song-levels.ts",
     "patch-levels": "toneweft patch-levels",
     "analyze:midi": "node tools/analysis/reference.mjs",

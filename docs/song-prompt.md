@@ -62,12 +62,11 @@ Rules:
   moves there, never a musical choice. If you add a test for this song, it must check only this
   song's own notes, form, and header.
 - Set starting volumes from node_modules/toneweft/docs/patch-levels.md (each bank patch's loudness at vol 1, the same
-  in every style), and use npm run compose:check -- <song> (add --quick to skip the balance
-  render, --watch to rerun on save) while iterating.
+  in every style), and use npm run compose:check -- <song> (add --watch to rerun on save) while iterating.
 - Run npm test and npm run check:songs; both must pass. Aim for 0 clashes; explain any that
-  remain as deliberate (a passing note, a suspension, a jazz voicing). Check the balance with
-  npm run balance -- <song> (one command, the whole song, no server to manage) and fix every
-  flag it prints, as docs/composing.md describes, or explain a deliberate one with a
+  remain as deliberate (a passing note, a suspension, a jazz voicing). Then run
+  npm run check:songs -- <song> (the whole song, no server to manage) and fix everything
+  it lists, as docs/composing.md describes, or explain a deliberate level with a
   `# balance-ok` line.
 - Start your own dev or preview server for browser checks, and stop it (with its child
   processes) when you're done.
@@ -100,14 +99,14 @@ Style notes (Orchestral):
 - Melody: build the tune from a short motif (two to four beats) and develop it: repeat it,
   sequence it up or down, invert it, stretch its rhythm, answer it. Move mostly by step, and
   keep leaps for a phrase's high point and its turn. A tune built from chord tones comes out
-  leap-heavy and sounds like every other one. npm run report:song should show steps at 50% or
-  more on the melody line.
+  leap-heavy and sounds like every other one. npm run check:songs -- <song> --detail
+  should show steps at 50% or more on its "moves" line.
 - Harmony: write phrases that go somewhere and end in cadences (a half cadence midway, a full
   cadence at the end), use secondary dominants or a borrowed chord where a phrase needs colour,
   and change key for a contrasting section. Don't loop four chords under everything.
 - Texture: let parts rest. The pad and the bass should not play in every bar; a section with
   only two or three parts makes the full sections land. Give each section its own texture.
-- Report back: the melody line from npm run report:song (steps and leaps), the song's row from
+- Report back: the "moves" line from npm run check:songs -- <song> --detail (steps and leaps), the song's row from
   npm run check:songs -- --siblings orchestral (lead and parts), and in which sections the pad and
   bass rest.
 ```
@@ -136,14 +135,14 @@ Style notes (Cinematic):
   a tension build, a sense of wonder or discovery, a march, a montage. Choose a tempo and key
   that fit it and differ from 66-70 BPM in C or E minor.
 - Melody: one memorable theme built from a short motif, stated, developed and finally stated in
-  full. Move mostly by step with leaps for the climaxes; npm run report:song should show steps
-  at 50% or more on the melody line.
+  full. Move mostly by step with leaps for the climaxes; npm run check:songs --
+  <song> --detail should show steps at 50% or more on its "moves" line.
 - Harmony and tension: use the film-scoring tools: an ostinato that drives, a pedal note under
   moving chords, a rising sequence, a chromatic or modal shift for a turn in the story, and a
   cadence or a deliberate non-resolution at the end. Don't loop four chords under everything.
 - Shape: give it a real arc, with quiet sections where most parts rest so the big moments land,
   and a clear climax. The pad and the bass should not play in every bar.
-- Report back: the melody line from npm run report:song (steps and leaps), the song's row from
+- Report back: the "moves" line from npm run check:songs -- <song> --detail (steps and leaps), the song's row from
   npm run check:songs -- --siblings cinematic (lead and parts), the climax bars, and where the pad
   and bass rest.
 ```

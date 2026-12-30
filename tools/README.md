@@ -368,18 +368,18 @@ grooves, and textures to suit the song's genre and mood. From there:
 
 Listening wins over the script: if it sounds wrong, change it.
 
-## Song check, report and balance
+## Song check
 
 ```bash
 npm run check:songs                               # every song: length, clashes, off-chord notes
-npm run check:songs -- wayfarers-rest --detail    # one song, listing every clash
 npm run check:songs -- --siblings techno          # what each song in a style uses
-npm run report:song -- third-rail                 # density, register, velocity, repetition, melody
-npm run balance -- wayfarers-rest                 # each track's playing loudness by section
+npm run check:songs -- wayfarers-rest             # one song in full: energy, levels and what to fix
+npm run check:songs -- wayfarers-rest --style lofi
+npm run check:songs -- wayfarers-rest --detail    # also each part's density, how the lead moves, every clash
 ```
 
-These run the `toneweft` command on the songs here; `song.mjs` only finds a song by name. What each
-prints and how to read it is in `node_modules/toneweft/tools/README.md`.
+These run `toneweft check` on the songs here; `song.mjs` only finds a song by name. What it prints and how
+to read it is in `node_modules/toneweft/README.md`.
 
 ## Reference MIDI
 
@@ -413,15 +413,14 @@ check that every song still regenerates byte-identical (`npm test` runs the drif
 
 ```bash
 npm run compose:check -- night-window
-npm run compose:check -- night-window --quick --watch
+npm run compose:check -- night-window --watch
 npm run compose:check -- tmp/draft.song
 ```
 
 `tools/check/compose.mjs` runs every per-song check in one command for a quick loop while
 composing. When `arranger/<song>.mjs` exists it first rebuilds the song with it, into the song's
-own folder (so `tmp/draft.song` is rebuilt in `tmp/`), then runs the song check, the song report
-and the balance check narrowed to that song. `--quick` skips the balance render; `--watch` runs
-the checks again each time the script is saved (or, for a hand-written song, the song itself). It
+own folder (so `tmp/draft.song` is rebuilt in `tmp/`), then runs the full song check on it.
+`--watch` runs it again each time the script is saved (or, for a hand-written song, the song itself). It
 exits nonzero when a step fails.
 
 ## Browser checks
