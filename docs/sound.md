@@ -393,8 +393,6 @@ The instrument page, `instruments.html` (`npm run dev`, then `/drumline-radio/in
 the radio doesn't link it), lists every bank patch with its techniques and the styles that use it.
 Clicking one plays a short phrase in its family's register through a style's effects and master
 chain. Its data is Toneweft's `instrumentCatalog()`, so a new bank patch shows up there by itself.
-Below the instruments are the sound effects Toneweft ships for games (`starter.sfx` and
-`library/sounds/everyday.sfx`), read from the installed package, so a new one shows up by itself too.
 
 Before a style swaps a new patch in for an old one, level-match them with
 `npm run levels -- old-id:60,new-id:60` and set the new patch's
