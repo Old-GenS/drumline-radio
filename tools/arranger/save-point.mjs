@@ -4,7 +4,7 @@
 //   node tools/arranger/save-point.mjs [outDir]
 import {
   entryVelocity, noteName, outDir, parseChord, saveSong, sectionBuilder, SHARPS, transpose,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

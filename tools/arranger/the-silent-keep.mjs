@@ -6,7 +6,7 @@
 //   node tools/arranger/the-silent-keep.mjs [outDir]
 import {
   chordText, MIXED, noteName, outDir, R, saveSong, sectionBuilder,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

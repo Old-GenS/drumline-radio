@@ -6,7 +6,7 @@
 //   node tools/arranger/mountain-king.mjs [outDir]
 import {
   barMarks, MIXED, noteMidi, noteName, outDir, saveSong, transpose, valueAt, writeBlock,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

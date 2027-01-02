@@ -2,7 +2,7 @@
 // like a sampled record: chopped Rhodes, a lazy straight kick and rim click, and an upright bass playing the
 // melody in short repeating phrases (it doubles as the bass line). Written out by hand here.
 //   node tools/arranger/last-stop.mjs [outDir]
-import { entryVelocity, outDir, repeatBars, saveSong, sectionBuilder } from './lib.mjs';
+import { entryVelocity, outDir, repeatBars, saveSong, sectionBuilder } from 'toneweft/compose';
 
 const out = outDir();
 

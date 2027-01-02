@@ -5,7 +5,6 @@ Dev scripts for making songs and checking the app. None of this ships in the sit
 | Folder | What it does |
 |---|---|
 | `arranger/` | Builds full `.song` files from a melody plus chords |
-| `midi/` | Converts a score's MIDI file into song bars (`midi2song.mjs`) |
 | `check/` | Parses every song and reports note clashes; reports plumbing the generators copy |
 | `analysis/` | Reports one song's density, register, dynamics and energy; reads a reference MIDI's groove |
 | `browser/` | Checks the running app in headless Edge (or Chromium/Chrome on Linux): layout, loudness, per-track levels, patch levels, patch timbre, late notes, offline, screenshots |
@@ -13,7 +12,7 @@ Dev scripts for making songs and checking the app. None of this ships in the sit
 
 ## Arranger
 
-`arranger/arranger.mjs` turns a short recipe into a whole song. The recipe holds:
+Toneweft's arranger turns a short recipe into a whole song. The recipe holds:
 
 - the melody, one string per bar;
 - the chords, one string per bar;
@@ -74,11 +73,11 @@ from its copy in `src/songs/`. It runs in `npm test` but not in `npm run test:sa
 sandbox blocks the child processes it starts. Regenerate after a recipe change instead of editing a
 generated song by hand.
 
-`writeSong()` in `arranger.mjs` writes every arranged song; `arrange()` and `arrangeForm()` share
+`writeSong()` in `toneweft/compose` writes every arranged song; `arrange()` and `arrangeForm()` share
 it. A recipe with `hidden: true` gets a `hidden: true` header, which keeps its song out of the
 library while it is still parsed and checked.
 
-`arranger/lib.mjs` holds plumbing shared by every generator, and only plumbing: melodies,
+`toneweft/compose` holds plumbing shared by every generator, and only plumbing: melodies,
 chords, voicings, grooves and every other musical choice stay in each song's own script, so a new
 song starts from a blank musical slate. Its exports, by group:
 
@@ -164,7 +163,7 @@ node tools/arranger/nocturne.mjs tmp/noc
 Für Elise, Greensleeves, Mountain King, and Swan Lake are built the same way from real scores, each
 by its own script in `arranger/` (`fur-elise.mjs`, `greensleeves.mjs`, `mountain-king.mjs`,
 `swan-lake.mjs`). Swan Lake's melody was read from the oboe part of an IMSLP edition. Für Elise and
-Mountain King come from Mutopia Project MIDI files, converted with `midi/midi2song.mjs`; Greensleeves
+Mountain King come from Mutopia Project MIDI files, converted with `npx toneweft midi`; Greensleeves
 from the four voices of a Mutopia hymn setting. Each script holds the converted bars, the fixes (grace
 notes dropped, octaves moved into range), and the form, with repeats unfolded.
 
@@ -188,23 +187,23 @@ cello and oboe, a snowstorm interlude), `joy-to-the-world.mjs` (bells alone, a c
 E-flat), `o-christmas-tree.mjs` (a slow waltz with a celesta interlude), `angels-we-have-heard-on-high.mjs`
 (piano, then a choir, the Gloria on bells lifting a step) and `the-holly-and-the-ivy.mjs` (a brushed
 Lo-fi waltz with muted trumpet, flute and a plucked solo). Every carol is now built this way.
-They share the chord plumbing in `lib.mjs` (`chordRuns`, `chordTones`, `nearestPitch`,
+They share the chord plumbing in `toneweft/compose` (`chordRuns`, `chordTones`, `nearestPitch`,
 `closestVoicing`) and write their own parts.
 
 `the-first-noel.mjs` is an Orchestral The First Noel with oboe, strings and brass taking the verses, harp, low strings and timpani. `o-holy-night.mjs` is a Cinematic 6/8 O Holy Night with rolling grand piano, cello, strings, choir, synth pad and warm bass, turning to E-flat. `o-come-o-come-emmanuel.mjs` is an Ambient E-minor O Come, O Come, Emmanuel with flute, choir, FM bells, grand piano, ambient pad and sub. `o-little-town-of-bethlehem.mjs` is a Lo-fi O Little Town of Bethlehem with muted trumpet, flute, tine keys, muted pluck, tape pad, upright bass and brushes. `away-in-a-manger.mjs` is a Studio Away in a Manger with celesta, flute, cello, nylon guitar, warm pad and bass, ending in A major. `carol-of-the-bells.mjs` is an Alt rock Carol of the Bells with one clean guitar carrying Leontovych's whole soprano line, over a wordless choir's oohs and aahs, a bass and rock drums.
 
-`what-child-is-this.mjs` is an Ambient What Child Is This? for nylon guitar, cello, choir and oboe, closing in D major. `ding-dong-merrily.mjs` is a Studio Ding Dong Merrily on High as the Renaissance dance it was, with eight bells ringing plain hunt in the middle (the script works the rows out by the ringers' rule). `i-saw-three-ships.mjs` is an Alt rock folk shanty whose three voices enter one at a time, with a jig strain of its own. `auld-lang-syne.mjs` is a Studio Auld Lang Syne in which a clock strikes twelve between a quiet F major and a bright G major. They write their bars with `gridBars` from `lib.mjs`.
+`what-child-is-this.mjs` is an Ambient What Child Is This? for nylon guitar, cello, choir and oboe, closing in D major. `ding-dong-merrily.mjs` is a Studio Ding Dong Merrily on High as the Renaissance dance it was, with eight bells ringing plain hunt in the middle (the script works the rows out by the ringers' rule). `i-saw-three-ships.mjs` is an Alt rock folk shanty whose three voices enter one at a time, with a jig strain of its own. `auld-lang-syne.mjs` is a Studio Auld Lang Syne in which a clock strikes twelve between a quiet F major and a bright G major. They write their bars with `gridBars` from `toneweft/compose`.
 
 ```bash
-node tools/midi/midi2song.mjs score.mid --time 3/8 --pickup 480 --grid 40 --json bars.json
+npx toneweft midi score.mid --time 3/8 --pickup 480 --grid 40 --json bars.json
 ```
 
-`midi2song.mjs` splits each MIDI track into voices, snaps notes to the grid (`--grid 40` fits 32nds
+`toneweft/compose` splits each MIDI track into voices, snaps notes to the grid (`--grid 40` fits 32nds
 and triplets), and prints each voice's range and how many notes moved. For a famous public-domain
 piece, start from a score like this rather than from memory.
 
 For piano pieces, a conversion script can import `readMidi`, `quantise`, `splitVoices`, and
-`writeBars` from `midi2song.mjs` and route the notes itself (Moonlight's triplets apart from its
+`writeBars` from `toneweft/compose` and route the notes itself (Moonlight's triplets apart from its
 melody, the left hand's low notes doubled by a bass). `arranger/piano-piece.mjs` then writes the parts
 as a song; `moonlight.mjs` and `clair-de-lune.mjs` hold the converted bars and use it.
 
@@ -351,7 +350,7 @@ Glass Cannon has its own script (`arranger/glass-cannon.mjs`): a Chiptune boss f
 bars, F# minor to G minor. The tunes, the unison boss riff and the drum grids are written by hand;
 the arpeggios, the bass and the harmony line under the tune are read off the chords.
 
-Both write their bars with `gridBar` and `drumGrid` from `lib.mjs`.
+Both write their bars with `gridBar` and `drumGrid` from `toneweft/compose`.
 
 ### Always room to change
 
@@ -399,29 +398,25 @@ hit grid with a row per drum. Copy those numbers into a `.song` instead of guess
 npm run check:generators
 ```
 
-`tools/check/generators.mjs` reads every script in `arranger/` and lists, with file and line, any
-function that has the name of a `lib.mjs` export, any function that copies a `lib.mjs` function,
+`npx toneweft scripts` reads every script in `arranger/` and lists, with file and line, any
+function that has the name of a `toneweft/compose` export, any function that copies a `toneweft/compose` function,
 and any helper that two or more generators define the same way. It compares parsed code with
 comments, formatting and parameter names removed, so a renamed copy is still found; a helper
-rewritten another way is not. A one-line setting that only calls a `lib.mjs` function (a song's
+rewritten another way is not. A one-line setting that only calls a `toneweft/compose` function (a song's
 `nm` spelling or `vel` cap) is not a copy. Helpers that look alike on purpose because they are
 musical choices go in its `ALIKE` list with the reason. Like the clash count, it is a report: it
-always exits 0. Fix what it lists by importing from `lib.mjs` or moving the plumbing there, then
+always exits 0. Fix what it lists by importing from `toneweft/compose` or moving the plumbing there, then
 check that every song still regenerates byte-identical (`npm test` runs the drift test).
 
 ## Compose check
 
 ```bash
-npm run compose:check -- night-window
-npm run compose:check -- night-window --watch
-npm run compose:check -- tmp/draft.song
+npx toneweft compose tools/arranger/night-window.mjs src/songs
+npx toneweft compose tools/arranger/night-window.mjs src/songs --watch
 ```
 
-`tools/check/compose.mjs` runs every per-song check in one command for a quick loop while
-composing. When `arranger/<song>.mjs` exists it first rebuilds the song with it, into the song's
-own folder (so `tmp/draft.song` is rebuilt in `tmp/`), then runs the full song check on it.
-`--watch` runs it again each time the script is saved (or, for a hand-written song, the song itself). It
-exits nonzero when a step fails.
+It builds the song from its script, then runs the full check on it. `--watch` does both again on every save. For a
+hand-written song, run `npm run check:songs -- <song>`.
 
 ## Browser checks
 

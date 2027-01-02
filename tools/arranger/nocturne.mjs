@@ -7,7 +7,7 @@
 //   node tools/arranger/nocturne.mjs [outDir]
 import {
   barMarks, MIXED, noteMidi, noteName, outDir, R, repeatBar, saveSong, writeBlock,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

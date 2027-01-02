@@ -14,7 +14,7 @@
 import {
   clampVelocity, chordText, formHeader, noteName, noteText, offsetText, outDir, R, saveSong,
   sectionBuilder, splitDuration, times,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

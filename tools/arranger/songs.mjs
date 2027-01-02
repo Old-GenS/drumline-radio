@@ -3,7 +3,7 @@
 //   node tools/arranger/songs.mjs [outDir] [song-id ...]
 // The carols, Für Elise, Greensleeves, Mountain King, Swan Lake, and the originals have their own
 // scripts; Valkyries is hand-written.
-import { arrange, arrangeForm, head } from './arranger.mjs';
+import { arrange, arrangeForm, head } from 'toneweft/compose';
 import { ABOUT } from './about.mjs';
 
 const [out = 'src/songs', ...only] = process.argv.slice(2);

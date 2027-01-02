@@ -5,7 +5,7 @@
 // and the slow bass, then the kit, then the aahs in the fuller passes, and the figure fades on a
 // held G minor chord. Nothing but Leontovych's melody and harmony is used.
 //   node tools/arranger/carol-of-the-bells.mjs [outDir]
-import { entryVelocity, outDir, R, rampHits, saveSong, sectionBuilder } from './lib.mjs';
+import { entryVelocity, outDir, R, rampHits, saveSong, sectionBuilder } from 'toneweft/compose';
 import { ABOUT } from './about.mjs';
 
 const out = outDir();

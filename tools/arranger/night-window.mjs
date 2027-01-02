@@ -33,7 +33,7 @@
 import {
   barLength, chordText, clampVelocity, durationText, formHeader, noteName, noteText, offsetText,
   outDir, R, saveSong, SHARPS, splitDuration, times, writeBlock, barMarks,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 // A 3/4 bar is a dotted half, 2880 ticks (a 4/4 bar is 3840).
 const BAR_TICKS = 2880;

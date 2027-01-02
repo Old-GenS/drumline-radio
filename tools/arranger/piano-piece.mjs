@@ -1,7 +1,7 @@
 // Writes a piano piece converted from a score (see tools/midi/midi2song.mjs) as a .song file. Each
 // part is a list of voices, each voice a list of bars (bar 1 first); every voice becomes a track.
 // Used by moonlight.mjs and clair-de-lune.mjs.
-import { saveSong, writeBlock } from './lib.mjs';
+import { saveSong, writeBlock } from 'toneweft/compose';
 
 /**
  * spec: { file, head (header lines, no tracks), directives (tempo lines or ''), sections (Map of

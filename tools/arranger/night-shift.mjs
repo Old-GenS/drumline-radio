@@ -5,7 +5,7 @@
 //   node tools/arranger/night-shift.mjs [outDir]
 import {
   cycle, entryVelocity, MIXED, noteName, outDir, repeatBar, saveSong, sectionBuilder,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

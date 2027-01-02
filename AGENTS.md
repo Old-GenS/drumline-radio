@@ -26,11 +26,11 @@ and never leaving the repo dirty:
 
 - The big picture: [docs/how-it-works.md](docs/how-it-works.md)
 - Song files, the parser, or timing: [docs/song-format.md](docs/song-format.md)
-- Writing or reworking a song: [docs/composing.md](docs/composing.md), including its checks before committing
-- Asking another model for a song: the prompt template in [docs/song-prompt.md](docs/song-prompt.md),
+- Writing or reworking a song: [docs/composing.md](https://github.com/Old-GenS/toneweft/blob/main/docs/composing.md), including its checks before committing
+- Asking another model for a song: the prompt template in [docs/song-prompt.md](https://github.com/Old-GenS/toneweft/blob/main/docs/song-prompt.md),
   and the record of past model songs in [docs/model-notes.md](docs/model-notes.md)
 - Ideas discussed but not built yet: [docs/ideas.md](docs/ideas.md)
-- Sound, styles, or patches, including building a new patch with FM or a plucked string: [docs/sound.md](docs/sound.md)
+- Sound, styles, or patches, including building a new patch with FM or a plucked string: [docs/sound.md](https://github.com/Old-GenS/toneweft/blob/main/docs/sound.md)
 
 ## When someone just wants an audio file
 
@@ -38,7 +38,7 @@ If the person asks for a song as an MP3 or WAV, not for a new station on the rad
 leave the library alone:
 
 1. Read [docs/song-format.md](docs/song-format.md) and the musical advice in
-   [docs/composing.md](docs/composing.md), then write the song as `tmp/<song>.song` (`tmp/` is
+   [docs/composing.md](https://github.com/Old-GenS/toneweft/blob/main/docs/composing.md), then write the song as `tmp/<song>.song` (`tmp/` is
    ignored by git). For a song already in the library, skip to step 3 with its file in `src/songs/`.
 2. Check it: `npx toneweft check tmp/<song>.song`. Fix what it lists, and run it again.
 3. Render it: `npx toneweft render tmp/<song>.song --out tmp/<song>.mp3` (or `.wav`; add
@@ -50,7 +50,7 @@ leave the library alone:
 
 Skip the library steps: no generator script, README entry, song levels, commit or push. The rule
 against copyrighted songs still applies. If they then want the song on the radio, follow
-[docs/composing.md](docs/composing.md) from "Pick how to build it".
+[docs/composing.md](https://github.com/Old-GenS/toneweft/blob/main/docs/composing.md) from "Pick how to build it".
 
 If you can't run commands or a browser, say that you can't make the audio file, and give them the
 `.song` text instead.
@@ -83,11 +83,11 @@ If you can't run commands or a browser, say that you can't make the audio file, 
   fails when a generated song in `src/songs/` doesn't match its generator. Browser checks run Edge
   muted.
 - Song generators in `tools/arranger/` take all their
-  plumbing from `tools/arranger/lib.mjs` (see `tools/README.md`) and never define their own
-  copy. A new generator starts from `lib.mjs`, not from another song's script. When a helper
-  that turns music into song text is needed by a second generator, it moves into `lib.mjs` in
+  plumbing from `toneweft/compose` (see `tools/README.md`) and never define their own
+  copy. A new generator starts from `toneweft/compose`, not from another song's script. When a helper
+  that turns music into song text is needed by a second generator, it moves into `toneweft/compose` in
   the same change; `npm run check:generators` lists copies (a report, never a failure). Only
-  plumbing goes in `lib.mjs`: melodies, chords, voicings, grooves,
+  plumbing goes in `toneweft/compose`: melodies, chords, voicings, grooves,
   drum and stab patterns, velocities, velocity caps and note spelling stay in each song's own
   script, so songs don't start to sound alike.
 - Start your own dev or preview server on a free port, note its process ID, and stop it as soon as
@@ -99,7 +99,7 @@ If you can't run commands or a browser, say that you can't make the audio file, 
 - The arranger is a starting point, not a rule. Fit each song's form, grooves, and textures to its
   genre and mood (`arrangeForm()` for verse/chorus/breakdown shape). A new song is built as its own
   script in `tools/arranger/` by default, as a recipe or a hand-written file only when
-  [docs/composing.md](docs/composing.md) ("Pick how to build it") says so. Extend the arranger
+  [docs/composing.md](https://github.com/Old-GenS/toneweft/blob/main/docs/composing.md) ("Pick how to build it") says so. Extend the arranger
   with opt-in options when it falls short.
 - Songs are public-domain melodies (composer long dead and published before 1930, or traditional)
   arranged by SZ and AI, or their own originals. Never add copyrighted songs. Credit every

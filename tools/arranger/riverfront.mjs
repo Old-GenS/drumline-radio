@@ -8,7 +8,7 @@
 //   node tools/arranger/riverfront.mjs [outDir]
 import {
   chordText, FLATS, noteName, outDir, R, repeatBar, saveSong, sectionBuilder, times,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

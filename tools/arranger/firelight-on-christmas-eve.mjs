@@ -20,7 +20,7 @@
 import {
   R, barLength, barMarks, chordText, clampVelocity, durationText, FLATS, formHeader, noteName,
   noteText, outDir, saveSong, times, writeBlock,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 const BAR = 2880; // 3/4: a dotted half note

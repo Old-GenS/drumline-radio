@@ -12,7 +12,7 @@
 import {
   chordText, clampVelocity, FLATS, formHeader, noteName, noteText, outDir, R, repeatBar,
   saveSong, sectionBuilder, times,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const BAR = 2880; // ticks in a 3/4 bar, with 3840 ticks to a whole note
 const out = outDir();

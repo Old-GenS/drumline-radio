@@ -30,7 +30,7 @@
 import {
   R, times, noteName, noteText, offsetText, durationText, splitDuration, chordText, barLength,
   formHeader, writeBlock, barMarks, outDir, saveSong, FLATS,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 const nm = (m) => noteName(m, FLATS);

@@ -9,7 +9,7 @@
 import {
   chordBeats, chordTones, drumGrid, entryVelocity, gridBars, heldBar, MIXED, nearestPitch,
   noteName, outDir, R, rampHits, saveSong, sectionBuilder, times, transposeBars, voiceLeader,
-} from './lib.mjs';
+} from 'toneweft/compose';
 import { ABOUT } from './about.mjs';
 
 const out = outDir();

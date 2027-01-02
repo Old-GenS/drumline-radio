@@ -2,8 +2,8 @@
 // building up to a final chorus a step higher. It is a demo, not a song in the app.
 //   node tools/arranger/examples/form-demo.mjs [outDir]
 //   CHECK_DIR=tmp/demo npm run check:songs
-import { arrangeForm } from '../arranger.mjs';
-import { outDir } from '../lib.mjs';
+import { arrangeForm } from 'toneweft/compose';
+import { outDir } from 'toneweft/compose';
 
 const out = outDir('tmp/demo');
 

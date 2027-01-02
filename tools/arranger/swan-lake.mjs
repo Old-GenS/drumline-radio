@@ -5,7 +5,7 @@
 //   node tools/arranger/swan-lake.mjs [outDir]
 import {
   eachChord, entryVelocity, noteName, outDir, R, saveSong, sectionBuilder, SHARPS, transpose,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

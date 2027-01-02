@@ -7,7 +7,7 @@
 import {
   chordBeats, chordTones, entryVelocity, heldBar, noteMidi, noteName, outDir, R, rampHits, saveSong,
   sectionBuilder, SHARPS, transposeBars, voiceLeader,
-} from './lib.mjs';
+} from 'toneweft/compose';
 import { ABOUT } from './about.mjs';
 
 const out = outDir();

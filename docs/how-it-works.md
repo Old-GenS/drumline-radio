@@ -1,6 +1,6 @@
 # How Drumline Radio works
 
-The short version. Details live in [song-format.md](song-format.md) and [sound.md](sound.md).
+The short version. Details live in [song-format.md](song-format.md) and [sound.md](https://github.com/Old-GenS/toneweft/blob/main/docs/sound.md).
 
 ## The big idea
 
@@ -23,7 +23,7 @@ There are no recordings. Each song is a small text score, and the browser's buil
 | `src/ui/` | Everything on screen: the dial, the score view, meters, buttons, CSS |
 | `src/pwa/` | Offline support: the service worker template and the build step that lists every file to cache |
 | `tests/` | Vitest tests for the parts that don't need a browser |
-| `tools/` | Dev scripts: the song arranger and the songs' own generator scripts (`tools/arranger/`, with their shared plumbing in `lib.mjs`), the song and generator checks, the balance check, browser checks, the icon maker. See [tools/README.md](../tools/README.md) |
+| `tools/` | Dev scripts: the song arranger and the songs' own generator scripts (`tools/arranger/`, with their shared plumbing in `toneweft/compose`), the song and generator checks, the balance check, browser checks, the icon maker. See [tools/README.md](../tools/README.md) |
 | `docs/` | This file, the song format, and the sound engine |
 
 ### The engine: Toneweft
@@ -103,7 +103,7 @@ ahead are cancelled and booked again with the new patches, so the change is inst
 ## Where songs come from
 
 Every song ends up as a `.song` file in `src/songs/`, and the app only ever reads that file. There
-are three ways to make one ([composing.md](composing.md#pick-how-to-build-it) says which to pick):
+are three ways to make one ([composing.md](https://github.com/Old-GenS/toneweft/blob/main/docs/composing.md#pick-how-to-build-it) says which to pick):
 
 ```
 own script      tools/arranger/<song>.mjs ─┐   (default for new songs; uses lib.mjs)
@@ -114,9 +114,9 @@ hand-written    typed straight into ───────┘
 ```
 
 - **Own script.** A Node script that writes one song. It holds that song's music (melody, chords,
-  parts, form) and builds the file with the shared helpers in `tools/arranger/lib.mjs`.
+  parts, form) and builds the file with the shared helpers in `toneweft/compose`.
 - **Recipe.** A short entry in `songs.mjs` (a public-domain melody, its chords and a form) that
-  `arranger.mjs` turns into a full arrangement.
+  `toneweft/compose` turns into a full arrangement.
 - **Hand-written.** The `.song` file is the source; there is no script behind it.
 
 `tests/drift.test.ts` reruns every script and recipe and fails if its output differs from the file
@@ -133,8 +133,8 @@ time, or **creative**, choices a person or a composing model makes for one song.
 | Instrumentation: which roles a song uses and any `inst=` picks | creative | Chosen per song; the role defaults alone make songs in a style sound alike |
 | Feel and mix: velocities, micro-timing, tempo ramps, track `vol=` | creative | Chosen per song, guided by the checks below |
 | A song's own script, as a program | deterministic | No randomness: running it again writes the identical file (the drift test holds it to that) |
-| `lib.mjs` | deterministic | Plumbing only: note names, chord symbols, writing bars and sections, saving the file. It must never hold a musical choice |
-| `arranger.mjs` | deterministic, with shared defaults | Turns a recipe into a song the same way every time. Its accompaniment patterns (`walk`, `oompah`, `waltz`, ...) are a musical vocabulary every recipe song shares on purpose |
+| `toneweft/compose` | deterministic | Plumbing only: note names, chord symbols, writing bars and sections, saving the file. It must never hold a musical choice |
+| `toneweft/compose` | deterministic, with shared defaults | Turns a recipe into a song the same way every time. Its accompaniment patterns (`walk`, `oompah`, `waltz`, ...) are a musical vocabulary every recipe song shares on purpose |
 | Parser, timing, roles, styles, instrument bank (Toneweft) | deterministic | The same file and style always give the same notes, timing and patches |
 | Playback (Toneweft's engine and voices) | deterministic notes, small random noise | Notes and timing are exact; drums, reverb tails, crackle and air use random noise, so two renders differ slightly in level (about 1 dB in the balance table) |
 
@@ -147,7 +147,7 @@ because judging it is creative. The user listening is the last check for every s
 |---|---|---|
 | `npm test` (with the drift test), `npm run typecheck` | gate | Every song parses, every bar adds up, every generated song matches its script, the code type-checks |
 | `npm run check:songs` | gate for parse errors, report for the rest | Half-step clashes and off-chord notes (a song can explain a deliberate one with `# ok`); `-- --siblings <style>` lists a style's songs with key, tempo, kit, bass, lead and parts |
-| `npm run check:generators` | report | Plumbing a script copied instead of importing from `lib.mjs` |
+| `npm run check:generators` | report | Plumbing a script copied instead of importing from `toneweft/compose` |
 | `npm run check:copies` | gate | Code pasted from Toneweft instead of imported |
 | `npm run check:songs -- <song>` | report | One song in full: energy and each track's playing loudness per section, and a list of what to fix with the edit to try. `--detail` adds density, register, and how much the lead moves by step or by leap |
 
@@ -173,7 +173,7 @@ track lead role=lead
 - `[C4 E4 G4]` is a chord. `r/4` is a rest. `~` ties a note into the next one.
 - `|` separates bars, and every bar must add up to the time signature.
 - Every track needs the same number of bars. Run `npm test` and the checker shows any mistakes.
-- Before writing a real song, read [composing.md](composing.md): what to check, which patches to
+- Before writing a real song, read [composing.md](https://github.com/Old-GenS/toneweft/blob/main/docs/composing.md): what to check, which patches to
   avoid, and how to keep a new song from copying an old one.
 
 ## Day to day

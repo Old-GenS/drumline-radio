@@ -41,7 +41,7 @@
 import {
   clampVelocity, FLATS, formHeader, noteName, offsetText, outDir, R, saveSong, sectionBuilder,
   splitDuration,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 const nm = (m) => noteName(m, FLATS);

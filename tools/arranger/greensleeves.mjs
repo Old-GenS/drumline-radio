@@ -5,7 +5,7 @@
 //   node tools/arranger/greensleeves.mjs [outDir]
 import {
   entryVelocity, MIXED, noteMidi, noteName, outDir, R, saveSong, sectionBuilder, transpose,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

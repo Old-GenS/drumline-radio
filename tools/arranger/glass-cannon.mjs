@@ -10,7 +10,7 @@
 //   Built by this script: the tunes, riffs and drum grids are written by hand on an eighth-note
 //   grid; the arpeggios, bass and harmony line are read off the chords.
 import { sectionBuilder, gridBar, drumGrid, formHeader, repeatBar, cycle, times, transposeBars,
-  parseChord, chordTones, nearestPitch, noteMidi, noteName, durationText, FLATS, outDir, saveSong, R } from './lib.mjs';
+  parseChord, chordTones, nearestPitch, noteMidi, noteName, durationText, FLATS, outDir, saveSong, R } from 'toneweft/compose';
 
 const EIGHTH = 480;
 const BAR = 7 * EIGHTH;

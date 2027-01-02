@@ -11,7 +11,7 @@
 import {
   chordText, clampVelocity, formHeader, noteName, noteText, outDir, R, repeatBar, saveSong,
   sectionBuilder, MIXED,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const BAR = 2880; // ticks in a 3/4 bar at 3840 a whole note
 const out = outDir();

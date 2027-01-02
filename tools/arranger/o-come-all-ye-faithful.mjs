@@ -8,7 +8,7 @@
 import {
   chordPitchClasses, chordRuns, chordTones, closestVoicing, durationText, entryVelocity, FLATS,
   nearestPitch, noteName, outDir, parseChord, R, saveSong, sectionBuilder, SHARPS, transpose,
-} from './lib.mjs';
+} from 'toneweft/compose';
 import { ABOUT } from './about.mjs';
 
 const out = outDir();

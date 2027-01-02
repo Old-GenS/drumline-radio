@@ -4,7 +4,7 @@
 // hand's octaves, and a soft warm bass doubles the low notes. Notes outside a part's range moved by
 // an octave.
 //   node tools/arranger/moonlight.mjs [outDir]
-import { outDir } from './lib.mjs';
+import { outDir } from 'toneweft/compose';
 import { writePianoPiece } from './piano-piece.mjs';
 
 const out = outDir();

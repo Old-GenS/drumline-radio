@@ -7,7 +7,7 @@
 //   node tools/arranger/confetti-cannon.mjs [outDir]
 import {
   chordText, clampVelocity, noteName, outDir, saveSong, SHARPS, writeBlock,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

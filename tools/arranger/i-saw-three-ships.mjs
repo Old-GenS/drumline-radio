@@ -10,7 +10,7 @@
 import {
   chordRuns, chordTones, drumGrid, gridBars, nearestPitch, noteName, outDir, R, saveSong,
   sectionBuilder, SHARPS, times, transposeBars,
-} from './lib.mjs';
+} from 'toneweft/compose';
 import { ABOUT } from './about.mjs';
 
 const out = outDir();

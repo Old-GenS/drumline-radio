@@ -2,7 +2,7 @@
 // The melodies are composed bar by bar here, not borrowed or randomly generated. Shared choruses
 // come from one score; the chord map supplies every accompaniment's pitches.
 //   node tools/arranger/exit-sign.mjs [outDir]
-import { outDir, repeatBars, saveSong, sectionBuilder } from './lib.mjs';
+import { outDir, repeatBars, saveSong, sectionBuilder } from 'toneweft/compose';
 
 const out = outDir();
 

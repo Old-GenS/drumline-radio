@@ -6,7 +6,7 @@
 import {
   cycle, eachChord, entryVelocity, fillUnits, MIXED, noteMidi, noteName, outDir,
   parseChord, R, repeatBar, saveSong, splitDuration, TICKS, writeBlock,
-} from './lib.mjs';
+} from 'toneweft/compose';
 
 const out = outDir();
 

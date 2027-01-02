@@ -1,7 +1,7 @@
 # Model notes
 
 A record of the originals written by other AI models from the prompt in
-[song-prompt.md](song-prompt.md): what each model cost, how well it followed the brief, what had
+[song-prompt.md](https://github.com/Old-GenS/toneweft/blob/main/docs/song-prompt.md): what each model cost, how well it followed the brief, what had
 to be fixed afterwards, and which tool or doc improvements came out of it. The styles differ, so
 this isn't a fair contest; it tracks how good each song sounded and how well each model followed
 instructions.
@@ -19,7 +19,7 @@ than guessing.
 | Afterglow Avenue | Synthwave | DeepSeek V4.1 Flash | — | — | Arp and home-style kit reworked after listening (FM pluck, 909 kit) |
 | Starlight Drive | Synthwave | Ling 3.1 Flash | $0.045 / $0.135 | about $2 | None (it fixed its own mix with `npm run balance`) |
 | Sunliner | Synthwave | Arena Agent | — | free | None (it fixed its own mix with `npm run balance`) |
-| The Black Coach | Orchestral | Arena Agent | — | free | Plumbing cleanup (a copied helper; its note-text builders moved into `lib.mjs`) |
+| The Black Coach | Orchestral | Arena Agent | — | free | Plumbing cleanup (a copied helper; its note-text builders moved into `toneweft/compose`) |
 | Velvet Freeway | Synthwave | Arena Agent | — | free | None (it fixed its own mix with `npm run balance`) |
 | Signal Fire | Techno | MiniMax M3.1 Flash | — | about $0.40 | None (it fixed its own mix with `npm run balance`) |
 | Dusk Over Dunmere | Chiptune | MiMo v2.6 Pro | $0.3263 / $0.6525 | about $0.20 | None (it caught its own loud bass with `npm run balance`) |
@@ -51,7 +51,7 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   middle and eleven tubular-bell strokes mark turns. The last eight bars mirror the opening harmony
   and texture; the pad fades only to 0.55, its starting level, rather than to silence.
 - **How it was built:** its own deterministic script, `tools/arranger/firelight-on-christmas-eve.mjs`,
-  from `tools/arranger/lib.mjs`, added to `tests/drift.test.ts`. A song-specific test pins the
+  from `toneweft/compose`, added to `tests/drift.test.ts`. A song-specific test pins the
   eight-minute form, absence of a game-style `loop:` header and drum kit, and the opening/closing
   eight-bar chord match. README, tools documentation and this entry were added in the same change.
 - **Followed well:** the generated score reports 8:00, 0 clashes and 0 off-chord notes; the melody
@@ -84,7 +84,7 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   loop, microtiming of +2 to -4 ticks on pizzicato and piano, and every part measured above
   about -30 dB.
 - **How it was built:** its own script, `tools/arranger/night-window.mjs`, started from
-  `tools/arranger/lib.mjs` and added to `tests/drift.test.ts`, as the default in
+  `toneweft/compose` and added to `tests/drift.test.ts`, as the default in
   docs/composing.md prescribes. The plan (lineup, harmony, voicings, form, mix) is in the
   script and the song's first comment.
 - **Followed well:** 144 bars at 72 BPM in 3/4 is exactly 6:00; 0 clashes and 0 off-chord;
@@ -141,7 +141,7 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   phrases; one gentle turn (Bb-Gm-Eb-Ebm-Bb) as the only shadow; loops cleanly; the loudest
   stretch within about 3 LU of the quietest.
 - **How it was built:** its own script, `tools/arranger/reading-room.mjs`, started from
-  `tools/arranger/lib.mjs` and added to `tests/drift.test.ts`, as the default in
+  `toneweft/compose` and added to `tests/drift.test.ts`, as the default in
   docs/composing.md prescribes. The plan (lineup, motif, arc) went into the report and the
   song's first comment before the notes.
 - **Followed well:** 0 clashes and 0 off-chord with no `# ok` lines; 83% steps on the melody;
@@ -180,7 +180,7 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   sections, string bass, tape pad only in B, rimshot in place of the snare in A. Barely
   builds; loops cleanly; microtiming and a soft 16th swing shared by every part.
 - **How it was built:** its own script, `tools/arranger/margin-notes.mjs`, started from
-  `tools/arranger/lib.mjs` and added to `tests/drift.test.ts`, as the default in
+  `toneweft/compose` and added to `tests/drift.test.ts`, as the default in
   docs/composing.md prescribes.
 - **Followed well:** the plan (lineup, motif, form) was written in the report and the song's
   first comment before the notes; 0 clashes and 0 off-chord; 61% steps on the melody;
@@ -211,7 +211,7 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   Cinematic style plays it as the overdriven guitar), no lead guitar, and the piano, cello and
   strings out. Form: a sparse opening, the ostinato and a quiet theme, a lift, a pull-back that is
   the quietest moment since the opening, a long build, the climax, and an outro on an open chord.
-  With the Cinematic style notes from [song-prompt.md](song-prompt.md).
+  With the Cinematic style notes from [song-prompt.md](https://github.com/Old-GenS/toneweft/blob/main/docs/song-prompt.md).
 - **How it ran:** Claude Code wrote the plan and pi ran it on OpenRouter inside a microVM (pi-vm),
   thinking set to low: 55 model calls in about 36 minutes, 8.7M of 9.7M input tokens served from
   the prompt cache. Three calls missed the cache because OpenRouter moved the model between upstream
@@ -230,7 +230,7 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   no other Cinematic song uses (`lead: FM brass`, no guitar, piano, cello or strings); the pad and
   bass rest through the opening and the pull-back; the ostinato stays on the grid while the brass,
   choir and kit lean late. It found its own copied helper with `npm run check:generators` and
-  rewrote it instead of touching `lib.mjs`. The first balance run printed 11 flags (the ostinato
+  rewrote it instead of touching `toneweft/compose`. The first balance run printed 11 flags (the ostinato
   buried under the brass, the bass over the kick); one round of fixes printed `No flags.`
 - **Missed:** almost every melody bar uses the same dotted-quarter, eighth, half rhythm, so the
   theme develops in pitch but barely in rhythm, though the style notes asked for it to be stretched.
@@ -280,7 +280,7 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   steps, up from 24%) and the mix needed no balance flags.
 - **Verdict (2026-11-14):** a dependable craftsman. It followed the brief to the letter, fixed its
   own off-chord notes and balance flags, credited itself without guessing a version, wrote clean,
-  reproducible code on `lib.mjs` with no copies, and twice pointed out a mistake in the brief (a
+  reproducible code on `toneweft/compose` with no copies, and twice pointed out a mistake in the brief (a
   wrong bar-count range, then a contradiction about who plays theme B) instead of guessing. The
   first version was generic, though: leap-heavy chord-tone themes (66% leaps) and the style's stock
   lineup, which the brief had restated; a glockenspiel turned up to full to satisfy the arp rule
@@ -327,7 +327,7 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   run so far; three of its eight suggestions were built (`barTicks` in `sectionBuilder`, `# ok`
   lines in `check:songs`, and the 3/4 and 6/8 notes in `composing.md`), and its lead/`lead2` balance
   idea was tried and dropped because it flagged sound mixes. It needed more cleanup on the rules
-  afterwards: a copy of `repeatBar`, and note-text builders that became `noteText` in `lib.mjs`. It
+  afterwards: a copy of `repeatBar`, and note-text builders that became `noteText` in `toneweft/compose`. It
   kept the style's stock lineup, so it shares its sound with the other Orchestral originals.
 - **Credit:** the harness exposes only its own name, Arena Agent (Arena's Agent Mode). The run does
   not disclose which model was behind it, so no model id is claimed and the price fields stay "—".
@@ -340,7 +340,7 @@ Stop) aren't listed, and neither is Midnight Arcade (Claude's first, reworked by
   own the low band is what finally cleared the bass-versus-kick check.
 - **Ideas for the process:** a `--dry` mode for `balance` that prints the last table without a
   browser; a per-section "who is the lead" override in a song (a `lead@73-88=horns` style hint) so
-  role-based level rules can follow the score; a bar-length assertion helper in `lib.mjs` for songs
+  role-based level rules can follow the score; a bar-length assertion helper in `toneweft/compose` for songs
   in metres other than 4/4 (every bar here is 2880 ticks, and a 960-tick slip is otherwise only
   caught by the parser); and a `check:songs` report of each section's tessitura, which is how a
   register collision between the pad and the violins shows up before it is heard.

@@ -10,7 +10,7 @@
 //   Built by this script: melodies, riff, solo and grooves are written out by hand on an eighth-note
 //   grid; the script lays them over the chords and shapes velocity and timing.
 import { sectionBuilder, gridBar, drumGrid, formHeader, repeatBar, cycle, transposeBars,
-  parseChord, nearestPitch, noteName, outDir, saveSong, R } from './lib.mjs';
+  parseChord, nearestPitch, noteName, outDir, saveSong, R } from 'toneweft/compose';
 
 const EIGHTH = 480;
 const BAR = 12 * EIGHTH;

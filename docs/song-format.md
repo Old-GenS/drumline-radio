@@ -15,7 +15,7 @@ a note name with an optional `#` or `b` (`D5`, `Eb4`, `F#3`), compared by pitch.
 off-chord note in that bar, track and pitch counts as explained instead of as a problem, so one line
 covers a held note that clashes with both the pad and the bass; the rest of the line is the reason.
 `npm run check:songs` prints explained counts separately and lists an `# ok` line that matches nothing
-as unused. See [composing.md](composing.md#before-committing) for when to use one.
+as unused. See [composing.md](https://github.com/Old-GenS/toneweft/blob/main/docs/composing.md#before-committing) for when to use one.
 
 Another comment explains a level that `npm run check:songs -- <song>` lists: a line
 `# balance-ok @<from>-<to> <track>: <reason>` covers the bars from `<from>` to `<to>` of that track,
@@ -24,7 +24,7 @@ Another comment explains a level that `npm run check:songs -- <song>` lists: a l
 prints it under `Explained in the song` with the reason, not in the list of things to fix. Use it for
 a deliberate mix choice the check cannot hear, such as a part the brief wants soft:
 `# balance-ok @33-40 stabs: a touch of colour under the lead`. See
-[composing.md](composing.md#before-committing) for when to use one.
+[composing.md](https://github.com/Old-GenS/toneweft/blob/main/docs/composing.md#before-committing) for when to use one.
 
 ## The header
 
@@ -91,7 +91,7 @@ track mel role=lead inst=saw-lead vol=0.7 pan=-0.25
   instrument of that name; when the song's home style has no instrument of that name, it plays the
   bank instrument of that name instead (so `inst=vox-lead` works in any song). `bank:<id>` picks a
   bank instrument in every style, except where a style swaps it for its own patch (see
-  [sound.md](sound.md)). It defaults to none.
+  [sound.md](https://github.com/Old-GenS/toneweft/blob/main/docs/sound.md)). It defaults to none.
 - `vol` is optional, from 0 to 1, default 0.8.
 - `vol.<style>` is optional, from 0 to 4, for example `vol.altrock=0.2`: the track's volume when
   the song plays in that style, in place of `vol`. Use it when a remix makes a part too loud or too

@@ -37,8 +37,8 @@ It looks like a hi-fi radio tuner and plays the songs with a Web Audio synth:
 
 The sound engine is [Toneweft](https://github.com/Old-GenS/toneweft), which started as this app's
 engine and is now its own package. The instrument bank, its plucked-string guitars, and how to add a
-patch or a style are described in [docs/sound.md](docs/sound.md). To ask another AI model for a new
-song, fill in the prompt template in [docs/song-prompt.md](docs/song-prompt.md).
+patch or a style are described in [docs/sound.md](https://github.com/Old-GenS/toneweft/blob/main/docs/sound.md). To ask another AI model for a new
+song, fill in the prompt template in [docs/song-prompt.md](https://github.com/Old-GenS/toneweft/blob/main/docs/song-prompt.md).
 
 To get a song as an audio file from the command line, run
 `npx toneweft render src/songs/<song>.song --out tmp/<song>.mp3`. An AI assistant asked for an audio
@@ -242,7 +242,7 @@ npm run check:songs -- <song>    # one song in full, with what to fix
 npm run check:generators
 npm run song-levels -- --write   # measure every song in every style; write each one's loudness trim
                                  # (full runs: Actions > Song levels > Run workflow, opens a branch to PR)
-npm run compose:check -- <song> [--watch]
+npx toneweft compose tools/arranger/<song>.mjs src/songs [--watch]
 npm run patch-levels -- [style]
 npm run check:copies             # fails if code was pasted from Toneweft (npm test runs it too)
 ```
